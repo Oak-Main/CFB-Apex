@@ -1,41 +1,41 @@
 {
-  "checkedAt": "2026-11-29T13:44:54.134Z",
+  "checkedAt": "2026-11-29T17:41:10.293Z",
   "espn": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261124&groups=80&limit=200",
-      "checkedAt": "2026-11-29T13:44:53.661Z",
+      "checkedAt": "2026-11-29T17:41:09.572Z",
       "status": 200,
-      "sha256": "4f56b042afe5d77482ebe45c6b3f271a1c9e73f007cfba4b28313f01ce1a80bf",
+      "sha256": "7f444d6f7ee37b57dd69e666c426f612df36bf02d2e2ac7a132268bb0b000f62",
       "bytes": 40711
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261126&groups=80&limit=200",
-      "checkedAt": "2026-11-29T13:44:53.747Z",
+      "checkedAt": "2026-11-29T17:41:09.710Z",
       "status": 200,
-      "sha256": "42f57ec1c658ea118b38526e6cee726aa0bc22e50648207c3a936819652f74af",
+      "sha256": "7888cd73cd4f3e4fe0fb8e9b8b0891ed4b366bc74bdcd7339fd77b8e89441e27",
       "bytes": 22246
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261127&groups=80&limit=200",
-      "checkedAt": "2026-11-29T13:44:53.820Z",
+      "checkedAt": "2026-11-29T17:41:09.764Z",
       "status": 200,
       "sha256": "30abd0eeed3b184c4cad428aca226795be795743ebf69864d87421680bb0af99",
       "bytes": 224253
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261128&groups=80&limit=200",
-      "checkedAt": "2026-11-29T13:44:53.879Z",
+      "checkedAt": "2026-11-29T17:41:09.823Z",
       "status": 200,
-      "sha256": "079e9b56198e444ea5d59059729a3958b4eced5256778f5cf23d7e7d9d17e3e6",
+      "sha256": "c5730397b60e0c1ab734e08abf1e9ed94bdaa51e95a6d59c851da024be680187",
       "bytes": 881742
     }
   ],
   "ncaa": {
     "url": "https://www.ncaa.com/scoreboard/football/fbs/2026/13",
-    "checkedAt": "2026-11-29T13:44:54.134Z",
+    "checkedAt": "2026-11-29T17:41:10.293Z",
     "status": 200,
-    "sha256": "4c00d59e02d73590542ad877372fd98b4c4df552ad2cadfff72d3f95f36c4efd",
-    "bytes": 165938
+    "sha256": "b9811bd0fd94df44275e7a7299288d490e531e926cf95c63dcda43eb908d2fd6",
+    "bytes": 165935
   },
   "finals": [
     {
