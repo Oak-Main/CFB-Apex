@@ -215,9 +215,11 @@ if (archive) {
   board.note = `Week 13 covers 69 FBS-vs-FBS games. ${finalsCount} are verified finals: every Tuesday–Friday game and ${finalsCount - 16} on Saturday. The other ${openCount} Saturday games retain the November 23 schedule review until ESPN and the NCAA both list them final.`;
 }
 snapshot.results_verified_at = checkedAt;
-const before = "All 16 Tuesday–Friday finals are verified on the Week 13 board.";
-assert.ok(snapshot.baseline_note.includes(before), "baseline note changed since the Tuesday–Friday pass");
-snapshot.baseline_note = snapshot.baseline_note.replace(before, archive
+// The Week 13 sentence of the baseline note, whichever pass wrote it last, so a
+// fresh re-capture of the same state can be re-run.
+const weekSentence = /All 16 Tuesday–Friday finals are verified on the Week 13 board\.|Week 13 complete: all 69 FBS-vs-FBS games are verified finals\.|\d+ of 69 Week 13 games are verified finals on the Week 13 board\./;
+assert.match(snapshot.baseline_note, weekSentence, "baseline note has no Week 13 sentence to update");
+snapshot.baseline_note = snapshot.baseline_note.replace(weekSentence, archive
   ? `Week 13 complete: all ${SLATE} FBS-vs-FBS games are verified finals.`
   : `${finalsCount} of 69 Week 13 games are verified finals on the Week 13 board.`);
 snapshot.team_records_review.partial_update = {
