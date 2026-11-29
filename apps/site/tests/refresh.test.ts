@@ -106,8 +106,8 @@ test("source dates and unknown records remain honest while Miami resolves to ACC
     )?.value,
     3533,
   );
-  assert.equal(teams.find((team) => team.slug === "penn-state")?.record, "6–5");
-  assert.equal(teams.find((team) => team.slug === "fiu")?.record, "4–7");
+  assert.equal(teams.find((team) => team.slug === "penn-state")?.record, "7–5");
+  assert.equal(teams.find((team) => team.slug === "fiu")?.record, "5–7");
   // App State's record was withheld until its Oct 10 loss to Old Dominion was verified;
   // it now also counts the verified November 27 loss at South Alabama.
   assert.equal(
@@ -306,20 +306,20 @@ test("team schedules show the result and link the final, including the UTC-rollo
 
 test("current records for tracked midweek teams include all later verified finals", () => {
   const expected: Record<string, string> = {
-  "troy": "4–7",
-  "southern-miss": "3–8",
-  "jacksonville-state": "8–3",
-  "kennesaw-state": "5–6",
-  "fiu": "4–7",
-  "new-mexico-state": "3–8",
-  "liberty": "10–1",
-  "sam-houston": "1–10",
-  "western-kentucky": "4–7",
-  "missouri-state": "4–7",
+  "troy": "4–8",
+  "southern-miss": "4–8",
+  "jacksonville-state": "9–3",
+  "kennesaw-state": "6–6",
+  "fiu": "5–7",
+  "new-mexico-state": "3–9",
+  "liberty": "11–1",
+  "sam-houston": "1–11",
+  "western-kentucky": "4–8",
+  "missouri-state": "4–8",
   "utsa": "10–2",
-  "south-florida": "6–5",
+  "south-florida": "7–5",
   "south-alabama": "7–5",
-  "arkansas-state": "4–7"
+  "arkansas-state": "5–7"
 };
   for (const [slug, record] of Object.entries(expected)) {
     assert.equal(teams.find((team) => team.slug === slug)?.record, record, slug);

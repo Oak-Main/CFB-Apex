@@ -111,7 +111,8 @@ test("corrected finals replace one stable event, reconcile records idempotently 
 });
 
 test("postponed, canceled and delayed games never become scheduled or inferred finals", () => {
-  const game = games.find(g => g.week === 13 && g.status === "scheduled"); assert.ok(game);
+  // Any reviewed fixture still on the schedule (Week 13 is now all finals).
+  const game = games.find(g => g.status === "scheduled"); assert.ok(game);
   for (const status of ["postponed", "canceled", "delayed"] as const) {
     assert.equal(reviewedScheduleStatus(status), status);
     const projected = publicGame({...game,status,date:"2026-10-01T00:00Z"}, now);
@@ -256,9 +257,11 @@ test("the smoke contract accepts the refreshed weeks and rejects the stale two-f
   // those predicates are false — they would have rejected a correct release.
   const week9 = gameDaySnapshot(now, "9"), week10 = gameDaySnapshot(now, "10"), week11 = gameDaySnapshot(now, "11"), week12 = gameDaySnapshot(now, "12"), week13 = gameDaySnapshot(now, "13");
   const oldWeek9 = week9.games.filter(g => g.status === "final").length === 2 && week9.games.filter(g => g.status === "scheduled").length === 54;
-  const oldElse = week13.games.every(g => g.status === "final");
   assert.equal(oldWeek9, false, "stale Week 9 two-final contract must fail against the refreshed release");
-  assert.equal(oldElse, false, "stale all-final contract must fail against the partial Week 13 board");
+  // Week 13 was partial when this regression was written; it is now a reviewed
+  // archive, so the contract is derived from each week's own state, not assumed.
+  assert.equal(week13.weeks.find(row => row.week === 13)?.results_partial, undefined);
+  assert.ok(week13.games.every(g => g.status === "final"));
   // The derived contract accepts the reviewed states of all five weeks.
   for (const [week, snapshot] of [[9, week9], [10, week10], [11, week11], [12, week12], [13, week13]] as const) {
     assert.equal(reviewedWeekContractViolation(week, snapshot.weeks.find(row => row.week === week), snapshot.games), null, `Week ${week}`);
@@ -267,11 +270,12 @@ test("the smoke contract accepts the refreshed weeks and rejects the stale two-f
   const flippedArchive = structuredClone(week9);
   (flippedArchive.games[0] as { status: string }).status = "scheduled";
   assert.match(reviewedWeekContractViolation(9, flippedArchive.weeks.find(row => row.week === 9), flippedArchive.games) ?? "", /Archive week 9/);
-  const invalidPartial = structuredClone(week13);
-  const unscored = invalidPartial.games.find(row => row.status === "scheduled");
-  assert.ok(unscored);
-  (unscored as { homeScore: number | null }).homeScore = 7;
-  assert.match(reviewedWeekContractViolation(13, invalidPartial.weeks.find(row => row.week === 13), invalidPartial.games) ?? "", /Partial week 13/);
+  const flippedWeek13 = structuredClone(week13);
+  (flippedWeek13.games[0] as { status: string }).status = "scheduled";
+  assert.match(reviewedWeekContractViolation(13, flippedWeek13.weeks.find(row => row.week === 13), flippedWeek13.games) ?? "", /Archive week 13/);
+  // A partial week needs an unscored fixture; an all-final board cannot claim to be partial.
+  const week13Meta = week13.weeks.find(row => row.week === 13);
+  assert.match(reviewedWeekContractViolation(13, { ...week13Meta, results_partial: true }, week13.games) ?? "", /Partial week 13/);
   assert.match(reviewedWeekContractViolation(13, {}, week13.games) ?? "", /Preview week 13/);
   const unreviewed = structuredClone(week9);
   unreviewed.weeks = unreviewed.weeks.filter(row => row.week !== 9);
