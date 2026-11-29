@@ -190,20 +190,35 @@ test("forced outcomes improve the selected team's path", () => {
     const chance = baseline.results.find((result) => result.teamId === id)?.playoff ?? 0;
     return chance > 0.01 && chance < 0.99;
   };
-  const scenario = scenarioGames.find((game) => eligible(game.homeTeamId) || eligible(game.awayTeamId));
-  assert.ok(scenario, "expected a scenario participant with a nontrivial baseline chance");
-  const winnerId = eligible(scenario.homeTeamId) ? scenario.homeTeamId : scenario.awayTeamId;
-  const team = teams.find((candidate) => candidate.id === winnerId)!;
-  const opponent = teams.find((candidate) => candidate.id === (winnerId === scenario.homeTeamId ? scenario.awayTeamId : scenario.homeTeamId))!;
-  const forced = runPlayoffSimulation("force-test", { [scenario.id]: team.id }, 20_000);
-  const before = baseline.results.find((result) => result.teamId === team.id)!;
-  const after = forced.results.find((result) => result.teamId === team.id)!;
-  const opponentBefore = baseline.results.find((result) => result.teamId === opponent.id)!;
-  const opponentAfter = forced.results.find((result) => result.teamId === opponent.id)!;
-  assert.ok(after.playoff > before.playoff);
-  // With 138 teams the opponent's expected drop is small; allow sampling
-  // noise but never a systematic increase.
-  assert.ok(opponentAfter.playoff <= opponentBefore.playoff + 0.02);
+  let scenario = scenarioGames.find((game) => eligible(game.homeTeamId) || eligible(game.awayTeamId));
+  // Between the last regular-season Saturday and the next board week the only
+  // remaining fixtures (Army-Navy after Week 13) involve no contender, so a
+  // forced result there cannot move a playoff chance. Exercise the same
+  // mechanism on a temporary scenario game between two real contenders.
+  let temporary: (typeof scenarioGames)[number] | undefined;
+  if (!scenario) {
+    const contenders = baseline.results.filter((result) => eligible(result.teamId)).map((result) => result.teamId);
+    assert.ok(contenders.length >= 2, "expected two teams with a nontrivial baseline chance");
+    temporary = { id: "test-forced-outcome", awayTeamId: contenders[0], homeTeamId: contenders[1], week: 14 };
+    scenarioGames.push(temporary);
+    scenario = temporary;
+  }
+  try {
+    const winnerId = eligible(scenario.homeTeamId) ? scenario.homeTeamId : scenario.awayTeamId;
+    const team = teams.find((candidate) => candidate.id === winnerId)!;
+    const opponent = teams.find((candidate) => candidate.id === (winnerId === scenario.homeTeamId ? scenario.awayTeamId : scenario.homeTeamId))!;
+    const forced = runPlayoffSimulation("force-test", { [scenario.id]: team.id }, 20_000);
+    const before = baseline.results.find((result) => result.teamId === team.id)!;
+    const after = forced.results.find((result) => result.teamId === team.id)!;
+    const opponentBefore = baseline.results.find((result) => result.teamId === opponent.id)!;
+    const opponentAfter = forced.results.find((result) => result.teamId === opponent.id)!;
+    assert.ok(after.playoff > before.playoff);
+    // With 138 teams the opponent's expected drop is small; allow sampling
+    // noise but never a systematic increase.
+    assert.ok(opponentAfter.playoff <= opponentBefore.playoff + 0.02);
+  } finally {
+    if (temporary) scenarioGames.splice(scenarioGames.indexOf(temporary), 1);
+  }
 });
 
 test("forced outcomes reject nonparticipants and iterations are whole", () => {

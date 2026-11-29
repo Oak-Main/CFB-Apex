@@ -5,7 +5,7 @@ import { htmlText, ncaaInventory } from "./gameday-source-validation.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const snapshot = read("data/cfb-2026/refresh/verified-refresh.json");
-if (snapshot.refresh_log.at(-1)?.script === "week13-finals-2026-11-28") {
+if (["week13-finals-2026-11-29", "week13-finals-2026-11-28"].includes(snapshot.refresh_log.at(-1)?.script)) {
   await import("./check-week13-finals.mjs");
   process.exit(0);
 }

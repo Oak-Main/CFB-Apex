@@ -1,0 +1,3296 @@
+{
+  "checkedAt": "2026-11-29T13:44:54.134Z",
+  "espn": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261124&groups=80&limit=200",
+      "checkedAt": "2026-11-29T13:44:53.661Z",
+      "status": 200,
+      "sha256": "4f56b042afe5d77482ebe45c6b3f271a1c9e73f007cfba4b28313f01ce1a80bf",
+      "bytes": 40711
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261126&groups=80&limit=200",
+      "checkedAt": "2026-11-29T13:44:53.747Z",
+      "status": 200,
+      "sha256": "42f57ec1c658ea118b38526e6cee726aa0bc22e50648207c3a936819652f74af",
+      "bytes": 22246
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261127&groups=80&limit=200",
+      "checkedAt": "2026-11-29T13:44:53.820Z",
+      "status": 200,
+      "sha256": "30abd0eeed3b184c4cad428aca226795be795743ebf69864d87421680bb0af99",
+      "bytes": 224253
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261128&groups=80&limit=200",
+      "checkedAt": "2026-11-29T13:44:53.879Z",
+      "status": 200,
+      "sha256": "079e9b56198e444ea5d59059729a3958b4eced5256778f5cf23d7e7d9d17e3e6",
+      "bytes": 881742
+    }
+  ],
+  "ncaa": {
+    "url": "https://www.ncaa.com/scoreboard/football/fbs/2026/13",
+    "checkedAt": "2026-11-29T13:44:54.134Z",
+    "status": 200,
+    "sha256": "4c00d59e02d73590542ad877372fd98b4c4df552ad2cadfff72d3f95f36c4efd",
+    "bytes": 165938
+  },
+  "finals": [
+    {
+      "gameId": "2026-11-24-kent-state-at-eastern-michigan",
+      "providerId": "401866470",
+      "ncaaId": 6640471,
+      "officialRecap": "https://www.ncaa.com/game/6640471",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-25T00:00Z",
+      "espnKickoff": "2026-11-25T00:00Z",
+      "ncaaKickoff": "2026-11-25T00:00:00.000Z",
+      "espnDate": "20261124",
+      "teams": [
+        {
+          "slug": "eastern-michigan",
+          "side": "home",
+          "espnId": "2199",
+          "ncaaSlug": "eastern-mich",
+          "name": "Eastern Michigan Eagles",
+          "score": 17,
+          "periods": [
+            7,
+            7,
+            0,
+            3
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "kent-state",
+          "side": "away",
+          "espnId": "2309",
+          "ncaaSlug": "kent-st",
+          "name": "Kent State Golden Flashes",
+          "score": 12,
+          "periods": [
+            6,
+            6,
+            0,
+            0
+          ],
+          "record": "3-9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-24-miami-oh-at-western-michigan",
+      "providerId": "401866471",
+      "ncaaId": 6603835,
+      "officialRecap": "https://www.ncaa.com/game/6603835",
+      "network": "ESPN2",
+      "espnNetworks": [
+        "ESPN2"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-25T00:00Z",
+      "espnKickoff": "2026-11-25T00:00Z",
+      "ncaaKickoff": "2026-11-25T00:00:00.000Z",
+      "espnDate": "20261124",
+      "teams": [
+        {
+          "slug": "western-michigan",
+          "side": "home",
+          "espnId": "2711",
+          "ncaaSlug": "western-mich",
+          "name": "Western Michigan Broncos",
+          "score": 24,
+          "periods": [
+            3,
+            0,
+            13,
+            8
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "miami-oh",
+          "side": "away",
+          "espnId": "193",
+          "ncaaSlug": "miami-oh",
+          "name": "Miami (OH) RedHawks",
+          "score": 28,
+          "periods": [
+            14,
+            0,
+            7,
+            7
+          ],
+          "record": "8-4"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-26-tcu-at-texas-tech",
+      "providerId": "401856879",
+      "ncaaId": 6604322,
+      "officialRecap": "https://www.ncaa.com/game/6604322",
+      "network": "ESPN",
+      "espnNetworks": [
+        "ESPN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T01:00Z",
+      "espnKickoff": "2026-11-27T01:00Z",
+      "ncaaKickoff": "2026-11-27T01:00:00.000Z",
+      "espnDate": "20261126",
+      "teams": [
+        {
+          "slug": "texas-tech",
+          "side": "home",
+          "espnId": "2641",
+          "ncaaSlug": "texas-tech",
+          "name": "Texas Tech Red Raiders",
+          "score": 48,
+          "periods": [
+            0,
+            27,
+            14,
+            7
+          ],
+          "record": "11-1"
+        },
+        {
+          "slug": "tcu",
+          "side": "away",
+          "espnId": "2628",
+          "ncaaSlug": "tcu",
+          "name": "TCU Horned Frogs",
+          "score": 27,
+          "periods": [
+            10,
+            0,
+            3,
+            14
+          ],
+          "record": "5-7"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-buffalo-at-akron",
+      "providerId": "401866472",
+      "ncaaId": 6604359,
+      "officialRecap": "https://www.ncaa.com/game/6604359",
+      "network": "CBSSN",
+      "espnNetworks": [
+        "CBSSN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T17:00Z",
+      "espnKickoff": "2026-11-27T17:00Z",
+      "ncaaKickoff": "2026-11-27T17:00:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "akron",
+          "side": "home",
+          "espnId": "2006",
+          "ncaaSlug": "akron",
+          "name": "Akron Zips",
+          "score": 9,
+          "periods": [
+            0,
+            6,
+            3,
+            0
+          ],
+          "record": "2-10"
+        },
+        {
+          "slug": "buffalo",
+          "side": "away",
+          "espnId": "2084",
+          "ncaaSlug": "buffalo",
+          "name": "Buffalo Bulls",
+          "score": 17,
+          "periods": [
+            0,
+            7,
+            3,
+            7
+          ],
+          "record": "9-3"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-mississippi-state-at-ole-miss",
+      "providerId": "401856762",
+      "ncaaId": 6604344,
+      "officialRecap": "https://olemisssports.com/news/2026/11/27/no-22-football-defeats-mississippi-state-for-egg-bowl-victory",
+      "network": "ABC",
+      "espnNetworks": [
+        "ABC"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T17:00Z",
+      "espnKickoff": "2026-11-27T17:00Z",
+      "ncaaKickoff": "2026-11-27T17:00:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "ole-miss",
+          "side": "home",
+          "espnId": "145",
+          "ncaaSlug": "ole-miss",
+          "name": "Ole Miss Rebels",
+          "score": 41,
+          "periods": [
+            3,
+            3,
+            14,
+            21
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "mississippi-state",
+          "side": "away",
+          "espnId": "344",
+          "ncaaSlug": "mississippi-st",
+          "name": "Mississippi State Bulldogs",
+          "score": 17,
+          "periods": [
+            0,
+            10,
+            0,
+            7
+          ],
+          "record": "5-7"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-nebraska-at-iowa",
+      "providerId": "401858536",
+      "ncaaId": 6603611,
+      "officialRecap": "https://hawkeyesports.com/news/2026/11/27/hawkeyes-handle-huskers-in-heroes-game",
+      "network": "CBS",
+      "espnNetworks": [
+        "CBS"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T17:00Z",
+      "espnKickoff": "2026-11-27T17:08Z",
+      "ncaaKickoff": "2026-11-27T17:00:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "iowa",
+          "side": "home",
+          "espnId": "2294",
+          "ncaaSlug": "iowa",
+          "name": "Iowa Hawkeyes",
+          "score": 31,
+          "periods": [
+            7,
+            3,
+            7,
+            14
+          ],
+          "record": "10-2"
+        },
+        {
+          "slug": "nebraska",
+          "side": "away",
+          "espnId": "158",
+          "ncaaSlug": "nebraska",
+          "name": "Nebraska Cornhuskers",
+          "score": 7,
+          "periods": [
+            0,
+            7,
+            0,
+            0
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-toledo-at-ohio",
+      "providerId": "401866473",
+      "ncaaId": 6604266,
+      "officialRecap": "https://www.ncaa.com/game/6604266",
+      "network": "ESPNU",
+      "espnNetworks": [
+        "ESPNU"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T17:00Z",
+      "espnKickoff": "2026-11-27T17:00Z",
+      "ncaaKickoff": "2026-11-27T17:00:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "ohio",
+          "side": "home",
+          "espnId": "195",
+          "ncaaSlug": "ohio",
+          "name": "Ohio Bobcats",
+          "score": 31,
+          "periods": [
+            0,
+            10,
+            7,
+            14
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "toledo",
+          "side": "away",
+          "espnId": "2649",
+          "ncaaSlug": "toledo",
+          "name": "Toledo Rockets",
+          "score": 34,
+          "periods": [
+            14,
+            3,
+            0,
+            17
+          ],
+          "record": "10-2"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-tulsa-at-utsa",
+      "providerId": "401862840",
+      "ncaaId": 6603623,
+      "officialRecap": "https://www.ncaa.com/game/6603623",
+      "network": "ESPN",
+      "espnNetworks": [
+        "ESPN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T17:00Z",
+      "espnKickoff": "2026-11-27T17:00Z",
+      "ncaaKickoff": "2026-11-27T17:00:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "utsa",
+          "side": "home",
+          "espnId": "2636",
+          "ncaaSlug": "utsa",
+          "name": "UTSA Roadrunners",
+          "score": 28,
+          "periods": [
+            14,
+            11,
+            0,
+            3
+          ],
+          "record": "10-2"
+        },
+        {
+          "slug": "tulsa",
+          "side": "away",
+          "espnId": "202",
+          "ncaaSlug": "tulsa",
+          "name": "Tulsa Golden Hurricane",
+          "score": 22,
+          "periods": [
+            7,
+            0,
+            0,
+            15
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-appalachian-state-at-south-alabama",
+      "providerId": "401869930",
+      "ncaaId": 6604349,
+      "officialRecap": "https://www.ncaa.com/game/6604349",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T20:00Z",
+      "espnKickoff": "2026-11-27T20:00Z",
+      "ncaaKickoff": "2026-11-27T20:00:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "south-alabama",
+          "side": "home",
+          "espnId": "6",
+          "ncaaSlug": "south-ala",
+          "name": "South Alabama Jaguars",
+          "score": 20,
+          "periods": [
+            10,
+            0,
+            3,
+            7
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "appalachian-state",
+          "side": "away",
+          "espnId": "2026",
+          "ncaaSlug": "appalachian-st",
+          "name": "App State Mountaineers",
+          "score": 13,
+          "periods": [
+            0,
+            10,
+            3,
+            0
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-florida-at-florida-state",
+      "providerId": "401856759",
+      "ncaaId": 6603654,
+      "officialRecap": "https://www.ncaa.com/game/6603654",
+      "network": "ABC",
+      "espnNetworks": [
+        "ABC"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T20:30Z",
+      "espnKickoff": "2026-11-27T20:30Z",
+      "ncaaKickoff": "2026-11-27T20:30:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "florida-state",
+          "side": "home",
+          "espnId": "52",
+          "ncaaSlug": "florida-st",
+          "name": "Florida State Seminoles",
+          "score": 10,
+          "periods": [
+            0,
+            3,
+            7,
+            0
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "florida",
+          "side": "away",
+          "espnId": "57",
+          "ncaaSlug": "florida",
+          "name": "Florida Gators",
+          "score": 26,
+          "periods": [
+            7,
+            3,
+            7,
+            9
+          ],
+          "record": "8-4"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-north-dakota-state-at-san-jose-state",
+      "providerId": "401864549",
+      "ncaaId": 6603642,
+      "officialRecap": "https://www.ncaa.com/game/6603642",
+      "network": "CBSSN",
+      "espnNetworks": [
+        "CBSSN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T20:30Z",
+      "espnKickoff": "2026-11-27T20:30Z",
+      "ncaaKickoff": "2026-11-27T20:30:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "san-jose-state",
+          "side": "home",
+          "espnId": "23",
+          "ncaaSlug": "san-jose-st",
+          "name": "San José State Spartans",
+          "score": 31,
+          "periods": [
+            7,
+            7,
+            3,
+            14
+          ],
+          "record": "5-8"
+        },
+        {
+          "slug": "north-dakota-state",
+          "side": "away",
+          "espnId": "2449",
+          "ncaaSlug": "north-dakota-st",
+          "name": "North Dakota State Bison",
+          "score": 38,
+          "periods": [
+            14,
+            10,
+            7,
+            7
+          ],
+          "record": "10-2"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-temple-at-memphis",
+      "providerId": "401862838",
+      "ncaaId": 6603724,
+      "officialRecap": "https://www.ncaa.com/game/6603724",
+      "network": "ESPN",
+      "espnNetworks": [
+        "ESPN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T20:30Z",
+      "espnKickoff": "2026-11-27T20:30Z",
+      "ncaaKickoff": "2026-11-27T20:30:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "memphis",
+          "side": "home",
+          "espnId": "235",
+          "ncaaSlug": "memphis",
+          "name": "Memphis Tigers",
+          "score": 31,
+          "periods": [
+            14,
+            3,
+            14,
+            0
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "temple",
+          "side": "away",
+          "espnId": "218",
+          "ncaaSlug": "temple",
+          "name": "Temple Owls",
+          "score": 35,
+          "periods": [
+            7,
+            0,
+            7,
+            21
+          ],
+          "record": "3-9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-air-force-at-new-mexico",
+      "providerId": "401864546",
+      "ncaaId": 6604055,
+      "officialRecap": "https://www.ncaa.com/game/6604055",
+      "network": "CW",
+      "espnNetworks": [
+        "CW"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-27T21:30Z",
+      "espnKickoff": "2026-11-27T21:30Z",
+      "ncaaKickoff": "2026-11-27T21:30:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "new-mexico",
+          "side": "home",
+          "espnId": "167",
+          "ncaaSlug": "new-mexico",
+          "name": "New Mexico Lobos",
+          "score": 42,
+          "periods": [
+            14,
+            7,
+            7,
+            14
+          ],
+          "record": "10-2"
+        },
+        {
+          "slug": "air-force",
+          "side": "away",
+          "espnId": "2005",
+          "ncaaSlug": "air-force",
+          "name": "Air Force Falcons",
+          "score": 19,
+          "periods": [
+            7,
+            6,
+            6,
+            0
+          ],
+          "record": "9-3"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-minnesota-at-wisconsin",
+      "providerId": "401858544",
+      "ncaaId": 6603692,
+      "officialRecap": "https://www.ncaa.com/game/6603692",
+      "network": "NBC",
+      "espnNetworks": [
+        "NBC"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T00:30Z",
+      "espnKickoff": "2026-11-28T00:30Z",
+      "ncaaKickoff": "2026-11-28T00:30:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "wisconsin",
+          "side": "home",
+          "espnId": "275",
+          "ncaaSlug": "wisconsin",
+          "name": "Wisconsin Badgers",
+          "score": 28,
+          "periods": [
+            0,
+            21,
+            7,
+            0
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "minnesota",
+          "side": "away",
+          "espnId": "135",
+          "ncaaSlug": "minnesota",
+          "name": "Minnesota Golden Gophers",
+          "score": 5,
+          "periods": [
+            3,
+            0,
+            2,
+            0
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-texas-at-texas-am",
+      "providerId": "401856756",
+      "ncaaId": 6604262,
+      "officialRecap": "https://www.ncaa.com/game/6604262",
+      "network": "ABC",
+      "espnNetworks": [
+        "ABC"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T00:30Z",
+      "espnKickoff": "2026-11-28T00:30Z",
+      "ncaaKickoff": "2026-11-28T00:30:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "texas-am",
+          "side": "home",
+          "espnId": "245",
+          "ncaaSlug": "texas-am",
+          "name": "Texas A&M Aggies",
+          "score": 6,
+          "periods": [
+            0,
+            3,
+            3,
+            0
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "texas",
+          "side": "away",
+          "espnId": "251",
+          "ncaaSlug": "texas",
+          "name": "Texas Longhorns",
+          "score": 16,
+          "periods": [
+            3,
+            7,
+            3,
+            3
+          ],
+          "record": "10-2"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-27-west-virginia-at-utah",
+      "providerId": "401856880",
+      "ncaaId": 6604105,
+      "officialRecap": "https://www.ncaa.com/game/6604105",
+      "network": "Fox",
+      "espnNetworks": [
+        "Fox"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T02:00Z",
+      "espnKickoff": "2026-11-28T02:00Z",
+      "ncaaKickoff": "2026-11-28T02:00:00.000Z",
+      "espnDate": "20261127",
+      "teams": [
+        {
+          "slug": "utah",
+          "side": "home",
+          "espnId": "254",
+          "ncaaSlug": "utah",
+          "name": "Utah Utes",
+          "score": 52,
+          "periods": [
+            10,
+            28,
+            14,
+            0
+          ],
+          "record": "12-0"
+        },
+        {
+          "slug": "west-virginia",
+          "side": "away",
+          "espnId": "277",
+          "ncaaSlug": "west-virginia",
+          "name": "West Virginia Mountaineers",
+          "score": 28,
+          "periods": [
+            0,
+            7,
+            7,
+            14
+          ],
+          "record": "5-7"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-boston-college-at-miami-fl",
+      "providerId": "401858311",
+      "ncaaId": 6604313,
+      "officialRecap": "https://www.ncaa.com/game/6604313",
+      "network": "ESPN",
+      "espnNetworks": [
+        "ESPN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "miami-fl",
+          "side": "home",
+          "espnId": "2390",
+          "ncaaSlug": "miami-fl",
+          "name": "Miami Hurricanes",
+          "score": 45,
+          "periods": [
+            7,
+            21,
+            10,
+            7
+          ],
+          "record": "11-1"
+        },
+        {
+          "slug": "boston-college",
+          "side": "away",
+          "espnId": "103",
+          "ncaaSlug": "boston-college",
+          "name": "Boston College Eagles",
+          "score": 11,
+          "periods": [
+            3,
+            0,
+            8,
+            0
+          ],
+          "record": "5-7"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-central-michigan-at-ball-state",
+      "providerId": "401866474",
+      "ncaaId": 6603900,
+      "officialRecap": "https://www.ncaa.com/game/6603900",
+      "network": "CBSSN",
+      "espnNetworks": [
+        "CBSSN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "ball-state",
+          "side": "home",
+          "espnId": "2050",
+          "ncaaSlug": "ball-st",
+          "name": "Ball State Cardinals",
+          "score": 10,
+          "periods": [
+            7,
+            3,
+            0,
+            0
+          ],
+          "record": "3-9"
+        },
+        {
+          "slug": "central-michigan",
+          "side": "away",
+          "espnId": "2117",
+          "ncaaSlug": "central-mich",
+          "name": "Central Michigan Chippewas",
+          "score": 17,
+          "periods": [
+            0,
+            9,
+            8,
+            0
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-louisiana-tech-at-georgia-southern",
+      "providerId": "401869954",
+      "ncaaId": 6603789,
+      "officialRecap": "https://www.ncaa.com/game/6603789",
+      "network": "ESPNU",
+      "espnNetworks": [
+        "ESPNU"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "georgia-southern",
+          "side": "home",
+          "espnId": "290",
+          "ncaaSlug": "ga-southern",
+          "name": "Georgia Southern Eagles",
+          "score": 41,
+          "periods": [
+            3,
+            21,
+            10,
+            7
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "louisiana-tech",
+          "side": "away",
+          "espnId": "2348",
+          "ncaaSlug": "louisiana-tech",
+          "name": "Louisiana Tech Bulldogs",
+          "score": 3,
+          "periods": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "record": "9-3"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-louisville-at-kentucky",
+      "providerId": "401856761",
+      "ncaaId": 6604098,
+      "officialRecap": "https://www.ncaa.com/game/6604098",
+      "network": "ESPN2",
+      "espnNetworks": [
+        "ESPN2"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "kentucky",
+          "side": "home",
+          "espnId": "96",
+          "ncaaSlug": "kentucky",
+          "name": "Kentucky Wildcats",
+          "score": 24,
+          "periods": [
+            14,
+            0,
+            7,
+            3
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "louisville",
+          "side": "away",
+          "espnId": "97",
+          "ncaaSlug": "louisville",
+          "name": "Louisville Cardinals",
+          "score": 21,
+          "periods": [
+            0,
+            10,
+            3,
+            8
+          ],
+          "record": "8-4"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-michigan-at-ohio-state",
+      "providerId": "401858540",
+      "ncaaId": 6604308,
+      "officialRecap": "https://www.ncaa.com/game/6604308",
+      "network": "Fox",
+      "espnNetworks": [
+        "Fox"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "ohio-state",
+          "side": "home",
+          "espnId": "194",
+          "ncaaSlug": "ohio-st",
+          "name": "Ohio State Buckeyes",
+          "score": 45,
+          "periods": [
+            7,
+            14,
+            10,
+            14
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "michigan",
+          "side": "away",
+          "espnId": "130",
+          "ncaaSlug": "michigan",
+          "name": "Michigan Wolverines",
+          "score": 0,
+          "periods": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-navy-at-charlotte",
+      "providerId": "401862842",
+      "ncaaId": 6604240,
+      "officialRecap": "https://www.ncaa.com/game/6604240",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "charlotte",
+          "side": "home",
+          "espnId": "2429",
+          "ncaaSlug": "charlotte",
+          "name": "Charlotte 49ers",
+          "score": 26,
+          "periods": [
+            3,
+            14,
+            0,
+            9
+          ],
+          "record": "1-11"
+        },
+        {
+          "slug": "navy",
+          "side": "away",
+          "espnId": "2426",
+          "ncaaSlug": "navy",
+          "name": "Navy Midshipmen",
+          "score": 28,
+          "periods": [
+            0,
+            14,
+            7,
+            7
+          ],
+          "record": "5-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-nc-state-at-north-carolina",
+      "providerId": "401858313",
+      "ncaaId": 6640405,
+      "officialRecap": "https://www.ncaa.com/game/6640405",
+      "network": "ACC Network",
+      "espnNetworks": [
+        "ACC Network"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "north-carolina",
+          "side": "home",
+          "espnId": "153",
+          "ncaaSlug": "north-carolina",
+          "name": "North Carolina Tar Heels",
+          "score": 35,
+          "periods": [
+            14,
+            0,
+            14,
+            7
+          ],
+          "record": "6-6"
+        },
+        {
+          "slug": "nc-state",
+          "side": "away",
+          "espnId": "152",
+          "ncaaSlug": "north-carolina-st",
+          "name": "NC State Wolfpack",
+          "score": 6,
+          "periods": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "record": "5-7"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-notre-dame-at-syracuse",
+      "providerId": "401858314",
+      "ncaaId": 6604146,
+      "officialRecap": "https://www.ncaa.com/game/6604146",
+      "network": "ABC",
+      "espnNetworks": [
+        "ABC"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "syracuse",
+          "side": "home",
+          "espnId": "183",
+          "ncaaSlug": "syracuse",
+          "name": "Syracuse Orange",
+          "score": 17,
+          "periods": [
+            7,
+            3,
+            0,
+            7
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "notre-dame",
+          "side": "away",
+          "espnId": "87",
+          "ncaaSlug": "notre-dame",
+          "name": "Notre Dame Fighting Irish",
+          "score": 52,
+          "periods": [
+            21,
+            14,
+            14,
+            3
+          ],
+          "record": "11-1"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-uconn-at-wyoming",
+      "providerId": "401861969",
+      "ncaaId": 6640732,
+      "officialRecap": "https://www.ncaa.com/game/6640732",
+      "network": "FS1",
+      "espnNetworks": [
+        "FS1"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:00Z",
+      "espnKickoff": "2026-11-28T17:00Z",
+      "ncaaKickoff": "2026-11-28T17:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "wyoming",
+          "side": "home",
+          "espnId": "2751",
+          "ncaaSlug": "wyoming",
+          "name": "Wyoming Cowboys",
+          "score": 10,
+          "periods": [
+            3,
+            7,
+            0,
+            0
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "uconn",
+          "side": "away",
+          "espnId": "41",
+          "ncaaSlug": "uconn",
+          "name": "UConn Huskies",
+          "score": 17,
+          "periods": [
+            0,
+            10,
+            0,
+            7
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-illinois-at-northwestern",
+      "providerId": "401858537",
+      "ncaaId": 6604091,
+      "officialRecap": "https://www.ncaa.com/game/6604091",
+      "network": "BTN",
+      "espnNetworks": [
+        "BTN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:30Z",
+      "espnKickoff": "2026-11-28T17:30Z",
+      "ncaaKickoff": "2026-11-28T17:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "northwestern",
+          "side": "home",
+          "espnId": "77",
+          "ncaaSlug": "northwestern",
+          "name": "Northwestern Wildcats",
+          "score": 31,
+          "periods": [
+            0,
+            10,
+            14,
+            7
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "illinois",
+          "side": "away",
+          "espnId": "356",
+          "ncaaSlug": "illinois",
+          "name": "Illinois Fighting Illini",
+          "score": 17,
+          "periods": [
+            3,
+            0,
+            7,
+            7
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-lsu-at-arkansas",
+      "providerId": "401856758",
+      "ncaaId": 6603777,
+      "officialRecap": "https://www.ncaa.com/game/6603777",
+      "network": "SEC Network",
+      "espnNetworks": [
+        "SEC Network"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T17:45Z",
+      "espnKickoff": "2026-11-28T17:45Z",
+      "ncaaKickoff": "2026-11-28T17:45:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "arkansas",
+          "side": "home",
+          "espnId": "8",
+          "ncaaSlug": "arkansas",
+          "name": "Arkansas Razorbacks",
+          "score": 10,
+          "periods": [
+            0,
+            10,
+            0,
+            0
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "lsu",
+          "side": "away",
+          "espnId": "99",
+          "ncaaSlug": "lsu",
+          "name": "LSU Tigers",
+          "score": 25,
+          "periods": [
+            7,
+            3,
+            9,
+            6
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-florida-atlantic-at-east-carolina",
+      "providerId": "401862837",
+      "ncaaId": 6604299,
+      "officialRecap": "https://www.ncaa.com/game/6604299",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T18:00Z",
+      "espnKickoff": "2026-11-28T18:00Z",
+      "ncaaKickoff": "2026-11-28T18:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "east-carolina",
+          "side": "home",
+          "espnId": "151",
+          "ncaaSlug": "east-carolina",
+          "name": "East Carolina Pirates",
+          "score": 16,
+          "periods": [
+            7,
+            3,
+            6,
+            0
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "florida-atlantic",
+          "side": "away",
+          "espnId": "2226",
+          "ncaaSlug": "fla-atlantic",
+          "name": "Florida Atlantic Owls",
+          "score": 42,
+          "periods": [
+            14,
+            21,
+            7,
+            0
+          ],
+          "record": "8-4"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-kennesaw-state-at-western-kentucky",
+      "providerId": "401870804",
+      "ncaaId": 6604172,
+      "officialRecap": "https://www.ncaa.com/game/6604172",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T18:00Z",
+      "espnKickoff": "2026-11-28T18:00Z",
+      "ncaaKickoff": "2026-11-28T18:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "western-kentucky",
+          "side": "home",
+          "espnId": "98",
+          "ncaaSlug": "western-ky",
+          "name": "Western Kentucky Hilltoppers",
+          "score": 31,
+          "periods": [
+            0,
+            10,
+            14,
+            7
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "kennesaw-state",
+          "side": "away",
+          "espnId": "338",
+          "ncaaSlug": "kennesaw-st",
+          "name": "Kennesaw State Owls",
+          "score": 35,
+          "periods": [
+            7,
+            13,
+            0,
+            15
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-marshall-at-ulm",
+      "providerId": "401871102",
+      "ncaaId": 6603710,
+      "officialRecap": "https://www.ncaa.com/game/6603710",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T18:00Z",
+      "espnKickoff": "2026-11-28T18:00Z",
+      "ncaaKickoff": "2026-11-28T18:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "ulm",
+          "side": "home",
+          "espnId": "2433",
+          "ncaaSlug": "la-monroe",
+          "name": "UL Monroe Warhawks",
+          "score": 17,
+          "periods": [
+            3,
+            0,
+            7,
+            7
+          ],
+          "record": "2-10"
+        },
+        {
+          "slug": "marshall",
+          "side": "away",
+          "espnId": "276",
+          "ncaaSlug": "marshall",
+          "name": "Marshall Thundering Herd",
+          "score": 27,
+          "periods": [
+            3,
+            7,
+            7,
+            10
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-southern-miss-at-old-dominion",
+      "providerId": "401871103",
+      "ncaaId": 6603921,
+      "officialRecap": "https://www.ncaa.com/game/6603921",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T18:00Z",
+      "espnKickoff": "2026-11-28T18:00Z",
+      "ncaaKickoff": "2026-11-28T18:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "old-dominion",
+          "side": "home",
+          "espnId": "295",
+          "ncaaSlug": "old-dominion",
+          "name": "Old Dominion Monarchs",
+          "score": 10,
+          "periods": [
+            7,
+            0,
+            0,
+            3
+          ],
+          "record": "3-9"
+        },
+        {
+          "slug": "southern-miss",
+          "side": "away",
+          "espnId": "2572",
+          "ncaaSlug": "southern-miss",
+          "name": "Southern Miss Golden Eagles",
+          "score": 27,
+          "periods": [
+            7,
+            7,
+            10,
+            3
+          ],
+          "record": "4-8"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-army-at-rice",
+      "providerId": "401862841",
+      "ncaaId": 6603865,
+      "officialRecap": "https://www.ncaa.com/game/6603865",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "rice",
+          "side": "home",
+          "espnId": "242",
+          "ncaaSlug": "rice",
+          "name": "Rice Owls",
+          "score": 17,
+          "periods": [
+            3,
+            7,
+            7,
+            0
+          ],
+          "record": "2-10"
+        },
+        {
+          "slug": "army",
+          "side": "away",
+          "espnId": "349",
+          "ncaaSlug": "army",
+          "name": "Army Black Knights",
+          "score": 35,
+          "periods": [
+            7,
+            14,
+            7,
+            7
+          ],
+          "record": "6-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-coastal-carolina-at-james-madison",
+      "providerId": "401869947",
+      "ncaaId": 6603942,
+      "officialRecap": "https://www.ncaa.com/game/6603942",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "james-madison",
+          "side": "home",
+          "espnId": "256",
+          "ncaaSlug": "james-madison",
+          "name": "James Madison Dukes",
+          "score": 66,
+          "periods": [
+            14,
+            10,
+            28,
+            14
+          ],
+          "record": "9-3"
+        },
+        {
+          "slug": "coastal-carolina",
+          "side": "away",
+          "espnId": "324",
+          "ncaaSlug": "coastal-caro",
+          "name": "Coastal Carolina Chanticleers",
+          "score": 10,
+          "periods": [
+            3,
+            7,
+            0,
+            0
+          ],
+          "record": "4-8"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-kansas-state-at-iowa-state",
+      "providerId": "401856878",
+      "ncaaId": 6603665,
+      "officialRecap": "https://www.ncaa.com/game/6603665",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "iowa-state",
+          "side": "home",
+          "espnId": "66",
+          "ncaaSlug": "iowa-st",
+          "name": "Iowa State Cyclones",
+          "score": 38,
+          "periods": [
+            0,
+            17,
+            7,
+            14
+          ],
+          "record": "6-6"
+        },
+        {
+          "slug": "kansas-state",
+          "side": "away",
+          "espnId": "2306",
+          "ncaaSlug": "kansas-st",
+          "name": "Kansas State Wildcats",
+          "score": 20,
+          "periods": [
+            7,
+            3,
+            3,
+            7
+          ],
+          "record": "4-8"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-liberty-at-missouri-state",
+      "providerId": "401871063",
+      "ncaaId": 6604187,
+      "officialRecap": "https://www.ncaa.com/game/6604187",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "missouri-state",
+          "side": "home",
+          "espnId": "2623",
+          "ncaaSlug": "missouri-st",
+          "name": "Missouri State Bears",
+          "score": 29,
+          "periods": [
+            7,
+            14,
+            0,
+            8
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "liberty",
+          "side": "away",
+          "espnId": "2335",
+          "ncaaSlug": "liberty",
+          "name": "Liberty Flames",
+          "score": 52,
+          "periods": [
+            7,
+            21,
+            17,
+            7
+          ],
+          "record": "11-1"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-louisiana-at-georgia-state",
+      "providerId": "401869959",
+      "ncaaId": 6603755,
+      "officialRecap": "https://www.ncaa.com/game/6603755",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "georgia-state",
+          "side": "home",
+          "espnId": "2247",
+          "ncaaSlug": "georgia-st",
+          "name": "Georgia State Panthers",
+          "score": 38,
+          "periods": [
+            7,
+            17,
+            0,
+            14
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "louisiana",
+          "side": "away",
+          "espnId": "309",
+          "ncaaSlug": "la-lafayette",
+          "name": "Louisiana Ragin' Cajuns",
+          "score": 40,
+          "periods": [
+            7,
+            3,
+            17,
+            13
+          ],
+          "record": "9-3"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-new-mexico-state-at-middle-tennessee",
+      "providerId": "401871083",
+      "ncaaId": 6640474,
+      "officialRecap": "https://www.ncaa.com/game/6640474",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "middle-tennessee",
+          "side": "home",
+          "espnId": "2393",
+          "ncaaSlug": "middle-tenn",
+          "name": "Middle Tennessee Blue Raiders",
+          "score": 49,
+          "periods": [
+            14,
+            21,
+            7,
+            7
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "new-mexico-state",
+          "side": "away",
+          "espnId": "166",
+          "ncaaSlug": "new-mexico-st",
+          "name": "New Mexico State Aggies",
+          "score": 35,
+          "periods": [
+            0,
+            14,
+            0,
+            21
+          ],
+          "record": "3-9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-sam-houston-at-fiu",
+      "providerId": "401871082",
+      "ncaaId": 6603856,
+      "officialRecap": "https://www.ncaa.com/game/6603856",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "fiu",
+          "side": "home",
+          "espnId": "2229",
+          "ncaaSlug": "fiu",
+          "name": "Florida International Panthers",
+          "score": 28,
+          "periods": [
+            7,
+            0,
+            14,
+            7
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "sam-houston",
+          "side": "away",
+          "espnId": "2534",
+          "ncaaSlug": "sam-houston-st",
+          "name": "Sam Houston Bearkats",
+          "score": 16,
+          "periods": [
+            3,
+            0,
+            7,
+            6
+          ],
+          "record": "1-11"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-ucf-at-colorado",
+      "providerId": "401856875",
+      "ncaaId": 6603635,
+      "officialRecap": "https://www.ncaa.com/game/6603635",
+      "network": "TNT",
+      "espnNetworks": [
+        "TNT"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T19:00Z",
+      "espnKickoff": "2026-11-28T19:00Z",
+      "ncaaKickoff": "2026-11-28T19:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "colorado",
+          "side": "home",
+          "espnId": "38",
+          "ncaaSlug": "colorado",
+          "name": "Colorado Buffaloes",
+          "score": 47,
+          "periods": [
+            15,
+            14,
+            9,
+            9
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "ucf",
+          "side": "away",
+          "espnId": "2116",
+          "ncaaSlug": "ucf",
+          "name": "UCF Knights",
+          "score": 28,
+          "periods": [
+            7,
+            0,
+            0,
+            21
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-south-carolina-at-clemson",
+      "providerId": "401856764",
+      "ncaaId": 6603932,
+      "officialRecap": "https://www.ncaa.com/game/6603932",
+      "network": "ESPN2",
+      "espnNetworks": [
+        "ESPN2"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:00Z",
+      "espnKickoff": "2026-11-28T20:10Z",
+      "ncaaKickoff": "2026-11-28T20:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "clemson",
+          "side": "home",
+          "espnId": "228",
+          "ncaaSlug": "clemson",
+          "name": "Clemson Tigers",
+          "score": 21,
+          "periods": [
+            0,
+            7,
+            7,
+            7
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "south-carolina",
+          "side": "away",
+          "espnId": "2579",
+          "ncaaSlug": "south-carolina",
+          "name": "South Carolina Gamecocks",
+          "score": 17,
+          "periods": [
+            0,
+            10,
+            7,
+            0
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-troy-at-arkansas-state",
+      "providerId": "401869939",
+      "ncaaId": 6640759,
+      "officialRecap": "https://www.ncaa.com/game/6640759",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:00Z",
+      "espnKickoff": "2026-11-28T20:00Z",
+      "ncaaKickoff": "2026-11-28T20:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "arkansas-state",
+          "side": "home",
+          "espnId": "2032",
+          "ncaaSlug": "arkansas-st",
+          "name": "Arkansas State Red Wolves",
+          "score": 21,
+          "periods": [
+            0,
+            7,
+            0,
+            14
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "troy",
+          "side": "away",
+          "espnId": "2653",
+          "ncaaSlug": "troy",
+          "name": "Troy Trojans",
+          "score": 7,
+          "periods": [
+            0,
+            7,
+            0,
+            0
+          ],
+          "record": "4-8"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-virginia-at-virginia-tech",
+      "providerId": "401858317",
+      "ncaaId": 6603810,
+      "officialRecap": "https://www.ncaa.com/game/6603810",
+      "network": "CW",
+      "espnNetworks": [
+        "CW"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:00Z",
+      "espnKickoff": "2026-11-28T20:00Z",
+      "ncaaKickoff": "2026-11-28T20:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "virginia-tech",
+          "side": "home",
+          "espnId": "259",
+          "ncaaSlug": "virginia-tech",
+          "name": "Virginia Tech Hokies",
+          "score": 13,
+          "periods": [
+            0,
+            7,
+            0,
+            6
+          ],
+          "record": "6-6"
+        },
+        {
+          "slug": "virginia",
+          "side": "away",
+          "espnId": "258",
+          "ncaaSlug": "virginia",
+          "name": "Virginia Cavaliers",
+          "score": 37,
+          "periods": [
+            6,
+            3,
+            14,
+            14
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-cincinnati-at-byu",
+      "providerId": "401856876",
+      "ncaaId": 6604258,
+      "officialRecap": "https://www.ncaa.com/game/6604258",
+      "network": "Fox",
+      "espnNetworks": [
+        "Fox"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "byu",
+          "side": "home",
+          "espnId": "252",
+          "ncaaSlug": "byu",
+          "name": "BYU Cougars",
+          "score": 42,
+          "periods": [
+            7,
+            7,
+            14,
+            14
+          ],
+          "record": "10-2"
+        },
+        {
+          "slug": "cincinnati",
+          "side": "away",
+          "espnId": "2132",
+          "ncaaSlug": "cincinnati",
+          "name": "Cincinnati Bearcats",
+          "score": 10,
+          "periods": [
+            3,
+            7,
+            0,
+            0
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-duke-at-wake-forest",
+      "providerId": "401858312",
+      "ncaaId": 6603677,
+      "officialRecap": "https://www.ncaa.com/game/6603677",
+      "network": "ESPN",
+      "espnNetworks": [
+        "ESPN",
+        "Disney+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "wake-forest",
+          "side": "home",
+          "espnId": "154",
+          "ncaaSlug": "wake-forest",
+          "name": "Wake Forest Demon Deacons",
+          "score": 31,
+          "periods": [
+            0,
+            10,
+            14,
+            7
+          ],
+          "record": "11-1"
+        },
+        {
+          "slug": "duke",
+          "side": "away",
+          "espnId": "150",
+          "ncaaSlug": "duke",
+          "name": "Duke Blue Devils",
+          "score": 7,
+          "periods": [
+            0,
+            7,
+            0,
+            0
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-georgia-tech-at-georgia",
+      "providerId": "401856760",
+      "ncaaId": 6640622,
+      "officialRecap": "https://www.ncaa.com/game/6640622",
+      "network": "ABC",
+      "espnNetworks": [
+        "ABC"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "georgia",
+          "side": "home",
+          "espnId": "61",
+          "ncaaSlug": "georgia",
+          "name": "Georgia Bulldogs",
+          "score": 63,
+          "periods": [
+            14,
+            21,
+            14,
+            14
+          ],
+          "record": "11-1"
+        },
+        {
+          "slug": "georgia-tech",
+          "side": "away",
+          "espnId": "59",
+          "ncaaSlug": "georgia-tech",
+          "name": "Georgia Tech Yellow Jackets",
+          "score": 0,
+          "periods": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "record": "3-9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-jacksonville-state-at-delaware",
+      "providerId": "401871062",
+      "ncaaId": 6604081,
+      "officialRecap": "https://www.ncaa.com/game/6604081",
+      "network": "CBSSN",
+      "espnNetworks": [
+        "CBSSN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "delaware",
+          "side": "home",
+          "espnId": "48",
+          "ncaaSlug": "delaware",
+          "name": "Delaware Blue Hens",
+          "score": 14,
+          "periods": [
+            0,
+            0,
+            14,
+            0
+          ],
+          "record": "6-6"
+        },
+        {
+          "slug": "jacksonville-state",
+          "side": "away",
+          "espnId": "55",
+          "ncaaSlug": "jacksonville-st",
+          "name": "Jacksonville State Gamecocks",
+          "score": 28,
+          "periods": [
+            7,
+            14,
+            0,
+            7
+          ],
+          "record": "9-3"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-penn-state-at-maryland",
+      "providerId": "401858539",
+      "ncaaId": 6603766,
+      "officialRecap": "https://www.ncaa.com/game/6603766",
+      "network": "FS1",
+      "espnNetworks": [
+        "FS1"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "maryland",
+          "side": "home",
+          "espnId": "120",
+          "ncaaSlug": "maryland",
+          "name": "Maryland Terrapins",
+          "score": 26,
+          "periods": [
+            10,
+            13,
+            0,
+            3
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "penn-state",
+          "side": "away",
+          "espnId": "213",
+          "ncaaSlug": "penn-st",
+          "name": "Penn State Nittany Lions",
+          "score": 27,
+          "periods": [
+            0,
+            3,
+            14,
+            10
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-smu-at-stanford",
+      "providerId": "401858316",
+      "ncaaId": 6604114,
+      "officialRecap": "https://www.ncaa.com/game/6604114",
+      "network": "ACC Network",
+      "espnNetworks": [
+        "ACC Network"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "stanford",
+          "side": "home",
+          "espnId": "24",
+          "ncaaSlug": "stanford",
+          "name": "Stanford Cardinal",
+          "score": 35,
+          "periods": [
+            7,
+            7,
+            0,
+            21
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "smu",
+          "side": "away",
+          "espnId": "2567",
+          "ncaaSlug": "smu",
+          "name": "SMU Mustangs",
+          "score": 34,
+          "periods": [
+            10,
+            7,
+            11,
+            6
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-tulane-at-south-florida",
+      "providerId": "401862839",
+      "ncaaId": 6603733,
+      "officialRecap": "https://www.ncaa.com/game/6603733",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "south-florida",
+          "side": "home",
+          "espnId": "58",
+          "ncaaSlug": "south-fla",
+          "name": "South Florida Bulls",
+          "score": 34,
+          "periods": [
+            10,
+            7,
+            7,
+            10
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "tulane",
+          "side": "away",
+          "espnId": "2655",
+          "ncaaSlug": "tulane",
+          "name": "Tulane Green Wave",
+          "score": 24,
+          "periods": [
+            7,
+            10,
+            7,
+            0
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-umass-at-bowling-green",
+      "providerId": "401866475",
+      "ncaaId": 6603877,
+      "officialRecap": "https://www.ncaa.com/game/6603877",
+      "network": "ESPN+",
+      "espnNetworks": [
+        "ESPN+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "bowling-green",
+          "side": "home",
+          "espnId": "189",
+          "ncaaSlug": "bowling-green",
+          "name": "Bowling Green Falcons",
+          "score": 13,
+          "periods": [
+            7,
+            0,
+            6,
+            0
+          ],
+          "record": "3-9"
+        },
+        {
+          "slug": "umass",
+          "side": "away",
+          "espnId": "113",
+          "ncaaSlug": "massachusetts",
+          "name": "Massachusetts Minutemen",
+          "score": 16,
+          "periods": [
+            0,
+            10,
+            0,
+            6
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-usc-at-ucla",
+      "providerId": "401858543",
+      "ncaaId": 6604125,
+      "officialRecap": "https://www.ncaa.com/game/6604125",
+      "network": "CBS",
+      "espnNetworks": [
+        "CBS"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "ucla",
+          "side": "home",
+          "espnId": "26",
+          "ncaaSlug": "ucla",
+          "name": "UCLA Bruins",
+          "score": 10,
+          "periods": [
+            3,
+            0,
+            0,
+            7
+          ],
+          "record": "10-2"
+        },
+        {
+          "slug": "usc",
+          "side": "away",
+          "espnId": "30",
+          "ncaaSlug": "southern-california",
+          "name": "USC Trojans",
+          "score": 45,
+          "periods": [
+            14,
+            14,
+            7,
+            10
+          ],
+          "record": "9-3"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-utep-at-northern-illinois",
+      "providerId": "401864550",
+      "ncaaId": 6603912,
+      "officialRecap": "https://www.ncaa.com/game/6603912",
+      "network": "MW+",
+      "espnNetworks": [
+        "MW+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T20:30Z",
+      "espnKickoff": "2026-11-28T20:30Z",
+      "ncaaKickoff": "2026-11-28T20:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "northern-illinois",
+          "side": "home",
+          "espnId": "2459",
+          "ncaaSlug": "northern-ill",
+          "name": "Northern Illinois Huskies",
+          "score": 31,
+          "periods": [
+            14,
+            10,
+            7,
+            0
+          ],
+          "record": "1-11"
+        },
+        {
+          "slug": "utep",
+          "side": "away",
+          "espnId": "2638",
+          "ncaaSlug": "utep",
+          "name": "UTEP Miners",
+          "score": 24,
+          "periods": [
+            0,
+            7,
+            7,
+            10
+          ],
+          "record": "1-11"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-uab-at-north-texas",
+      "providerId": "401862843",
+      "ncaaId": 6603743,
+      "officialRecap": "https://www.ncaa.com/game/6603743",
+      "network": "ESPNU",
+      "espnNetworks": [
+        "ESPNU"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T21:00Z",
+      "espnKickoff": "2026-11-28T21:00Z",
+      "ncaaKickoff": "2026-11-28T21:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "north-texas",
+          "side": "home",
+          "espnId": "249",
+          "ncaaSlug": "north-texas",
+          "name": "North Texas Mean Green",
+          "score": 23,
+          "periods": [
+            3,
+            7,
+            13,
+            0
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "uab",
+          "side": "away",
+          "espnId": "5",
+          "ncaaSlug": "uab",
+          "name": "UAB Blazers",
+          "score": 8,
+          "periods": [
+            0,
+            0,
+            0,
+            8
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-michigan-state-at-rutgers",
+      "providerId": "401858542",
+      "ncaaId": 6604036,
+      "officialRecap": "https://www.ncaa.com/game/6604036",
+      "network": "BTN",
+      "espnNetworks": [
+        "BTN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T21:15Z",
+      "espnKickoff": "2026-11-28T21:15Z",
+      "ncaaKickoff": "2026-11-28T21:15:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "rutgers",
+          "side": "home",
+          "espnId": "164",
+          "ncaaSlug": "rutgers",
+          "name": "Rutgers Scarlet Knights",
+          "score": 21,
+          "periods": [
+            7,
+            7,
+            0,
+            7
+          ],
+          "record": "3-9"
+        },
+        {
+          "slug": "michigan-state",
+          "side": "away",
+          "espnId": "127",
+          "ncaaSlug": "michigan-st",
+          "name": "Michigan State Spartans",
+          "score": 25,
+          "periods": [
+            3,
+            0,
+            8,
+            14
+          ],
+          "record": "4-8"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-oklahoma-at-missouri",
+      "providerId": "401856763",
+      "ncaaId": 6604195,
+      "officialRecap": "https://www.ncaa.com/game/6604195",
+      "network": "SEC Network",
+      "espnNetworks": [
+        "SEC Network"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T21:15Z",
+      "espnKickoff": "2026-11-28T21:15Z",
+      "ncaaKickoff": "2026-11-28T21:15:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "missouri",
+          "side": "home",
+          "espnId": "142",
+          "ncaaSlug": "missouri",
+          "name": "Missouri Tigers",
+          "score": 31,
+          "periods": [
+            17,
+            3,
+            0,
+            11
+          ],
+          "record": "7-5"
+        },
+        {
+          "slug": "oklahoma",
+          "side": "away",
+          "espnId": "201",
+          "ncaaSlug": "oklahoma",
+          "name": "Oklahoma Sooners",
+          "score": 34,
+          "periods": [
+            0,
+            7,
+            17,
+            10
+          ],
+          "record": "8-4"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-boise-state-at-colorado-state",
+      "providerId": "401860926",
+      "ncaaId": 6679542,
+      "officialRecap": "https://www.ncaa.com/game/6679542",
+      "network": "USA Net",
+      "espnNetworks": [
+        "USA Net"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T23:00Z",
+      "espnKickoff": "2026-11-28T23:00Z",
+      "ncaaKickoff": "2026-11-28T23:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "colorado-state",
+          "side": "home",
+          "espnId": "36",
+          "ncaaSlug": "colorado-st",
+          "name": "Colorado State Rams",
+          "score": 28,
+          "periods": [
+            21,
+            0,
+            0,
+            7
+          ],
+          "record": "3-9"
+        },
+        {
+          "slug": "boise-state",
+          "side": "away",
+          "espnId": "68",
+          "ncaaSlug": "boise-st",
+          "name": "Boise State Broncos",
+          "score": 49,
+          "periods": [
+            7,
+            21,
+            0,
+            21
+          ],
+          "record": "10-2"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-kansas-at-oklahoma-state",
+      "providerId": "401856877",
+      "ncaaId": 6603843,
+      "officialRecap": "https://www.ncaa.com/game/6603843",
+      "network": "ESPN2",
+      "espnNetworks": [
+        "ESPN2"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T23:15Z",
+      "espnKickoff": "2026-11-28T23:15Z",
+      "ncaaKickoff": "2026-11-28T23:15:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "oklahoma-state",
+          "side": "home",
+          "espnId": "197",
+          "ncaaSlug": "oklahoma-st",
+          "name": "Oklahoma State Cowboys",
+          "score": 49,
+          "periods": [
+            7,
+            13,
+            14,
+            0,
+            7,
+            8
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "kansas",
+          "side": "away",
+          "espnId": "2305",
+          "ncaaSlug": "kansas",
+          "name": "Kansas Jayhawks",
+          "score": 47,
+          "periods": [
+            14,
+            10,
+            7,
+            3,
+            7,
+            6
+          ],
+          "record": "4-8"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-san-diego-state-at-washington-state",
+      "providerId": "401860929",
+      "ncaaId": 6679544,
+      "officialRecap": "https://www.ncaa.com/game/6679544",
+      "network": "CW",
+      "espnNetworks": [
+        "CW"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-28T23:30Z",
+      "espnKickoff": "2026-11-28T23:30Z",
+      "ncaaKickoff": "2026-11-28T23:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "washington-state",
+          "side": "home",
+          "espnId": "265",
+          "ncaaSlug": "washington-st",
+          "name": "Washington State Cougars",
+          "score": 20,
+          "periods": [
+            7,
+            3,
+            7,
+            3
+          ],
+          "record": "3-9"
+        },
+        {
+          "slug": "san-diego-state",
+          "side": "away",
+          "espnId": "21",
+          "ncaaSlug": "san-diego-st",
+          "name": "San Diego State Aztecs",
+          "score": 14,
+          "periods": [
+            7,
+            0,
+            0,
+            7
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-purdue-at-indiana",
+      "providerId": "401858538",
+      "ncaaId": 6603955,
+      "officialRecap": "https://www.ncaa.com/game/6603955",
+      "network": "FS1",
+      "espnNetworks": [
+        "FS1"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T00:00Z",
+      "espnKickoff": "2026-11-29T00:00Z",
+      "ncaaKickoff": "2026-11-29T00:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "indiana",
+          "side": "home",
+          "espnId": "84",
+          "ncaaSlug": "indiana",
+          "name": "Indiana Hoosiers",
+          "score": 41,
+          "periods": [
+            0,
+            13,
+            14,
+            14
+          ],
+          "record": "10-2"
+        },
+        {
+          "slug": "purdue",
+          "side": "away",
+          "espnId": "2509",
+          "ncaaSlug": "purdue",
+          "name": "Purdue Boilermakers",
+          "score": 14,
+          "periods": [
+            0,
+            0,
+            0,
+            14
+          ],
+          "record": "3-9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-tennessee-at-vanderbilt",
+      "providerId": "401856765",
+      "ncaaId": 6604032,
+      "officialRecap": "https://www.ncaa.com/game/6604032",
+      "network": "ESPN",
+      "espnNetworks": [
+        "ESPN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T00:00Z",
+      "espnKickoff": "2026-11-29T00:00Z",
+      "ncaaKickoff": "2026-11-29T00:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "vanderbilt",
+          "side": "home",
+          "espnId": "238",
+          "ncaaSlug": "vanderbilt",
+          "name": "Vanderbilt Commodores",
+          "score": 12,
+          "periods": [
+            0,
+            0,
+            3,
+            9
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "tennessee",
+          "side": "away",
+          "espnId": "2633",
+          "ncaaSlug": "tennessee",
+          "name": "Tennessee Volunteers",
+          "score": 26,
+          "periods": [
+            0,
+            20,
+            3,
+            3
+          ],
+          "record": "10-2"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-auburn-at-alabama",
+      "providerId": "401856757",
+      "ncaaId": 6640744,
+      "officialRecap": "https://www.ncaa.com/game/6640744",
+      "network": "ABC",
+      "espnNetworks": [
+        "ABC",
+        "Disney+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T00:30Z",
+      "espnKickoff": "2026-11-29T00:30Z",
+      "ncaaKickoff": "2026-11-29T00:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "alabama",
+          "side": "home",
+          "espnId": "333",
+          "ncaaSlug": "alabama",
+          "name": "Alabama Crimson Tide",
+          "score": 23,
+          "periods": [
+            0,
+            20,
+            3,
+            0
+          ],
+          "record": "9-3"
+        },
+        {
+          "slug": "auburn",
+          "side": "away",
+          "espnId": "2",
+          "ncaaSlug": "auburn",
+          "name": "Auburn Tigers",
+          "score": 30,
+          "periods": [
+            14,
+            7,
+            0,
+            9
+          ],
+          "record": "8-4"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-pittsburgh-at-california",
+      "providerId": "401858315",
+      "ncaaId": 6640736,
+      "officialRecap": "https://www.ncaa.com/game/6640736",
+      "network": "ACC Network",
+      "espnNetworks": [
+        "ACC Network"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T00:30Z",
+      "espnKickoff": "2026-11-29T00:30Z",
+      "ncaaKickoff": "2026-11-29T00:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "california",
+          "side": "home",
+          "espnId": "25",
+          "ncaaSlug": "california",
+          "name": "California Golden Bears",
+          "score": 41,
+          "periods": [
+            6,
+            7,
+            7,
+            21
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "pittsburgh",
+          "side": "away",
+          "espnId": "221",
+          "ncaaSlug": "pittsburgh",
+          "name": "Pittsburgh Panthers",
+          "score": 17,
+          "periods": [
+            7,
+            0,
+            0,
+            10
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-washington-at-oregon",
+      "providerId": "401858541",
+      "ncaaId": 6640755,
+      "officialRecap": "https://www.ncaa.com/game/6640755",
+      "network": "NBC",
+      "espnNetworks": [
+        "NBC"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T00:30Z",
+      "espnKickoff": "2026-11-29T00:30Z",
+      "ncaaKickoff": "2026-11-29T00:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "oregon",
+          "side": "home",
+          "espnId": "2483",
+          "ncaaSlug": "oregon",
+          "name": "Oregon Ducks",
+          "score": 27,
+          "periods": [
+            0,
+            6,
+            7,
+            14,
+            0,
+            0
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "washington",
+          "side": "away",
+          "espnId": "264",
+          "ncaaSlug": "washington",
+          "name": "Washington Huskies",
+          "score": 33,
+          "periods": [
+            3,
+            10,
+            7,
+            7,
+            0,
+            6
+          ],
+          "record": "8-4"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-arizona-state-at-arizona",
+      "providerId": "401856873",
+      "ncaaId": 6640763,
+      "officialRecap": "https://www.ncaa.com/game/6640763",
+      "network": "Fox",
+      "espnNetworks": [
+        "Fox"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T02:00Z",
+      "espnKickoff": "2026-11-29T02:00Z",
+      "ncaaKickoff": "2026-11-29T02:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "arizona",
+          "side": "home",
+          "espnId": "12",
+          "ncaaSlug": "arizona",
+          "name": "Arizona Wildcats",
+          "score": 42,
+          "periods": [
+            14,
+            28,
+            0,
+            0
+          ],
+          "record": "9-3"
+        },
+        {
+          "slug": "arizona-state",
+          "side": "away",
+          "espnId": "9",
+          "ncaaSlug": "arizona-st",
+          "name": "Arizona State Sun Devils",
+          "score": 21,
+          "periods": [
+            7,
+            0,
+            7,
+            7
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-nevada-at-unlv",
+      "providerId": "401864548",
+      "ncaaId": 6640496,
+      "officialRecap": "https://www.ncaa.com/game/6640496",
+      "network": "CBSSN",
+      "espnNetworks": [
+        "CBSSN"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T02:00Z",
+      "espnKickoff": "2026-11-29T02:00Z",
+      "ncaaKickoff": "2026-11-29T02:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "unlv",
+          "side": "home",
+          "espnId": "2439",
+          "ncaaSlug": "unlv",
+          "name": "UNLV Rebels",
+          "score": 34,
+          "periods": [
+            3,
+            14,
+            3,
+            14
+          ],
+          "record": "8-4"
+        },
+        {
+          "slug": "nevada",
+          "side": "away",
+          "espnId": "2440",
+          "ncaaSlug": "nevada",
+          "name": "Nevada Wolf Pack",
+          "score": 14,
+          "periods": [
+            0,
+            7,
+            7,
+            0
+          ],
+          "record": "5-7"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-baylor-at-houston",
+      "providerId": "401856874",
+      "ncaaId": 6604045,
+      "officialRecap": "https://www.ncaa.com/game/6604045",
+      "network": "ESPN2",
+      "espnNetworks": [
+        "ESPN2"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T02:30Z",
+      "espnKickoff": "2026-11-29T02:30Z",
+      "ncaaKickoff": "2026-11-29T02:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "houston",
+          "side": "home",
+          "espnId": "248",
+          "ncaaSlug": "houston",
+          "name": "Houston Cougars",
+          "score": 30,
+          "periods": [
+            14,
+            0,
+            3,
+            13
+          ],
+          "record": "9-3"
+        },
+        {
+          "slug": "baylor",
+          "side": "away",
+          "espnId": "239",
+          "ncaaSlug": "baylor",
+          "name": "Baylor Bears",
+          "score": 27,
+          "periods": [
+            0,
+            13,
+            3,
+            11
+          ],
+          "record": "6-6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-texas-state-at-utah-state",
+      "providerId": "401860928",
+      "ncaaId": 6679552,
+      "officialRecap": "https://www.ncaa.com/game/6679552",
+      "network": "USA Net",
+      "espnNetworks": [
+        "USA Net"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T02:30Z",
+      "espnKickoff": "2026-11-29T02:30Z",
+      "ncaaKickoff": "2026-11-29T02:30:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "utah-state",
+          "side": "home",
+          "espnId": "328",
+          "ncaaSlug": "utah-st",
+          "name": "Utah State Aggies",
+          "score": 37,
+          "periods": [
+            3,
+            10,
+            14,
+            10
+          ],
+          "record": "5-7"
+        },
+        {
+          "slug": "texas-state",
+          "side": "away",
+          "espnId": "326",
+          "ncaaSlug": "texas-st",
+          "name": "Texas State Bobcats",
+          "score": 31,
+          "periods": [
+            3,
+            7,
+            7,
+            14
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-oregon-state-at-fresno-state",
+      "providerId": "401860927",
+      "ncaaId": 6679543,
+      "officialRecap": "https://www.ncaa.com/game/6679543",
+      "network": "CW",
+      "espnNetworks": [
+        "CW"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T03:00Z",
+      "espnKickoff": "2026-11-29T03:00Z",
+      "ncaaKickoff": "2026-11-29T03:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "fresno-state",
+          "side": "home",
+          "espnId": "278",
+          "ncaaSlug": "fresno-st",
+          "name": "Fresno State Bulldogs",
+          "score": 10,
+          "periods": [
+            7,
+            0,
+            0,
+            3
+          ],
+          "record": "6-6"
+        },
+        {
+          "slug": "oregon-state",
+          "side": "away",
+          "espnId": "204",
+          "ncaaSlug": "oregon-st",
+          "name": "Oregon State Beavers",
+          "score": 38,
+          "periods": [
+            7,
+            14,
+            3,
+            14
+          ],
+          "record": "7-5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026-11-28-sacramento-state-at-hawaii",
+      "providerId": "401864547",
+      "ncaaId": 6603980,
+      "officialRecap": "https://www.ncaa.com/game/6603980",
+      "network": "MW+",
+      "espnNetworks": [
+        "MW+"
+      ],
+      "networkListedByEspn": true,
+      "scheduledKickoff": "2026-11-29T04:00Z",
+      "espnKickoff": "2026-11-29T04:00Z",
+      "ncaaKickoff": "2026-11-29T04:00:00.000Z",
+      "espnDate": "20261128",
+      "teams": [
+        {
+          "slug": "hawaii",
+          "side": "home",
+          "espnId": "62",
+          "ncaaSlug": "hawaii",
+          "name": "Hawai'i Rainbow Warriors",
+          "score": 16,
+          "periods": [
+            0,
+            10,
+            0,
+            6
+          ],
+          "record": "4-8"
+        },
+        {
+          "slug": "sacramento-state",
+          "side": "away",
+          "espnId": "16",
+          "ncaaSlug": "sacramento-st",
+          "name": "Sacramento State Hornets",
+          "score": 13,
+          "periods": [
+            7,
+            3,
+            0,
+            3
+          ],
+          "record": "2-10"
+        }
+      ]
+    }
+  ],
+  "pending": []
+}

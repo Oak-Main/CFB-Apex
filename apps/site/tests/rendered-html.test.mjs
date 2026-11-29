@@ -333,7 +333,7 @@ test("weekly release renders current data, truthful pending states and both arch
   assert.doesNotMatch(resolvedText, /pending school confirmation|TV: Not published/);
 });
 
-test("Week 13 Tuesday–Friday finals and a Saturday fixture render correctly on the detail and scoreboard", async () => {
+test("Week 13 finals, Tuesday through Saturday, render correctly on the detail and scoreboard", async () => {
   const read = async (path) => {
     const response = await fetchRoute(path);
     assert.equal(response.status, 200, path);
@@ -347,8 +347,13 @@ test("Week 13 Tuesday–Friday finals and a Saturday fixture render correctly on
     ["2026-11-27-texas-at-texas-am", "Texas Longhorns at Texas A&M Aggies", "16", "6", "ABC"],
     ["2026-11-27-west-virginia-at-utah", "West Virginia Mountaineers at Utah Utes", "28", "52", "Fox"],
     ["2026-11-24-kent-state-at-eastern-michigan", "Kent State Golden Flashes at Eastern Michigan Eagles", "12", "17", "ESPN+"],
-    ["2026-11-28-michigan-at-ohio-state", "Michigan Wolverines at Ohio State Buckeyes", null, null, "Fox"],
+    ["2026-11-28-michigan-at-ohio-state", "Michigan Wolverines at Ohio State Buckeyes", "0", "45", "Fox"],
+    ["2026-11-28-usc-at-ucla", "USC Trojans at UCLA Bruins", "45", "10", "CBS"],
+    ["2026-11-28-auburn-at-alabama", "Auburn Tigers at Alabama Crimson Tide", "30", "23", "ABC"],
   ];
+  // Every Week 13 card on the scoreboard is a final now.
+  assert.equal(cards.length, 69);
+  assert.ok(cards.every((html) => /Final details/.test(visibleText(html)) && !/\bPreview\b/.test(visibleText(html))));
   for (const [id, matchup, awayScore, homeScore, network] of results) {
     const detail = await read("/games/" + id);
     const card = cards.find((html) => html.includes('href="/games/' + id + '"'));
@@ -364,10 +369,14 @@ test("Week 13 Tuesday–Friday finals and a Saturday fixture render correctly on
       assert.doesNotMatch(visibleText(detail), /game preview/);
       assert.match(detail, new RegExp("<b>" + awayScore + "</b>[\\s\\S]*?<b>" + homeScore + "</b>"));
     } else {
-      assert.match(visibleText(card), /\bPreview\b/);
-      assert.match(visibleText(detail), /12:00 PM ET Fox/);
+      assert.fail(id + " is expected to be a Week 13 final");
     }
   }
+  // A fixture still on the schedule keeps rendering as a preview.
+  const preview = await read("/games/2026-12-12-navy-at-army");
+  assert.ok(visibleText(preview).includes("Navy Midshipmen at Army Black Knights game preview"));
+  assert.ok(visibleText(preview).includes("CBS"));
+  assert.doesNotMatch(visibleText(preview), /Navy Midshipmen at Army Black Knights final/);
 });
 
 test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", async () => {
@@ -383,7 +392,7 @@ test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", as
   // Saturday's late game is a verified final on its own Eastern date.
   const hawaii = await visible("/games/2026-10-10-hawaii-at-arizona-state");
   assert.match(hawaii, /Arizona State Sun Devils final Sat · 2026-10-10 · 10:30 PM ET FS1/);
-  assert.match(hawaii, /Arizona State Sun Devils 6–5 30/);
+  assert.match(hawaii, /Arizona State Sun Devils 6–6 30/);
   const game = await visible("/games/2026-10-08-south-florida-at-utsa");
   assert.match(game, /South Florida Bulls at UTSA Roadrunners final/);
   assert.doesNotMatch(game, /South Florida Bulls at UTSA Roadrunners game preview/);
@@ -504,7 +513,7 @@ test("scores metadata and hero disclose the current verified snapshot without re
   // Now final: the result replaces the pregame slot/announced-kickoff note.
   const gameText = visibleText(game);
   assert.match(gameText, /North Dakota State Bison at UNLV Rebels final/);
-  assert.match(gameText, /UNLV Rebels 7–4 13/);
+  assert.match(gameText, /UNLV Rebels 8–4 13/);
 });
 
 

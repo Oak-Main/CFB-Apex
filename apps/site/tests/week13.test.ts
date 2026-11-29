@@ -9,10 +9,13 @@ import { clockWeek, parseWeekParam, selectBoardWeek } from "../lib/week-cutover.
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const evidence = read("data/cfb-2026/refresh/evidence/2026-11-22-week12-refresh.json");
 const raw = read("data/cfb-2026/refresh/verified-refresh.json");
-const friday = read("data/cfb-2026/refresh/evidence/2026-11-28-week13-finals.json");
-const latestEspnCheck = friday.espn.map((source: { checkedAt: string }) => source.checkedAt).sort().at(-1);
-// A fixed clock after the recorded Tuesday–Friday finals check.
-const now = Date.parse(friday.checkedAt) + 60_000;
+// The latest Week 13 finals pass (Tuesday–Saturday, every game final on ESPN
+// and the NCAA), and the Tuesday–Friday pass it superseded.
+const finalsPass = read("data/cfb-2026/refresh/evidence/2026-11-29-week13-finals.json");
+const tuesdayToFriday = read("data/cfb-2026/refresh/evidence/2026-11-28-week13-finals.json");
+const latestEspnCheck = finalsPass.espn.map((source: { checkedAt: string }) => source.checkedAt).sort().at(-1);
+// A fixed clock after the recorded finals check.
+const now = Date.parse(finalsPass.checkedAt) + 60_000;
 
 test("Week 13 becomes the default at 14:00Z on November 22 and Week 12 stays an explicit archive", () => {
   const week13 = boardWeeks.find((row) => row.week === 13);
@@ -20,8 +23,9 @@ test("Week 13 becomes the default at 14:00Z on November 22 and Week 12 stays an 
     { start: week13?.start, end: week13?.end, label: week13?.label, cutover: week13?.cutover_utc },
     { start: "2026-11-23", end: "2026-11-29", label: "Nov 24–28", cutover: "2026-11-22T14:00:00Z" },
   );
-  assert.equal(week13?.results_verified_at, friday.checkedAt);
-  assert.equal(week13?.results_partial, true);
+  assert.equal(week13?.results_verified_at, finalsPass.checkedAt);
+  // Every game is a verified final, so Week 13 is a reviewed archive.
+  assert.equal(week13?.results_partial, undefined);
   assert.deepEqual(boardWeeks.map((row) => row.week), [6, 7, 8, 9, 10, 11, 12, 13]);
   assert.equal(gameDaySnapshot(Date.parse("2026-11-22T13:59:59Z")).selectedWeek, 12);
   assert.equal(gameDaySnapshot(Date.parse("2026-11-22T14:00:00Z")).selectedWeek, 13);
@@ -88,12 +92,13 @@ test("four Week 12 FBS-vs-FCS finals are verified and stay outside the board", (
   assert.equal(gameDaySnapshot(now, "12").games.length, 66);
 });
 
-test("Week 13 keeps the 69-game slate and publishes all 16 reviewed Tuesday–Friday finals", () => {
+test("Week 13 is an archive: all 69 games are verified finals, Tuesday–Friday unchanged", () => {
   const board = gameDaySnapshot(now, "13");
   assert.equal(board.games.length, 69);
   const finals = board.games.filter((g) => g.status === "final");
   const scoreline = (g: (typeof finals)[number]) => [g.id, g.awayTeamId, g.homeTeamId, g.awayScore, g.homeScore, g.broadcast];
-  assert.deepEqual(finals.map(scoreline).sort(), [
+  // The 16 Tuesday–Friday finals, unchanged since their own pass.
+  assert.deepEqual(finals.filter((g) => easternDate(g.date) < "2026-11-28").map(scoreline).sort(), [
     ["2026-11-24-kent-state-at-eastern-michigan", "kent-state", "eastern-michigan", 12, 17, "ESPN+"],
     ["2026-11-24-miami-oh-at-western-michigan", "miami-oh", "western-michigan", 28, 24, "ESPN2"],
     ["2026-11-26-tcu-at-texas-tech", "tcu", "texas-tech", 27, 48, "ESPN"],
@@ -111,37 +116,56 @@ test("Week 13 keeps the 69-game slate and publishes all 16 reviewed Tuesday–Fr
     ["2026-11-27-tulsa-at-utsa", "tulsa", "utsa", 22, 28, "ESPN"],
     ["2026-11-27-west-virginia-at-utah", "west-virginia", "utah", 28, 52, "Fox"],
   ]);
+  // The Tuesday–Friday finals above are carried unchanged from their own pass.
+  assert.equal(tuesdayToFriday.finals.length, 16);
   for (const result of finals) {
     assert.equal(getGame(result.id)?.status, "final");
     assert.equal(result.statusDetail, "Final");
   }
-  const remaining = board.games.filter((g) => g.status !== "final");
-  assert.equal(remaining.length, 53);
-  assert.ok(remaining.every((g) => easternDate(g.date) === "2026-11-28"), "only Saturday fixtures remain open");
-  assert.ok(remaining.every((g) => g.status === "scheduled" && g.homeScore === null && g.awayScore === null));
-  const control = remaining.find((g) => g.id === "2026-11-28-michigan-at-ohio-state");
-  assert.ok(control);
-  assert.deepEqual(scoreline(control), ["2026-11-28-michigan-at-ohio-state", "michigan", "ohio-state", null, null, "Fox"]);
-  assert.equal(control.date, "2026-11-28T17:00Z");
-  assert.equal(getGame(control.id)?.status, "scheduled");
+  // Every one of the 69 games is a scored final; nothing is left open.
+  assert.equal(finals.length, 69);
+  assert.equal(board.games.filter((g) => g.status !== "final").length, 0);
+  assert.equal(finalsPass.pending.length, 0);
+  // Saturday controls, read from ESPN and the NCAA scoreboard on November 29.
+  const byId = new Map(finals.map((g) => [g.id, g]));
+  for (const control of [
+    ["2026-11-28-michigan-at-ohio-state", "michigan", "ohio-state", 0, 45, "Fox"],
+    ["2026-11-28-notre-dame-at-syracuse", "notre-dame", "syracuse", 52, 17, "ABC"],
+    ["2026-11-28-lsu-at-arkansas", "lsu", "arkansas", 25, 10, "SEC Network"],
+    ["2026-11-28-georgia-tech-at-georgia", "georgia-tech", "georgia", 0, 63, "ABC"],
+    ["2026-11-28-usc-at-ucla", "usc", "ucla", 45, 10, "CBS"],
+    ["2026-11-28-oklahoma-at-missouri", "oklahoma", "missouri", 34, 31, "SEC Network"],
+    ["2026-11-28-auburn-at-alabama", "auburn", "alabama", 30, 23, "ABC"],
+  ] as const) {
+    const game = byId.get(control[0]);
+    assert.ok(game, control[0]);
+    assert.deepEqual(scoreline(game), [...control]);
+  }
+  assert.equal(byId.get("2026-11-28-michigan-at-ohio-state")?.date, "2026-11-28T17:00Z");
+  // Each final equals the evidence row for its game, score and network.
+  for (const row of finalsPass.finals) {
+    const game = byId.get(row.gameId);
+    assert.ok(game, row.gameId);
+    const side = (name: string) => row.teams.find((team: { side: string }) => team.side === name);
+    assert.deepEqual([game.awayTeamId, game.homeTeamId, game.awayScore, game.homeScore, game.broadcast],
+      [side("away").slug, side("home").slug, side("away").score, side("home").score, row.network], row.gameId);
+  }
   assert.equal(reviewedWeekContractViolation(13, board.weeks.find((row) => row.week === 13), board.games), null);
-  assert.equal(board.sourceDates.results, friday.checkedAt);
-  const expectedRecords = {
-    "air-force": "9-3", akron: "2-10", "appalachian-state": "7-5", buffalo: "9-3", "eastern-michigan": "5-7",
-    florida: "8-4", "florida-state": "5-7", iowa: "10-2", "kent-state": "3-9", memphis: "8-4", "miami-oh": "8-4",
-    minnesota: "6-6", "mississippi-state": "5-7", nebraska: "7-5", "new-mexico": "10-2", "north-dakota-state": "10-2",
-    ohio: "8-4", "ole-miss": "8-4", "san-jose-state": "5-8", "south-alabama": "7-5", tcu: "5-7", temple: "3-9",
-    texas: "10-2", "texas-am": "4-8", "texas-tech": "11-1", toledo: "10-2", tulsa: "7-5", utah: "12-0", utsa: "10-2",
-    "west-virginia": "5-7", "western-michigan": "8-4", wisconsin: "8-4",
-  };
-  const reviewedRecords = Object.fromEntries(board.teams
-    .filter((team) => team.slug in expectedRecords)
-    .map((team) => [team.slug, team.record?.replace("–", "-")]));
-  assert.deepEqual(reviewedRecords, expectedRecords);
+  assert.equal(board.sourceDates.results, finalsPass.checkedAt);
+  // All 138 teams played once in Week 13; each record is ESPN's after that final.
+  const evidenceRecords = Object.fromEntries(finalsPass.finals.flatMap((row: { teams: Array<{ slug: string; record: string }> }) =>
+    row.teams.map((team) => [team.slug, team.record])));
+  assert.equal(Object.keys(evidenceRecords).length, 138);
+  const boardRecords = Object.fromEntries(board.teams.map((team) => [team.slug, team.record?.replace("–", "-")]));
+  for (const [slug, record] of Object.entries(evidenceRecords)) assert.equal(boardRecords[slug], record, slug);
+  for (const [slug, record] of Object.entries({
+    utah: "12-0", georgia: "11-1", "texas-tech": "11-1", "ohio-state": "8-4", michigan: "6-6", texas: "10-2",
+    alabama: "9-3", auburn: "8-4", usc: "9-3", ucla: "10-2", iowa: "10-2", "ole-miss": "8-4",
+  })) assert.equal(boardRecords[slug], record, slug);
   assert.equal(board.sourceDates.records, verifiedRefresh?.team_records_review?.as_of);
   assert.deepEqual(board.partialRecordReview, {
     checkedAt: latestEspnCheck,
-    teams: Object.keys(expectedRecords),
+    teams: Object.keys(evidenceRecords).sort(),
   });
   assert.equal(board.sourceDates.previousResults, gameDaySnapshot(now, "12").sourceDates.results);
   const perDay: Record<string, number> = {};
@@ -150,11 +174,11 @@ test("Week 13 keeps the 69-game slate and publishes all 16 reviewed Tuesday–Fr
   assert.equal(evidence.excluded_upcoming.length, 0);
   const marquee = boardWeeks.find((row) => row.week === 13)?.marquee_game_id;
   assert.equal(marquee, "2026-11-28-usc-at-ucla");
-  assert.ok(board.games.some((g) => g.id === marquee), "marquee is a Week 13 fixture");
+  assert.equal(byId.get(marquee ?? "")?.status, "final", "the marquee is a Week 13 final");
 });
 
 test("the scoreboard contract accepts omitted scheduled scores and rejects omitted final scores", () => {
-  const archive = { results_verified_at: friday.checkedAt };
+  const archive = { results_verified_at: finalsPass.checkedAt };
   const partial = { ...archive, results_partial: true } as const;
   const final = { status: "final", homeScore: 0, awayScore: 7 };
   const incomplete = { status: "final", homeScore: 7 };
@@ -165,17 +189,20 @@ test("the scoreboard contract accepts omitted scheduled scores and rejects omitt
   assert.match(reviewedWeekContractViolation(13, partial, [final, scheduled, incomplete]) ?? "", /invalid game/);
 });
 
-test("every remaining Week 13 kickoff retains its reviewed source and time", () => {
-  // The 16 Tuesday–Friday games are verified finals; the 53 Saturday fixtures remain.
-  assert.equal(raw.scheduledGames.length, 53);
+test("every Week 13 final keeps its reviewed kickoff and cites its NCAA contest", () => {
+  // All 69 games are verified finals: no Week 13 fixture is left on the schedule.
+  assert.equal(raw.scheduledGames.filter((row: { week: number }) => row.week === 13).length, 0);
   assert.deepEqual(evidence.kickoff_settlements, []);
   assert.deepEqual(evidence.kickoff_holds, []);
-  for (const row of raw.scheduledGames) {
-    assert.equal(row.kickoff_status, "confirmed", row.provider_id);
-    assert.ok(row.kickoff_utc, row.provider_id);
-    assert.equal(row.kickoff_settlement ?? null, null);
-    assert.equal(row.kickoff_hold ?? null, null);
-    assert.ok(row.source_urls.some((url: string) => /ncaa\.com\/game\/\d+$/.test(url)), row.provider_id + " cites its NCAA contest");
+  const played = raw.playedGames.filter((row: { week: number }) => row.week === 13);
+  assert.equal(played.length, 69);
+  for (const row of played) {
+    const reviewed = finalsPass.finals.find((final: { gameId: string }) => final.gameId === row.game_id);
+    assert.ok(reviewed, row.game_id);
+    assert.equal(row.kickoff_utc, reviewed.scheduledKickoff, row.game_id);
+    assert.equal(row.meta.originally_scheduled_kickoff_utc, row.kickoff_utc, row.game_id);
+    assert.equal(row.verified_at, finalsPass.checkedAt, row.game_id);
+    assert.ok(row.meta.sources.some((url: string) => /ncaa\.com\/game\/\d+$/.test(url)), row.game_id + " cites its NCAA contest");
   }
 });
 
