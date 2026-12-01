@@ -6,6 +6,8 @@ import { htmlText, isSourceEvidenceFresh, sourceScheduleStatus, tvPattern } from
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const snapshot = read("data/cfb-2026/refresh/verified-refresh.json");
 const evidence = read("data/cfb-2026/refresh/evidence/2026-12-01-week14-championships.json");
+const registry = read("data/cfb-2026/refresh/evidence/2026-10-20-week8-release.json");
+const programByProviderId = new Map(registry.conferences.flatMap((conference) => conference.rows.map((team) => [String(team.id), team.slug])));
 const fixtures = snapshot.scheduledGames.filter((game) => game.week === 14);
 const board = snapshot.board_weeks.find((week) => week.week === 14);
 assert.equal(fixtures.length, 10);
@@ -21,6 +23,9 @@ const now = Date.now();
 const documents = new Map(await Promise.all(evidence.sources.map(async (source) => {
   assert.ok(isSourceEvidenceFresh(source.checkedAt, now), `Expired or invalid capture: ${source.url}`);
   assert.equal(source.status, 200);
+  // bytes and sha256 describe the archived capture. Live pages rotate ads, scores
+  // and page markup, so compare the republished facts below on every release.
+  assert.ok(Number.isSafeInteger(source.bytes) && source.bytes > 0, source.url);
   assert.match(source.sha256, /^[a-f0-9]{64}$/);
   const response = await fetch(source.url, { headers: { accept: "text/html,application/json;q=0.9,*/*;q=0.8", "user-agent": "Mozilla/5.0 CFB-Apex-verification/1.0" }, signal: AbortSignal.timeout(30_000) });
   assert.equal(response.status, 200, source.url);
@@ -34,6 +39,7 @@ for (const row of fixtures) {
   const competition = event.competitions[0];
   const team = (side) => competition.competitors.find((value) => value.homeAway === side).team.id;
   assert.equal(sourceScheduleStatus(event.status.type.name), "scheduled", row.provider_id);
+  assert.deepEqual([programByProviderId.get(team("away")), programByProviderId.get(team("home"))], [row.away, row.home], `Team identity mismatch: ${row.provider_id}`);
   assert.deepEqual([team("away"), team("home"), event.date, competition.neutralSite, competition.venue.fullName],
     [proof.away_id, proof.home_id, proof.kickoff, proof.neutral, proof.provider_venue]);
   assert.ok(competition.broadcasts.flatMap((broadcast) => broadcast.names).includes(proof.provider_broadcast), row.provider_id);
