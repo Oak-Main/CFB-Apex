@@ -65,8 +65,8 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
     {refreshFailed ? <p className="gd-notice" role="status">Refresh unavailable. Showing the last verified snapshot with its original source dates.</p> : null}
     {marquee ? <section className="gd-hero" style={{ "--gd-away": bySlug.get(marquee.awayTeamId)?.color, "--gd-home": bySlug.get(marquee.homeTeamId)?.color } as CSSProperties} aria-labelledby="gd-marquee-title">
       <span className="gd-chip">{marquee.status === "final" ? "VERIFIED FINAL" : "GAME OF THE WEEK"} · {marquee.broadcast ?? "TV not published"}</span>
-      <h2 id="gd-marquee-title">{bySlug.get(marquee.awayTeamId)?.shortName} at {bySlug.get(marquee.homeTeamId)?.shortName}</h2>
-      <div className="gd-hero-teams">{teamLine(marquee.awayTeamId)}<span>AT</span>{teamLine(marquee.homeTeamId)}</div>
+      <h2 id="gd-marquee-title">{bySlug.get(marquee.awayTeamId)?.shortName} {marquee.neutralSite ? "vs." : "at"} {bySlug.get(marquee.homeTeamId)?.shortName}</h2>
+      <div className="gd-hero-teams">{teamLine(marquee.awayTeamId)}<span>{marquee.neutralSite ? "VS" : "AT"}</span>{teamLine(marquee.homeTeamId)}</div>
       <p>{marquee.status === "final" ? `FINAL · ${marquee.awayScore}–${marquee.homeScore}` : marquee.kickoffLabel} · {marquee.venue}</p><a href={`/games/${marquee.id}`}>Open verified game file →</a>
     </section> : null}
     <p className="gd-dates">Schedule checked {snapshot.sourceDates.schedule ?? "unknown"} · Results checked {snapshot.sourceDates.results ?? "unknown"}. Latest AP: {ap?.release_date ?? "not published"}. Full team records checked {snapshot.sourceDates.records ?? "unknown"}. {snapshot.partialRecordReview ? <>Records for {snapshot.partialRecordReview.teams.length} teams rechecked {snapshot.partialRecordReview.checkedAt}. </> : null}Archived schedules also show the latest reviewed records.</p>

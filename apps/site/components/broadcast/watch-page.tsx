@@ -18,13 +18,12 @@ import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-af
 import { timeEtLabel, type RadioStation, type TvRow } from "@/lib/cfb-dataset";
 import type { Stadium, Team } from "@/lib/types";
 import {
-	championshipGames,
 	championshipWeek,
 	postseasonTables,
 	watchUpdatedOn,
-	type WatchGame,
 } from "@/lib/watch-postseason";
 import { TeamMark } from "./primitives";
+import { withPacific } from "@/lib/kickoff-zones";
 
 export interface WatchPageProps {
 	/** Server-clock board week to open on, when it has TV rows. */
@@ -44,7 +43,7 @@ type NetworkTone = "red" | "blue" | "gold" | "cyan" | "neutral";
 interface NetworkGroup {
 	name: string;
 	tone: NetworkTone;
-	games: WatchGame[];
+	games: TvRow[];
 }
 
 const networkOrder = [
@@ -137,8 +136,8 @@ function networkPriority(name: string) {
 	return family >= 0 ? family : networkOrder.length;
 }
 
-function groupByNetwork(rows: readonly WatchGame[]): NetworkGroup[] {
-	const groups = new Map<string, WatchGame[]>();
+function groupByNetwork(rows: readonly TvRow[]): NetworkGroup[] {
+	const groups = new Map<string, TvRow[]>();
 	for (const row of rows) {
 		const name = row.tv ?? "unassigned";
 		const games = groups.get(name) ?? [];
@@ -199,26 +198,24 @@ function NetworkCard({
 			</header>
 			<ol className="watch-network-games">
 				{group.games.map((game) => (
-					<li key={game.championship?.name ?? `${game.date}-${game.away}-${game.home}`}>
+					<li key={`${game.date}-${game.away}-${game.home}`}>
 						<div className="watch-game-time">
 							<span>{formatDate(game.date, "board")}</span>
 							<strong className="font-display">
-								{timeEtLabel(game.time_et) ?? "TBD"}
+								{game.championship ? withPacific(timeEtLabel(game.time_et) ?? "TBD") : timeEtLabel(game.time_et) ?? "TBD"}
 							</strong>
 						</div>
 						{game.championship && (
 							<div className="watch-source-list">
-								<a href={game.championship.source}>{game.championship.name}</a>
+								<a href={game.source_url}>{game.championship} Football Championship</a>
 							</div>
 						)}
 						<div className="watch-matchup">
 							<TeamLine team={teamsBySlug.get(game.away)} slug={game.away} />
-							<span className="watch-matchup__at">{game.championship ? "VS" : "AT"}</span>
+							<span className="watch-matchup__at">{game.neutral_site ? "VS" : "AT"}</span>
 							<TeamLine team={teamsBySlug.get(game.home)} slug={game.home} />
-							{game.championship?.matchupSource && (
-								<div className="watch-source-list">
-									<a href={game.championship.matchupSource}>{sourceLabel(game.championship.matchupSource)}</a>
-								</div>
+							{game.championship && game.site && (
+								<span className="watch-source-list">{game.site}{game.city ? ` · ${game.city}` : ""}</span>
 							)}
 						</div>
 					</li>
@@ -243,13 +240,6 @@ export function WatchPage({
 		() => [...new Set([...tvWeeks(), championshipWeek])].sort((a, b) => a - b),
 		[tvWeeks],
 	);
-	const watchRows = useMemo(
-		() => [
-			...tvRows.filter((row) => row.week !== championshipWeek),
-			...championshipGames,
-		],
-		[tvRows],
-	);
 	// The server-clock board week leads; otherwise the next listed game's week.
 	const [week, setWeek] = useState(() =>
 		defaultWeek != null && weeks.includes(defaultWeek)
@@ -270,9 +260,10 @@ export function WatchPage({
 		[teams],
 	);
 	const weekRows = useMemo(
-		() => watchRows.filter((row) => row.week === week),
-		[watchRows, week],
+		() => tvRows.filter((row) => row.week === week),
+		[tvRows, week],
 	);
+	const scheduleDate = week === championshipWeek ? weekRows[0]?.verified_at?.slice(0, 10) : undefined;
 	const networkGroups = useMemo(() => groupByNetwork(weekRows), [weekRows]);
 	const networkCount = useMemo(
 		() => new Set(weekRows.flatMap((row) => (row.tv ? [row.tv] : []))).size,
@@ -315,10 +306,10 @@ export function WatchPage({
 						<div>
 							<span>BROADCAST BOARD</span>
 							<strong className="font-display">
-								COMPILED <time dateTime={watchUpdatedOn}>{formatDate(watchUpdatedOn).toUpperCase()}</time>
+								{scheduleDate ? "TV SLATE CHECKED" : "COMPILED"} <time dateTime={scheduleDate ?? watchUpdatedOn}>{formatDate(scheduleDate ?? watchUpdatedOn).toUpperCase()}</time>
 							</strong>
 							<small>
-								{watchRows.length} designations across {weeks.length} weeks
+								{tvRows.length} designations across {weeks.length} weeks
 							</small>
 						</div>
 					</div>
@@ -399,7 +390,7 @@ export function WatchPage({
 						</div>
 						<div>
 							<dt>Board compiled</dt>
-							<dd className="font-display">{formatDate(broadcastAsOf)}</dd>
+							<dd className="font-display">{formatDate(scheduleDate ?? broadcastAsOf)}</dd>
 						</div>
 					</dl>
 

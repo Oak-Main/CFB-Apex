@@ -322,4 +322,4 @@ PR 84 (Week 13 archived: all 69 verified finals and the 138 teams' records) merg
 
 ### December 1, championship schedule and AP ballot
 
-Added ten unplayed championship fixtures and the November 29 AP ballot. The rankings page and Week 14 boards read the new AP edition independently so archived matchup badges and the coaches, composite and committee tables keep their own dates. The source gate checks the schedule against live official listings and the unchanged archive against its previous digest.
+The December 1 capture completed at 10:14:14 UTC and remains eligible for two hours. The protected deployment checks the serving version and performs a public smoke test. Production remains on version `49d9984e-e242-4933-8559-69a2c8880144` until that deployment succeeds. Added ten unplayed championship fixtures and the November 29 AP ballot. The rankings page and Week 14 boards read the new AP edition independently so archived matchup badges and the coaches, composite and committee tables keep their own dates. The source gate checks the schedule against live official listings and the unchanged archive against its previous digest.

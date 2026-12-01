@@ -40,7 +40,7 @@ import {
   boardWeeks,
 } from "@/lib/cfb-dataset";
 import { cfpPollTable } from "@/lib/cfp-rankings";
-import { november29Ap, teamWithWeekRank } from "@/lib/week14-ap";
+import { november29Ap, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGamesFor } from "@/lib/homepage-data";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
@@ -774,7 +774,7 @@ function RankingsPage() {
   // The committee's rankings sit beside the polls on this page only; they
   // are not part of the poll bundle (see lib/cfp-rankings.ts).
   const rankingTables = [
-    ...pollTables.map((poll) => poll.poll === "ap" && (poll.release_date ?? "") < november29Ap.release_date ? november29Ap : poll),
+    ...pollsForWeek(pollTables, verifiedRefresh?.week),
     cfpPollTable,
   ];
   const table = rankingTables.find((poll) => poll.poll === pollId) ?? rankingTables[0];

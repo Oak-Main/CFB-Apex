@@ -129,7 +129,7 @@ export function ScoreTicker({
                 className="apex-ticker-game"
                 href={`/games/${game.id}`}
                 key={game.id}
-                aria-label={`${away.shortName} at ${home.shortName}, ${game.status}, ${hasScore ? `${published(game.awayScore)} to ${published(game.homeScore)}` : kickoffTime(game)}`}
+                aria-label={`${away.shortName} ${game.neutralSite ? "vs." : "at"} ${home.shortName}, ${game.status}, ${hasScore ? `${published(game.awayScore)} to ${published(game.homeScore)}` : kickoffTime(game)}`}
               >
                 <div className="apex-ticker-status">
                   <span data-live={game.status === "live"}>

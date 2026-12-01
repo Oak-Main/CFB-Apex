@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { htmlText, isSourceEvidenceFresh, sourceScheduleStatus } from "./gameday-source-validation.mjs";
+import { htmlText, isSourceEvidenceFresh, sourceScheduleStatus, tvPattern } from "./gameday-source-validation.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const snapshot = read("data/cfb-2026/refresh/verified-refresh.json");
@@ -15,6 +15,8 @@ assert.equal(board.results_verified_at, undefined);
 // A schedule-only release cannot change archived scores or pregame rankings.
 const archiveHash = createHash("sha256").update(JSON.stringify(snapshot.playedGames)).digest("hex");
 assert.equal(archiveHash, "c4d9d9f57759b01a0672d5759e676a9eb5653939a4c52c3b04f515b52f227b80");
+const recordsHash = createHash("sha256").update(JSON.stringify(snapshot.teamRecords)).digest("hex");
+assert.equal(recordsHash, "dcd2d0176341c553bc9e302ccd41c02acf6bbcc8833dcf718c26d187b5bf26f8");
 const now = Date.now();
 const documents = new Map(await Promise.all(evidence.sources.map(async (source) => {
   assert.ok(isSourceEvidenceFresh(source.checkedAt, now), `Expired or invalid capture: ${source.url}`);
@@ -38,9 +40,23 @@ for (const row of fixtures) {
   assert.deepEqual([row.away, row.home, row.kickoff_utc, row.neutral_site, row.site, row.tv],
     [proof.away, proof.home, proof.kickoff, proof.neutral, proof.venue, proof.broadcast]);
   assert.equal(row.source_url, proof.official[0]);
+  assert.equal(row.championship, proof.conference);
+  const location = `${competition.venue.address.city}, ${competition.venue.address.state}`;
+  assert.equal(row.city, location);
+  assert.equal(proof.city, location);
   const official = proof.official.map((url) => htmlText(documents.get(url)).toLowerCase()).join(" ");
   assert.ok(official.includes(row.site.toLowerCase()), `Unconfirmed venue: ${row.site}`);
-  assert.ok(official.includes(row.tv.toLowerCase()), `Unconfirmed broadcaster: ${row.tv}`);
+  const network = tvPattern(proof.provider_broadcast === "CBSSN" ? "CBSSN" : row.tv);
+  assert.ok(new RegExp(`\\b(?:${network.source})\\b`, "i").test(official), `Unconfirmed broadcaster: ${row.tv}`);
+  for (const name of [proof.published_away, proof.published_home]) {
+    assert.ok(official.includes(name.toLowerCase()), `Unconfirmed participant: ${name}`);
+  }
+  const day = Number(row.date.slice(-2));
+  assert.ok(new RegExp(`\\bdec(?:ember|\\.)?\\s+0?${day}\\b`, "i").test(official), `Unconfirmed official date: ${row.date}`);
+  const clock = proof.published_clock;
+  assert.ok(official.includes(clock.text.toLowerCase()), `Unconfirmed official kickoff: ${clock.text}`);
+  const localTime = new Intl.DateTimeFormat("en-GB", { timeZone: clock.zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(event.date));
+  assert.equal(localTime, clock.time, `Official kickoff differs from ESPN: ${proof.conference}`);
 }
 console.log("PASS: ten championship games verified against the daily ESPN boards and official sources; prior results unchanged.");
 
@@ -62,6 +78,13 @@ const ncaaRows = [...ncaa.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
 assert.equal(ncaaRows.length, ap.rankings.length);
 for (const [i, cells] of ncaaRows.entries()) {
   const row = ap.rankings[i];
+  const school = cells[1].replace(/\s*\(\d+\)$/u, "");
+  const publishedName = { USC: "Southern Cal", Miami: "Miami (FL)" }[row.team] ?? row.team;
+  assert.equal(school, publishedName);
   assert.deepEqual([Number(cells[0]), Number(cells[2].replaceAll(",", "")), cells[3]], [row.rank, row.points, row.record]);
+  assert.equal(Number(cells[1].match(/\((\d+)\)$/u)?.[1] ?? 0), row.first_place_votes);
+  assert.equal(cells[4] === "NR" ? null : Number(cells[4]), row.previous_rank);
 }
+const voteText = htmlText(ncaa).split(/others receiving votes:\s*/i).at(-1);
+assert.ok(voteText?.startsWith(ap.others.map((row) => `${row.team} ${row.points}`).join(", ")), "NCAA additional vote recipients differ from the AP snapshot");
 console.log("PASS: November 29 AP release matches NCAA and ESPN. The committee has its own edition.");

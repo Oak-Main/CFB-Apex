@@ -128,7 +128,15 @@
       "official": [
         "https://libertyflames.com/news/2026/11/28/football-no-21-liberty-to-host-cusa-championship-game-after-missouri-state-win",
         "https://libertyflames.com/game-center/15503"
-      ]
+      ],
+      "city": "Lynchburg, VA",
+      "published_away": "Jax State",
+      "published_home": "Liberty",
+      "published_clock": {
+        "text": "6:00 PM ET",
+        "zone": "America/New_York",
+        "time": "18:00"
+      }
     },
     {
       "provider_id": "401869546",
@@ -145,7 +153,15 @@
       "neutral": false,
       "official": [
         "https://sunbeltsports.org/sports/2026/11/2/FBChampionship2026.aspx?path=football"
-      ]
+      ],
+      "city": "Statesboro, GA",
+      "published_away": "Louisiana Tech",
+      "published_home": "Georgia Southern",
+      "published_clock": {
+        "text": "7:00 PM ET",
+        "zone": "America/New_York",
+        "time": "19:00"
+      }
     },
     {
       "provider_id": "401869533",
@@ -163,7 +179,15 @@
       "official": [
         "https://admin.big12sports.com/news/2026/11/27/football-texas-tech-secures-berth-in-edward-jones-big-12-championship-will-face-utah.aspx",
         "https://abc.com/news/1955a242-157c-4a73-8942-eaa7ac4f8244/category/4249627"
-      ]
+      ],
+      "city": "Arlington, TX",
+      "published_away": "Texas Tech",
+      "published_home": "Utah",
+      "published_clock": {
+        "text": "7 p.m. CT",
+        "zone": "America/Chicago",
+        "time": "19:00"
+      }
     },
     {
       "provider_id": "401869542",
@@ -180,7 +204,15 @@
       "neutral": false,
       "official": [
         "https://pac-12.com/sports/2026/11/4/2627_Championships_1104263220.aspx?path=general"
-      ]
+      ],
+      "city": "Boise, ID",
+      "published_away": "San Diego State",
+      "published_home": "Boise State",
+      "published_clock": {
+        "text": "5 p.m. PT",
+        "zone": "America/Los_Angeles",
+        "time": "17:00"
+      }
     },
     {
       "provider_id": "401874049",
@@ -197,7 +229,15 @@
       "neutral": false,
       "official": [
         "https://themw.com/news/2026/11/29/new-mexico-to-host-north-dakota-state-in-2026-mw-football-championship.aspx"
-      ]
+      ],
+      "city": "Albuquerque, NM",
+      "published_away": "North Dakota State",
+      "published_home": "New Mexico",
+      "published_clock": {
+        "text": "7 p.m. MT",
+        "zone": "America/Denver",
+        "time": "19:00"
+      }
     },
     {
       "provider_id": "401858318",
@@ -215,7 +255,15 @@
       "official": [
         "https://app.godeacs.com/FBACCChampionship",
         "https://abc.com/news/1955a242-157c-4a73-8942-eaa7ac4f8244/category/4249627"
-      ]
+      ],
+      "city": "Charlotte, NC",
+      "published_away": "Wake Forest",
+      "published_home": "Miami",
+      "published_clock": {
+        "text": "noon ET",
+        "zone": "America/New_York",
+        "time": "12:00"
+      }
     },
     {
       "provider_id": "401869536",
@@ -232,7 +280,15 @@
       "neutral": true,
       "official": [
         "https://news.utoledo.edu/index.php/11_30_2026/rockets-rally-past-ohio-head-to-detroit-for-mac-title-game-saturday"
-      ]
+      ],
+      "city": "Detroit, MI",
+      "published_away": "Toledo",
+      "published_home": "Buffalo",
+      "published_clock": {
+        "text": "kick off at noon on ESPN",
+        "zone": "America/New_York",
+        "time": "12:00"
+      }
     },
     {
       "provider_id": "401869545",
@@ -250,7 +306,15 @@
       "official": [
         "https://www.secsports.com/news/2026/11/georgia-texas-set-for-rematch-in-35th-and-final-sec-football-championship-game",
         "https://abc.com/news/1955a242-157c-4a73-8942-eaa7ac4f8244/category/4249627"
-      ]
+      ],
+      "city": "Atlanta, GA",
+      "published_away": "Texas",
+      "published_home": "Georgia",
+      "published_clock": {
+        "text": "Texas vs. Georgia 4:00 ET/1:00 PT",
+        "zone": "America/New_York",
+        "time": "16:00"
+      }
     },
     {
       "provider_id": "401869534",
@@ -268,7 +332,15 @@
       "official": [
         "https://bigten.org/news/2026/11/29/indiana-and-ucla-to-meet-in-16th-and-final-discover-big-ten-football-championship-game.aspx",
         "https://bigten.org/news/2026/11/30/football-wild-rivalry-week-determines-championship-game-matchup.aspx"
-      ]
+      ],
+      "city": "Indianapolis, IN",
+      "published_away": "Indiana",
+      "published_home": "UCLA",
+      "published_clock": {
+        "text": "8 p.m. ET on FOX",
+        "zone": "America/New_York",
+        "time": "20:00"
+      }
     },
     {
       "provider_id": "401869532",
@@ -285,7 +357,15 @@
       "neutral": false,
       "official": [
         "https://theamerican.org/news/2026/11/28/football-utsa-to-host-llh-healthcare-american-conference-championship.aspx"
-      ]
+      ],
+      "city": "San Antonio, TX",
+      "published_away": "North Texas",
+      "published_home": "UTSA",
+      "published_clock": {
+        "text": "8 p.m. ET/7 p.m. CT on ABC",
+        "zone": "America/New_York",
+        "time": "20:00"
+      }
     }
   ]
 }

@@ -196,4 +196,4 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 
 ### December 1, Week 14 championship schedule
 
-Conference and host-school announcements establish the announced kickoff, network and venue. The dated November 29 AP ballot applies to the Week 14 board and the rankings page. The November 24 committee edition remains independently dated.
+The December 1, 10:14:14 UTC capture cross-checks the conference, host-school and broadcaster announcements against ESPN’s two dated scoreboards for participants, venue, kickoff and network. The dated November 29 AP ballot applies to the Week 14 board and the rankings page. The November 24 committee edition remains independently dated.
