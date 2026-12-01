@@ -99,7 +99,7 @@ export function PollsVsMachines({
         />
       </div>
       <p className="apex-data-note">
-        Published polls released {ap?.release_date ?? "Not published"} · Retained
+        AP released {ap?.release_date ?? "Not published"} · Coaches released {coaches?.release_date ?? "Not published"} · Retained
         SP+ &amp; FPI snapshot {preseasonRatings[spTop]?.as_of ?? "Not published"}.
         Current-week ratings refresh not verified.
       </p>

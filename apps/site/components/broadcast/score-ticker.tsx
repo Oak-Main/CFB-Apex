@@ -1,5 +1,6 @@
 "use client";
 
+import { teamWithWeekRank } from "@/lib/week14-ap";
 import { withPacific } from "@/lib/kickoff-zones";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -117,16 +118,18 @@ export function ScoreTicker({
             </div>
           )}
           {games.map((game) => {
-            const away = bySlug.get(game.awayTeamId);
-            const home = bySlug.get(game.homeTeamId);
-            if (!away || !home) return null;
+            const awayTeam = bySlug.get(game.awayTeamId);
+            const homeTeam = bySlug.get(game.homeTeamId);
+            if (!awayTeam || !homeTeam) return null;
+            const away = teamWithWeekRank(awayTeam, game.week);
+            const home = teamWithWeekRank(homeTeam, game.week);
             const hasScore = game.status === "final" || game.status === "live";
             return (
               <a
                 className="apex-ticker-game"
                 href={`/games/${game.id}`}
                 key={game.id}
-                aria-label={`${away.shortName} at ${home.shortName}, ${game.status}, ${hasScore ? `${published(game.awayScore)} to ${published(game.homeScore)}` : kickoffTime(game)}`}
+                aria-label={`${away.shortName} ${game.neutralSite ? "vs." : "at"} ${home.shortName}, ${game.status}, ${hasScore ? `${published(game.awayScore)} to ${published(game.homeScore)}` : kickoffTime(game)}`}
               >
                 <div className="apex-ticker-status">
                   <span data-live={game.status === "live"}>

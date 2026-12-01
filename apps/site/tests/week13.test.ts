@@ -26,7 +26,7 @@ test("Week 13 becomes the default at 14:00Z on November 22 and Week 12 stays an 
   assert.equal(week13?.results_verified_at, finalsPass.checkedAt);
   // Every game is a verified final, so Week 13 is a reviewed archive.
   assert.equal(week13?.results_partial, undefined);
-  assert.deepEqual(boardWeeks.map((row) => row.week), [6, 7, 8, 9, 10, 11, 12, 13]);
+  assert.deepEqual(boardWeeks.map((row) => row.week), [6, 7, 8, 9, 10, 11, 12, 13, 14]);
   assert.equal(gameDaySnapshot(Date.parse("2026-11-22T13:59:59Z")).selectedWeek, 12);
   assert.equal(gameDaySnapshot(Date.parse("2026-11-22T14:00:00Z")).selectedWeek, 13);
   assert.equal(gameDaySnapshot(now).selectedWeek, 13);
@@ -38,8 +38,9 @@ test("Week 13 becomes the default at 14:00Z on November 22 and Week 12 stays an 
   assert.equal(clockWeek(weeks, { week: 12, serverNow: now, explicit: true }), 13);
   assert.equal(clockWeek(weeks, selectBoardWeek(weeks, Date.parse("2026-11-22T13:59:59Z"))), 12);
   assert.equal(parseWeekParam("13", weeks), 13);
-  assert.equal(parseWeekParam("14", weeks), null);
-  assert.equal(verifiedRefresh?.week, 13);
+  assert.equal(parseWeekParam("14", weeks), 14);
+  assert.equal(parseWeekParam("15", weeks), null);
+  assert.equal(verifiedRefresh?.week, 14);
 });
 
 test("all 66 Week 12 games are verified finals with stable ids, scores and quarter sums", () => {
@@ -152,6 +153,10 @@ test("Week 13 is an archive: all 69 games are verified finals, Tuesday–Friday 
   }
   assert.equal(reviewedWeekContractViolation(13, board.weeks.find((row) => row.week === 13), board.games), null);
   assert.equal(board.sourceDates.results, finalsPass.checkedAt);
+  assert.equal(board.polls.find((poll) => poll.poll === "ap")?.release_date, "2026-11-22");
+  const championshipAp = gameDaySnapshot(now, "14").polls.find((poll) => poll.poll === "ap");
+  assert.equal(championshipAp?.release_date, "2026-11-29");
+  assert.equal(championshipAp?.rankings.find((row) => row.team_slug === "indiana")?.rank, 10);
   // All 138 teams played once in Week 13; each record is ESPN's after that final.
   const evidenceRecords = Object.fromEntries(finalsPass.finals.flatMap((row: { teams: Array<{ slug: string; record: string }> }) =>
     row.teams.map((team) => [team.slug, team.record])));
@@ -264,4 +269,17 @@ test("the Week 12 finals story is generated from the verified finals and the pre
     const [a, b] = row.teams; const winner = a.points > b.points ? a : b, loser = winner === a ? b : a;
     assert.ok(story.body.includes(`${winner.points}–${loser.points} over No. ${ranked.get(loser.slug)} `), `${row.game_id} result line`);
   }
+});
+
+
+test("Week 14 championship board keeps all ten fixtures separate from the Week 13 archive", () => {
+  const board = gameDaySnapshot(Date.parse("2026-12-02T00:00:00Z"), "14");
+  assert.equal(board.selectedWeek, 14);
+  assert.equal(board.games.length, 10);
+  assert.ok(board.games.every(game => game.status === "scheduled" && game.homeScore == null && game.awayScore == null));
+  const mountain = board.games.find(game => game.id === "2026-12-04-north-dakota-state-at-new-mexico");
+  const bigTen = board.games.find(game => game.id === "2026-12-05-indiana-at-ucla");
+  assert.deepEqual([mountain?.date, mountain?.broadcast, mountain?.venue, mountain?.neutralSite], ["2026-12-05T02:00Z", "FOX", "University Stadium", false]);
+  assert.deepEqual([bigTen?.date, bigTen?.broadcast, bigTen?.venue, bigTen?.neutralSite], ["2026-12-06T01:00Z", "FOX", "Lucas Oil Stadium", true]);
+  assert.equal(gameDaySnapshot(Date.parse("2026-12-02T00:00:00Z"), "13").games.length, 69);
 });

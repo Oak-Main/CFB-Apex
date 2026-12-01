@@ -544,6 +544,12 @@ export const broadcastAsOf = (bundle.broadcasts as { asOf?: string } | undefined
 export const broadcastNote = (bundle.broadcasts as { note?: string } | undefined)?.note ?? null;
 
 export interface TvRow {
+  championship?: string;
+  site?: string;
+  city?: string;
+  neutral_site?: boolean;
+  source_url?: string;
+  verified_at?: string;
   date: string;
   away: string;
   home: string;

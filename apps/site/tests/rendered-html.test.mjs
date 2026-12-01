@@ -46,6 +46,20 @@ async function fetchRoute(path, init) {
   );
 }
 
+test("championship watch and GameDay use the reviewed campuses and neutral sites", async () => {
+  const watch = visibleText(await (await fetchRoute("/watch?week=14")).text());
+  assert.match(watch, /6:00 PM PT Mountain West Football Championship North Dakota State AT New Mexico University Stadium · Albuquerque, NM/);
+  assert.match(watch, /5:00 PM PT Big Ten Football Championship Indiana VS UCLA Lucas Oil Stadium · Indianapolis, IN/);
+  assert.doesNotMatch(watch, /TBA (?:VS|AT) TBA/);
+  assert.match(watch, /Schedule checked December 1, 2026/);
+  const archive = visibleText(await (await fetchRoute("/watch?week=13")).text());
+  assert.match(archive, /Schedule checked November 23, 2026/);
+  assert.doesNotMatch(archive, /Schedule checked December 1, 2026/);
+  const command = visibleText(await (await fetchRoute("/gameday?week=14")).text());
+  assert.match(command, /GAME OF THE WEEK · ABC Texas vs\. Georgia/);
+  assert.doesNotMatch(command, /Texas at Georgia/);
+});
+
 test("server-renders the finished home utility", async () => {
   const response = await fetchRoute("/");
   assert.equal(response.status, 200);
@@ -101,7 +115,7 @@ test("Command Center serves the same dated public snapshot and reviewed archives
     assert.ok(text.includes("Archived schedules also show the latest reviewed records."));
     assert.equal(doc.revision, snapshot.revision);
   }
-  for (const week of ["14", "8junk", "", "-1"]) assert.equal((await fetchRoute(`/api/gameday?week=${week}`)).status, 400);
+  for (const week of ["15", "8junk", "", "-1"]) assert.equal((await fetchRoute(`/api/gameday?week=${week}`)).status, 400);
   const options = await fetchRoute("/api/gameday", {method:"OPTIONS"});
   assert.equal(options.status, 204);
   assert.equal((await fetchRoute("/api/gameday", {method:"POST"})).status, 405);
@@ -274,9 +288,11 @@ test("weekly release renders current data, truthful pending states and both arch
   })));
   // The homepage follows the production server clock across the Sunday
   // cutover: Week 12 before 14:00Z on November 22, Week 13 afterwards.
-  const clockWeek = Date.now() >= Date.parse("2026-11-22T14:00:00Z") ? 13 : 12;
+  const board = await (await fetchRoute("/api/gameday")).json();
+  const clockWeek = board.weeks.filter((row) => Date.parse(row.cutover_utc) <= Date.now()).at(-1)?.week ?? board.weeks[0].week;
+  assert.equal(board.selectedWeek, clockWeek);
   const current = pages.get("/");
-  assert.match(current, clockWeek === 13 ? /WEEK 13 · NOV 24–28/ : /WEEK 12 · NOV 17–21/);
+  assert.match(current, new RegExp(`WEEK ${clockWeek} · ${board.weeks.find(row => row.week === clockWeek).label.toUpperCase()}`));
   if (clockWeek === 12) assert.match(current, /all 66 FBS-vs-FBS games are verified finals/);
   // Every Week 13 kickoff and network is published, and Week 12's are final,
   // so neither board shows a pending kickoff or "TV N/A".
@@ -303,7 +319,11 @@ test("weekly release renders current data, truthful pending states and both arch
   assert.doesNotMatch(current, /College GameDay · Salt Lake City/);
   assert.doesNotMatch(current, /network remains pending school confirmation/);
   assert.match(visibleText(await (await fetchRoute("/?week=8")).text()), /College GameDay · Salt Lake City/);
-  assert.match(current, /AP TOP 25 2026-11-22/);
+  assert.match(current, new RegExp(`AP TOP 25 ${board.polls.find((poll) => poll.poll === "ap").release_date}`));
+  assert.match(visibleText(await (await fetchRoute("/?week=13")).text()), /AP TOP 25 2026-11-22/);
+  const championshipHome = visibleText(await (await fetchRoute("/?week=14")).text());
+  assert.match(championshipHome, /AP TOP 25 2026-11-29/);
+  assert.match(championshipHome, /AP released 2026-11-29 · Coaches released 2026-11-22/);
   assert.match(current, /3,533/);
   assert.match(pages.get("/?week=6"), /MARQUEE MATCHUP Georgia at Alabama Sat, Oct 10 ABC · FINAL · Georgia 20, Alabama 17/);
   const week7 = pages.get("/?week=7");
@@ -400,6 +420,9 @@ test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", as
   const troy = await visible("/teams/troy");
   assert.match(troy, /Oct 6 vs Southern Miss[\s\S]{0,80}W 55–34 FINAL/);
   const rankings = await visible("/rankings");
+  assert.match(rankings, /AP Top 25 · released 2026-11-29/);
+  assert.match(rankings, /The Associated Press released this ballot on November 29/);
+  assert.doesNotMatch(rankings, /WEEK MOVEMENT · AP, 2026-11-22/);
   // The committee's rankings are offered beside the polls, under their own name.
   assert.match(rankings, /AP Top 25[\s\S]{0,400}CFP Selection Committee Rankings[\s\S]{0,200}SP\+ \/ FPI board/);
   // The conference tables carry the date their records were last reconciled.
@@ -428,7 +451,7 @@ test("October 10 pregame corrections and partial availability caveat render", as
   assert.match(byu, /Fri, Oct 9/);
   // The watch board opens on the server-clock board week.
   const watchHtml = withoutComments(await (await fetchRoute("/watch")).text());
-  const boardWeek = Date.now() >= Date.parse("2026-11-22T14:00:00Z") ? 13 : Date.now() >= Date.parse("2026-11-15T14:00:00Z") ? 12 : Date.now() >= Date.parse("2026-11-08T13:00:00Z") ? 11 : Date.now() >= Date.parse("2026-11-01T13:00:00Z") ? 10 : Date.now() >= Date.parse("2026-10-25T13:00:00Z") ? 9 : Date.now() >= Date.parse("2026-10-18T13:00:00Z") ? 8 : Date.now() >= Date.parse("2026-10-11T13:00:00Z") ? 7 : 6;
+  const boardWeek = (await (await fetchRoute("/api/gameday")).json()).selectedWeek;
   assert.match(watchHtml, new RegExp(`aria-pressed="true">W(?:eek|K|k) ?${boardWeek}</button>`));
   const watch = await visible("/watch?week=6");
   assert.match(watch, /ESPN App · linear network TBD/);

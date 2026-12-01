@@ -193,3 +193,7 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 - With AP and Coaches both on November 22, the composite is again an average of two editions of one date.
 - ESPN's default rankings document carries a third poll (provider id 20, dated November 23). It is not published. The CFP committee rankings follow their own release.
 - Leader categories keep NCAA's own through-games statement (Saturday, November 21).
+
+## December 1, 2026, Week 14 championship schedule
+
+The December 1, 10:14:14 UTC capture cross-checks the conference, host-school and broadcaster announcements against ESPN’s two dated scoreboards for participants, venue, kickoff and network. The release cutoff for this capture is 12:14:14 UTC. The dated November 29 AP ballot applies to the Week 14 board and the rankings page. The November 24 committee edition remains independently dated.

@@ -3,6 +3,7 @@ import { boardWeeks, fullRecordsVerifiedAt, games, partialRecordsReview, pollTab
 import { injuryResearch } from "./injury-report.ts";
 import { selectBoardWeek } from "./week-cutover.ts";
 import type { Game } from "./types.ts";
+import { pollsForWeek } from "./week14-ap.ts";
 import { compareGameDates } from "./game-calendar.ts";
 
 // Explicit projection: no model metrics, sportsbook prices, private config or
@@ -40,7 +41,7 @@ export function gameDaySnapshot(nowMs: number, week?: string | null) {
     })),
     games: games.filter(game => game.week === selected).sort((a, b) => compareGameDates(a.date, b.date)).map(game => publicGame(game, nowMs)),
     previousFinals: games.filter(game => game.week === priorWeek && game.status === "final").sort((a, b) => compareGameDates(a.date, b.date)).map(game => publicGame(game, nowMs)),
-    polls: pollTables.filter(poll => poll.poll !== "composite"),
+    polls: pollsForWeek(pollTables, selected).filter(poll => poll.poll !== "composite"),
     partialRecordReview: partialRecordsReview ? {
       checkedAt: partialRecordsReview.as_of,
       teams: Object.keys(partialRecordsReview.records),

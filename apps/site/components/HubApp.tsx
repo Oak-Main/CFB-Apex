@@ -40,6 +40,7 @@ import {
   boardWeeks,
 } from "@/lib/cfb-dataset";
 import { cfpPollTable } from "@/lib/cfp-rankings";
+import { november29Ap, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGamesFor } from "@/lib/homepage-data";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
@@ -89,8 +90,8 @@ type ScoreFilter = "All" | "P4" | "G5" | "FCS" | "Top 25" | "Favorites";
 const percent = (value: number) => `${Math.round(value * 100)}%`;
 const signed = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
 
-function teamFor(teamId: string) {
-  return getTeam(teamId);
+function teamFor(teamId: string, week?: number) {
+  return teamWithWeekRank(getTeam(teamId), week);
 }
 
 function ModeDialog({
@@ -212,11 +213,11 @@ function GameCard({
   favoriteIds: Set<string>;
   onFavorite: (teamId: string) => void;
 }) {
-  const away = teamFor(game.awayTeamId);
-  const home = teamFor(game.homeTeamId);
+  const away = teamFor(game.awayTeamId, game.week);
+  const home = teamFor(game.homeTeamId, game.week);
   const isFavorite = favoriteIds.has(away.id) || favoriteIds.has(home.id);
   const actions = useGameActionSheet();
-  const gameLabel = `${away.shortName} at ${home.shortName}`;
+  const gameLabel = `${away.shortName} ${game.neutralSite ? "vs." : "at"} ${home.shortName}`;
 
   return (
     <>
@@ -367,8 +368,8 @@ function ScoresPage({ mode, favorites, onFavorite, selection }: HomeProps & { se
   const weekGames = gamesForWeek(games, week);
   const sourceLabel = scoreboardSourceLabel(week, verifiedRefresh, boardWeeks);
   const filtered = weekGames.filter((game) => {
-    const away = teamFor(game.awayTeamId);
-    const home = teamFor(game.homeTeamId);
+    const away = teamFor(game.awayTeamId, game.week);
+    const home = teamFor(game.homeTeamId, game.week);
     if (filter === "All") return true;
     if (filter === "Top 25") return Boolean(away.rank || home.rank);
     if (filter === "Favorites") return favorites.has(away.id) || favorites.has(home.id);
@@ -543,8 +544,8 @@ function SchedulePage(props: HomeProps) {
 
 function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId: string }) {
   const game = getGame(gameId) ?? games[0];
-  const away = teamFor(game.awayTeamId);
-  const home = teamFor(game.homeTeamId);
+  const away = teamFor(game.awayTeamId, game.week);
+  const home = teamFor(game.homeTeamId, game.week);
   const gameday = broadcastEventForGame(game);
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
   const metrics = [
@@ -772,7 +773,10 @@ function RankingsPage() {
   const [isPending, startTransition] = useTransition();
   // The committee's rankings sit beside the polls on this page only; they
   // are not part of the poll bundle (see lib/cfp-rankings.ts).
-  const rankingTables = [...pollTables, cfpPollTable];
+  const rankingTables = [
+    ...pollsForWeek(pollTables, verifiedRefresh?.week),
+    cfpPollTable,
+  ];
   const table = rankingTables.find((poll) => poll.poll === pollId) ?? rankingTables[0];
   const ratingsRows = [...teams]
     .map((team) => ({ team, rating: getPreseasonRating(team.slug) }))
@@ -994,7 +998,7 @@ function RankingsPage() {
             </div>
           </>
         ) : null}
-        {pollId === "ap" && verifiedRefresh?.poll_notes ? (
+        {pollId === "ap" && verifiedRefresh?.poll_notes && verifiedRefresh.poll_notes.as_of === table.release_date ? (
           <section aria-labelledby="poll-notes-title" className="poll-notes">
             <SectionHeading eyebrow={`WEEK MOVEMENT · AP, ${verifiedRefresh.poll_notes.as_of}`} title="Who moved, who split, who fell out" />
             <div className="poll-notes-grid">
@@ -1039,7 +1043,11 @@ function RankingsPage() {
             </div>
           </section>
         ) : null}
-        {pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
+        {table === november29Ap ? (
+          <p className="panel-note">The Associated Press released this ballot on November 29. <a href={november29Ap.source_urls[0]}>Read the AP poll on NCAA.com</a>.</p>
+        ) : table.poll === "cfp" ? (
+          <p className="panel-note"><a href="https://collegefootballplayoff.com/rankings">Read the selection committee’s published rankings</a>.</p>
+        ) : pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
       </section>
       <section className="content-section">
       {conferenceStandings.length ? (
