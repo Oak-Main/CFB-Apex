@@ -323,3 +323,7 @@ PR 84 (Week 13 archived: all 69 verified finals and the 138 teams' records) merg
 ### December 1, championship schedule and AP ballot
 
 The December 1 capture completed at 10:14:14 UTC and remains eligible for two hours. The protected deployment checks the serving version and performs a public smoke test. Production remains on version `49d9984e-e242-4933-8559-69a2c8880144` until that deployment succeeds. Added ten unplayed championship fixtures and the November 29 AP ballot. The rankings page and Week 14 boards read the new AP edition independently so archived matchup badges and the coaches, composite and committee tables keep their own dates. The source gate checks the schedule against live official listings and the unchanged archive against its previous digest.
+
+## December 1, 2026 stadium release
+
+Cloudflare run 46635998972 deployed 350e65a at 100% on Worker version cfdbd9cb-b74f-4a90-91b6-917aebb53932 (deployment 5c7a041b-98d0-49eb-afe3-2c24ab8f9a05). Both stadium guides returned their corrected entry rules on the public domain. Record this version as the next release guard target. The current AP top-five check verifies ranks and team links against the poll selected for the active week.
