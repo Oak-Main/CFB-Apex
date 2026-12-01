@@ -36,6 +36,7 @@ export type BroadcastGame = Pick<
   | "neutralSite"
 > & {
   status: Game["status"] | "live";
+  week?: number;
 };
 export type StadiumPreview = Pick<
   Stadium,

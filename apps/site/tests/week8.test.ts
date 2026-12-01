@@ -17,7 +17,7 @@ test("Week 8 selects on the server and Week 7 remains an explicit archive", () =
   assert.equal(selectBoardWeek(boardWeeks, Date.parse("2026-10-18T12:59:59Z")).week, 7);
   assert.equal(selectBoardWeek(boardWeeks, Date.parse("2026-10-18T13:00:00Z")).week, 8);
   assert.equal(selectBoardWeek(boardWeeks, Date.parse("2026-10-20T19:00:00Z"), "7").week, 7);
-  assert.equal(verifiedRefresh?.week, 13);
+  assert.equal(verifiedRefresh?.week, 14);
   assert.equal(boardWeeks.find(w => w.week === 8)?.marquee_game_id, "2026-10-24-houston-at-utah");
 });
 
