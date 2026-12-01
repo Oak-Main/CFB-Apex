@@ -108,9 +108,10 @@ jobs:
       - name: Check production snapshot across surfaces
         if: github.event_name != 'pull_request'
         run: |
-          node --input-type=module <<'JS'
+          node --experimental-strip-types --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import { readFileSync } from 'node:fs';
+          import { pollsForWeek } from './lib/week14-ap.ts';
           const snapshot = JSON.parse(readFileSync('data/cfb-2026/refresh/verified-refresh.json', 'utf8'));
           import { withoutHtmlComments as clean } from './scripts/gameday-source-validation.mjs';
           const cacheBust = '?release=' + encodeURIComponent(snapshot.audit_applied_at ?? snapshot.retrieved_at);
@@ -150,10 +151,11 @@ jobs:
           const rankings = await fetch('https://cfbapex.com/rankings' + cacheBust);
           assert.equal(rankings.status, 200, 'rankings page');
           const rankingsHtml = clean(await rankings.text());
-          const poll = snapshot.polls.find((entry) => entry.poll === 'ap');
-          for (const row of poll.rankings.slice(0, 5)) {
-            assert.ok(rankingsHtml.includes(row.team), 'rankings page is missing ' + row.team);
-          }
+          const poll = pollsForWeek(snapshot.polls, live?.week).find((entry) => entry.poll === 'ap');
+          const expected = poll.rankings.slice(0, 5).map((row) => [row.rank, row.team_slug]);
+          const rendered = [...rankingsHtml.matchAll(/<tr><td><b>(\d+)<\/b><\/td><td><a href="\/teams\/([^"]+)">/g)]
+            .slice(0, 5).map(([, rank, slug]) => [Number(rank), slug]);
+          assert.deepEqual(rendered, expected, 'Published AP top five must match the active board in order');
           assert.ok(!/\b0\s+others receiving votes/i.test(rankingsHtml), 'rankings page prints zero others receiving votes');
 
           // One game page must carry the same verified retrieval time.
