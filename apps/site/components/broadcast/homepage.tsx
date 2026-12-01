@@ -1,6 +1,7 @@
 "use client";
 
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
+import { pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { easternDate } from "@/lib/game-calendar";
 import { broadcastEventForGame, refreshStorylines, verifiedRefresh, type BoardWeekRow } from "@/lib/cfb-dataset";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
@@ -27,7 +28,7 @@ const stamp = (value: string | undefined) =>
     : null;
 
 /** Each chip names its own cutoff; one week's release never restamps another's. */
-function weekChips(board: BoardWeekRow | undefined, isLatest: boolean): string[] {
+function weekChips(board: BoardWeekRow | undefined, isLatest: boolean, apDate: string | null | undefined): string[] {
   if (!verifiedRefresh) return [];
   const source = board ?? { retrieved_at: verifiedRefresh.retrieved_at, results_verified_at: verifiedRefresh.results_verified_at, schedule_verified_at: verifiedRefresh.schedule_verified_at };
   const chips = [
@@ -35,7 +36,7 @@ function weekChips(board: BoardWeekRow | undefined, isLatest: boolean): string[]
     stamp(source.results_verified_at) && `${board?.results_partial ? "PARTIAL RESULTS" : "FINALS VERIFIED"} ${stamp(source.results_verified_at)}`,
     stamp(source.schedule_verified_at) && `SCHEDULE CHECKED ${stamp(source.schedule_verified_at)}`,
     board && stamp(board.records_verified_at) && `RECORDS CHECKED ${stamp(board.records_verified_at)}`,
-    `POLLS RELEASED ${verifiedRefresh.polls?.[0]?.release_date ?? "—"}`,
+    `AP POLL RELEASED ${apDate ?? "—"}`,
   ];
   return chips.filter((chip): chip is string => typeof chip === "string");
 }
@@ -56,6 +57,8 @@ export function BroadcastHomepage({
   const latest = weeks.at(-1);
   const board = weeks.find((entry) => entry.week === selection?.week) ?? latest;
   const boardStart = board?.start ?? data.referenceDate;
+  const boardTeams = data.teams.map((team) => teamWithWeekRank(team, board?.week));
+  const boardPolls = pollsForWeek(data.pollTables, board?.week);
   const previousBoard = board ? weeks[weeks.indexOf(board) - 1] : undefined;
   const current = selection ? clockWeek(weeks, selection) : (latest?.week ?? null);
   useBoardWeekCutover(weeks, selection, true);
@@ -87,9 +90,9 @@ export function BroadcastHomepage({
     : 0;
   const featured =
     slate.find((game) => game.id === board?.marquee_game_id) ??
-    featuredGame(slate, data.teams);
-  const away = data.teams.find((team) => team.slug === featured?.awayTeamId);
-  const home = data.teams.find((team) => team.slug === featured?.homeTeamId);
+    featuredGame(slate, boardTeams);
+  const away = boardTeams.find((team) => team.slug === featured?.awayTeamId);
+  const home = boardTeams.find((team) => team.slug === featured?.homeTeamId);
   const stadium =
     data.stadiums.find((venue) => venue.teamId === home?.slug) ??
     data.stadiums[0];
@@ -110,7 +113,7 @@ export function BroadcastHomepage({
           <span className="apex-season-word"> SEASON</span>
         </div>
       </div>
-      <WeekHeaderStrip eyebrow={weekEyebrow} chips={weekChips(board, isLatest)} />
+      <WeekHeaderStrip eyebrow={weekEyebrow} chips={weekChips(board, isLatest, boardPolls.find((poll) => poll.poll === "ap")?.release_date)} />
       <WeekSwitch weeks={weeks} selected={board?.week ?? null} current={current} />
       {board?.note ? <p className="apex-data-note apex-week-note">{board.note}</p> : null}
       {featured && away && home ? (
@@ -130,8 +133,8 @@ export function BroadcastHomepage({
       )}
       <SaturdayBoard
         games={slate}
-        teams={data.teams}
-        pollTables={data.pollTables}
+        teams={boardTeams}
+        pollTables={boardPolls}
       />
       {storylines.length > 0 ? (
         <section className="apex-lane" aria-labelledby="storyline-title">
@@ -173,12 +176,12 @@ export function BroadcastHomepage({
       ) : null}
       <WeekScoreboard
         games={slate}
-        teams={data.teams}
+        teams={boardTeams}
         referenceDate={boardStart}
       />
       <FinalsStrip referenceDate={boardStart} fallbackDate={previousBoard?.start} />
       <div className="apex-intelligence-grid">
-        <RankingsLane pollTables={data.pollTables} teams={data.teams} />
+        <RankingsLane pollTables={boardPolls} teams={data.teams} />
         <PortalLane
           portalCounts={data.portalCounts}
           teams={data.teams}
@@ -186,7 +189,7 @@ export function BroadcastHomepage({
         />
       </div>
       <PollsVsMachines
-        pollTables={data.pollTables}
+        pollTables={boardPolls}
         preseasonRatings={data.preseasonRatings}
         teams={data.teams}
       />

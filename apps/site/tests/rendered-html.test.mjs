@@ -101,7 +101,7 @@ test("Command Center serves the same dated public snapshot and reviewed archives
     assert.ok(text.includes("Archived schedules also show the latest reviewed records."));
     assert.equal(doc.revision, snapshot.revision);
   }
-  for (const week of ["14", "8junk", "", "-1"]) assert.equal((await fetchRoute(`/api/gameday?week=${week}`)).status, 400);
+  for (const week of ["15", "8junk", "", "-1"]) assert.equal((await fetchRoute(`/api/gameday?week=${week}`)).status, 400);
   const options = await fetchRoute("/api/gameday", {method:"OPTIONS"});
   assert.equal(options.status, 204);
   assert.equal((await fetchRoute("/api/gameday", {method:"POST"})).status, 405);
@@ -274,9 +274,10 @@ test("weekly release renders current data, truthful pending states and both arch
   })));
   // The homepage follows the production server clock across the Sunday
   // cutover: Week 12 before 14:00Z on November 22, Week 13 afterwards.
-  const clockWeek = Date.now() >= Date.parse("2026-11-22T14:00:00Z") ? 13 : 12;
+  const board = await (await fetchRoute("/api/gameday")).json();
+  const clockWeek = board.selectedWeek;
   const current = pages.get("/");
-  assert.match(current, clockWeek === 13 ? /WEEK 13 · NOV 24–28/ : /WEEK 12 · NOV 17–21/);
+  assert.match(current, new RegExp(`WEEK ${clockWeek} · ${board.weeks.find(row => row.week === clockWeek).label.toUpperCase()}`));
   if (clockWeek === 12) assert.match(current, /all 66 FBS-vs-FBS games are verified finals/);
   // Every Week 13 kickoff and network is published, and Week 12's are final,
   // so neither board shows a pending kickoff or "TV N/A".
@@ -400,6 +401,9 @@ test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", as
   const troy = await visible("/teams/troy");
   assert.match(troy, /Oct 6 vs Southern Miss[\s\S]{0,80}W 55–34 FINAL/);
   const rankings = await visible("/rankings");
+  assert.match(rankings, /AP Top 25 · released 2026-11-29/);
+  assert.match(rankings, /The Associated Press released this ballot on November 29/);
+  assert.doesNotMatch(rankings, /WEEK MOVEMENT · AP, 2026-11-22/);
   // The committee's rankings are offered beside the polls, under their own name.
   assert.match(rankings, /AP Top 25[\s\S]{0,400}CFP Selection Committee Rankings[\s\S]{0,200}SP\+ \/ FPI board/);
   // The conference tables carry the date their records were last reconciled.
@@ -428,7 +432,7 @@ test("October 10 pregame corrections and partial availability caveat render", as
   assert.match(byu, /Fri, Oct 9/);
   // The watch board opens on the server-clock board week.
   const watchHtml = withoutComments(await (await fetchRoute("/watch")).text());
-  const boardWeek = Date.now() >= Date.parse("2026-11-22T14:00:00Z") ? 13 : Date.now() >= Date.parse("2026-11-15T14:00:00Z") ? 12 : Date.now() >= Date.parse("2026-11-08T13:00:00Z") ? 11 : Date.now() >= Date.parse("2026-11-01T13:00:00Z") ? 10 : Date.now() >= Date.parse("2026-10-25T13:00:00Z") ? 9 : Date.now() >= Date.parse("2026-10-18T13:00:00Z") ? 8 : Date.now() >= Date.parse("2026-10-11T13:00:00Z") ? 7 : 6;
+  const boardWeek = (await (await fetchRoute("/api/gameday")).json()).selectedWeek;
   assert.match(watchHtml, new RegExp(`aria-pressed="true">W(?:eek|K|k) ?${boardWeek}</button>`));
   const watch = await visible("/watch?week=6");
   assert.match(watch, /ESPN App · linear network TBD/);

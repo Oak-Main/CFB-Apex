@@ -319,3 +319,7 @@ Every Week 13 game is now a verified final: the 16 Tuesday–Friday games alread
 
 ### November 29: production target follows the PR 85 deploy
 PR 84 (Week 13 archived: all 69 verified finals and the 138 teams' records) merged as main `f25ef24`; its main deploy (run 46290773763) stopped at the GameDay source gate because the 13:44Z capture had passed two hours, so it published nothing. PR 85 re-captured the same sources at 17:41Z (unchanged results) and merged as main `feb1162`; its main deploy (run 46291039229) moved production to `49d9984e-e242-4933-8559-69a2c8880144` (deployment `e26b0c25-5862-4137-ac42-b20b30b4caa6`, 2026-11-29T17:43:49Z). The provider receipt, the cross-surface production check and the GameDay revision and archive parity smoke all passed. The reviewed target advances to that version, read from provider deployment history on November 29 as the newest deployment at 100% traffic. This change touches the guard and this log only and merges with `[skip ci]` so it starts no deploy.
+
+### December 1, championship schedule and AP ballot
+
+Added ten unplayed championship fixtures and the November 29 AP ballot. The rankings page and Week 14 boards read the new AP edition independently so archived matchup badges and the coaches, composite and committee tables keep their own dates. The source gate checks the schedule against live official listings and the unchanged archive against its previous digest.

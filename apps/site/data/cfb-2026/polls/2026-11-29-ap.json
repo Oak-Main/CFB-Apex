@@ -1,0 +1,318 @@
+{
+  "poll": "ap",
+  "name": "AP Top 25",
+  "release_date": "2026-11-29",
+  "source_urls": [
+    "https://www.ncaa.com/rankings/football/fbs/associated-press",
+    "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings?seasons=2026"
+  ],
+  "rankings": [
+    {
+      "rank": 1,
+      "team_slug": "georgia",
+      "team": "Georgia",
+      "points": 1738,
+      "record": "11-1",
+      "first_place_votes": 58,
+      "previous_rank": 1,
+      "tied": false
+    },
+    {
+      "rank": 2,
+      "team_slug": "utah",
+      "team": "Utah",
+      "points": 1686,
+      "record": "12-0",
+      "first_place_votes": 12,
+      "previous_rank": 2,
+      "tied": false
+    },
+    {
+      "rank": 3,
+      "team_slug": "notre-dame",
+      "team": "Notre Dame",
+      "points": 1612,
+      "record": "11-1",
+      "first_place_votes": 0,
+      "previous_rank": 3,
+      "tied": false
+    },
+    {
+      "rank": 4,
+      "team_slug": "miami-fl",
+      "team": "Miami",
+      "points": 1527,
+      "record": "11-1",
+      "first_place_votes": 0,
+      "previous_rank": 4,
+      "tied": false
+    },
+    {
+      "rank": 5,
+      "team_slug": "texas",
+      "team": "Texas",
+      "points": 1462,
+      "record": "10-2",
+      "first_place_votes": 0,
+      "previous_rank": 5,
+      "tied": false
+    },
+    {
+      "rank": 6,
+      "team_slug": "tennessee",
+      "team": "Tennessee",
+      "points": 1367,
+      "record": "10-2",
+      "first_place_votes": 0,
+      "previous_rank": 7,
+      "tied": false
+    },
+    {
+      "rank": 7,
+      "team_slug": "wake-forest",
+      "team": "Wake Forest",
+      "points": 1348,
+      "record": "11-1",
+      "first_place_votes": 0,
+      "previous_rank": 8,
+      "tied": false
+    },
+    {
+      "rank": 8,
+      "team_slug": "texas-tech",
+      "team": "Texas Tech",
+      "points": 1278,
+      "record": "11-1",
+      "first_place_votes": 0,
+      "previous_rank": 9,
+      "tied": false
+    },
+    {
+      "rank": 9,
+      "team_slug": "byu",
+      "team": "BYU",
+      "points": 1172,
+      "record": "10-2",
+      "first_place_votes": 0,
+      "previous_rank": 11,
+      "tied": false
+    },
+    {
+      "rank": 10,
+      "team_slug": "indiana",
+      "team": "Indiana",
+      "points": 1124,
+      "record": "10-2",
+      "first_place_votes": 0,
+      "previous_rank": 12,
+      "tied": false
+    },
+    {
+      "rank": 11,
+      "team_slug": "iowa",
+      "team": "Iowa",
+      "points": 1069,
+      "record": "10-2",
+      "first_place_votes": 0,
+      "previous_rank": 13,
+      "tied": false
+    },
+    {
+      "rank": 12,
+      "team_slug": "usc",
+      "team": "USC",
+      "points": 942,
+      "record": "9-3",
+      "first_place_votes": 0,
+      "previous_rank": 15,
+      "tied": false
+    },
+    {
+      "rank": 13,
+      "team_slug": "alabama",
+      "team": "Alabama",
+      "points": 899,
+      "record": "9-3",
+      "first_place_votes": 0,
+      "previous_rank": 6,
+      "tied": false
+    },
+    {
+      "rank": 14,
+      "team_slug": "arizona",
+      "team": "Arizona",
+      "points": 788,
+      "record": "9-3",
+      "first_place_votes": 0,
+      "previous_rank": 16,
+      "tied": false
+    },
+    {
+      "rank": 15,
+      "team_slug": "ucla",
+      "team": "UCLA",
+      "points": 771,
+      "record": "10-2",
+      "first_place_votes": 0,
+      "previous_rank": 10,
+      "tied": false
+    },
+    {
+      "rank": 16,
+      "team_slug": "houston",
+      "team": "Houston",
+      "points": 649,
+      "record": "9-3",
+      "first_place_votes": 0,
+      "previous_rank": 17,
+      "tied": false
+    },
+    {
+      "rank": 17,
+      "team_slug": "oklahoma",
+      "team": "Oklahoma",
+      "points": 554,
+      "record": "8-4",
+      "first_place_votes": 0,
+      "previous_rank": 19,
+      "tied": false
+    },
+    {
+      "rank": 18,
+      "team_slug": "florida",
+      "team": "Florida",
+      "points": 450,
+      "record": "8-4",
+      "first_place_votes": 0,
+      "previous_rank": 20,
+      "tied": false
+    },
+    {
+      "rank": 19,
+      "team_slug": "washington",
+      "team": "Washington",
+      "points": 313,
+      "record": "8-4",
+      "first_place_votes": 0,
+      "previous_rank": null,
+      "tied": false
+    },
+    {
+      "rank": 20,
+      "team_slug": "ohio-state",
+      "team": "Ohio State",
+      "points": 303,
+      "record": "8-4",
+      "first_place_votes": 0,
+      "previous_rank": 25,
+      "tied": false
+    },
+    {
+      "rank": 21,
+      "team_slug": "oregon",
+      "team": "Oregon",
+      "points": 299,
+      "record": "8-4",
+      "first_place_votes": 0,
+      "previous_rank": 14,
+      "tied": false
+    },
+    {
+      "rank": 22,
+      "team_slug": "liberty",
+      "team": "Liberty",
+      "points": 281,
+      "record": "11-1",
+      "first_place_votes": 0,
+      "previous_rank": 21,
+      "tied": false
+    },
+    {
+      "rank": 23,
+      "team_slug": "boise-state",
+      "team": "Boise State",
+      "points": 276,
+      "record": "10-2",
+      "first_place_votes": 0,
+      "previous_rank": 22,
+      "tied": false
+    },
+    {
+      "rank": 24,
+      "team_slug": "ole-miss",
+      "team": "Ole Miss",
+      "points": 252,
+      "record": "8-4",
+      "first_place_votes": 0,
+      "previous_rank": 23,
+      "tied": false
+    },
+    {
+      "rank": 25,
+      "team_slug": "auburn",
+      "team": "Auburn",
+      "points": 247,
+      "record": "8-4",
+      "first_place_votes": 0,
+      "previous_rank": null,
+      "tied": false
+    }
+  ],
+  "others": [
+    {
+      "team_slug": "kentucky",
+      "team": "Kentucky",
+      "points": 118
+    },
+    {
+      "team_slug": "new-mexico",
+      "team": "New Mexico",
+      "points": 107
+    },
+    {
+      "team_slug": "utsa",
+      "team": "UTSA",
+      "points": 48
+    },
+    {
+      "team_slug": "toledo",
+      "team": "Toledo",
+      "points": 27
+    },
+    {
+      "team_slug": "north-dakota-state",
+      "team": "North Dakota State",
+      "points": 14
+    },
+    {
+      "team_slug": "oklahoma-state",
+      "team": "Oklahoma State",
+      "points": 9
+    },
+    {
+      "team_slug": "louisville",
+      "team": "Louisville",
+      "points": 8
+    },
+    {
+      "team_slug": "wisconsin",
+      "team": "Wisconsin",
+      "points": 5
+    },
+    {
+      "team_slug": "jacksonville-state",
+      "team": "Jacksonville State",
+      "points": 3
+    },
+    {
+      "team_slug": "buffalo",
+      "team": "Buffalo",
+      "points": 2
+    },
+    {
+      "team_slug": "missouri",
+      "team": "Missouri",
+      "points": 2
+    }
+  ]
+}
