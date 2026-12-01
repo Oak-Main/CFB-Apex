@@ -15,7 +15,7 @@ import {
 	ticketLinksForTeam,
 } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
-import { timeEtLabel, type RadioStation, type TvRow } from "@/lib/cfb-dataset";
+import { boardWeeks, timeEtLabel, type RadioStation, type TvRow } from "@/lib/cfb-dataset";
 import type { Stadium, Team } from "@/lib/types";
 import {
 	championshipWeek,
@@ -263,7 +263,7 @@ export function WatchPage({
 		() => tvRows.filter((row) => row.week === week),
 		[tvRows, week],
 	);
-	const scheduleDate = week === championshipWeek ? weekRows[0]?.verified_at?.slice(0, 10) : undefined;
+	const weekScheduleDate = boardWeeks.find((board) => board.week === week)?.schedule_verified_at ?? weekRows[0]?.verified_at ?? null;
 	const networkGroups = useMemo(() => groupByNetwork(weekRows), [weekRows]);
 	const networkCount = useMemo(
 		() => new Set(weekRows.flatMap((row) => (row.tv ? [row.tv] : []))).size,
@@ -306,7 +306,7 @@ export function WatchPage({
 						<div>
 							<span>BROADCAST BOARD</span>
 							<strong className="font-display">
-								{scheduleDate ? "TV SLATE CHECKED" : "COMPILED"} <time dateTime={scheduleDate ?? watchUpdatedOn}>{formatDate(scheduleDate ?? watchUpdatedOn).toUpperCase()}</time>
+								GUIDE COMPILED <time dateTime={watchUpdatedOn}>{formatDate(watchUpdatedOn).toUpperCase()}</time>
 							</strong>
 							<small>
 								{tvRows.length} designations across {weeks.length} weeks
@@ -389,8 +389,8 @@ export function WatchPage({
 							<dd className="font-display">{networkCount}</dd>
 						</div>
 						<div>
-							<dt>Board compiled</dt>
-							<dd className="font-display">{formatDate(scheduleDate ?? broadcastAsOf)}</dd>
+							<dt>Schedule checked</dt>
+							<dd className="font-display">{formatDate(weekScheduleDate)}</dd>
 						</div>
 					</dl>
 
