@@ -961,7 +961,7 @@
     "city": "Lexington, KY",
     "address": "1540 University Drive, Lexington, KY 40506",
     "capacity": 61000,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "At Kroger Field, each fan may bring one clear bag up to 12 x 6 x 12 inches or a clear one-gallon freezer bag, plus a clutch up to 4.5 x 6.5 inches. Backpacks and drawstring bags are prohibited, even when clear. Medical bags must be clear, meet the same size limit and use a special accommodations gate (1.5, 3.5 or 9.5).",
     "parking": "Lots around Kroger Field are managed by UK Athletics. Permit and public options appear on the official parking map.",
     "transit": "Lextran and university shuttles may operate from remote lots on gameday; check the official transportation page.",
     "tailgating": "Tailgating is permitted in designated lots around the stadium under UK Athletics rules.",
@@ -970,6 +970,7 @@
     "notes": null,
     "last_verified": "2026-09-07",
     "sources": [
+      "https://ukathletics.com/ClearBag/",
       "https://ukathletics.com/",
       "https://en.wikipedia.org/wiki/Kroger_Field",
       "https://www.secsports.com/clearbag"
@@ -1497,15 +1498,16 @@
     "city": "Evanston, IL",
     "address": "1501 Central Street, Evanston, IL 60201",
     "capacity": 35000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Ryan Field allows one bag per person, up to 12 x 12 x 6 inches. It can be opaque. Backpacks, even clear ones, are prohibited. Medical bags and diaper bags for guests with young children are exceptions. All bags can be inspected.",
     "parking": "Street and campus parking near the new stadium is limited. Official parking instructions are posted by Northwestern Athletics for each home date.",
     "transit": "CTA Purple Line to Central Street and Metra Union Pacific North to Evanston are the main rail options.",
     "tailgating": "Tailgating rules for the new stadium are published by Northwestern Athletics. Neighborhood restrictions apply.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "New Ryan Field (about 35,000) is scheduled to open Oct. 2, 2026 vs. Penn State. The first two 2026 home games (Sept. 5 vs. South Dakota State and Sept. 19 vs. Colorado) are at Northwestern Medicine Field at Martin Stadium on the lakefront.",
+    "notes": null,
     "last_verified": "2026-09-07",
     "sources": [
+      "https://www.newryanfield.com/getting-in",
       "https://nusports.com/news/2026/02/03/northwestern-announces-2026-home-football-venues-and-ryan-field-opener",
       "https://en.wikipedia.org/wiki/Ryan_Field_(2026)"
     ]

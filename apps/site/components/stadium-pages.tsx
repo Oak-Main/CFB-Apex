@@ -199,7 +199,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
     { title: "Transit & shuttle", copy: stadium.transit, icon: Bus },
-    { title: "Clear-bag policy", copy: stadium.clearBag, icon: ShieldAlert },
+    { title: "Bag policy", copy: stadium.clearBag, icon: ShieldAlert },
     { title: "Tailgating", copy: stadium.tailgating, icon: Tent },
     { title: "Visitor section", copy: stadium.visitorSection, icon: Users },
     { title: "Accessibility", copy: stadium.accessibility, icon: AccessibilityIcon },
