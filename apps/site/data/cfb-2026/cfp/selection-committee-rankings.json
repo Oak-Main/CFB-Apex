@@ -5,6 +5,195 @@
  "source": "https://collegefootballplayoff.com/rankings",
  "editions": [
   {
+   "release_date": "2026-12-01",
+   "source_label": "Dec. 1",
+   "games_through": "2026-11-28",
+   "rankings": [
+    {
+     "rank": 1,
+     "team": "Georgia",
+     "team_slug": "georgia",
+     "record": "11-1",
+     "source_trend": "no change"
+    },
+    {
+     "rank": 2,
+     "team": "Utah",
+     "team_slug": "utah",
+     "record": "12-0",
+     "source_trend": "no change"
+    },
+    {
+     "rank": 3,
+     "team": "Texas",
+     "team_slug": "texas",
+     "record": "10-2",
+     "source_trend": "no change"
+    },
+    {
+     "rank": 4,
+     "team": "Notre Dame",
+     "team_slug": "notre-dame",
+     "record": "11-1",
+     "source_trend": "no change"
+    },
+    {
+     "rank": 5,
+     "team": "Tennessee",
+     "team_slug": "tennessee",
+     "record": "10-2",
+     "source_trend": "no change"
+    },
+    {
+     "rank": 6,
+     "team": "Miami",
+     "team_slug": "miami-fl",
+     "record": "11-1",
+     "source_trend": "up 1"
+    },
+    {
+     "rank": 7,
+     "team": "Wake Forest",
+     "team_slug": "wake-forest",
+     "record": "11-1",
+     "source_trend": "up 1"
+    },
+    {
+     "rank": 8,
+     "team": "BYU",
+     "team_slug": "byu",
+     "record": "10-2",
+     "source_trend": "up 2"
+    },
+    {
+     "rank": 9,
+     "team": "Texas Tech",
+     "team_slug": "texas-tech",
+     "record": "11-1",
+     "source_trend": "up 2"
+    },
+    {
+     "rank": 10,
+     "team": "Iowa",
+     "team_slug": "iowa",
+     "record": "10-2",
+     "source_trend": "up 3"
+    },
+    {
+     "rank": 11,
+     "team": "Indiana",
+     "team_slug": "indiana",
+     "record": "10-2",
+     "source_trend": "up 3"
+    },
+    {
+     "rank": 12,
+     "team": "USC",
+     "team_slug": "usc",
+     "record": "9-3",
+     "source_trend": "up 3"
+    },
+    {
+     "rank": 13,
+     "team": "Alabama",
+     "team_slug": "alabama",
+     "record": "9-3",
+     "source_trend": "down 7"
+    },
+    {
+     "rank": 14,
+     "team": "UCLA",
+     "team_slug": "ucla",
+     "record": "10-2",
+     "source_trend": "down 5"
+    },
+    {
+     "rank": 15,
+     "team": "Oklahoma",
+     "team_slug": "oklahoma",
+     "record": "8-4",
+     "source_trend": "up 2"
+    },
+    {
+     "rank": 16,
+     "team": "Arizona",
+     "team_slug": "arizona",
+     "record": "9-3",
+     "source_trend": "no change"
+    },
+    {
+     "rank": 17,
+     "team": "Oregon",
+     "team_slug": "oregon",
+     "record": "8-4",
+     "source_trend": "down 5"
+    },
+    {
+     "rank": 18,
+     "team": "Houston",
+     "team_slug": "houston",
+     "record": "9-3",
+     "source_trend": "no change"
+    },
+    {
+     "rank": 19,
+     "team": "Florida",
+     "team_slug": "florida",
+     "record": "8-4",
+     "source_trend": "up 1"
+    },
+    {
+     "rank": 20,
+     "team": "Ohio State",
+     "team_slug": "ohio-state",
+     "record": "8-4",
+     "source_trend": "up 1"
+    },
+    {
+     "rank": 21,
+     "team": "Ole Miss",
+     "team_slug": "ole-miss",
+     "record": "8-4",
+     "source_trend": "up 1"
+    },
+    {
+     "rank": 22,
+     "team": "Washington",
+     "team_slug": "washington",
+     "record": "8-4",
+     "source_trend": "up 2"
+    },
+    {
+     "rank": 23,
+     "team": "Auburn",
+     "team_slug": "auburn",
+     "record": "8-4",
+     "source_trend": "new"
+    },
+    {
+     "rank": 24,
+     "team": "Kentucky",
+     "team_slug": "kentucky",
+     "record": "8-4",
+     "source_trend": "new"
+    },
+    {
+     "rank": 25,
+     "team": "Wisconsin",
+     "team_slug": "wisconsin",
+     "record": "8-4",
+     "source_trend": "new"
+    }
+   ],
+   "receipt": {
+    "url": "https://collegefootballplayoff.com/news/2026/12/1/rankings",
+    "method": "HTML capture of the official release's numbered table",
+    "retrieved_at": "2026-12-02T18:25:30.070Z",
+    "sha256": "701bb21a53d1811281e9085794fe567c85b522899156a2729973ae95fe677684",
+    "bytes": 529255
+   }
+  },
+  {
    "release_date": "2026-11-24",
    "source_label": "Nov. 24",
    "rankings": [

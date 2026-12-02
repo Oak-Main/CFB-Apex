@@ -1,6 +1,6 @@
 "use client";
 
-import { easternDate } from "@/lib/game-calendar";
+import { easternDate, sourceDateLabel } from "@/lib/game-calendar";
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { ChevronLeft, ChevronRight, CircleOff } from "lucide-react";
@@ -39,7 +39,7 @@ import {
   verifiedRefresh,
   boardWeeks,
 } from "@/lib/cfb-dataset";
-import { cfpPollTable } from "@/lib/cfp-rankings";
+import { cfpPollTable, cfpRankings } from "@/lib/cfp-rankings";
 import { november29Ap, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGamesFor } from "@/lib/homepage-data";
@@ -304,7 +304,7 @@ function PageHeading({
 }: {
   eyebrow: string;
   title: string;
-  description: string;
+  description: React.ReactNode;
   actions?: React.ReactNode;
 }) {
   return (
@@ -885,8 +885,14 @@ function RankingsPage() {
             ? "2026 SEASON RANKINGS"
             : "2026 PRESEASON RANKINGS"
         }
-        title="AP and Coaches, straight from the release."
-        description={`${table.name}${table.release_date ? ` · released ${table.release_date}` : ""}. AP and Coaches rows cite the release directly; the CFB Apex Composite averages the two polls.`}
+        title={table.poll === "cfp" ? table.name : "AP and Coaches, straight from the release."}
+        description={table.poll === "cfp" ? (
+          <>
+            <a href={cfpRankings.source}>College Football Playoff</a> · Released{" "}
+            <time dateTime={cfpRankings.release_date}>{sourceDateLabel(cfpRankings.release_date)}</time>
+            {cfpRankings.games_through && <> · Games through <time dateTime={cfpRankings.games_through}>{sourceDateLabel(cfpRankings.games_through)}</time></>}
+          </>
+        ) : `${table.name}${table.release_date ? ` · released ${table.release_date}` : ""}. AP and Coaches rows cite the release directly; the CFB Apex Composite averages the two polls.`}
       />
       <div className="sticky-tools">
         <fieldset className="filter-chips">
@@ -1045,9 +1051,7 @@ function RankingsPage() {
         ) : null}
         {table === november29Ap ? (
           <p className="panel-note">The Associated Press released this ballot on November 29. <a href={november29Ap.source_urls[0]}>Read the AP poll on NCAA.com</a>.</p>
-        ) : table.poll === "cfp" ? (
-          <p className="panel-note"><a href="https://collegefootballplayoff.com/rankings">Read the selection committee’s published rankings</a>.</p>
-        ) : pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
+        ) : table.poll !== "cfp" && pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
       </section>
       <section className="content-section">
       {conferenceStandings.length ? (
