@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
   const origin = host ? `${protocol}://${host}` : environment.siteUrl;
-  const image = new URL("/og.png", origin).toString();
+  const image = new URL("/og.jpg", origin).toString();
 
   return {
     metadataBase: new URL(origin),
