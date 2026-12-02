@@ -41,16 +41,30 @@ const slugify = name => name.toLowerCase().replace(/&/g, "").replace(/[().']/g, 
 const decodeEntities = text => text.replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 const MONTHS = { "Nov.": "11", "Dec.": "12" };
 
-function* elements(node, tag) {
-  if (node.tagName === tag) yield node;
-  for (const child of node.childNodes ?? []) yield* elements(child, tag);
+function* elements(node, ...tags) {
+  if (tags.includes(node.tagName)) yield node;
+  for (const child of node.childNodes ?? []) yield* elements(child, ...tags);
 }
 
 function parseRelease(document, source, month, day) {
   const release_date = `${SEASON}-${month}-${day.padStart(2, "0")}`;
   assert.equal(new Date(`${release_date}T12:00:00Z`).toISOString().slice(0, 10), release_date, "invalid release date");
-  const cutoff = [...elements(document, "em")].map(node => htmlText(serializeOuter(node)).toUpperCase())
-    .find(text => text.startsWith("GAMES PLAYED THROUGH "));
+  let heading;
+  let cutoff;
+  let rankings;
+  for (const node of elements(document, "em", "table")) {
+    if (node.tagName === "em") {
+      const text = htmlText(serializeOuter(node)).toUpperCase();
+      if (text.startsWith("GAMES PLAYED THROUGH ")) heading = text;
+      continue;
+    }
+    const [table] = htmlTables(serializeOuter(node));
+    if (table?.[0]?.join("|") !== "CURRENT RANK|CHANGE|PREV. RANK|TEAM|OVERALL RECORD") continue;
+    assert.ok(!rankings, "expected one numbered committee rankings table");
+    rankings = table.slice(1);
+    cutoff = heading;
+  }
+  assert.ok(rankings, "expected one numbered committee rankings table");
   const date = cutoff?.match(/^GAMES PLAYED THROUGH ([A-Z]+), (OCTOBER|NOVEMBER|DECEMBER) (\d{1,2})$/);
   assert.ok(date, "games-played-through heading missing from the release");
   const cutoffMonth = { OCTOBER: "10", NOVEMBER: "11", DECEMBER: "12" }[date[2]];
@@ -61,16 +75,16 @@ function parseRelease(document, source, month, day) {
   assert.equal(cutoff, `GAMES PLAYED THROUGH ${printedDay}`, "invalid games-through date");
   assert.ok(games_through <= release_date, "games-through date follows the release");
 
-  const tables = [...elements(document, "table")].flatMap(node => htmlTables(serializeOuter(node)))
-    .filter(([header]) => header?.join("|") === "CURRENT RANK|CHANGE|PREV. RANK|TEAM|OVERALL RECORD");
-  assert.equal(tables.length, 1, "expected one numbered committee rankings table");
-  const rows = tables[0].slice(1).map(cells => {
+  const rows = rankings.map(cells => {
     assert.equal(cells.length, 5, "incomplete committee table row");
     const [rankText, change, previous, team, record] = cells;
     const rank = Number(rankText);
     assert.match(change, /^(--|NEW|[▲▼]\d+)$/);
     const moves = { "--": "no change", NEW: "new", "▲": "up", "▼": "down" };
-    const trend = moves[change] ?? `${moves[change[0]]} ${change.slice(1)}`;
+    // A dash with NR means the team had no prior rank.
+    const trend = change === "--" && previous === "NR"
+      ? "new"
+      : moves[change] ?? `${moves[change[0]]} ${change.slice(1)}`;
     assert.equal(impliedPreviousRank({ rank, source_trend: trend }), previous === "NR" ? null : Number(previous), `previous rank for ${team}`);
     return { rank, team, record, trend };
   });

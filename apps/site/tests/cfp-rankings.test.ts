@@ -105,7 +105,25 @@ test("a dated release reads only the numbered table and its games-through headin
     { rank: 6, team: "Miami", record: "11-1", trend: "up 1" },
     { rank: 23, team: "Auburn", record: "8-4", trend: "new" },
   ]);
+  assert.deepEqual(parseCapture(html.replace("NEW", "--")).rows, parsed.rows);
+  assert.throws(() => buildEdition(parsed, new Set()), /25 teams/);
+  const oldHeading = "<em>GAMES PLAYED THROUGH SATURDAY, NOVEMBER 21</em>";
+  assert.deepEqual(parseCapture(oldHeading + html + oldHeading), parsed);
   assert.throws(() => parseCapture(html.replace("CURRENT<br>RANK", "PREDICTION")), /numbered committee rankings table/);
   assert.throws(() => parseCapture(html.replace("SATURDAY", "SUNDAY")), /games-through date/);
   assert.throws(() => parseCapture(html.replace("▲1", "▼1")), /previous rank/);
+});
+
+test("the retained December 1 edition matches the committee's numbered table", () => {
+  const edition = doc.editions.find((entry: { release_date: string }) => entry.release_date === "2026-12-01");
+  assert.ok(edition);
+  assert.equal(edition.games_through, "2026-11-28");
+  assert.equal(edition.receipt.url, "https://collegefootballplayoff.com/news/2026/12/1/rankings");
+  assert.deepEqual(edition.rankings.map((row: { team: string; record: string }) => [row.team, row.record]), [
+    ["Georgia", "11-1"], ["Utah", "12-0"], ["Texas", "10-2"], ["Notre Dame", "11-1"], ["Tennessee", "10-2"],
+    ["Miami", "11-1"], ["Wake Forest", "11-1"], ["BYU", "10-2"], ["Texas Tech", "11-1"], ["Iowa", "10-2"],
+    ["Indiana", "10-2"], ["USC", "9-3"], ["Alabama", "9-3"], ["UCLA", "10-2"], ["Oklahoma", "8-4"],
+    ["Arizona", "9-3"], ["Oregon", "8-4"], ["Houston", "9-3"], ["Florida", "8-4"], ["Ohio State", "8-4"],
+    ["Ole Miss", "8-4"], ["Washington", "8-4"], ["Auburn", "8-4"], ["Kentucky", "8-4"], ["Wisconsin", "8-4"],
+  ]);
 });
