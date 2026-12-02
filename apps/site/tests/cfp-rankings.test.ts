@@ -14,6 +14,8 @@ test("the site reads the latest committee edition on file, row for row", () => {
   assert.deepEqual(dates, [...dates].sort().reverse(), "editions newest first");
   assert.equal(cfpRankings.release_date, latest.release_date);
   assert.equal(cfpRankings.retrieved_at, latest.receipt.retrieved_at);
+  assert.equal(cfpRankings.source, latest.receipt.url);
+  assert.equal(cfpRankings.games_through, latest.games_through ?? null);
   assert.deepEqual(
     cfpRankings.rankings.map((row) => [row.rank, row.team, row.team_slug, row.record]),
     latest.rankings.map((row: { rank: number; team: string; team_slug: string; record: string }) => [row.rank, row.team, row.team_slug, row.record]),
@@ -32,7 +34,14 @@ test("every edition is 25 distinct site teams in rank order with a receipt", () 
       assert.match(row.record, /^\d{1,2}-\d{1,2}$/);
     });
     assert.equal(new Set(edition.rankings.map((row: { team_slug: string }) => row.team_slug)).size, 25);
-    assert.equal(edition.receipt.url, doc.source);
+    if (edition.games_through) {
+      const [year, month, day] = edition.release_date.split("-").map(Number);
+      assert.equal(edition.receipt.url, `https://collegefootballplayoff.com/news/${year}/${month}/${day}/rankings`);
+      assert.match(edition.games_through, /^2026-\d\d-\d\d$/);
+      assert.ok(edition.games_through <= edition.release_date);
+    } else {
+      assert.equal(edition.receipt.url, doc.source);
+    }
     assert.match(edition.receipt.sha256, /^[a-f0-9]{64}$/);
     assert.ok(Date.parse(edition.receipt.retrieved_at) >= Date.parse(`${edition.release_date}T00:00:00Z`), "retrieved on or after the release date");
   }
@@ -75,4 +84,46 @@ test("the capture parser reads the selected edition and refuses a short table", 
   assert.equal(impliedPreviousRank({ rank: 2, source_trend: "up 3" }), 5);
   assert.equal(impliedPreviousRank({ rank: 9, source_trend: "down 4" }), 5);
   assert.equal(impliedPreviousRank({ rank: 7, source_trend: "no change" }), 7);
+});
+
+test("a dated release reads only the numbered table and its games-through heading", () => {
+  const source = "https://collegefootballplayoff.com/news/2026/12/1/rankings";
+  const html = `<link rel="canonical" href="${source}">
+    <p>Alabama moves to No. 1.</p><table><tr><td>1</td><td>Alabama</td></tr></table>
+    <em>GAMES PLAYED THROUGH SATURDAY, NOVEMBER 28</em>
+    <table><tr><th>CURRENT<br>RANK</th><th>CHANGE</th><th>PREV. RANK</th><th>TEAM</th><th>OVERALL RECORD</th></tr>
+    <tr><td>1</td><td>--</td><td>1</td><td>Georgia</td><td>11-1</td></tr>
+    <tr><td>6</td><td>▲1</td><td>7</td><td>Miami</td><td>11-1</td></tr>
+    <tr><td>23</td><td>NEW</td><td>NR</td><td>Auburn</td><td>8-4</td></tr></table>`;
+  const parsed = parseCapture(html);
+  assert.ok("games_through" in parsed, "expected a dated release");
+  assert.equal(parsed.source, source);
+  assert.equal(parsed.release_date, "2026-12-01");
+  assert.equal(parsed.games_through, "2026-11-28");
+  assert.deepEqual(parsed.rows, [
+    { rank: 1, team: "Georgia", record: "11-1", trend: "no change" },
+    { rank: 6, team: "Miami", record: "11-1", trend: "up 1" },
+    { rank: 23, team: "Auburn", record: "8-4", trend: "new" },
+  ]);
+  assert.deepEqual(parseCapture(html.replace("NEW", "--")).rows, parsed.rows);
+  assert.throws(() => buildEdition(parsed, new Set()), /25 teams/);
+  const oldHeading = "<em>GAMES PLAYED THROUGH SATURDAY, NOVEMBER 21</em>";
+  assert.deepEqual(parseCapture(oldHeading + html + oldHeading), parsed);
+  assert.throws(() => parseCapture(html.replace("CURRENT<br>RANK", "PREDICTION")), /numbered committee rankings table/);
+  assert.throws(() => parseCapture(html.replace("SATURDAY", "SUNDAY")), /games-through date/);
+  assert.throws(() => parseCapture(html.replace("▲1", "▼1")), /previous rank/);
+});
+
+test("the retained December 1 edition matches the committee's numbered table", () => {
+  const edition = doc.editions.find((entry: { release_date: string }) => entry.release_date === "2026-12-01");
+  assert.ok(edition);
+  assert.equal(edition.games_through, "2026-11-28");
+  assert.equal(edition.receipt.url, "https://collegefootballplayoff.com/news/2026/12/1/rankings");
+  assert.deepEqual(edition.rankings.map((row: { team: string; record: string }) => [row.team, row.record]), [
+    ["Georgia", "11-1"], ["Utah", "12-0"], ["Texas", "10-2"], ["Notre Dame", "11-1"], ["Tennessee", "10-2"],
+    ["Miami", "11-1"], ["Wake Forest", "11-1"], ["BYU", "10-2"], ["Texas Tech", "11-1"], ["Iowa", "10-2"],
+    ["Indiana", "10-2"], ["USC", "9-3"], ["Alabama", "9-3"], ["UCLA", "10-2"], ["Oklahoma", "8-4"],
+    ["Arizona", "9-3"], ["Oregon", "8-4"], ["Houston", "9-3"], ["Florida", "8-4"], ["Ohio State", "8-4"],
+    ["Ole Miss", "8-4"], ["Washington", "8-4"], ["Auburn", "8-4"], ["Kentucky", "8-4"], ["Wisconsin", "8-4"],
+  ]);
 });

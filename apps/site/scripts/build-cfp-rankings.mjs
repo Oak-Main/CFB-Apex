@@ -1,15 +1,14 @@
 // CFP Selection Committee rankings builder.
 //
-// The committee's rankings have one official source: the rankings page of
-// collegefootballplayoff.com. That page is rendered in the browser, so the
-// receipt is a DOM capture taken with a headless browser:
+// Save the HTML of a dated committee release, or capture the rankings hub
+// with its edition selected in a headless browser:
 //
 //   msedge --headless=new --virtual-time-budget=15000 --dump-dom \
 //     https://collegefootballplayoff.com/rankings > <scratch>/rankings.html
 //
 // Usage: node scripts/build-cfp-rankings.mjs <dom-capture.html> <retrieved-at-iso>
 //
-// Reads the edition the capture shows (its selected date tab), maps every team
+// Reads the dated article's numbered table or the hub's selected tab, maps every team
 // to the site's team slug, and writes:
 //   data/cfb-2026/cfp/selection-committee-rankings.json  (editions + receipts)
 //   lib/cfp-rankings.generated.ts                        (what the site reads)
@@ -18,6 +17,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { parse, serializeOuter } from "parse5";
+import { htmlTables, htmlText } from "./gameday-source-validation.mjs";
 
 const SOURCE_URL = "https://collegefootballplayoff.com/rankings";
 const SEASON = 2026;
@@ -40,7 +41,66 @@ const slugify = name => name.toLowerCase().replace(/&/g, "").replace(/[().']/g, 
 const decodeEntities = text => text.replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 const MONTHS = { "Nov.": "11", "Dec.": "12" };
 
+function* elements(node, ...tags) {
+  if (tags.includes(node.tagName)) yield node;
+  for (const child of node.childNodes ?? []) yield* elements(child, ...tags);
+}
+
+function parseRelease(document, source, month, day) {
+  const release_date = `${SEASON}-${month}-${day.padStart(2, "0")}`;
+  assert.equal(new Date(`${release_date}T12:00:00Z`).toISOString().slice(0, 10), release_date, "invalid release date");
+  let heading;
+  let cutoff;
+  let rankings;
+  for (const node of elements(document, "em", "table")) {
+    if (node.tagName === "em") {
+      const text = htmlText(serializeOuter(node)).toUpperCase();
+      if (text.startsWith("GAMES PLAYED THROUGH ")) heading = text;
+      continue;
+    }
+    const [table] = htmlTables(serializeOuter(node));
+    if (table?.[0]?.join("|") !== "CURRENT RANK|CHANGE|PREV. RANK|TEAM|OVERALL RECORD") continue;
+    assert.ok(!rankings, "expected one numbered committee rankings table");
+    rankings = table.slice(1);
+    cutoff = heading;
+  }
+  assert.ok(rankings, "expected one numbered committee rankings table");
+  const date = cutoff?.match(/^GAMES PLAYED THROUGH ([A-Z]+), (OCTOBER|NOVEMBER|DECEMBER) (\d{1,2})$/);
+  assert.ok(date, "games-played-through heading missing from the release");
+  const cutoffMonth = { OCTOBER: "10", NOVEMBER: "11", DECEMBER: "12" }[date[2]];
+  const games_through = `${SEASON}-${cutoffMonth}-${date[3].padStart(2, "0")}`;
+  const printedDay = new Date(`${games_through}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "long", month: "long", day: "numeric", timeZone: "UTC",
+  }).toUpperCase();
+  assert.equal(cutoff, `GAMES PLAYED THROUGH ${printedDay}`, "invalid games-through date");
+  assert.ok(games_through <= release_date, "games-through date follows the release");
+
+  const rows = rankings.map(cells => {
+    assert.equal(cells.length, 5, "incomplete committee table row");
+    const [rankText, change, previous, team, record] = cells;
+    const rank = Number(rankText);
+    assert.match(change, /^(--|NEW|[▲▼]\d+)$/);
+    const moves = { "--": "no change", NEW: "new", "▲": "up", "▼": "down" };
+    // A dash with NR means the team had no prior rank.
+    const trend = change === "--" && previous === "NR"
+      ? "new"
+      : moves[change] ?? `${moves[change[0]]} ${change.slice(1)}`;
+    assert.equal(impliedPreviousRank({ rank, source_trend: trend }), previous === "NR" ? null : Number(previous), `previous rank for ${team}`);
+    return { rank, team, record, trend };
+  });
+  return { label: `${month === "11" ? "Nov." : "Dec."} ${day}`, release_date, games_through, source, rows };
+}
+
 export function parseCapture(html) {
+  const document = parse(html);
+  const canonical = [...elements(document, "link")].find(node => node.attrs.some(a => a.name === "rel" && a.value === "canonical"));
+  const source = canonical?.attrs.find(a => a.name === "href")?.value.replace(/\/$/, "");
+  const dated = source?.match(/^https:\/\/collegefootballplayoff\.com\/news\/(\d{4})\/(11|12)\/([1-9]|[12]\d|3[01])\/rankings$/);
+  if (dated) {
+    assert.equal(Number(dated[1]), SEASON, "wrong committee season");
+    return parseRelease(document, source, dated[2], dated[3]);
+  }
+
   const label = html.match(/<button[^>]*aria-pressed="true"[^>]*>([^<]+)<\/button>/)?.[1]?.trim();
   assert.ok(label && /^(Nov|Dec)\. \d{1,2}$/.test(label), `selected edition tab not found (${label})`);
   const [month, day] = label.split(" ");
@@ -60,12 +120,18 @@ export function buildEdition(parsed, knownSlugs) {
   const rankings = parsed.rows.map(row => {
     const team_slug = ALIASES.get(row.team) ?? slugify(row.team);
     assert.ok(knownSlugs.has(team_slug), `no site team for "${row.team}" (${team_slug})`);
+    assert.match(row.record, /^\d{1,2}-\d{1,2}$/, `invalid record for ${row.team}`);
     const trend = row.trend.match(/^(no change|up (\d+)|down (\d+)|new)/i);
     assert.ok(trend, `unreadable trend "${row.trend}" for ${row.team}`);
     return { rank: row.rank, team: row.team, team_slug, record: row.record, source_trend: row.trend };
   });
   assert.equal(new Set(rankings.map(row => row.team_slug)).size, 25, "25 distinct teams");
-  return { release_date: parsed.release_date, source_label: parsed.label, rankings };
+  return {
+    release_date: parsed.release_date,
+    source_label: parsed.label,
+    ...(parsed.games_through && { games_through: parsed.games_through }),
+    rankings,
+  };
 }
 
 // The previous rank the source's own trend marker implies. The source marks a
@@ -107,8 +173,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll("\\",
   const snapshot = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/verified-refresh.json", import.meta.url), "utf8"));
   const edition = buildEdition(parsed, new Set(Object.keys(snapshot.teamRecords)));
   edition.receipt = {
-    url: SOURCE_URL,
-    method: "headless browser DOM capture (msedge --headless=new --dump-dom)",
+    url: parsed.source ?? SOURCE_URL,
+    method: parsed.source ? "HTML capture of the official release's numbered table" : "headless browser DOM capture (msedge --headless=new --dump-dom)",
     retrieved_at: new Date(retrievedAt).toISOString(),
     sha256: createHash("sha256").update(raw).digest("hex"),
     bytes: raw.length,
@@ -126,8 +192,9 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll("\\",
   const latest = doc.editions[0];
   const site = {
     name: doc.name,
-    source: doc.source,
+    source: latest.receipt.url,
     release_date: latest.release_date,
+    games_through: latest.games_through ?? null,
     retrieved_at: latest.receipt.retrieved_at,
     rankings: latest.rankings.map(row => ({ rank: row.rank, team: row.team, team_slug: row.team_slug, record: row.record, previous_rank: previousRank(row, doc.editions[1]) })),
   };
