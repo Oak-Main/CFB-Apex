@@ -16,6 +16,7 @@
  */
 import bundle from "./cfb-2026.generated.ts";
 import { easternDate, easternKickoff, gameKey, seasonWeek, weekStart } from "./game-calendar.ts";
+import { correctedGameId } from "./retired-game-ids.ts";
 import type {
   Coach,
   DfsPlayer,
@@ -1227,7 +1228,7 @@ export function getTeamBySlug(slug: string) {
 }
 
 export function getGame(gameId: string) {
-  const canonicalId = verifiedRefresh?.gameAliases?.[gameId] ?? gameId;
+  const canonicalId = verifiedRefresh?.gameAliases?.[gameId] ?? correctedGameId(gameId) ?? gameId;
   return games.find((game) => game.id === canonicalId);
 }
 

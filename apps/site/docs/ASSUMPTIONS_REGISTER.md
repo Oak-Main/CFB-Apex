@@ -201,3 +201,7 @@ The December 1, 10:14:14 UTC capture cross-checks the conference, host-school an
 ## December 3, 2026, neutral-site team order
 
 The stadium ticket listing supplies the designated sides and ESPN confirms them. The slug is a persistent route identifier. A game is marked neutral from its verified venue data.
+
+## December 3, 2026, retired game URLs
+
+A designation correction can change a game's ID. The earlier ID keeps working through a 301 to the corrected ID and is never reused for another game.
