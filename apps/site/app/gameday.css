@@ -69,9 +69,14 @@
 @media (max-width: 600px) {
   .gd-command { padding-block: 14px; gap: 10px; }
   .gd-intro .apex-eyebrow { font-size: 11px; }
-  .gd-facts { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .gd-poll-label { margin-top: 7px; }
+  .gd-matchup { margin: 6px 0 9px; }
+  .gd-facts { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); margin-bottom: 8px; }
   .gd-facts > div { padding: 6px 8px; }
   .gd-venue { grid-column: 1 / -1; }
   .gd-hero .gd-primary { width: 100%; }
+  .gd-panel[aria-labelledby="gd-timeline"] { padding-top: 10px; }
+  .gd-panel[aria-labelledby="gd-timeline"] .gd-section-head > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+  #gd-timeline { margin: 0; }
   .gd-filters { grid-template-columns: 1fr; }
 }
