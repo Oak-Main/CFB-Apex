@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, renameSync, writeFileSync } from "node:fs";
 
 // Re-fetches every Week 14 evidence source with the release gate's request
 // headers and records a fresh receipt for each. Nothing is written unless every
@@ -66,8 +66,23 @@ if (snapshot.schedule_verified_at === previous)
 	snapshot.schedule_verified_at = checkedAt;
 for (const row of snapshot.scheduledGames)
 	if (row.week === 14) row.verified_at = checkedAt;
-release.applied_at = checkedAt;
-release.evidence_checked_at = checkedAt;
-writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`);
-writeFileSync(snapshotPath, `${JSON.stringify(snapshot)}\n`);
+// Each capture is its own audit entry; earlier verification times are kept.
+snapshot.refresh_log.push({
+	applied_at: checkedAt,
+	evidence_checked_at: checkedAt,
+	script: release.script,
+	evidence: release.evidence,
+	scope: "Recaptured every Week 14 source for the two-hour source gate.",
+});
+// Stage both files before replacing either, so an interrupted run cannot leave
+// the evidence and the snapshot with different capture times.
+const staged = [
+	[evidencePath, `${JSON.stringify(evidence, null, 2)}\n`],
+	[snapshotPath, `${JSON.stringify(snapshot)}\n`],
+].map(([path, body]) => {
+	const temporary = new URL(`${path.href}.tmp`);
+	writeFileSync(temporary, body);
+	return [temporary, path];
+});
+for (const [temporary, path] of staged) renameSync(temporary, path);
 console.log(JSON.stringify({ captured: receipts.length, previous, checkedAt }));
