@@ -1,11 +1,34 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { gameDaySnapshot, isReviewedGameDayRefresh } from "@/lib/gameday-shared";
-import { easternDate } from "@/lib/game-calendar";
+import { gameDaySnapshot, isReviewedGameDayRefresh, type GameDaySnapshot } from "@/lib/gameday-shared";
+import { tvRowsForWeek } from "@/lib/cfb-dataset";
+import { pacificFromEastern } from "@/lib/kickoff-zones";
+import { easternDate, sourceDateLabel } from "@/lib/game-calendar";
 import { dateLabel } from "@/lib/homepage";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
 import { useBoardWeekCutover } from "@/components/broadcast/week-switch";
+
+type SnapshotTeam = GameDaySnapshot["teams"][number];
+
+function MarqueeTeam({ team, slug, rank, score }: {
+  team?: SnapshotTeam;
+  slug: string;
+  rank?: number;
+  score: number | null;
+}) {
+  const [failedLogo, setFailedLogo] = useState<string | null>(null);
+  return <div className="gd-contender">
+    <div className="gd-mark" aria-hidden="true">
+      {team?.logo && team.logo !== failedLogo
+        ? <img src={team.logo} alt="" width={40} height={40} onError={() => setFailedLogo(team.logo)} />
+        : team?.abbreviation}
+    </div>
+    <div className="gd-name">{team?.shortName ?? slug}{rank != null && <sup>#{rank}</sup>}</div>
+    <small>{team?.record ?? "Record not verified"}</small>
+    {score != null && <strong className="gd-score" aria-label={`Final score ${score}`}>{score}</strong>}
+  </div>;
+}
 
 export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelection }) {
   const explicitWeek = selection?.explicit ? selection.week : null;
@@ -45,6 +68,17 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
   const ranks = new Map(ap?.rankings.map(row => [row.team_slug, row.rank]));
   const week = snapshot.weeks.find(row => row.week === snapshot.selectedWeek);
   const marquee = snapshot.games.find(game => game.id === week?.marquee_game_id);
+  const championship = marquee && tvRowsForWeek(marquee.week).find(row =>
+    row.date === easternDate(marquee.date) && row.away === marquee.awayTeamId && row.home === marquee.homeTeamId &&
+    row.championship && row.site === marquee.venue
+  );
+  const easternTime = marquee?.kickoffLabel.match(/\b\d{1,2}:\d{2} [AP]M ET\b/i)?.[0];
+  const pacificTime = easternTime && pacificFromEastern(easternTime);
+  const pending = marquee?.status === "scheduled" && marquee.date.includes("T") &&
+    Date.parse(marquee.date) <= snapshot.serverNow;
+  const stateLabel = marquee?.status === "scheduled" ? (pending ? "Result pending" : "Upcoming") : marquee?.status;
+  const hasFinalScore = marquee?.status === "final" && marquee.awayScore != null && marquee.homeScore != null;
+  const latestWeek = Math.max(...snapshot.weeks.map(row => row.week));
   const dates = [...new Set(snapshot.games.map(game => easternDate(game.date)))].sort();
   const conferences = [...new Set(snapshot.teams.map(team => team.conference))].sort();
   const visibleGames = snapshot.games.filter(game => {
@@ -56,22 +90,47 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
 
   const teamLine = (slug: string) => {
     const team = bySlug.get(slug);
-    return <span className="gd-team"><img src={team?.logo ?? ""} alt="" width={30} height={30} loading="lazy" />{ranks.has(slug) ? <b className="gd-rank">{ranks.get(slug)}</b> : null}<strong>{team?.shortName ?? slug}</strong><small>{team?.record ?? "Record not verified"}</small></span>;
+    return <span className="gd-team">{team?.logo && <img src={team.logo} alt="" width={30} height={30} loading="lazy" />}{ranks.has(slug) ? <b className="gd-rank">{ranks.get(slug)}</b> : null}<strong>{team?.shortName ?? slug}</strong><small>{team?.record ?? "Record not verified"}</small></span>;
   };
 
   return <div className="gd-command apex-container">
-    <header className="gd-intro"><span className="apex-eyebrow">CFB APEX · {snapshot.season} · WEEK {snapshot.selectedWeek} · {week?.label}</span><h1>GameDay Command Center</h1><p>One reviewed board for kickoff, TV, results and player availability. The Command Center and companion Lovable app use the same approved release.</p></header>
-    <nav className="gd-weeks" aria-label="Command Center weeks"><a href="/gameday" aria-current={!snapshot.explicit ? "page" : undefined}>Current week</a>{snapshot.weeks.map(row => <a key={row.week} href={`/gameday?week=${row.week}`} aria-current={snapshot.explicit && row.week === snapshot.selectedWeek ? "page" : undefined}>Week {row.week}{row.week < Math.max(...snapshot.weeks.map(w => w.week)) ? " archive" : ""}</a>)}</nav>
+    <header className="gd-intro"><span className="apex-eyebrow">CFB APEX · {snapshot.season} · WEEK {snapshot.selectedWeek} · {week?.label}</span><h1>GameDay Command Center</h1></header>
+    <nav className="gd-weeks" aria-label="Command Center weeks">
+      <a href="/gameday" aria-current={!snapshot.explicit ? "page" : undefined}>Current week</a>
+      {snapshot.weeks.map(row => <a key={row.week} href={`/gameday?week=${row.week}`}
+        aria-label={`Week ${row.week}${row.week < latestWeek ? " archive" : ""}`}
+        aria-current={snapshot.explicit && row.week === snapshot.selectedWeek ? "page" : undefined}>Week {row.week}</a>)}
+    </nav>
     {refreshFailed ? <p className="gd-notice" role="status">Refresh unavailable. Showing the last verified snapshot with its original source dates.</p> : null}
-    {marquee ? <section className="gd-hero" style={{ "--gd-away": bySlug.get(marquee.awayTeamId)?.color, "--gd-home": bySlug.get(marquee.homeTeamId)?.color } as CSSProperties} aria-labelledby="gd-marquee-title">
-      <span className="gd-chip">{marquee.status === "final" ? "VERIFIED FINAL" : "GAME OF THE WEEK"} · {marquee.broadcast ?? "TV not published"}</span>
-      <h2 id="gd-marquee-title">{bySlug.get(marquee.awayTeamId)?.shortName} {marquee.neutralSite ? "vs." : "at"} {bySlug.get(marquee.homeTeamId)?.shortName}</h2>
-      <div className="gd-hero-teams">{teamLine(marquee.awayTeamId)}<span>{marquee.neutralSite ? "VS" : "AT"}</span>{teamLine(marquee.homeTeamId)}</div>
-      <p>{marquee.status === "final" ? `FINAL · ${marquee.awayScore}–${marquee.homeScore}` : marquee.kickoffLabel} · {marquee.venue}</p><a href={`/games/${marquee.id}`}>Open verified game file →</a>
-    </section> : null}
-    <p className="gd-dates">Schedule checked {snapshot.sourceDates.schedule ?? "unknown"} · Results checked {snapshot.sourceDates.results ?? "unknown"}. Latest AP: {ap?.release_date ?? "not published"}. Full team records checked {snapshot.sourceDates.records ?? "unknown"}. {snapshot.partialRecordReview ? <>Records for {snapshot.partialRecordReview.teams.length} teams rechecked {snapshot.partialRecordReview.checkedAt}. </> : null}Archived schedules also show the latest reviewed records.</p>
-    <section className="gd-panel" aria-labelledby="gd-timeline"><div className="gd-section-head"><div><span className="apex-eyebrow">WEEK {snapshot.selectedWeek} · REVIEWED SNAPSHOT</span><h2 id="gd-timeline">Game-day timeline</h2></div><strong>{snapshot.games.length} games</strong></div><div className="gd-timeline"><button type="button" aria-pressed={!day} onClick={() => setDay("")}>All days<br /><strong>{snapshot.games.length}</strong></button>{dates.map(date => <button key={date} type="button" aria-pressed={day === date} onClick={() => setDay(date)}>{dateLabel(date)}<br /><strong>{snapshot.games.filter(game => easternDate(game.date) === date).length} games</strong></button>)}</div></section>
-    <section className="gd-panel" aria-labelledby="gd-finder"><div className="gd-section-head"><div><span className="apex-eyebrow">GROUNDED IN THIS WEEK’S BOARD</span><h2 id="gd-finder">Game finder</h2></div><span>{visibleGames.length} matching games</span></div><div className="gd-filters"><label>Find a team, network or venue<input value={query} onChange={event => setQuery(event.target.value)} placeholder="Houston, ESPN, Rice-Eccles…" /></label><label>Conference<select value={conference} onChange={event => setConference(event.target.value)}><option value="">All conferences</option>{conferences.map(value => <option key={value}>{value}</option>)}</select></label></div>
+    {marquee && <section className="gd-hero" style={{ "--gd-away": bySlug.get(marquee.awayTeamId)?.color, "--gd-home": bySlug.get(marquee.homeTeamId)?.color } as CSSProperties} aria-labelledby="gd-marquee-title">
+      <div className="gd-hero-header">
+        <div><span className="apex-eyebrow">Game of the Week</span>
+          {championship && <p className="gd-championship">{championship.championship} Championship</p>}
+        </div>
+        <span className="gd-state">{stateLabel}</span>
+      </div>
+      <h2 id="gd-marquee-title" className="sr-only">{bySlug.get(marquee.awayTeamId)?.shortName ?? marquee.awayTeamId} {marquee.neutralSite ? "vs." : "at"} {bySlug.get(marquee.homeTeamId)?.shortName ?? marquee.homeTeamId}</h2>
+      {ap && (ranks.has(marquee.awayTeamId) || ranks.has(marquee.homeTeamId)) && <p className="gd-poll-label">{ap.name}{ap.release_date && <> · <time dateTime={ap.release_date}>{sourceDateLabel(ap.release_date)}</time></>}</p>}
+      <div className="gd-matchup">
+        <MarqueeTeam team={bySlug.get(marquee.awayTeamId)} slug={marquee.awayTeamId} rank={ranks.get(marquee.awayTeamId)} score={hasFinalScore ? marquee.awayScore : null} />
+        <span className="gd-matchup-at">{marquee.neutralSite ? "VS" : "AT"}</span>
+        <MarqueeTeam team={bySlug.get(marquee.homeTeamId)} slug={marquee.homeTeamId} rank={ranks.get(marquee.homeTeamId)} score={hasFinalScore ? marquee.homeScore : null} />
+      </div>
+      <dl className="gd-facts">
+        <div><dt>{dateLabel(easternDate(marquee.date), "long")}</dt><dd>{easternTime ? <>{pacificTime && <>{pacificTime} / </>}{easternTime}</> : "Kickoff TBA"}</dd></div>
+        <div><dt>Watch</dt><dd>{marquee.broadcast ?? "TV not published"}</dd></div>
+        <div className="gd-venue"><dt>{marquee.neutralSite ? "Neutral site" : "Venue"}</dt><dd>{marquee.venue}{championship?.city && <> · {championship.city}</>}</dd></div>
+      </dl>
+      <a className="gd-primary" href={`/games/${marquee.id}`}>View game details <span aria-hidden="true">→</span></a>
+    </section>}
+    <nav className="gd-jumps" aria-label="GameDay tools">
+      <a href="#gd-timeline">Game-day timeline</a><a href="#gd-finder">Game finder</a>
+    </nav>
+    <details className="gd-dates"><summary>Sources and freshness{snapshot.sourceDates.schedule && <> · Schedule checked {sourceDateLabel(snapshot.sourceDates.schedule.slice(0, 10))}</>}</summary>
+      <p>Schedule checked {snapshot.sourceDates.schedule ?? "unknown"} · Results checked {snapshot.sourceDates.results ?? "unknown"}. Latest AP: {ap?.release_date ?? "not published"}. Full team records checked {snapshot.sourceDates.records ?? "unknown"}. {snapshot.partialRecordReview ? <>Records for {snapshot.partialRecordReview.teams.length} teams rechecked {snapshot.partialRecordReview.checkedAt}. </> : null}Archived schedules also show the latest reviewed records.</p>
+    </details>
+    <section className="gd-panel" aria-labelledby="gd-timeline"><div className="gd-section-head"><div><span className="apex-eyebrow">WEEK {snapshot.selectedWeek} · REVIEWED SNAPSHOT</span><h2 id="gd-timeline" tabIndex={-1}>Game-day timeline</h2></div><strong>{snapshot.games.length} games</strong></div><div className="gd-timeline"><button type="button" aria-pressed={!day} onClick={() => setDay("")}>All days<br /><strong>{snapshot.games.length}</strong></button>{dates.map(date => <button key={date} type="button" aria-pressed={day === date} onClick={() => setDay(date)}>{dateLabel(date)}<br /><strong>{snapshot.games.filter(game => easternDate(game.date) === date).length} games</strong></button>)}</div></section>
+    <section className="gd-panel" aria-labelledby="gd-finder"><div className="gd-section-head"><div><span className="apex-eyebrow">GROUNDED IN THIS WEEK’S BOARD</span><h2 id="gd-finder" tabIndex={-1}>Game finder</h2></div><span>{visibleGames.length} matching games</span></div><div className="gd-filters"><label>Find a team, network or venue<input value={query} onChange={event => setQuery(event.target.value)} placeholder="Houston, ESPN, Rice-Eccles…" /></label><label>Conference<select value={conference} onChange={event => setConference(event.target.value)}><option value="">All conferences</option>{conferences.map(value => <option key={value}>{value}</option>)}</select></label></div>
       <div className="gd-games">{visibleGames.map(game => <article className="gd-game" key={game.id}><div className="gd-game-meta"><time>{dateLabel(easternDate(game.date))}</time><strong>{game.status.toUpperCase()}</strong></div>{teamLine(game.awayTeamId)}<span className="gd-at">{game.neutralSite ? "VS · NEUTRAL" : "AT"}</span>{teamLine(game.homeTeamId)}<p>{game.status === "final" ? `FINAL · ${game.awayScore}–${game.homeScore}` : game.kickoffLabel}</p><p>{game.broadcast ?? "TV not published"} · {game.venue}</p>{game.statusDetail ? <p>{game.statusDetail}</p> : null}<a href={`/games/${game.id}`}>Game details and sources →</a></article>)}</div>{!visibleGames.length ? <p role="status">No matches in the reviewed Week {snapshot.selectedWeek} board. Try another team, day or conference.</p> : null}
     </section>
     <section className="gd-panel" aria-labelledby="gd-injuries"><div className="gd-section-head"><div><span className="apex-eyebrow">SOURCE DATE · {snapshot.injuries.asOf ?? "UNKNOWN"}</span><h2 id="gd-injuries">Player availability desk</h2></div><a href="/injuries">Full injury report →</a></div><p>{snapshot.injuries.coverageNote}</p><div className="gd-notes">{snapshot.injuries.watch.map(row => <article key={`${row.player}-${row.teamSlug}`}><h3>{row.player} <small>· {bySlug.get(row.teamSlug)?.shortName}</small></h3><strong>{row.reportedStatus ?? "Return unconfirmed"}</strong><p>Source date {row.sourceAsOf ?? "unknown"}. {row.note}</p>{row.sources[0] ? <a href={row.sources[0]} target="_blank" rel="noopener noreferrer">Source report</a> : null}</article>)}{snapshot.injuries.contextNotes.map(row => <article key={row.player}><h3>{row.player}</h3><strong>{row.title}</strong><p>Source date {row.source_as_of}. {row.note}</p><a href={row.sources[0]} target="_blank" rel="noopener noreferrer">Source report</a></article>)}</div></section>
