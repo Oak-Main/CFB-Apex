@@ -236,3 +236,10 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 | A Week 13 kickoff needs two boards or the host school | All 69 kickoffs equal on ESPN and the NCAA scoreboard; no host-school settlement or hold | Gate re-asserts each kickoff against both live listings and fails on any difference |
 | Publish honest board freshness | Board weeks 6-13. The initial Week 13 preview preceded the partial results review for the two Friday finals. | Rendered tests pin `?week=12` and `?week=13`. Smoke verifies the public metadata for weeks 11-13. |
 | Week 14 title games and November 29 AP ballot | Ten reviewed fixtures and both FOX controls. AP, coaches and committee carry their own dates. | Week 14 source gate, rendered rankings, archived-results and schedule tests |
+
+## December 3, 2026, Week 14 release
+
+| Requirement | Implementation | Evidence |
+|---|---|---|
+| Correct designated sides and preserve the indexed Big Ten game link | Reviewed Week 14 fixture and public ID by provider event | Live source gate, Week 14 board and canonical route tests |
+| Publish the November 29 AFCA Coaches ballot | Dated AFCA source feeds Rankings and Week 14 GameDay | Ballot, archive and rendered GameDay tests |

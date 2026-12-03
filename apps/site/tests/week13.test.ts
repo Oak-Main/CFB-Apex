@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { boardWeeks, games, getGame, pollTables, verifiedRefresh } from "../lib/cfb-dataset.ts";
+import { boardWeeks, games, getGame, pollTables, reviewedPublicGameId, verifiedRefresh } from "../lib/cfb-dataset.ts";
 import { easternDate } from "../lib/game-calendar.ts";
 import { gameDaySnapshot, reviewedWeekContractViolation } from "../lib/gameday-shared.ts";
 import { clockWeek, parseWeekParam, selectBoardWeek } from "../lib/week-cutover.ts";
@@ -281,7 +281,16 @@ test("Week 14 championship board keeps all ten fixtures separate from the Week 1
   const bigTen = board.games.find(game => game.id === "2026-12-05-indiana-at-ucla");
   assert.deepEqual([mountain?.date, mountain?.broadcast, mountain?.venue, mountain?.neutralSite], ["2026-12-05T02:00Z", "FOX", "University Stadium", false]);
   assert.deepEqual([bigTen?.date, bigTen?.broadcast, bigTen?.venue, bigTen?.neutralSite], ["2026-12-06T01:00Z", "FOX", "Lucas Oil Stadium", true]);
+  assert.deepEqual([bigTen?.awayTeamId, bigTen?.homeTeamId], ["ucla", "indiana"]);
+  assert.equal(getGame("2026-12-05-indiana-at-ucla")?.homeTeamId, "indiana");
   assert.equal(gameDaySnapshot(Date.parse("2026-12-02T00:00:00Z"), "13").games.length, 69);
+});
+
+test("the published game ID survives a provider correction and the transition to a final", () => {
+  const correctedId = "2026-12-05-ucla-at-indiana";
+  assert.equal(reviewedPublicGameId(correctedId, "401869534"), "2026-12-05-indiana-at-ucla");
+  assert.equal(reviewedPublicGameId(correctedId), correctedId);
+  assert.equal(reviewedPublicGameId("2026-12-05-texas-at-georgia", "401869533"), "2026-12-05-texas-at-georgia");
 });
 
 test("Week 14 publishes the November 29 Coaches ballot without changing archived polls or AP badges", () => {

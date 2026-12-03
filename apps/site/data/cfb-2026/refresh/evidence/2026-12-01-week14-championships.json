@@ -1,110 +1,110 @@
 {
-  "checkedAt": "2026-12-03T12:26:34.769Z",
+  "checkedAt": "2026-12-03T18:49:30.772Z",
   "sources": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
-      "checkedAt": "2026-12-03T12:26:33.018Z",
+      "checkedAt": "2026-12-03T18:49:29.433Z",
       "status": 200,
-      "bytes": 98248,
-      "sha256": "14b664e7f277f8e005fc71d5140f0001ef61d37cde4383ddabac3b2676597dfe"
+      "bytes": 98249,
+      "sha256": "71f1bc54f9fac5f2ff46fa8fea8c1351390aaae7200483d63cbd5d3c18318f31"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200",
-      "checkedAt": "2026-12-03T12:26:33.119Z",
+      "checkedAt": "2026-12-03T18:49:29.401Z",
       "status": 200,
       "bytes": 98511,
-      "sha256": "54fb1885131dc6382d588adc634eb790e44411bedfcc231df84170bb732c6781"
+      "sha256": "e4ab349088eb0f4a2906b2e28959773af7abb681be00cebda3cca7e3130b09ab"
     },
     {
       "url": "https://libertyflames.com/news/2026/11/28/football-no-21-liberty-to-host-cusa-championship-game-after-missouri-state-win",
-      "checkedAt": "2026-12-03T12:26:33.996Z",
+      "checkedAt": "2026-12-03T18:49:29.027Z",
       "status": 200,
-      "bytes": 880428,
-      "sha256": "75f26882405f506d0eb29f55f5a170f91e2601855d6e10d3a713f828a56029b7"
+      "bytes": 880919,
+      "sha256": "da54277976c4a79505f1010e0dbb6b61cc86254acd22fd4d69bb8f84cc6251c4"
     },
     {
       "url": "https://libertyflames.com/game-center/15503",
-      "checkedAt": "2026-12-03T12:26:34.768Z",
+      "checkedAt": "2026-12-03T18:49:29.002Z",
       "status": 200,
-      "bytes": 802375,
-      "sha256": "15c03ab9dcfebd32db6344a8b7d9c22813c955ab2a746cb3c11fa7324d054ba6"
+      "bytes": 802374,
+      "sha256": "dc5a24c1c1b6c498e27f16a9bc46efdbbafcd68486e8e95a9d56384ee8047f84"
     },
     {
       "url": "https://sunbeltsports.org/sports/2026/11/2/FBChampionship2026.aspx?path=football",
-      "checkedAt": "2026-12-03T12:26:34.158Z",
+      "checkedAt": "2026-12-03T18:49:30.166Z",
       "status": 200,
-      "bytes": 171513,
-      "sha256": "6e45a26c2158670ac41ed12b4f1ca67263ed82adc3f916e28af25a0b45f49e0e"
+      "bytes": 171680,
+      "sha256": "e20614046e5553d20668b12a59b05d656ff5087dedcfbef55846edcb41121571"
     },
     {
       "url": "https://admin.big12sports.com/news/2026/11/27/football-texas-tech-secures-berth-in-edward-jones-big-12-championship-will-face-utah.aspx",
-      "checkedAt": "2026-12-03T12:26:33.872Z",
+      "checkedAt": "2026-12-03T18:49:29.059Z",
       "status": 200,
-      "bytes": 414440,
-      "sha256": "3915399e2adff352bec66803a28c4100bc7771977bac55d953219baffda17917"
+      "bytes": 414311,
+      "sha256": "a79a10ef99931a249813b894c62d2cf1c61f05ab3b149874595db3c77a801e63"
     },
     {
       "url": "https://abc.com/news/1955a242-157c-4a73-8942-eaa7ac4f8244/category/4249627",
-      "checkedAt": "2026-12-03T12:26:33.264Z",
+      "checkedAt": "2026-12-03T18:49:30.772Z",
       "status": 200,
       "bytes": 237279,
-      "sha256": "06d3875fd6f26d5e2575a5d3338b9e706b7c549afdb6c9b45c8cdec4bba971fd"
+      "sha256": "5f1539667910978846dfea47920c99c05b85bf71ebfb4320529dfc121c2e8c36"
     },
     {
       "url": "https://pac-12.com/sports/2026/11/4/2627_Championships_1104263220.aspx?path=general",
-      "checkedAt": "2026-12-03T12:26:33.870Z",
+      "checkedAt": "2026-12-03T18:49:29.116Z",
       "status": 200,
       "bytes": 150177,
-      "sha256": "cae6ee3eafc2adb626d52e4534264cac76016c737d420ea7b30e99162fc7326d"
+      "sha256": "74d1be40240c7958b0b4c0bf9b9246b2969752d0e9a7e2d0b03ccec7bd887a3b"
     },
     {
       "url": "https://themw.com/news/2026/11/29/new-mexico-to-host-north-dakota-state-in-2026-mw-football-championship.aspx",
-      "checkedAt": "2026-12-03T12:26:33.735Z",
+      "checkedAt": "2026-12-03T18:49:29.854Z",
       "status": 200,
       "bytes": 306214,
-      "sha256": "28b97626dda10a94c60e6541d50986964ddb027a16d2d499fcb40150a948a34a"
+      "sha256": "56383d55f7fa7f2bfa183b6a48a6ae4cbf3f5be16894da3d22606ba6f35afbe1"
     },
     {
       "url": "https://app.godeacs.com/FBACCChampionship",
-      "checkedAt": "2026-12-03T12:26:34.707Z",
+      "checkedAt": "2026-12-03T18:49:28.618Z",
       "status": 200,
       "bytes": 68827,
-      "sha256": "0a4917140a6acd7b93d1d214672630a3c9c4ae4a58c2e8d2bc42344c196a6d3d"
+      "sha256": "d27debffafdeebd79d450a505caab6f151e3813bf47cd679ae584f1c5a7c95f7"
     },
     {
       "url": "https://getsomemaction.com/news/2026/11/27/football-toledo-clinches-mac-championship-game-berth-with-walk-off-34-31-victory-over-ohio.aspx",
-      "checkedAt": "2026-12-03T12:26:34.128Z",
+      "checkedAt": "2026-12-03T18:49:28.940Z",
       "status": 200,
-      "bytes": 274728,
-      "sha256": "c0c5a3729b8a8fe6a069354a5e8c59e449c34a411db6700d4d92126ca58d2544"
+      "bytes": 274745,
+      "sha256": "90f1650a3a1565ab86758e463693fb67b16474c63c53aa2e3b76516c9b0fe748"
     },
     {
       "url": "https://www.secsports.com/news/2026/11/georgia-texas-set-for-rematch-in-35th-and-final-sec-football-championship-game",
-      "checkedAt": "2026-12-03T12:26:34.750Z",
+      "checkedAt": "2026-12-03T18:49:28.553Z",
       "status": 200,
-      "bytes": 132464,
-      "sha256": "36bcd47beba61bb2352f50337259cbc93833afb1e74a548ddbc8b6c91d94008d"
+      "bytes": 132465,
+      "sha256": "209fb76f4eb7f286db0efa66fe58e23954080ae69c6b51b3ed6b0668f5f5966b"
     },
     {
       "url": "https://bigten.org/news/2026/11/29/indiana-and-ucla-to-meet-in-16th-and-final-discover-big-ten-football-championship-game.aspx",
-      "checkedAt": "2026-12-03T12:26:33.875Z",
+      "checkedAt": "2026-12-03T18:49:28.773Z",
       "status": 200,
       "bytes": 403171,
-      "sha256": "a703422f54e9f3014079a146ebe95b21850f06fce6e2f276379336256f73b9c9"
+      "sha256": "a8b58f966a2b1a7cb0db4d40aa20348973dea048ecc95d90ee7f3a5d7c7126ca"
     },
     {
       "url": "https://bigten.org/news/2026/11/30/football-wild-rivalry-week-determines-championship-game-matchup.aspx",
-      "checkedAt": "2026-12-03T12:26:33.695Z",
+      "checkedAt": "2026-12-03T18:49:28.853Z",
       "status": 200,
-      "bytes": 438515,
-      "sha256": "43fcb040bd3e67816fef75de46cdf374d68275bd5c8f11f145008eb98088c5f8"
+      "bytes": 438544,
+      "sha256": "ee072e19ab5f9d2649ef2c9146a02fadcd7321247bb87f56317bff9533f18c89"
     },
     {
       "url": "https://theamerican.org/news/2026/11/28/football-utsa-to-host-llh-healthcare-american-conference-championship.aspx",
-      "checkedAt": "2026-12-03T12:26:33.467Z",
+      "checkedAt": "2026-12-03T18:49:30.724Z",
       "status": 200,
-      "bytes": 166031,
-      "sha256": "98fd515b8372a0cee4d11dd14c48057cc94987d4e492f4802813236e075016b6"
+      "bytes": 166030,
+      "sha256": "85c9614d89fe560becf5f0f2c698e3cdb96881c5a2704dc738ff7b9168ec134f"
     }
   ],
   "scoreboards": [
@@ -319,10 +319,10 @@
     {
       "provider_id": "401869534",
       "conference": "Big Ten",
-      "away_id": "84",
-      "home_id": "26",
-      "away": "indiana",
-      "home": "ucla",
+      "away_id": "26",
+      "home_id": "84",
+      "away": "ucla",
+      "home": "indiana",
       "kickoff": "2026-12-06T01:00Z",
       "venue": "Lucas Oil Stadium",
       "provider_venue": "Lucas Oil Stadium",
@@ -334,8 +334,8 @@
         "https://bigten.org/news/2026/11/30/football-wild-rivalry-week-determines-championship-game-matchup.aspx"
       ],
       "city": "Indianapolis, IN",
-      "published_away": "Indiana",
-      "published_home": "UCLA",
+      "published_away": "UCLA",
+      "published_home": "Indiana",
       "published_clock": {
         "text": "8 p.m. ET on FOX",
         "zone": "America/New_York",
@@ -379,5 +379,12 @@
     "previous_package_commit": "ba7bceb6b7e2bed1b3d5230f71d0122b289ccac5",
     "current_url": "https://getsomemaction.com/news/2026/11/27/football-toledo-clinches-mac-championship-game-berth-with-walk-off-34-31-victory-over-ohio.aspx",
     "reason": "The prior Toledo university news URL could not be revalidated. The Mid-American Conference confirms the same fixture, time, venue and broadcaster."
+  },
+  "designation_reference": {
+    "provider_id": "401869534",
+    "url": "https://www.ticketmaster.com/event/0500650A0192D7FF",
+    "away": "UCLA",
+    "home": "Indiana",
+    "neutral": true
   }
 }
