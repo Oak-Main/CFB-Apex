@@ -331,3 +331,7 @@ Cloudflare run 46635998972 deployed 350e65a at 100% on Worker version cfdbd9cb-b
 ## December 3, 2026, championship designation
 
 ESPN event 401869534 and the stadium ticket listing designate Indiana as home and UCLA as away at neutral-site Lucas Oil Stadium. The verified snapshot keys the existing public game ID to ESPN’s event ID so scheduled and final views resolve to the same canonical.
+
+## December 3, 2026, corrected Big Ten URL
+
+ESPN event 401869534 lists UCLA as away and Indiana as home, so the game now uses its corrected public ID, `2026-12-05-ucla-at-indiana`. The earlier ID moves to `lib/retired-game-ids.ts`. The Worker answers `/games/2026-12-05-indiana-at-ucla` with a 301 to the corrected game and keeps the query string. The scheduled view and the final now share one ID, so `publicGameIds` is no longer needed. Removing it changes the data revision, so the release must pass the two-hour source gate. `npm run gameday:recapture-week14` re-fetches the fifteen sources, writes nothing unless every one answers 200, then rebuilds the dataset and runs the gate.

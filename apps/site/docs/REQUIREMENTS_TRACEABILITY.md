@@ -243,3 +243,4 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 |---|---|---|
 | Correct designated sides and preserve the indexed Big Ten game link | Reviewed Week 14 fixture and public ID by provider event | Live source gate, Week 14 board and canonical route tests |
 | Publish the November 29 AFCA Coaches ballot | Dated AFCA source feeds Rankings and Week 14 GameDay | Ballot, archive and rendered GameDay tests |
+| Move the Big Ten game to its corrected URL and redirect the earlier one | Public ID from the reviewed designation; retired ID answered by the Worker with a 301 | Week 14 board, retired-ID and rendered 301 tests |

@@ -1,110 +1,110 @@
 {
-  "checkedAt": "2026-12-03T18:49:30.772Z",
+  "checkedAt": "2026-12-03T22:24:09.294Z",
   "sources": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
-      "checkedAt": "2026-12-03T18:49:29.433Z",
+      "checkedAt": "2026-12-03T22:24:08.516Z",
       "status": 200,
-      "bytes": 98249,
-      "sha256": "71f1bc54f9fac5f2ff46fa8fea8c1351390aaae7200483d63cbd5d3c18318f31"
+      "bytes": 98240,
+      "sha256": "433641bae8ecc93c0f638d878ea406350ab03eca957602844a5f651e7ed1946b"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200",
-      "checkedAt": "2026-12-03T18:49:29.401Z",
+      "checkedAt": "2026-12-03T22:24:08.509Z",
       "status": 200,
-      "bytes": 98511,
-      "sha256": "e4ab349088eb0f4a2906b2e28959773af7abb681be00cebda3cca7e3130b09ab"
+      "bytes": 98493,
+      "sha256": "90ca90e1dcfb914085e6bcab95f2c2582e7e2b5dc3eb18ac6eee309c054bf1d6"
     },
     {
       "url": "https://libertyflames.com/news/2026/11/28/football-no-21-liberty-to-host-cusa-championship-game-after-missouri-state-win",
-      "checkedAt": "2026-12-03T18:49:29.027Z",
+      "checkedAt": "2026-12-03T22:24:08.890Z",
       "status": 200,
-      "bytes": 880919,
-      "sha256": "da54277976c4a79505f1010e0dbb6b61cc86254acd22fd4d69bb8f84cc6251c4"
+      "bytes": 881032,
+      "sha256": "8c770cf3ddc55c7f9852e23793b6798a0b6481ac2a24a97d1b0aca398801c5d7"
     },
     {
       "url": "https://libertyflames.com/game-center/15503",
-      "checkedAt": "2026-12-03T18:49:29.002Z",
+      "checkedAt": "2026-12-03T22:24:08.895Z",
       "status": 200,
-      "bytes": 802374,
-      "sha256": "dc5a24c1c1b6c498e27f16a9bc46efdbbafcd68486e8e95a9d56384ee8047f84"
+      "bytes": 802375,
+      "sha256": "9ef5e8926959b8ce6f09eed37616789c0c57e037c113193dc220af5cd2bbbc09"
     },
     {
       "url": "https://sunbeltsports.org/sports/2026/11/2/FBChampionship2026.aspx?path=football",
-      "checkedAt": "2026-12-03T18:49:30.166Z",
+      "checkedAt": "2026-12-03T22:24:08.564Z",
       "status": 200,
       "bytes": 171680,
-      "sha256": "e20614046e5553d20668b12a59b05d656ff5087dedcfbef55846edcb41121571"
+      "sha256": "43033ed40a6a40100326eb53cf59d8f17c8119f454de7a8c033ec6cdee3043b4"
     },
     {
       "url": "https://admin.big12sports.com/news/2026/11/27/football-texas-tech-secures-berth-in-edward-jones-big-12-championship-will-face-utah.aspx",
-      "checkedAt": "2026-12-03T18:49:29.059Z",
+      "checkedAt": "2026-12-03T22:24:08.742Z",
       "status": 200,
-      "bytes": 414311,
-      "sha256": "a79a10ef99931a249813b894c62d2cf1c61f05ab3b149874595db3c77a801e63"
+      "bytes": 414397,
+      "sha256": "3d9ac8f3f02ca643a0e2185de00a6329bb780184c70751adc250c8e9553b07eb"
     },
     {
       "url": "https://abc.com/news/1955a242-157c-4a73-8942-eaa7ac4f8244/category/4249627",
-      "checkedAt": "2026-12-03T18:49:30.772Z",
+      "checkedAt": "2026-12-03T22:24:09.016Z",
       "status": 200,
       "bytes": 237279,
-      "sha256": "5f1539667910978846dfea47920c99c05b85bf71ebfb4320529dfc121c2e8c36"
+      "sha256": "bc025bca8feebb67b160b85898afb6fee319c22978e6a7275c0e2aad6c1496f9"
     },
     {
       "url": "https://pac-12.com/sports/2026/11/4/2627_Championships_1104263220.aspx?path=general",
-      "checkedAt": "2026-12-03T18:49:29.116Z",
+      "checkedAt": "2026-12-03T22:24:08.781Z",
       "status": 200,
       "bytes": 150177,
-      "sha256": "74d1be40240c7958b0b4c0bf9b9246b2969752d0e9a7e2d0b03ccec7bd887a3b"
+      "sha256": "38c22353324821ae82b75bc791d09d48e759ebe06801484bf3264beb467d730c"
     },
     {
       "url": "https://themw.com/news/2026/11/29/new-mexico-to-host-north-dakota-state-in-2026-mw-football-championship.aspx",
-      "checkedAt": "2026-12-03T18:49:29.854Z",
+      "checkedAt": "2026-12-03T22:24:08.933Z",
       "status": 200,
-      "bytes": 306214,
-      "sha256": "56383d55f7fa7f2bfa183b6a48a6ae4cbf3f5be16894da3d22606ba6f35afbe1"
+      "bytes": 306224,
+      "sha256": "c3c67aad8aa3d45d443acdc8aaaef5e454a36e3152781d470b391eeb2c262e22"
     },
     {
       "url": "https://app.godeacs.com/FBACCChampionship",
-      "checkedAt": "2026-12-03T18:49:28.618Z",
+      "checkedAt": "2026-12-03T22:24:08.869Z",
       "status": 200,
       "bytes": 68827,
-      "sha256": "d27debffafdeebd79d450a505caab6f151e3813bf47cd679ae584f1c5a7c95f7"
+      "sha256": "c5648f7337efa90e4f9e26b971eb70262b6f8f10ff68d1a50ac0bc19131ef5d9"
     },
     {
       "url": "https://getsomemaction.com/news/2026/11/27/football-toledo-clinches-mac-championship-game-berth-with-walk-off-34-31-victory-over-ohio.aspx",
-      "checkedAt": "2026-12-03T18:49:28.940Z",
+      "checkedAt": "2026-12-03T22:24:08.892Z",
       "status": 200,
-      "bytes": 274745,
-      "sha256": "90f1650a3a1565ab86758e463693fb67b16474c63c53aa2e3b76516c9b0fe748"
+      "bytes": 274969,
+      "sha256": "e91a4f2e38211d4810a5fb58d7686c3d0349e71822120c8293943022a5765584"
     },
     {
       "url": "https://www.secsports.com/news/2026/11/georgia-texas-set-for-rematch-in-35th-and-final-sec-football-championship-game",
-      "checkedAt": "2026-12-03T18:49:28.553Z",
+      "checkedAt": "2026-12-03T22:24:08.918Z",
       "status": 200,
       "bytes": 132465,
       "sha256": "209fb76f4eb7f286db0efa66fe58e23954080ae69c6b51b3ed6b0668f5f5966b"
     },
     {
       "url": "https://bigten.org/news/2026/11/29/indiana-and-ucla-to-meet-in-16th-and-final-discover-big-ten-football-championship-game.aspx",
-      "checkedAt": "2026-12-03T18:49:28.773Z",
+      "checkedAt": "2026-12-03T22:24:08.722Z",
       "status": 200,
-      "bytes": 403171,
-      "sha256": "a8b58f966a2b1a7cb0db4d40aa20348973dea048ecc95d90ee7f3a5d7c7126ca"
+      "bytes": 403119,
+      "sha256": "36687984af28307961be63101afba28ce1a416cfb779cee8bcaaac29b9c1999e"
     },
     {
       "url": "https://bigten.org/news/2026/11/30/football-wild-rivalry-week-determines-championship-game-matchup.aspx",
-      "checkedAt": "2026-12-03T18:49:28.853Z",
+      "checkedAt": "2026-12-03T22:24:09.294Z",
       "status": 200,
-      "bytes": 438544,
-      "sha256": "ee072e19ab5f9d2649ef2c9146a02fadcd7321247bb87f56317bff9533f18c89"
+      "bytes": 438463,
+      "sha256": "a368246ede0dd09f956478bebbdc08817911d2b2610d651a718fa2f16946656d"
     },
     {
       "url": "https://theamerican.org/news/2026/11/28/football-utsa-to-host-llh-healthcare-american-conference-championship.aspx",
-      "checkedAt": "2026-12-03T18:49:30.724Z",
+      "checkedAt": "2026-12-03T22:24:08.862Z",
       "status": 200,
-      "bytes": 166030,
-      "sha256": "85c9614d89fe560becf5f0f2c698e3cdb96881c5a2704dc738ff7b9168ec134f"
+      "bytes": 166242,
+      "sha256": "4771a130d081a1782d8bef68e0b81d4dc235a14449478308b39627d15e712fb8"
     }
   ],
   "scoreboards": [

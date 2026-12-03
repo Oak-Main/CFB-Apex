@@ -2,6 +2,7 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 import { isProductionLaunchReady } from "../lib/release-readiness";
+import { correctedGameId } from "../lib/retired-game-ids";
 
 interface Env {
   ASSETS: Fetcher;
@@ -103,6 +104,26 @@ const worker = {
           headers: {
             "Cache-Control": "public, max-age=3600",
             Location: canonicalUrl.toString(),
+          },
+        }),
+        url,
+        launchReady,
+      );
+    }
+
+    // A reviewed designation correction retires a published game URL. Answer
+    // the retired path with a permanent redirect to the corrected game.
+    const retiredGame = /^\/games\/([^/]+)\/?$/.exec(url.pathname)?.[1];
+    const correctedGame = retiredGame ? correctedGameId(retiredGame) : undefined;
+    if (correctedGame) {
+      const location = new URL(`/games/${correctedGame}`, url);
+      location.search = url.search;
+      return secureResponse(
+        new Response(null, {
+          status: 301,
+          headers: {
+            "Cache-Control": "public, max-age=3600",
+            Location: location.toString(),
           },
         }),
         url,

@@ -50,11 +50,14 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   const watch = visibleText(await (await fetchRoute("/watch?week=14")).text());
   assert.match(watch, /6:00 PM PT Mountain West Football Championship North Dakota State AT New Mexico University Stadium · Albuquerque, NM/);
   assert.match(watch, /5:00 PM PT Big Ten Football Championship UCLA VS Indiana Lucas Oil Stadium · Indianapolis, IN/);
-  const bigTenPath = "/games/2026-12-05-indiana-at-ucla";
+  const bigTenPath = "/games/2026-12-05-ucla-at-indiana";
   const bigTen = await fetchRoute(bigTenPath);
   assert.equal(bigTen.status, 200);
   const bigTenHtml = await bigTen.text();
   assert.ok(bigTenHtml.includes(`rel="canonical" href="https://cfbapex.com${bigTenPath}"`));
+  const retired = await fetchRoute("/games/2026-12-05-indiana-at-ucla?ref=share");
+  assert.equal(retired.status, 301);
+  assert.equal(retired.headers.get("location"), `http://localhost${bigTenPath}?ref=share`);
   assert.match(visibleText(bigTenHtml), /Neutral site/i);
   assert.doesNotMatch(watch, /TBA (?:VS|AT) TBA/);
   assert.match(watch, /Schedule checked December 3, 2026/);

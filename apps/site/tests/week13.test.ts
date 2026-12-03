@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { boardWeeks, games, getGame, pollTables, reviewedPublicGameId, verifiedRefresh } from "../lib/cfb-dataset.ts";
+import { correctedGameId, retiredGameIds } from "../lib/retired-game-ids.ts";
 import { easternDate } from "../lib/game-calendar.ts";
 import { gameDaySnapshot, reviewedWeekContractViolation } from "../lib/gameday-shared.ts";
 import { clockWeek, parseWeekParam, selectBoardWeek } from "../lib/week-cutover.ts";
@@ -278,18 +279,26 @@ test("Week 14 championship board keeps all ten fixtures separate from the Week 1
   assert.equal(board.games.length, 10);
   assert.ok(board.games.every(game => game.status === "scheduled" && game.homeScore == null && game.awayScore == null));
   const mountain = board.games.find(game => game.id === "2026-12-04-north-dakota-state-at-new-mexico");
-  const bigTen = board.games.find(game => game.id === "2026-12-05-indiana-at-ucla");
+  const bigTen = board.games.find(game => game.id === "2026-12-05-ucla-at-indiana");
   assert.deepEqual([mountain?.date, mountain?.broadcast, mountain?.venue, mountain?.neutralSite], ["2026-12-05T02:00Z", "FOX", "University Stadium", false]);
   assert.deepEqual([bigTen?.date, bigTen?.broadcast, bigTen?.venue, bigTen?.neutralSite], ["2026-12-06T01:00Z", "FOX", "Lucas Oil Stadium", true]);
   assert.deepEqual([bigTen?.awayTeamId, bigTen?.homeTeamId], ["ucla", "indiana"]);
   assert.equal(getGame("2026-12-05-indiana-at-ucla")?.homeTeamId, "indiana");
+  assert.equal(getGame("2026-12-05-indiana-at-ucla")?.id, "2026-12-05-ucla-at-indiana");
   assert.equal(gameDaySnapshot(Date.parse("2026-12-02T00:00:00Z"), "13").games.length, 69);
 });
 
-test("the published game ID survives a provider correction and the transition to a final", () => {
+test("a corrected designation moves the game to its corrected URL and retires the earlier one", () => {
   const correctedId = "2026-12-05-ucla-at-indiana";
-  assert.equal(reviewedPublicGameId(correctedId, "401869534"), "2026-12-05-indiana-at-ucla");
+  assert.equal(reviewedPublicGameId(correctedId, "401869534"), correctedId);
   assert.equal(reviewedPublicGameId(correctedId), correctedId);
+  assert.equal(getGame(correctedId)?.id, correctedId);
+  assert.equal(correctedGameId("2026-12-05-indiana-at-ucla"), correctedId);
+  assert.equal(correctedGameId("constructor"), undefined);
+  for (const [retired, corrected] of Object.entries(retiredGameIds)) {
+    assert.equal(games.some(game => game.id === retired), false, `${retired} is still a published game ID`);
+    assert.ok(games.some(game => game.id === corrected), `${corrected} is not a published game ID`);
+  }
   assert.equal(reviewedPublicGameId("2026-12-05-texas-at-georgia", "401869533"), "2026-12-05-texas-at-georgia");
 });
 
