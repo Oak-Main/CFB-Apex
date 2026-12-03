@@ -327,3 +327,7 @@ The December 1 capture completed at 10:14:14 UTC and remains eligible for two ho
 ## December 1, 2026 stadium release
 
 Cloudflare run 46635998972 deployed 350e65a at 100% on Worker version cfdbd9cb-b74f-4a90-91b6-917aebb53932 (deployment 5c7a041b-98d0-49eb-afe3-2c24ab8f9a05). Both stadium guides returned their corrected entry rules on the public domain. Record this version as the next release guard target. The current AP top-five check verifies ranks and team links against the poll selected for the active week.
+
+## December 3, 2026, championship designation
+
+ESPN event 401869534 and the stadium ticket listing designate Indiana as home and UCLA as away at neutral-site Lucas Oil Stadium. The verified snapshot keys the existing public game ID to ESPN’s event ID so scheduled and final views resolve to the same canonical.

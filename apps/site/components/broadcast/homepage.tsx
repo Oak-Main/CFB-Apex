@@ -3,7 +3,7 @@
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
 import { pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { easternDate } from "@/lib/game-calendar";
-import { broadcastEventForGame, refreshStorylines, verifiedRefresh, type BoardWeekRow } from "@/lib/cfb-dataset";
+import { broadcastEventForGame, refreshStorylines, reviewedPublicGameId, verifiedRefresh, type BoardWeekRow } from "@/lib/cfb-dataset";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
 import { WeekSwitch, clockWeek, useBoardWeekCutover } from "./week-switch";
 import { WeekHeaderStrip } from "./primitives";
@@ -147,7 +147,7 @@ export function BroadcastHomepage({
           />
           {storylines.map((story) => {
             const row = verifiedRefresh?.scheduledGames.find((g) => g.provider_id === story.game_provider_id);
-            const gameId = row ? `${row.date}-${row.away}-at-${row.home}` : null;
+            const gameId = row ? reviewedPublicGameId(`${row.date}-${row.away}-at-${row.home}`, row.provider_id) : null;
             const isRecap = (story.result_provider_ids?.length ?? 0) > 0;
             return (
               <article className="apex-storyline" key={story.id}>

@@ -87,6 +87,7 @@ interface VerifiedRefresh {
   retrieved_at: string;
   teamRecords: Record<string, string>;
   gameAliases?: Record<string, string>;
+  publicGameIds?: Record<string, string>;
   metrics: CurrentMetrics;
   playedGames?: unknown[];
   /** `kickoff_utc`/`time_et` are null only for an official TBD (`kickoff_status: "official_tbd"`). */
@@ -309,6 +310,7 @@ for (const entry of apPollTable?.rankings ?? []) {
 /* Played 2026 games → per-team records and the displayable scoreboard. */
 interface PlayedGame {
   game_id: string;
+  provider_id?: string;
   date: string;
   home_slug: string;
   away_slug: string;
@@ -609,6 +611,11 @@ export function reviewedScheduleStatus(status?: string): Game["status"] {
   return status === "postponed" || status === "canceled" || status === "delayed" ? status : "scheduled";
 }
 
+/** Keep an already published URL when the provider corrects a game's designation. */
+export function reviewedPublicGameId(gameId: string, providerId?: string) {
+  return (providerId && verifiedRefresh?.publicGameIds?.[providerId]) || gameId;
+}
+
 function buildScheduledGames(): Game[] {
   const byKey = new Map<string, Game>();
   for (const [homeSlug, rows] of Object.entries(bundle.schedules as Record<string, ScheduleRow[]>)) {
@@ -667,7 +674,7 @@ function buildScheduledGames(): Game[] {
     if (playedGameKeys.has(key)) continue;
     const pair = gameKey(weekStart(row.date), row.away, row.home);
     for (const existingKey of scheduledByWeekPair.get(pair) ?? []) byKey.delete(existingKey);
-    const id = `${row.date}-${row.away}-at-${row.home}`;
+    const id = reviewedPublicGameId(`${row.date}-${row.away}-at-${row.home}`, row.provider_id);
     // An earlier week's game whose kickoff has passed is not a final until verified.
     const status = reviewedScheduleStatus(row.game_status);
     const resultPending = status === "scheduled" && row.kickoff_utc != null && Date.parse(row.kickoff_utc) < snapshotTime;
@@ -704,7 +711,7 @@ export const games: Game[] = [
   ...displayablePlayedGames.map((game) => {
     const home = game.teams.find((team) => team.slug === game.home_slug);
     const away = game.teams.find((team) => team.slug === game.away_slug);
-    const id = game.game_id;
+    const id = reviewedPublicGameId(game.game_id, game.provider_id);
     return {
       id,
       week: game.week ?? seasonWeek(game.kickoff_utc ?? game.date),

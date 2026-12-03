@@ -197,3 +197,7 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 ## December 1, 2026, Week 14 championship schedule
 
 The December 1, 10:14:14 UTC capture cross-checks the conference, host-school and broadcaster announcements against ESPN’s two dated scoreboards for participants, venue, kickoff and network. The release cutoff for this capture is 12:14:14 UTC. The dated November 29 AP ballot applies to the Week 14 board and the rankings page. The November 24 committee edition remains independently dated.
+
+## December 3, 2026, neutral-site team order
+
+The stadium ticket listing supplies the designated sides and ESPN confirms them. The slug is a persistent route identifier. A game is marked neutral from its verified venue data.

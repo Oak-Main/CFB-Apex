@@ -49,12 +49,18 @@ async function fetchRoute(path, init) {
 test("championship watch and GameDay use the reviewed campuses and neutral sites", async () => {
   const watch = visibleText(await (await fetchRoute("/watch?week=14")).text());
   assert.match(watch, /6:00 PM PT Mountain West Football Championship North Dakota State AT New Mexico University Stadium · Albuquerque, NM/);
-  assert.match(watch, /5:00 PM PT Big Ten Football Championship Indiana VS UCLA Lucas Oil Stadium · Indianapolis, IN/);
+  assert.match(watch, /5:00 PM PT Big Ten Football Championship UCLA VS Indiana Lucas Oil Stadium · Indianapolis, IN/);
+  const bigTenPath = "/games/2026-12-05-indiana-at-ucla";
+  const bigTen = await fetchRoute(bigTenPath);
+  assert.equal(bigTen.status, 200);
+  const bigTenHtml = await bigTen.text();
+  assert.ok(bigTenHtml.includes(`rel="canonical" href="https://cfbapex.com${bigTenPath}"`));
+  assert.match(visibleText(bigTenHtml), /Neutral site/i);
   assert.doesNotMatch(watch, /TBA (?:VS|AT) TBA/);
-  assert.match(watch, /Schedule checked December 1, 2026/);
+  assert.match(watch, /Schedule checked December 3, 2026/);
   const archive = visibleText(await (await fetchRoute("/watch?week=13")).text());
   assert.match(archive, /Schedule checked November 23, 2026/);
-  assert.doesNotMatch(archive, /Schedule checked December 1, 2026/);
+  assert.doesNotMatch(archive, /Schedule checked December 3, 2026/);
   const command = visibleText(await (await fetchRoute("/gameday?week=14")).text());
   assert.match(command, /Game of the Week SEC Championship (?:Upcoming|Result pending) Texas vs\. Georgia/);
   assert.match(command, /AP Top 25 · Nov 29, 2026/);
@@ -331,7 +337,7 @@ test("weekly release renders current data, truthful pending states and both arch
   assert.match(visibleText(await (await fetchRoute("/?week=13")).text()), /AP TOP 25 2026-11-22/);
   const championshipHome = visibleText(await (await fetchRoute("/?week=14")).text());
   assert.match(championshipHome, /AP TOP 25 2026-11-29/);
-  assert.match(championshipHome, /AP released 2026-11-29 · Coaches released 2026-11-22/);
+  assert.match(championshipHome, /AP released 2026-11-29 · Coaches released 2026-11-29/);
   assert.match(current, /3,533/);
   assert.match(pages.get("/?week=6"), /MARQUEE MATCHUP Georgia at Alabama Sat, Oct 10 ABC · FINAL · Georgia 20, Alabama 17/);
   const week7 = pages.get("/?week=7");
