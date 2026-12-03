@@ -3,8 +3,8 @@
 .gd-weeks { display: flex; align-items: center; gap: 6px; max-width: 100%; overflow-x: auto; padding: 3px; scrollbar-width: thin; }
 .gd-weeks a { flex: none; white-space: nowrap; padding: 7px 10px; border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
 .gd-weeks a[aria-current],.gd-timeline button[aria-pressed=true] { border-color: var(--primary); color: var(--primary); }
-.gd-hero { min-width: 0; border: 1px solid var(--border); padding: clamp(14px,2.5vw,32px); background: #101822;
-  background: linear-gradient(90deg,color-mix(in srgb,var(--gd-away,#142337) 18%,#0b1420) 50%,color-mix(in srgb,var(--gd-home,#142337) 14%,#0b1420) 50%); }
+.gd-hero { min-width: 0; border: 1px solid var(--border); padding: clamp(14px,2.5vw,32px); background-color: #101822;
+  background-image: linear-gradient(90deg,color-mix(in srgb,var(--gd-away,#142337) 18%,#0b1420) 50%,color-mix(in srgb,var(--gd-home,#142337) 14%,#0b1420) 50%); }
 .gd-hero-header,.gd-matchup,.gd-facts,.gd-primary,.gd-jumps { align-items: center; }
 .gd-hero-header,.gd-jumps { display: flex; gap: 12px; }
 .gd-hero-header { justify-content: space-between; }

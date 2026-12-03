@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { gameDaySnapshot, isReviewedGameDayRefresh, type GameDaySnapshot } from "@/lib/gameday-shared";
 import { tvRowsForWeek } from "@/lib/cfb-dataset";
 import { pacificFromEastern } from "@/lib/kickoff-zones";
@@ -26,7 +26,7 @@ function MarqueeTeam({ team, slug, rank, score }: {
     </div>
     <div className="gd-name">{team?.shortName ?? slug}{rank != null && <sup>#{rank}</sup>}</div>
     <small>{team?.record ?? "Record not verified"}</small>
-    {score != null && <strong className="gd-score" aria-label={`Final score ${score}`}>{score}</strong>}
+    {score != null && <strong className="gd-score"><span className="sr-only">Final score </span>{score}</strong>}
   </div>;
 }
 
@@ -37,6 +37,17 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
   const [day, setDay] = useState("");
   const [conference, setConference] = useState("");
   const [refreshFailed, setRefreshFailed] = useState(false);
+  const weekRail = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const rail = weekRail.current;
+    const href = snapshot.explicit ? `/gameday?week=${snapshot.selectedWeek}` : "/gameday";
+    const selected = rail?.querySelector<HTMLElement>(`a[href="${href}"]`);
+    if (!rail || !selected) return;
+    const bounds = rail.getBoundingClientRect();
+    const link = selected.getBoundingClientRect();
+    if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right + 3;
+    if (link.left < bounds.left) rail.scrollLeft -= bounds.left - link.left + 3;
+  }, [snapshot.selectedWeek, snapshot.explicit]);
   useBoardWeekCutover(snapshot.weeks, { week: snapshot.selectedWeek, explicit: snapshot.explicit, serverNow: snapshot.serverNow }, true);
 
   useEffect(() => {
@@ -95,7 +106,7 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
 
   return <div className="gd-command apex-container">
     <header className="gd-intro"><span className="apex-eyebrow">CFB APEX · {snapshot.season} · WEEK {snapshot.selectedWeek} · {week?.label}</span><h1>GameDay Command Center</h1></header>
-    <nav className="gd-weeks" aria-label="Command Center weeks">
+    <nav ref={weekRail} className="gd-weeks" aria-label="Command Center weeks">
       <a href="/gameday" aria-current={!snapshot.explicit ? "page" : undefined}>Current week</a>
       {snapshot.weeks.map(row => <a key={row.week} href={`/gameday?week=${row.week}`}
         aria-label={`Week ${row.week}${row.week < latestWeek ? " archive" : ""}`}
