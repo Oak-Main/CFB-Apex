@@ -15,9 +15,12 @@ const release = snapshot.refresh_log.at(-1);
 if (release?.script !== "week14-championships-2026-12-01")
 	throw new Error("The latest release is not the Week 14 championship release");
 const board = snapshot.board_weeks.find((week) => week.week === 14);
-const previous = evidence.checkedAt;
-if (board?.schedule_verified_at !== previous)
-	throw new Error("Week 14 board and evidence capture times differ");
+// The evidence is replaced before the snapshot, so a run interrupted between
+// the two renames leaves the evidence ahead of the board. Accept that state and
+// repair both files; evidence older than the board is a real mismatch.
+const previous = board?.schedule_verified_at;
+if (!previous || !(Date.parse(evidence.checkedAt) >= Date.parse(previous)))
+	throw new Error("Week 14 evidence is older than the board capture");
 
 const headers = {
 	accept: "text/html,application/json;q=0.9,*/*;q=0.8",
@@ -74,8 +77,8 @@ snapshot.refresh_log.push({
 	evidence: release.evidence,
 	scope: "Recaptured every Week 14 source for the two-hour source gate.",
 });
-// Stage both files before replacing either, so an interrupted run cannot leave
-// the evidence and the snapshot with different capture times.
+// Stage both files before replacing either, so a failed write changes nothing.
+// The two renames are not atomic together; see the guard above for recovery.
 const staged = [
 	[evidencePath, `${JSON.stringify(evidence, null, 2)}\n`],
 	[snapshotPath, `${JSON.stringify(snapshot)}\n`],
