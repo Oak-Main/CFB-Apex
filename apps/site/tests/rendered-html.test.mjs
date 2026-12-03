@@ -51,10 +51,10 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   assert.match(watch, /6:00 PM PT Mountain West Football Championship North Dakota State AT New Mexico University Stadium · Albuquerque, NM/);
   assert.match(watch, /5:00 PM PT Big Ten Football Championship Indiana VS UCLA Lucas Oil Stadium · Indianapolis, IN/);
   assert.doesNotMatch(watch, /TBA (?:VS|AT) TBA/);
-  assert.match(watch, /Schedule checked December 1, 2026/);
+  assert.match(watch, /Schedule checked December 3, 2026/);
   const archive = visibleText(await (await fetchRoute("/watch?week=13")).text());
   assert.match(archive, /Schedule checked November 23, 2026/);
-  assert.doesNotMatch(archive, /Schedule checked December 1, 2026/);
+  assert.doesNotMatch(archive, /Schedule checked December 3, 2026/);
   const command = visibleText(await (await fetchRoute("/gameday?week=14")).text());
   assert.match(command, /GAME OF THE WEEK · ABC Texas vs\. Georgia/);
   assert.doesNotMatch(command, /Texas at Georgia/);
