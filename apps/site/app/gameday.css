@@ -63,6 +63,9 @@
 .gd-polls li { padding-block: 8px; border-bottom: 1px solid var(--border); }
 .gd-polls li b { display: inline-block; width: 28px; color: var(--primary); }
 .gd-notice { padding: 16px; border: 1px solid var(--primary); }
+@media (min-width: 601px) {
+  .gd-command { padding-top: 40px; }
+}
 @media (max-width: 600px) {
   .gd-command { padding-block: 14px; gap: 10px; }
   .gd-intro .apex-eyebrow { font-size: 11px; }
