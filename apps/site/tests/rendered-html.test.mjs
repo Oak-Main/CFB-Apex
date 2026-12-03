@@ -325,7 +325,7 @@ test("weekly release renders current data, truthful pending states and both arch
   assert.match(visibleText(await (await fetchRoute("/?week=13")).text()), /AP TOP 25 2026-11-22/);
   const championshipHome = visibleText(await (await fetchRoute("/?week=14")).text());
   assert.match(championshipHome, /AP TOP 25 2026-11-29/);
-  assert.match(championshipHome, /AP released 2026-11-29 · Coaches released 2026-11-22/);
+  assert.match(championshipHome, /AP released 2026-11-29 · Coaches released 2026-11-29/);
   assert.match(current, /3,533/);
   assert.match(pages.get("/?week=6"), /MARQUEE MATCHUP Georgia at Alabama Sat, Oct 10 ABC · FINAL · Georgia 20, Alabama 17/);
   const week7 = pages.get("/?week=7");

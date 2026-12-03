@@ -283,3 +283,19 @@ test("Week 14 championship board keeps all ten fixtures separate from the Week 1
   assert.deepEqual([bigTen?.date, bigTen?.broadcast, bigTen?.venue, bigTen?.neutralSite], ["2026-12-06T01:00Z", "FOX", "Lucas Oil Stadium", true]);
   assert.equal(gameDaySnapshot(Date.parse("2026-12-02T00:00:00Z"), "13").games.length, 69);
 });
+
+test("Week 14 publishes the November 29 Coaches ballot without changing archived polls or AP badges", () => {
+  const at = Date.parse("2026-12-02T00:00:00Z");
+  const current = gameDaySnapshot(at, "14").polls;
+  const archived = gameDaySnapshot(at, "13").polls;
+  const coaches = current.find((poll) => poll.poll === "coaches");
+  assert.ok(coaches);
+  assert.equal(coaches.release_date, "2026-11-29");
+  assert.equal(coaches.rankings.length, 25);
+  assert.equal(coaches.others.length, 14);
+  assert.deepEqual(coaches.rankings.slice(4, 10).map((row) => row.team_slug),
+    ["texas", "tennessee", "wake-forest", "texas-tech", "indiana", "byu"]);
+  assert.deepEqual(coaches.rankings.slice(12, 14).map((row) => row.team_slug), ["alabama", "ucla"]);
+  assert.equal(current.find((poll) => poll.poll === "ap")?.rankings[4]?.team_slug, "texas");
+  assert.deepEqual(archived, pollTables.filter((poll) => poll.poll !== "composite"));
+});
