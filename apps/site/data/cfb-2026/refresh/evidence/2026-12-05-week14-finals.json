@@ -1,0 +1,359 @@
+{
+  "checkedAt": "2026-12-05T23:17:41.610Z",
+  "scoreboards": [
+    "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
+    "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200"
+  ],
+  "sources": [
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
+      "checkedAt": "2026-12-05T23:17:39.839Z",
+      "status": 200,
+      "bytes": 82111,
+      "sha256": "1a840fb5028cc5fb48a321af9564b22857de9da487b9ab0817c5b2a8a956e06a"
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200",
+      "checkedAt": "2026-12-05T23:17:39.783Z",
+      "status": 200,
+      "bytes": 84063,
+      "sha256": "7e6802263855dab1f68d1a877d57cf4b3250ede057ec8e13d59e9ad570276bd9"
+    },
+    {
+      "url": "https://godeacs.com/sports/football/opponent-history/university-of-miami/86",
+      "checkedAt": "2026-12-05T23:17:40.567Z",
+      "status": 200,
+      "bytes": 248753,
+      "sha256": "325ed6cbc089a25a586a9d4dc96c60cd087af5d503eaa7d2663dc9de8ffa922b"
+    },
+    {
+      "url": "https://theacc.com/news/2026/12/5/football-2026-acc-championship-game-notes.aspx",
+      "checkedAt": "2026-12-05T23:17:40.869Z",
+      "status": 200,
+      "bytes": 548295,
+      "sha256": "f66d48ee2f042d53ff3675712a0f94ba46e7d17214ff29b059b5b15f4d4ff500"
+    },
+    {
+      "url": "https://big12sports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPyLeI%2FglaGGyhx0dbdG13BdrupovHcLWJXP%2FEF7rrzg%2FWeAErbadslOXdfNviN%2FE338R72jQOYoxqACsznrrW3xWpWLcvPPjsyrKAhcGQE7g%3D&path=football",
+      "checkedAt": "2026-12-05T23:17:41.277Z",
+      "status": 200,
+      "bytes": 820407,
+      "sha256": "7fca79366a4be2f6388e5c17c4119985bfa5ca3cf9ead893738f531f4d4e2083"
+    },
+    {
+      "url": "https://jaxstatesports.com/news/2026/12/4/football-rippas-kick-secures-cusa-title",
+      "checkedAt": "2026-12-05T23:17:40.842Z",
+      "status": 200,
+      "bytes": 687942,
+      "sha256": "a7c1cfd538b5594cdbdd1c38b0b2d79649e3dd44f1e812bbc1cb804e9e3d66f1"
+    },
+    {
+      "url": "https://jaxstatesports.com/sports/football/stats/2026/liberty/boxscore/9131",
+      "checkedAt": "2026-12-05T23:17:41.056Z",
+      "status": 200,
+      "bytes": 1707332,
+      "sha256": "29ca7cc67751bedc6003edda3e8a23a6afb9ca2c3ae2d89630317a6dbdf4a138"
+    },
+    {
+      "url": "https://getsomemaction.com/news/2026/12/5/toledo-wins-2026-mac-football-championship-title.aspx",
+      "checkedAt": "2026-12-05T23:17:41.114Z",
+      "status": 200,
+      "bytes": 275063,
+      "sha256": "8583647fecdee473853fda2bcceb2d81f36938fd8fea3cac40db4fb2ec5b7f89"
+    },
+    {
+      "url": "https://broncosports.com/sports/football/stats/2026/san-diego-state/boxscore/22969",
+      "checkedAt": "2026-12-05T23:17:41.610Z",
+      "status": 200,
+      "bytes": 1646224,
+      "sha256": "29b80a83b09f33c12b9af376745b3ef6717d8ae8f5583e6db92450ae80f1d0fa"
+    },
+    {
+      "url": "https://sunbeltsports.org/news/2026/12/5/georgia-southern-topples-louisiana-tech-in-2026-sun-belt-football-championship-game.aspx",
+      "checkedAt": "2026-12-05T23:17:41.258Z",
+      "status": 200,
+      "bytes": 192162,
+      "sha256": "55d7ecfdeb4f9517560dbbf15123a429b2c20b28af8ca8ef706cc91c76126102"
+    },
+    {
+      "url": "https://gobison.com/news/2026/12/5/football-new-mexico-beats-north-dakota-state-for-mountain-west-championship-30-27",
+      "checkedAt": "2026-12-05T23:17:41.392Z",
+      "status": 200,
+      "bytes": 903230,
+      "sha256": "66848ba986e2549ffbd31ef21d3f2efbbc77216100be1f6ecbd69441c88e9838"
+    },
+    {
+      "url": "https://golobos.com/news/2026/12/05/champions-romeros-late-fg-lifts-unm-30-27",
+      "checkedAt": "2026-12-05T23:17:41.496Z",
+      "status": 200,
+      "bytes": 539908,
+      "sha256": "c8cd70d186aa28c5385e221c1e4638d6cf6d627e89753084d6d2123917e94b2b"
+    }
+  ],
+  "finals": [
+    {
+      "providerId": "401869535",
+      "gameId": "2026-12-04-jacksonville-state-at-liberty",
+      "official": [
+        {
+          "url": "https://jaxstatesports.com/news/2026/12/4/football-rippas-kick-secures-cusa-title",
+          "visibleText": "Jacksonville St. 0 3 7 10 20 Liberty 0 10 7 0 17"
+        },
+        {
+          "url": "https://jaxstatesports.com/sports/football/stats/2026/liberty/boxscore/9131",
+          "visibleText": "Liberty 0 10 7 0 17 Jacksonville St. 0 3 7 10 20"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "jacksonville-state",
+          "name": "Jacksonville State Gamecocks",
+          "score": 20,
+          "periods": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "side": "home",
+          "slug": "liberty",
+          "name": "Liberty Flames",
+          "score": 17,
+          "periods": [
+            0,
+            10,
+            7,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "providerId": "401869546",
+      "gameId": "2026-12-04-louisiana-tech-at-georgia-southern",
+      "official": [
+        {
+          "url": "https://sunbeltsports.org/news/2026/12/5/georgia-southern-topples-louisiana-tech-in-2026-sun-belt-football-championship-game.aspx",
+          "visibleText": "Georgia Southern defeated Louisiana Tech, 41-17"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "louisiana-tech",
+          "name": "Louisiana Tech Bulldogs",
+          "score": 17,
+          "periods": [
+            7,
+            10,
+            0,
+            0
+          ]
+        },
+        {
+          "side": "home",
+          "slug": "georgia-southern",
+          "name": "Georgia Southern Eagles",
+          "score": 41,
+          "periods": [
+            14,
+            10,
+            14,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "providerId": "401869533",
+      "gameId": "2026-12-04-texas-tech-at-utah",
+      "official": [
+        {
+          "url": "https://big12sports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPyLeI%2FglaGGyhx0dbdG13BdrupovHcLWJXP%2FEF7rrzg%2FWeAErbadslOXdfNviN%2FE338R72jQOYoxqACsznrrW3xWpWLcvPPjsyrKAhcGQE7g%3D&path=football",
+          "visibleText": "TTU Texas Tech 10 10 13 0 33 UU Utah 0 14 7 13 34"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "texas-tech",
+          "name": "Texas Tech Red Raiders",
+          "score": 33,
+          "periods": [
+            10,
+            10,
+            13,
+            0
+          ]
+        },
+        {
+          "side": "home",
+          "slug": "utah",
+          "name": "Utah Utes",
+          "score": 34,
+          "periods": [
+            0,
+            14,
+            7,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "providerId": "401869542",
+      "gameId": "2026-12-04-san-diego-state-at-boise-state",
+      "official": [
+        {
+          "url": "https://broncosports.com/sports/football/stats/2026/san-diego-state/boxscore/22969",
+          "visibleText": "San Diego State 0 3 0 14 17 Boise State 8 13 0 7 28"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "san-diego-state",
+          "name": "San Diego State Aztecs",
+          "score": 17,
+          "periods": [
+            0,
+            3,
+            0,
+            14
+          ]
+        },
+        {
+          "side": "home",
+          "slug": "boise-state",
+          "name": "Boise State Broncos",
+          "score": 28,
+          "periods": [
+            8,
+            13,
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "providerId": "401874049",
+      "gameId": "2026-12-04-north-dakota-state-at-new-mexico",
+      "official": [
+        {
+          "url": "https://gobison.com/news/2026/12/5/football-new-mexico-beats-north-dakota-state-for-mountain-west-championship-30-27",
+          "visibleText": "New Mexico defeated North Dakota State 30-27"
+        },
+        {
+          "url": "https://golobos.com/news/2026/12/05/champions-romeros-late-fg-lifts-unm-30-27",
+          "visibleText": "dramatic 30-27 Lobo win"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "north-dakota-state",
+          "name": "North Dakota State Bison",
+          "score": 27,
+          "periods": [
+            3,
+            10,
+            7,
+            7
+          ]
+        },
+        {
+          "side": "home",
+          "slug": "new-mexico",
+          "name": "New Mexico Lobos",
+          "score": 30,
+          "periods": [
+            2,
+            11,
+            14,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "providerId": "401858318",
+      "gameId": "2026-12-05-wake-forest-at-miami-fl",
+      "official": [
+        {
+          "url": "https://godeacs.com/sports/football/opponent-history/university-of-miami/86",
+          "visibleText": "Saturday, December 5 2026 Neutral Charlotte, N.C. W 34-31"
+        },
+        {
+          "url": "https://theacc.com/news/2026/12/5/football-2026-acc-championship-game-notes.aspx",
+          "visibleText": "Wake Forest 34, No. 6 Miami 31 December 5, 2026 Bank of America Stadium"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "wake-forest",
+          "name": "Wake Forest Demon Deacons",
+          "score": 34,
+          "periods": [
+            7,
+            10,
+            7,
+            10
+          ]
+        },
+        {
+          "side": "home",
+          "slug": "miami-fl",
+          "name": "Miami Hurricanes",
+          "score": 31,
+          "periods": [
+            7,
+            17,
+            7,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "providerId": "401869536",
+      "gameId": "2026-12-05-toledo-at-buffalo",
+      "official": [
+        {
+          "url": "https://getsomemaction.com/news/2026/12/5/toledo-wins-2026-mac-football-championship-title.aspx",
+          "visibleText": "defeat Buffalo, 17-16, on Saturday at Ford Field"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "toledo",
+          "name": "Toledo Rockets",
+          "score": 17,
+          "periods": [
+            7,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "side": "home",
+          "slug": "buffalo",
+          "name": "Buffalo Bulls",
+          "score": 16,
+          "periods": [
+            0,
+            0,
+            14,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -316,6 +316,7 @@ interface PlayedGame {
   home_slug: string;
   away_slug: string;
   site: string | null;
+  city?: string;
   tv: string | null;
   neutral_site: boolean;
   title: string;
@@ -726,7 +727,7 @@ export const games: Game[] = [
       homeScore: home?.points,
       venueSlug: game.home_slug,
       venue: game.site ?? `${home?.name ?? "Home"} stadium`,
-      city: "",
+      city: game.city ?? "",
       broadcast: broadcastFor(easternDate(game.kickoff_utc ?? game.date), game.away_slug, game.home_slug)?.tv ?? game.tv ?? null,
       weather: null,
       neutralSite: game.neutral_site,

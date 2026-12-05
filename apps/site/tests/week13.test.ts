@@ -274,10 +274,27 @@ test("the Week 12 finals story is generated from the verified finals and the pre
 
 
 test("Week 14 championship board keeps all ten fixtures separate from the Week 13 archive", () => {
-  const board = gameDaySnapshot(Date.parse("2026-12-02T00:00:00Z"), "14");
+  const board = gameDaySnapshot(Date.parse("2026-12-05T23:30:00Z"), "14");
   assert.equal(board.selectedWeek, 14);
   assert.equal(board.games.length, 10);
-  assert.ok(board.games.every(game => game.status === "scheduled" && game.homeScore == null && game.awayScore == null));
+  const finals = board.games.filter(game => game.status === "final");
+  assert.deepEqual(finals.map(game => [game.id, game.awayScore, game.homeScore, game.neutralSite]).sort(), [
+    ["2026-12-04-jacksonville-state-at-liberty", 20, 17, false],
+    ["2026-12-04-louisiana-tech-at-georgia-southern", 17, 41, false],
+    ["2026-12-04-north-dakota-state-at-new-mexico", 27, 30, false],
+    ["2026-12-04-san-diego-state-at-boise-state", 17, 28, false],
+    ["2026-12-04-texas-tech-at-utah", 33, 34, true],
+    ["2026-12-05-toledo-at-buffalo", 17, 16, true],
+    ["2026-12-05-wake-forest-at-miami-fl", 34, 31, true],
+  ]);
+  assert.deepEqual(board.games.filter(game => game.status === "scheduled").map(game => game.id).sort(), [
+    "2026-12-05-north-texas-at-utsa",
+    "2026-12-05-texas-at-georgia",
+    "2026-12-05-ucla-at-indiana",
+  ]);
+  const resultsChecked = boardWeeks.find(row => row.week === 14)?.results_verified_at;
+  assert.ok(resultsChecked?.startsWith("2026-12-05"));
+  assert.ok(finals.every(game => getGame(game.id)?.provenance.verifiedAt === resultsChecked));
   const mountain = board.games.find(game => game.id === "2026-12-04-north-dakota-state-at-new-mexico");
   const bigTen = board.games.find(game => game.id === "2026-12-05-ucla-at-indiana");
   assert.deepEqual([mountain?.date, mountain?.broadcast, mountain?.venue, mountain?.neutralSite], ["2026-12-05T02:00Z", "FOX", "University Stadium", false]);
