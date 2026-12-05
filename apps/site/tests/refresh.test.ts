@@ -308,11 +308,11 @@ test("current records for tracked midweek teams include all later verified final
   const expected: Record<string, string> = {
   "troy": "4–8",
   "southern-miss": "4–8",
-  "jacksonville-state": "9–3",
+  "jacksonville-state": "10–3",
   "kennesaw-state": "6–6",
   "fiu": "5–7",
   "new-mexico-state": "3–9",
-  "liberty": "11–1",
+  "liberty": "11–2",
   "sam-houston": "1–11",
   "western-kentucky": "4–8",
   "missouri-state": "4–8",
