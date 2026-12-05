@@ -6,7 +6,8 @@ import { htmlText, isSourceEvidenceFresh, sourceScheduleStatus, tvPattern } from
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const snapshot = read("data/cfb-2026/refresh/verified-refresh.json");
 if (snapshot.refresh_log.at(-1)?.script === "week14-finals-2026-12-05") {
-  await import("./check-week14-finals.mjs");
+  const {checkWeek14Finals} = await import("./check-week14-finals.mjs");
+  await checkWeek14Finals();
 } else {
   await verifySchedule();
 }

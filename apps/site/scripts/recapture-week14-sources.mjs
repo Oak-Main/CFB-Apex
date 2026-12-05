@@ -7,18 +7,21 @@ import { readFileSync, renameSync, writeFileSync } from "node:fs";
 // source gate afterwards: it re-checks each published fact against live pages.
 const refresh = (path) =>
 	new URL(`../data/cfb-2026/refresh/${path}`, import.meta.url);
-const evidencePath = refresh("evidence/2026-12-01-week14-championships.json");
 const snapshotPath = refresh("verified-refresh.json");
-const evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
 const snapshot = JSON.parse(readFileSync(snapshotPath, "utf8"));
 const release = snapshot.refresh_log.at(-1);
-if (release?.script !== "week14-championships-2026-12-01")
-	throw new Error("The latest release is not the Week 14 championship release");
+const finals = release?.script === "week14-finals-2026-12-05";
+if (!finals && release?.script !== "week14-championships-2026-12-01")
+	throw new Error("The latest release is not a supported Week 14 review");
+const evidencePath = refresh(finals
+	? "evidence/2026-12-05-week14-finals.json"
+	: "evidence/2026-12-01-week14-championships.json");
+const evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
 const board = snapshot.board_weeks.find((week) => week.week === 14);
 // The evidence is replaced before the snapshot, so a run interrupted between
 // the two renames leaves the evidence ahead of the board. Accept that state and
 // repair both files; evidence older than the board is a real mismatch.
-const previous = board?.schedule_verified_at;
+const previous = finals ? board?.results_verified_at : board?.schedule_verified_at;
 if (!previous || !(Date.parse(evidence.checkedAt) >= Date.parse(previous)))
 	throw new Error("Week 14 evidence is older than the board capture");
 
@@ -26,7 +29,7 @@ const headers = {
 	accept: "text/html,application/json;q=0.9,*/*;q=0.8",
 	"user-agent": "Mozilla/5.0 CFB-Apex-verification/1.0",
 };
-const receipts = await Promise.all(
+const captures = await Promise.all(
 	evidence.sources.map(async ({ url }) => {
 		try {
 			const response = await fetch(url, {
@@ -40,12 +43,14 @@ const receipts = await Promise.all(
 				status: response.status,
 				bytes: body.length,
 				sha256: createHash("sha256").update(body).digest("hex"),
+				body: body.toString("utf8"),
 			};
 		} catch (error) {
 			return { url, status: 0, error: error.message };
 		}
 	}),
 );
+const receipts = captures.map(({body: _body, ...receipt}) => receipt);
 const failed = receipts.filter((row) => row.status !== 200 || row.bytes === 0);
 if (failed.length) {
 	for (const row of failed)
@@ -64,18 +69,27 @@ const checkedAt = receipts
 	.at(-1);
 evidence.sources = receipts;
 evidence.checkedAt = checkedAt;
-board.schedule_verified_at = checkedAt;
-if (snapshot.schedule_verified_at === previous)
-	snapshot.schedule_verified_at = checkedAt;
-for (const row of snapshot.scheduledGames)
-	if (row.week === 14) row.verified_at = checkedAt;
+if (finals) {
+	board.results_verified_at = checkedAt;
+	snapshot.results_verified_at = checkedAt;
+	for (const row of snapshot.playedGames)
+		if (row.week === 14) row.verified_at = checkedAt;
+	const { verifyWeek14Finals } = await import("./check-week14-finals.mjs");
+	verifyWeek14Finals(snapshot, evidence, new Map(captures.map(row => [row.url, row.body])));
+} else {
+	board.schedule_verified_at = checkedAt;
+	if (snapshot.schedule_verified_at === previous)
+		snapshot.schedule_verified_at = checkedAt;
+	for (const row of snapshot.scheduledGames)
+		if (row.week === 14) row.verified_at = checkedAt;
+}
 // Each capture is its own audit entry; earlier verification times are kept.
 snapshot.refresh_log.push({
 	applied_at: checkedAt,
 	evidence_checked_at: checkedAt,
 	script: release.script,
 	evidence: release.evidence,
-	scope: "Recaptured every Week 14 source for the two-hour source gate.",
+	scope: finals ? "Reverified the reviewed Week 14 finals for the two-hour source gate." : "Recaptured every Week 14 source for the two-hour source gate.",
 });
 // Stage both files before replacing either, so a failed write changes nothing.
 // The two renames are not atomic together; see the guard above for recovery.

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T23:17:41.610Z",
+  "checkedAt": "2026-12-05T23:29:37.386Z",
   "scoreboards": [
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200"
@@ -7,87 +7,87 @@
   "sources": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
-      "checkedAt": "2026-12-05T23:17:39.839Z",
+      "checkedAt": "2026-12-05T23:29:35.615Z",
       "status": 200,
       "bytes": 82111,
-      "sha256": "1a840fb5028cc5fb48a321af9564b22857de9da487b9ab0817c5b2a8a956e06a"
+      "sha256": "afa566636bd377f4c536680af295a98416d949034b26a65a5cdec76c85191f55"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200",
-      "checkedAt": "2026-12-05T23:17:39.783Z",
+      "checkedAt": "2026-12-05T23:29:35.509Z",
       "status": 200,
-      "bytes": 84063,
-      "sha256": "7e6802263855dab1f68d1a877d57cf4b3250ede057ec8e13d59e9ad570276bd9"
+      "bytes": 84736,
+      "sha256": "73f9b71be205fbd685ea70f5a224c169255834eab429bdf893cfbeae4bffecf8"
     },
     {
       "url": "https://godeacs.com/sports/football/opponent-history/university-of-miami/86",
-      "checkedAt": "2026-12-05T23:17:40.567Z",
+      "checkedAt": "2026-12-05T23:29:36.666Z",
       "status": 200,
-      "bytes": 248753,
-      "sha256": "325ed6cbc089a25a586a9d4dc96c60cd087af5d503eaa7d2663dc9de8ffa922b"
+      "bytes": 248620,
+      "sha256": "983b211fb28b958843b94e99cc841772eaed610426e155e7e8aa2071b0e533d8"
     },
     {
       "url": "https://theacc.com/news/2026/12/5/football-2026-acc-championship-game-notes.aspx",
-      "checkedAt": "2026-12-05T23:17:40.869Z",
+      "checkedAt": "2026-12-05T23:29:36.311Z",
       "status": 200,
-      "bytes": 548295,
-      "sha256": "f66d48ee2f042d53ff3675712a0f94ba46e7d17214ff29b059b5b15f4d4ff500"
+      "bytes": 548161,
+      "sha256": "4033c369b77f79f156075f832bbe1bd389267bcd171ae67477460bcd3d07b174"
     },
     {
       "url": "https://big12sports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPyLeI%2FglaGGyhx0dbdG13BdrupovHcLWJXP%2FEF7rrzg%2FWeAErbadslOXdfNviN%2FE338R72jQOYoxqACsznrrW3xWpWLcvPPjsyrKAhcGQE7g%3D&path=football",
-      "checkedAt": "2026-12-05T23:17:41.277Z",
+      "checkedAt": "2026-12-05T23:29:36.468Z",
       "status": 200,
-      "bytes": 820407,
-      "sha256": "7fca79366a4be2f6388e5c17c4119985bfa5ca3cf9ead893738f531f4d4e2083"
+      "bytes": 820408,
+      "sha256": "799f07b93c5ec0ac4cf7a2ea6346649bbded5b22d9b369eeb4c67076eb50147c"
     },
     {
       "url": "https://jaxstatesports.com/news/2026/12/4/football-rippas-kick-secures-cusa-title",
-      "checkedAt": "2026-12-05T23:17:40.842Z",
+      "checkedAt": "2026-12-05T23:29:37.248Z",
       "status": 200,
-      "bytes": 687942,
-      "sha256": "a7c1cfd538b5594cdbdd1c38b0b2d79649e3dd44f1e812bbc1cb804e9e3d66f1"
+      "bytes": 687941,
+      "sha256": "f51d4034eb5dc111b96f2f8d982c31dd272c9487b8a448f9ec756a8754812fa9"
     },
     {
       "url": "https://jaxstatesports.com/sports/football/stats/2026/liberty/boxscore/9131",
-      "checkedAt": "2026-12-05T23:17:41.056Z",
+      "checkedAt": "2026-12-05T23:29:36.965Z",
       "status": 200,
-      "bytes": 1707332,
-      "sha256": "29ca7cc67751bedc6003edda3e8a23a6afb9ca2c3ae2d89630317a6dbdf4a138"
+      "bytes": 1707199,
+      "sha256": "c727afd2b1ca23cc58000f8f0ff8b5aec102be48f957e9c07215999894accb06"
     },
     {
       "url": "https://getsomemaction.com/news/2026/12/5/toledo-wins-2026-mac-football-championship-title.aspx",
-      "checkedAt": "2026-12-05T23:17:41.114Z",
+      "checkedAt": "2026-12-05T23:29:37.084Z",
       "status": 200,
-      "bytes": 275063,
-      "sha256": "8583647fecdee473853fda2bcceb2d81f36938fd8fea3cac40db4fb2ec5b7f89"
+      "bytes": 274929,
+      "sha256": "babb98752dc042a561a2a6be787e9d79d7f4e0750f09587e19d3300a1486f951"
     },
     {
       "url": "https://broncosports.com/sports/football/stats/2026/san-diego-state/boxscore/22969",
-      "checkedAt": "2026-12-05T23:17:41.610Z",
+      "checkedAt": "2026-12-05T23:29:37.386Z",
       "status": 200,
-      "bytes": 1646224,
-      "sha256": "29b80a83b09f33c12b9af376745b3ef6717d8ae8f5583e6db92450ae80f1d0fa"
+      "bytes": 1646225,
+      "sha256": "538d76f1aa3b297b5ed9ce045c042ecbf4bad1727b294218796c0d43b93380b9"
     },
     {
       "url": "https://sunbeltsports.org/news/2026/12/5/georgia-southern-topples-louisiana-tech-in-2026-sun-belt-football-championship-game.aspx",
-      "checkedAt": "2026-12-05T23:17:41.258Z",
+      "checkedAt": "2026-12-05T23:29:37.244Z",
       "status": 200,
       "bytes": 192162,
-      "sha256": "55d7ecfdeb4f9517560dbbf15123a429b2c20b28af8ca8ef706cc91c76126102"
+      "sha256": "2698a5a2fa68380b6b46a6691bd2e9ebbb68eb2f7f3253539cca055b656bdfb4"
     },
     {
       "url": "https://gobison.com/news/2026/12/5/football-new-mexico-beats-north-dakota-state-for-mountain-west-championship-30-27",
-      "checkedAt": "2026-12-05T23:17:41.392Z",
+      "checkedAt": "2026-12-05T23:29:37.327Z",
       "status": 200,
-      "bytes": 903230,
-      "sha256": "66848ba986e2549ffbd31ef21d3f2efbbc77216100be1f6ecbd69441c88e9838"
+      "bytes": 903229,
+      "sha256": "b2aa59023ecb52255191e594e1ae0df4647f734a7852883d62b126fca14031a5"
     },
     {
       "url": "https://golobos.com/news/2026/12/05/champions-romeros-late-fg-lifts-unm-30-27",
-      "checkedAt": "2026-12-05T23:17:41.496Z",
+      "checkedAt": "2026-12-05T23:29:37.333Z",
       "status": 200,
       "bytes": 539908,
-      "sha256": "c8cd70d186aa28c5385e221c1e4638d6cf6d627e89753084d6d2123917e94b2b"
+      "sha256": "a320f50edea645e6e794ab1b9c642399a37d4116a9adffb33f679b293108aa39"
     }
   ],
   "finals": [

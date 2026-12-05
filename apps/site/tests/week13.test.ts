@@ -293,7 +293,7 @@ test("Week 14 championship board keeps all ten fixtures separate from the Week 1
     "2026-12-05-ucla-at-indiana",
   ]);
   const resultsChecked = boardWeeks.find(row => row.week === 14)?.results_verified_at;
-  assert.ok(resultsChecked?.startsWith("2026-12-05"));
+  assert.ok(resultsChecked && Date.parse(resultsChecked) >= Date.parse("2026-12-05T17:00Z"));
   assert.ok(finals.every(game => getGame(game.id)?.provenance.verifiedAt === resultsChecked));
   const mountain = board.games.find(game => game.id === "2026-12-04-north-dakota-state-at-new-mexico");
   const bigTen = board.games.find(game => game.id === "2026-12-05-ucla-at-indiana");
