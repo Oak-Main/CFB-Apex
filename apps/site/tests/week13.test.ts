@@ -163,15 +163,17 @@ test("Week 13 is an archive: all 69 games are verified finals, Tuesday–Friday 
     row.teams.map((team) => [team.slug, team.record])));
   assert.equal(Object.keys(evidenceRecords).length, 138);
   const boardRecords = Object.fromEntries(board.teams.map((team) => [team.slug, team.record?.replace("–", "-")]));
-  for (const [slug, record] of Object.entries(evidenceRecords)) assert.equal(boardRecords[slug], record, slug);
+  const followUp = verifiedRefresh?.team_records_review?.follow_up;
+  const latestRecords = { ...evidenceRecords, ...followUp?.records };
+  for (const [slug, record] of Object.entries(latestRecords)) assert.equal(boardRecords[slug], record, slug);
   for (const [slug, record] of Object.entries({
     utah: "12-0", georgia: "11-1", "texas-tech": "11-1", "ohio-state": "8-4", michigan: "6-6", texas: "10-2",
     alabama: "9-3", auburn: "8-4", usc: "9-3", ucla: "10-2", iowa: "10-2", "ole-miss": "8-4",
-  })) assert.equal(boardRecords[slug], record, slug);
+  })) assert.equal(evidenceRecords[slug], record, slug);
   assert.equal(board.sourceDates.records, verifiedRefresh?.team_records_review?.as_of);
   assert.deepEqual(board.partialRecordReview, {
-    checkedAt: latestEspnCheck,
-    teams: Object.keys(evidenceRecords).sort(),
+    checkedAt: followUp?.as_of ?? latestEspnCheck,
+    teams: Object.keys(followUp?.records ?? evidenceRecords),
   });
   assert.equal(board.sourceDates.previousResults, gameDaySnapshot(now, "12").sourceDates.results);
   const perDay: Record<string, number> = {};
@@ -292,7 +294,14 @@ test("Week 14 championship board keeps all ten fixtures separate from the Week 1
     "2026-12-05-texas-at-georgia",
     "2026-12-05-ucla-at-indiana",
   ]);
-  const resultsChecked = boardWeeks.find(row => row.week === 14)?.results_verified_at;
+  const metadata = boardWeeks.find(row => row.week === 14);
+  assert.equal(reviewedWeekContractViolation(14, metadata, board.games), null);
+  assert.equal(metadata?.results_partial, true);
+  const records = new Map(board.teams.map(team => [team.slug, team.record]));
+  assert.equal(records.get("utah"), "13–0");
+  assert.equal(records.get("texas-tech"), "11–2");
+  assert.equal(records.get("indiana"), "10–2");
+  const resultsChecked = metadata?.results_verified_at;
   assert.ok(resultsChecked && Date.parse(resultsChecked) >= Date.parse("2026-12-05T17:00Z"));
   assert.ok(finals.every(game => getGame(game.id)?.provenance.verifiedAt === resultsChecked));
   const mountain = board.games.find(game => game.id === "2026-12-04-north-dakota-state-at-new-mexico");

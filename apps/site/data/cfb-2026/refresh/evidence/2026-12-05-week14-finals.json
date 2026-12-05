@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T23:29:37.386Z",
+  "checkedAt": "2026-12-05T23:35:04.853Z",
   "scoreboards": [
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200"
@@ -7,87 +7,87 @@
   "sources": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
-      "checkedAt": "2026-12-05T23:29:35.615Z",
+      "checkedAt": "2026-12-05T23:35:02.862Z",
       "status": 200,
       "bytes": 82111,
-      "sha256": "afa566636bd377f4c536680af295a98416d949034b26a65a5cdec76c85191f55"
+      "sha256": "1a840fb5028cc5fb48a321af9564b22857de9da487b9ab0817c5b2a8a956e06a"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200",
-      "checkedAt": "2026-12-05T23:29:35.509Z",
+      "checkedAt": "2026-12-05T23:35:02.857Z",
       "status": 200,
-      "bytes": 84736,
-      "sha256": "73f9b71be205fbd685ea70f5a224c169255834eab429bdf893cfbeae4bffecf8"
+      "bytes": 84742,
+      "sha256": "fa5c64a30f1194d00fc95c139c418067f8bab51d54fd10618c4ef48de090e3d3"
     },
     {
       "url": "https://godeacs.com/sports/football/opponent-history/university-of-miami/86",
-      "checkedAt": "2026-12-05T23:29:36.666Z",
+      "checkedAt": "2026-12-05T23:35:03.788Z",
       "status": 200,
       "bytes": 248620,
-      "sha256": "983b211fb28b958843b94e99cc841772eaed610426e155e7e8aa2071b0e533d8"
+      "sha256": "8ff73fdf096cb13f700437744ff66d3618bf1c5d6c5156d673c31cb5c849bebc"
     },
     {
       "url": "https://theacc.com/news/2026/12/5/football-2026-acc-championship-game-notes.aspx",
-      "checkedAt": "2026-12-05T23:29:36.311Z",
+      "checkedAt": "2026-12-05T23:35:03.077Z",
       "status": 200,
       "bytes": 548161,
-      "sha256": "4033c369b77f79f156075f832bbe1bd389267bcd171ae67477460bcd3d07b174"
+      "sha256": "0f93003098cfbd92b6ebf6b29d2b6b0057ca8b836975ad903294fba7ab55b3f5"
     },
     {
       "url": "https://big12sports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPyLeI%2FglaGGyhx0dbdG13BdrupovHcLWJXP%2FEF7rrzg%2FWeAErbadslOXdfNviN%2FE338R72jQOYoxqACsznrrW3xWpWLcvPPjsyrKAhcGQE7g%3D&path=football",
-      "checkedAt": "2026-12-05T23:29:36.468Z",
+      "checkedAt": "2026-12-05T23:35:03.858Z",
       "status": 200,
       "bytes": 820408,
-      "sha256": "799f07b93c5ec0ac4cf7a2ea6346649bbded5b22d9b369eeb4c67076eb50147c"
+      "sha256": "6cf8fd37060eb4290f7afcb9dff95c578d316d5d6759502e2cefefb17fff3982"
     },
     {
       "url": "https://jaxstatesports.com/news/2026/12/4/football-rippas-kick-secures-cusa-title",
-      "checkedAt": "2026-12-05T23:29:37.248Z",
+      "checkedAt": "2026-12-05T23:35:03.898Z",
       "status": 200,
-      "bytes": 687941,
-      "sha256": "f51d4034eb5dc111b96f2f8d982c31dd272c9487b8a448f9ec756a8754812fa9"
+      "bytes": 687808,
+      "sha256": "d4482f0a8071cc7fffc0c2c5ea225dafb86e8f139a3d55a11d10a05255cd55f1"
     },
     {
       "url": "https://jaxstatesports.com/sports/football/stats/2026/liberty/boxscore/9131",
-      "checkedAt": "2026-12-05T23:29:36.965Z",
+      "checkedAt": "2026-12-05T23:35:04.000Z",
       "status": 200,
       "bytes": 1707199,
       "sha256": "c727afd2b1ca23cc58000f8f0ff8b5aec102be48f957e9c07215999894accb06"
     },
     {
       "url": "https://getsomemaction.com/news/2026/12/5/toledo-wins-2026-mac-football-championship-title.aspx",
-      "checkedAt": "2026-12-05T23:29:37.084Z",
+      "checkedAt": "2026-12-05T23:35:03.849Z",
       "status": 200,
       "bytes": 274929,
-      "sha256": "babb98752dc042a561a2a6be787e9d79d7f4e0750f09587e19d3300a1486f951"
+      "sha256": "6b0cdb3c5ff4caa6f88b20f00d69f6f9d3e1276eddb7dc8d2a1e3b93e4823f31"
     },
     {
       "url": "https://broncosports.com/sports/football/stats/2026/san-diego-state/boxscore/22969",
-      "checkedAt": "2026-12-05T23:29:37.386Z",
+      "checkedAt": "2026-12-05T23:35:04.853Z",
       "status": 200,
       "bytes": 1646225,
-      "sha256": "538d76f1aa3b297b5ed9ce045c042ecbf4bad1727b294218796c0d43b93380b9"
+      "sha256": "cc1582727169086fee53a5028683794d1fb05e79cb550bf46b715cbe46455e22"
     },
     {
       "url": "https://sunbeltsports.org/news/2026/12/5/georgia-southern-topples-louisiana-tech-in-2026-sun-belt-football-championship-game.aspx",
-      "checkedAt": "2026-12-05T23:29:37.244Z",
+      "checkedAt": "2026-12-05T23:35:04.097Z",
       "status": 200,
       "bytes": 192162,
-      "sha256": "2698a5a2fa68380b6b46a6691bd2e9ebbb68eb2f7f3253539cca055b656bdfb4"
+      "sha256": "566785399ac5a4214f4529974d13eaa3e35d9532dc6fb394a80c1f037a861221"
     },
     {
       "url": "https://gobison.com/news/2026/12/5/football-new-mexico-beats-north-dakota-state-for-mountain-west-championship-30-27",
-      "checkedAt": "2026-12-05T23:29:37.327Z",
+      "checkedAt": "2026-12-05T23:35:03.991Z",
       "status": 200,
-      "bytes": 903229,
-      "sha256": "b2aa59023ecb52255191e594e1ae0df4647f734a7852883d62b126fca14031a5"
+      "bytes": 903096,
+      "sha256": "5f52d681178ffedb66d33887f51dbd7ff2e0588f9bc2345fc0a270e9cc988f8b"
     },
     {
       "url": "https://golobos.com/news/2026/12/05/champions-romeros-late-fg-lifts-unm-30-27",
-      "checkedAt": "2026-12-05T23:29:37.333Z",
+      "checkedAt": "2026-12-05T23:35:04.110Z",
       "status": 200,
       "bytes": 539908,
-      "sha256": "a320f50edea645e6e794ab1b9c642399a37d4116a9adffb33f679b293108aa39"
+      "sha256": "1c1b1f76988d1e9c99b08a65688f32630628e17aa77c29a3c36e0898b4101003"
     }
   ],
   "finals": [
@@ -115,7 +115,8 @@
             3,
             7,
             10
-          ]
+          ],
+          "record": "10-3"
         },
         {
           "side": "home",
@@ -127,7 +128,8 @@
             10,
             7,
             0
-          ]
+          ],
+          "record": "11-2"
         }
       ]
     },
@@ -151,7 +153,8 @@
             10,
             0,
             0
-          ]
+          ],
+          "record": "9-4"
         },
         {
           "side": "home",
@@ -163,7 +166,8 @@
             10,
             14,
             3
-          ]
+          ],
+          "record": "9-4"
         }
       ]
     },
@@ -187,7 +191,8 @@
             10,
             13,
             0
-          ]
+          ],
+          "record": "11-2"
         },
         {
           "side": "home",
@@ -199,7 +204,8 @@
             14,
             7,
             13
-          ]
+          ],
+          "record": "13-0"
         }
       ]
     },
@@ -223,7 +229,8 @@
             3,
             0,
             14
-          ]
+          ],
+          "record": "6-7"
         },
         {
           "side": "home",
@@ -235,7 +242,8 @@
             13,
             0,
             7
-          ]
+          ],
+          "record": "11-2"
         }
       ]
     },
@@ -263,7 +271,8 @@
             10,
             7,
             7
-          ]
+          ],
+          "record": "10-3"
         },
         {
           "side": "home",
@@ -275,7 +284,8 @@
             11,
             14,
             3
-          ]
+          ],
+          "record": "11-2"
         }
       ]
     },
@@ -303,7 +313,8 @@
             10,
             7,
             10
-          ]
+          ],
+          "record": "12-1"
         },
         {
           "side": "home",
@@ -315,7 +326,8 @@
             17,
             7,
             0
-          ]
+          ],
+          "record": "11-2"
         }
       ]
     },
@@ -339,7 +351,8 @@
             0,
             3,
             7
-          ]
+          ],
+          "record": "11-2"
         },
         {
           "side": "home",
@@ -351,7 +364,8 @@
             0,
             14,
             2
-          ]
+          ],
+          "record": "9-4"
         }
       ]
     }

@@ -601,8 +601,8 @@ test("Friday and Saturday finals and current records agree across the Command Ce
   }
   const records = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/evidence/2026-11-22-week12-refresh.json", import.meta.url), "utf8")).records;
   const snapshot = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/verified-refresh.json", import.meta.url), "utf8"));
-  const partial = snapshot.team_records_review?.partial_update;
-  const current = { ...records, ...partial?.records };
+  const partial = snapshot.team_records_review?.follow_up ?? snapshot.team_records_review?.partial_update;
+  const current = { ...records, ...snapshot.team_records_review?.partial_update?.records, ...partial?.records };
   for (const team of feed.teams) assert.equal(team.record.replace("–", "-"), current[team.slug]);
   if (partial) {
     assert.deepEqual(feed.partialRecordReview, { checkedAt: partial.as_of, teams: Object.keys(partial.records) });

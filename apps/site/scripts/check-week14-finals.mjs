@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { setTimeout as wait } from "node:timers/promises";
 import { htmlText, isSourceEvidenceFresh } from "./gameday-source-validation.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
@@ -18,6 +19,11 @@ export function verifyWeek14Finals(snapshot, evidence, documents) {
   assert.equal(hash(snapshot.playedGames.filter(row => row.week !== 14)), "c4d9d9f57759b01a0672d5759e676a9eb5653939a4c52c3b04f515b52f227b80");
   assert.equal(hash(snapshot.teamRecords), "dcd2d0176341c553bc9e302ccd41c02acf6bbcc8833dcf718c26d187b5bf26f8");
   assert.deepEqual(evidence.scoreboards, schedule.scoreboards);
+  const teamRecords = snapshot.team_records_review?.follow_up;
+  assert.equal(teamRecords?.as_of, evidence.checkedAt);
+  assert.deepEqual(teamRecords?.source_urls, evidence.scoreboards);
+  assert.deepEqual(teamRecords?.records, Object.fromEntries(evidence.finals.flatMap(final =>
+    final.teams.map(team => [team.slug, team.record]))));
 
   const published = snapshot.playedGames.filter(row => row.week === 14);
   const remaining = snapshot.scheduledGames.filter(row => row.week === 14);
@@ -48,7 +54,7 @@ export function verifyWeek14Finals(snapshot, evidence, documents) {
       [proof.away_id, proof.home_id, proof.kickoff, proof.neutral, proof.provider_venue], proof.provider_id);
     const final = evidence.finals.find(row => row.providerId === proof.provider_id);
     if (!final) {
-      // Retain the reviewed schedule until a separate official result is reviewed.
+      assert.equal(competition.status.type.completed, false, `Unreviewed final ${proof.provider_id}: verify the official result before release`);
       const fixture = remaining.find(row => row.provider_id === proof.provider_id);
       assert.deepEqual([fixture.away, fixture.home, fixture.kickoff_utc, fixture.neutral_site, fixture.site, fixture.tv, fixture.city, fixture.championship],
         [proof.away, proof.home, proof.kickoff, proof.neutral, proof.venue, proof.broadcast, proof.city, proof.conference], proof.provider_id);
@@ -71,6 +77,8 @@ export function verifyWeek14Finals(snapshot, evidence, documents) {
     for (const team of final.teams) {
       assert.equal(team.slug, proof[team.side], final.gameId);
       assert.equal(Number(teams[team.side].score), team.score, final.gameId);
+      assert.match(team.record, /^\d+-\d+$/, team.slug);
+      assert.equal(teams[team.side].records.find(record => record.type === "total")?.summary, team.record, team.slug);
       assert.deepEqual(teams[team.side].linescores.map(period => period.value), team.periods, final.gameId);
       assert.equal(team.periods.reduce((sum, score) => sum + score, 0), team.score, final.gameId);
       assert.equal(row.teams.find(entry => entry.slug === team.slug)?.points, team.score, final.gameId);
@@ -80,14 +88,31 @@ export function verifyWeek14Finals(snapshot, evidence, documents) {
   return {finals: published.length, pending: remaining.length, checkedAt: evidence.checkedAt};
 }
 
+export async function fetchWeek14FinalsSource(url) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { accept: "text/html,application/json;q=0.9,*/*;q=0.8", "user-agent": "Mozilla/5.0 CFB-Apex-verification/1.0", "cache-control": "no-cache" },
+        signal: AbortSignal.timeout(30_000),
+      });
+      const now = Date.now();
+      const date = Date.parse(response.headers.get("date") ?? "");
+      const age = Number(response.headers.get("age") ?? 0);
+      if (response.status === 200 && date <= now + 60_000 && date > now - 7_200_000 &&
+          Number.isFinite(age) && age >= 0 && age < 7200) return response;
+      await response.body?.cancel();
+      throw new Error(`Invalid or stale HTTP response (${response.status}): ${url}`);
+    } catch (error) {
+      if (attempt === 2) throw error;
+      await wait((attempt + 1) * 2000);
+    }
+  }
+}
+
 export async function checkWeek14Finals() {
-  const documents = new Map(await Promise.all(evidence.sources.map(async source => {
-    const response = await fetch(source.url, {
-      headers: { accept: "text/html,application/json;q=0.9,*/*;q=0.8", "user-agent": "Mozilla/5.0 CFB-Apex-verification/1.0" },
-      signal: AbortSignal.timeout(30_000),
-    });
-    assert.equal(response.status, 200, source.url);
-    return [source.url, await response.text()];
+  const documents = new Map(await Promise.all(evidence.sources.map(async ({ url }) => {
+    const response = await fetchWeek14FinalsSource(url);
+    return [url, await response.text()];
   })));
   const {finals, pending, checkedAt} = verifyWeek14Finals(snapshot, evidence, documents);
   console.log(`PASS: ${finals} official Week 14 finals and ${pending} remaining fixtures verified; ${checkedAt}`);

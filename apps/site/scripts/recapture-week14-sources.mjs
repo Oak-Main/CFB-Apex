@@ -29,13 +29,13 @@ const headers = {
 	accept: "text/html,application/json;q=0.9,*/*;q=0.8",
 	"user-agent": "Mozilla/5.0 CFB-Apex-verification/1.0",
 };
+const finalsVerification = finals ? await import("./check-week14-finals.mjs") : null;
 const captures = await Promise.all(
 	evidence.sources.map(async ({ url }) => {
 		try {
-			const response = await fetch(url, {
-				headers,
-				signal: AbortSignal.timeout(30_000),
-			});
+			const response = finalsVerification
+				? await finalsVerification.fetchWeek14FinalsSource(url)
+				: await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
 			const body = Buffer.from(await response.arrayBuffer());
 			return {
 				url,
@@ -74,8 +74,8 @@ if (finals) {
 	snapshot.results_verified_at = checkedAt;
 	for (const row of snapshot.playedGames)
 		if (row.week === 14) row.verified_at = checkedAt;
-	const { verifyWeek14Finals } = await import("./check-week14-finals.mjs");
-	verifyWeek14Finals(snapshot, evidence, new Map(captures.map(row => [row.url, row.body])));
+	snapshot.team_records_review.follow_up.as_of = checkedAt;
+	finalsVerification.verifyWeek14Finals(snapshot, evidence, new Map(captures.map(row => [row.url, row.body])));
 } else {
 	board.schedule_verified_at = checkedAt;
 	if (snapshot.schedule_verified_at === previous)
