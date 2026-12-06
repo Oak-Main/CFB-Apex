@@ -64,15 +64,25 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   const archive = visibleText(await (await fetchRoute("/watch?week=13")).text());
   assert.match(archive, /Schedule checked November 23, 2026/);
   assert.doesNotMatch(archive, /Schedule checked December 3, 2026/);
-  const command = visibleText(await (await fetchRoute("/gameday?week=14")).text());
+  const gameDay = await fetchRoute("/gameday?week=14");
+  assert.equal(gameDay.status, 200);
+  const gameDayHtml = await gameDay.text();
+  const command = visibleText(gameDayHtml);
   assert.match(command, /Game of the Week SEC Championship final Texas vs\. Georgia/i);
-  assert.match(command, /FINAL \u00b7 17\u201334/);
-  assert.match(command, /FINAL \u00b7 21\u201331/);
-  assert.match(command, /FINAL \u00b7 38\u201339 ABC \u00b7 Alamodome Final\/OT/);
+  const cards = [...gameDayHtml.matchAll(/<article class="gd-game">[\s\S]*?<\/article>/g)].map(([card]) => card);
+  const finals = {
+    "2026-12-05-texas-at-georgia": "FINAL · 17–34 ABC · Mercedes-Benz Stadium Final",
+    "2026-12-05-ucla-at-indiana": "FINAL · 21–31 FOX · Lucas Oil Stadium Final",
+    "2026-12-05-north-texas-at-utsa": "FINAL · 38–39 ABC · Alamodome Final/OT",
+  };
+  for (const [id, result] of Object.entries(finals)) {
+    const card = cards.find((html) => html.includes(`href="/games/${id}"`));
+    assert.ok(card, id + ": missing GameDay card");
+    assert.ok(visibleText(card).includes(result), id + ": incorrect score or status");
+  }
   assert.doesNotMatch(command, /Kickoff passed; result not yet verified/);
   assert.match(command, /AP Top 25 · Nov 29, 2026/);
   assert.match(command, /Saturday, Dec 5 1:00 PM PT \/ 4:00 PM ET Watch ABC Neutral site Mercedes-Benz Stadium · Atlanta, GA View game details/);
-  const gameDayHtml = await (await fetchRoute("/gameday?week=14")).text();
   assert.match(gameDayHtml, /class="gd-primary" href="\/games\/2026-12-05-texas-at-georgia"/);
   assert.match(gameDayHtml, /href="#gd-timeline"/);
   assert.match(gameDayHtml, /href="#gd-finder"/);
