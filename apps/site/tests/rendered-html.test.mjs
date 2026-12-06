@@ -65,7 +65,11 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   assert.match(archive, /Schedule checked November 23, 2026/);
   assert.doesNotMatch(archive, /Schedule checked December 3, 2026/);
   const command = visibleText(await (await fetchRoute("/gameday?week=14")).text());
-  assert.match(command, /Game of the Week SEC Championship (?:Upcoming|Result pending) Texas vs\. Georgia/);
+  assert.match(command, /Game of the Week SEC Championship final Texas vs\. Georgia/i);
+  assert.match(command, /FINAL \u00b7 17\u201334/);
+  assert.match(command, /FINAL \u00b7 21\u201331/);
+  assert.match(command, /FINAL \u00b7 38\u201339 ABC \u00b7 Alamodome Final\/OT/);
+  assert.doesNotMatch(command, /Kickoff passed; result not yet verified/);
   assert.match(command, /AP Top 25 · Nov 29, 2026/);
   assert.match(command, /Saturday, Dec 5 1:00 PM PT \/ 4:00 PM ET Watch ABC Neutral site Mercedes-Benz Stadium · Atlanta, GA View game details/);
   const gameDayHtml = await (await fetchRoute("/gameday?week=14")).text();

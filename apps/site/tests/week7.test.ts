@@ -124,7 +124,7 @@ test("Ohio State at Indiana is the Week 7 marquee with verified records", () => 
   assert.equal(marquee?.venue, "Memorial Stadium (Bloomington, IN)");
   assert.equal(teams.find((team) => team.slug === "ohio-state")?.record, "8–4");
   // Archive game facts stay fixed; shared team records include later verified finals.
-  assert.equal(teams.find((team) => team.slug === "indiana")?.record, "10\u20132");
+  assert.equal(teams.find((team) => team.slug === "indiana")?.record, "11\u20132");
   for (const [id, away, home] of [["2026-10-10-maryland-at-ohio-state", 16, 45], ["2026-10-10-indiana-at-nebraska", 20, 17]] as const) {
     const final = game(id);
     assert.equal(final?.status, "final");
@@ -139,12 +139,11 @@ test("records: all 138 reconcile after the verified Week 6 finals", () => {
   assert.deepEqual(review?.carried_from_2026_10_10, []);
   assert.deepEqual(review?.withheld, []);
   assert.equal(Object.keys(verifiedRefresh?.teamRecords ?? {}).length, 138);
-  // Texas lost to Oklahoma on October 10; later verified finals (through the
-  // November 27 win at Texas A&M) advanced the record.
-  assert.equal(teams.find((team) => team.slug === "texas")?.record, "10\u20132");
+  // Texas' current record includes the reviewed SEC championship loss.
+  assert.equal(teams.find((team) => team.slug === "texas")?.record, "10\u20133");
   // Current team records include independently verified later finals.
   assert.equal(teams.find((team) => team.slug === "ohio-state")?.record, "8–4");
-  assert.equal(teams.find((team) => team.slug === "indiana")?.record, "10\u20132");
+  assert.equal(teams.find((team) => team.slug === "indiana")?.record, "11\u20132");
   // Every team's record equals its conference table's overall column.
   for (const conf of verifiedRefresh?.retainedBaseline?.conferenceStandings ?? []) {
     for (const row of conf.rows) assert.equal(row.overall, row.team_slug ? verifiedRefresh?.teamRecords[row.team_slug] : undefined, row.team);

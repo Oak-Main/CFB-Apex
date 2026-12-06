@@ -316,7 +316,7 @@ test("current records for tracked midweek teams include all later verified final
   "sam-houston": "1–11",
   "western-kentucky": "4–8",
   "missouri-state": "4–8",
-  "utsa": "10–2",
+  "utsa": "11–2",
   "south-florida": "7–5",
   "south-alabama": "7–5",
   "arkansas-state": "5–7"
