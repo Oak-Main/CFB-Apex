@@ -205,3 +205,7 @@ The stadium ticket listing supplies the designated sides and ESPN confirms them.
 ## December 3, 2026, retired game URLs
 
 A designation correction can change a game's ID. The earlier ID keeps working through a 301 to the corrected ID and is never reused for another game.
+
+## December 6, 2026, CFP Selection Day
+
+Committee rank and playoff seed are separate. USC is ranked 12th and Boise State has the 12th playoff seed. The published graphic specifies the paths. A bowl date alone does not establish which team plays at that site. [Final rankings](https://collegefootballplayoff.com/news/2026/12/6/rankings) · [Committee bracket](https://x.com/CFBPlayoff/status/2129630574021399025/photo/1)

@@ -244,3 +244,7 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 | Correct designated sides and preserve the indexed Big Ten game link | Reviewed Week 14 fixture and public ID by provider event | Live source gate, Week 14 board and canonical route tests |
 | Publish the November 29 AFCA Coaches ballot | Dated AFCA source feeds Rankings and Week 14 GameDay | Ballot, archive and rendered GameDay tests |
 | Move the Big Ten game to its corrected URL and redirect the earlier one | Public ID from the reviewed designation; retired ID answered by the Worker with a 301 | Week 14 board, retired-ID and rendered 301 tests |
+
+## December 6, 2026, CFP Selection Day
+
+The CFP tab publishes the committee's 25 ranked teams, records and berth markers through December 5. The bracket shows the 12 seeds, first-round hosts, quarterfinal opponents and semifinal paths. The rankings tests check the dated source and berth markers. The rendered Worker test checks all four bracket paths.
