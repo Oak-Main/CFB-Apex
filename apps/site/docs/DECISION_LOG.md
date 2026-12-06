@@ -335,3 +335,7 @@ ESPN event 401869534 and the stadium ticket listing designate Indiana as home an
 ## December 3, 2026, corrected Big Ten URL
 
 ESPN event 401869534 lists UCLA as away and Indiana as home, so the game now uses its corrected public ID, `2026-12-05-ucla-at-indiana`. The earlier ID moves to `lib/retired-game-ids.ts`. The Worker answers `/games/2026-12-05-indiana-at-ucla` with a 301 to the corrected game and keeps the query string. The scheduled view and the final now share one ID, so `publicGameIds` is no longer needed. Removing it changes the data revision, so the release must pass the two-hour source gate. `npm run gameday:recapture-week14` re-fetches the fifteen sources, writes nothing unless every one answers 200, then rebuilds the dataset and runs the gate.
+
+## December 6, 2026, CFP Selection Day
+
+Use the dated committee table for the CFP rankings and the committee's published bracket for the playoff route. Keep the forecast model withheld. The pre-deployment check requires 100% traffic on Worker v154 (`10e57f93-d1f7-47b3-9438-b4dd07ddd9e3`). Cloudflare deployment `db5c3357-0a64-4884-ba7e-b3180fe93812` served that rollback version before release.

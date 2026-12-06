@@ -244,3 +244,7 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 | Correct designated sides and preserve the indexed Big Ten game link | Reviewed Week 14 fixture and public ID by provider event | Live source gate, Week 14 board and canonical route tests |
 | Publish the November 29 AFCA Coaches ballot | Dated AFCA source feeds Rankings and Week 14 GameDay | Ballot, archive and rendered GameDay tests |
 | Move the Big Ten game to its corrected URL and redirect the earlier one | Public ID from the reviewed designation; retired ID answered by the Worker with a 301 | Week 14 board, retired-ID and rendered 301 tests |
+
+## December 6, 2026, CFP Selection Day
+
+The acceptance criteria for the CFP tab are the committee's 25 ranked teams, records and berth markers through December 5. The bracket shows the 12 seeds, first-round hosts, quarterfinal opponents and semifinal paths. The rankings tests check the dated source and berth markers. The rendered Worker test checks all four bracket paths. Bowl dates on the bracket come from the [December 6 release](https://collegefootballplayoff.com/news/2026/12/6/rankings). Before merge, all 25 candidate rows matched the numbered table. Production acceptance requires signed-out readback of both routes against that release and the [official bracket](https://x.com/CFBPlayoff/status/2129630574021399025/photo/1), plus the serving Worker ID in the existing #4 Station receipt.

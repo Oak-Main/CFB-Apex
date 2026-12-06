@@ -26,6 +26,7 @@ export const cfpPollTable: PollTable = {
     first_place_votes: null,
     previous_rank: row.previous_rank,
     tied: false,
+    playoff_berth: "playoff_berth" in row && row.playoff_berth === true,
   })),
   others: [],
 };
