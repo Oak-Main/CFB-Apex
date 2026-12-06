@@ -1380,7 +1380,40 @@ function CommercialPage({ kind }: { kind: "advertise" | "partnerships" | "media-
 }
 
 function CFPBracketPage() {
-  return <><PageHeading eyebrow="12-TEAM BRACKET · UNAVAILABLE" title="A current projected bracket is unavailable." description={playoffUnavailable} /><section className="content-section"><a href="/rankings">Read the dated AP and Coaches polls</a></section></>;
+  // Selection Day field in the committee's published bracket order.
+  const paths = [
+    { visitor: "12 Boise State", host: "5 Texas", bye: "4 Wake Forest" },
+    { visitor: "9 Indiana", host: "8 BYU", bye: "1 Georgia" },
+    { visitor: "11 Iowa", host: "6 Tennessee", bye: "3 Notre Dame" },
+    { visitor: "10 Texas Tech", host: "7 Miami", bye: "2 Utah" },
+  ];
+  return (
+    <>
+      <PageHeading eyebrow="COLLEGE FOOTBALL PLAYOFF · DECEMBER 6, 2026" title="2026–27 College Football Playoff bracket"
+        description="The higher seed hosts each first-round game on December 18 or 19. The four highest seeds have a bye to the quarterfinals." />
+      <section className="content-section">
+        <section className="data-table-wrap" aria-label="Official playoff matchups" tabIndex={0}>
+          <table className="data-table">
+            <caption>First round and quarterfinal paths by playoff seed</caption>
+            <thead><tr><th scope="col">Visitor</th><th scope="col">Host</th><th scope="col">Winner faces</th></tr></thead>
+            <tbody>{paths.map(({ visitor, host, bye }) => (
+              <tr key={host}><td>{visitor}</td><td>{host}</td><td>{bye}</td></tr>
+            ))}</tbody>
+          </table>
+        </section>
+        <p>Boise State earned the No. 12 playoff seed. USC finished No. 12 in the committee rankings.</p>
+        <h2>Quarterfinals and semifinals</h2>
+        <p>The Fiesta Bowl is December 30. The Cotton, Peach and Rose bowls are January 1.
+          The winners of the Wake Forest and Georgia quarterfinals meet in one semifinal.
+          The winners of the Notre Dame and Utah quarterfinals meet in the other.</p>
+        <p>The Orange Bowl is January 14 and the Sugar Bowl is January 15.
+          The semifinal winners play January 25 at Allegiant Stadium in Las Vegas.</p>
+        <p><a href="https://x.com/CFBPlayoff/status/2129630574021399025">Official CFP bracket</a>
+          {" · "}<a href="https://collegefootballplayoff.com/news/2026/12/6/rankings">Committee rankings and schedule</a>
+          {" · "}<a href="/rankings">CFB Apex rankings</a></p>
+      </section>
+    </>
+  );
 }
 
 function ConferenceHubPage({ slug }: { slug: string }) {

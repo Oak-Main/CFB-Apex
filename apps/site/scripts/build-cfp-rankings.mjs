@@ -78,7 +78,9 @@ function parseRelease(document, source, month, day) {
   const rows = rankings.map(cells => {
     assert.equal(cells.length, 5, "incomplete committee table row");
     const [rankText, change, previous, team, record] = cells;
-    const rank = Number(rankText);
+    // The final edition marks playoff berths with an asterisk after the rank.
+    assert.match(rankText, /^\d{1,2}\*?$/, "invalid committee rank");
+    const rank = Number(rankText.replace(/\*$/, ""));
     assert.match(change, /^(--|NEW|[▲▼]\d+)$/);
     const moves = { "--": "no change", NEW: "new", "▲": "up", "▼": "down" };
     // A dash with NR means the team had no prior rank.

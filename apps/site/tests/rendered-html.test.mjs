@@ -635,8 +635,23 @@ test("injury and Heisman week copy retain the actual reviewed weeks and one stat
 });
 
 
+test("the official Selection Day bracket preserves every seed, host and quarterfinal path", async () => {
+  const response = await fetchRoute("/playoff-bracket");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const rows = [...html.matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)];
+  assert.deepEqual(rows.map(row => row.slice(1, 4)), [
+    ["12 Boise State", "5 Texas", "4 Wake Forest"],
+    ["9 Indiana", "8 BYU", "1 Georgia"],
+    ["11 Iowa", "6 Tennessee", "3 Notre Dame"],
+    ["10 Texas Tech", "7 Miami", "2 Utah"],
+  ]);
+  assert.match(html, /2129630574021399025/);
+  assert.doesNotMatch(visibleText(html), /projected bracket is unavailable/i);
+});
+
 test("unverified current modules publish an accessible unavailable state and historical coverage remains dated", async () => {
-  for (const [path, expected] of [["/playoff-predictor", /Current playoff projections are withheld/], ["/playoff-bracket", /A current projected bracket is unavailable/], ["/nil", /Current NIL coverage is withheld/], ["/no-names", /Missing recruiting ratings are unknown/]]) {
+  for (const [path, expected] of [["/playoff-predictor", /Current playoff projections are withheld/], ["/nil", /Current NIL coverage is withheld/], ["/no-names", /Missing recruiting ratings are unknown/]]) {
     const response = await fetchRoute(path); assert.equal(response.status, 200);
     const text = visibleText(await response.text()); assert.match(text, expected);
     assert.doesNotMatch(text, /Run 20,000 simulations|Projected field/);

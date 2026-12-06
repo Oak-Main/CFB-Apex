@@ -105,6 +105,8 @@ test("a dated release reads only the numbered table and its games-through headin
     { rank: 6, team: "Miami", record: "11-1", trend: "up 1" },
     { rank: 23, team: "Auburn", record: "8-4", trend: "new" },
   ]);
+  assert.deepEqual(parseCapture(html.replace("<td>1</td><td>--", "<td>1*</td><td>--")), parsed);
+  assert.throws(() => parseCapture(html.replace("<td>1</td><td>--", "<td>1**</td><td>--")), /invalid committee rank/);
   assert.deepEqual(parseCapture(html.replace("NEW", "--")).rows, parsed.rows);
   assert.throws(() => buildEdition(parsed, new Set()), /25 teams/);
   const oldHeading = "<em>GAMES PLAYED THROUGH SATURDAY, NOVEMBER 21</em>";
