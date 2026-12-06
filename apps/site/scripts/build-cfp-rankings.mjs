@@ -46,6 +46,13 @@ function* elements(node, ...tags) {
   for (const child of node.childNodes ?? []) yield* elements(child, ...tags);
 }
 
+function parseRank(text) {
+  // The committee uses a trailing asterisk to mark playoff berths.
+  const match = /^(\d{1,2})(\*?)$/.exec(text);
+  assert.ok(match, "invalid committee rank");
+  return { rank: Number(match[1]), ...(match[2] && { playoff_berth: true }) };
+}
+
 function parseRelease(document, source, month, day) {
   const release_date = `${SEASON}-${month}-${day.padStart(2, "0")}`;
   assert.equal(new Date(`${release_date}T12:00:00Z`).toISOString().slice(0, 10), release_date, "invalid release date");
@@ -78,17 +85,15 @@ function parseRelease(document, source, month, day) {
   const rows = rankings.map(cells => {
     assert.equal(cells.length, 5, "incomplete committee table row");
     const [rankText, change, previous, team, record] = cells;
-    // The final edition marks playoff berths with an asterisk after the rank.
-    assert.match(rankText, /^\d{1,2}\*?$/, "invalid committee rank");
-    const rank = Number(rankText.replace(/\*$/, ""));
+    const ranked = parseRank(rankText);
     assert.match(change, /^(--|NEW|[▲▼]\d+)$/);
     const moves = { "--": "no change", NEW: "new", "▲": "up", "▼": "down" };
     // A dash with NR means the team had no prior rank.
     const trend = change === "--" && previous === "NR"
       ? "new"
       : moves[change] ?? `${moves[change[0]]} ${change.slice(1)}`;
-    assert.equal(impliedPreviousRank({ rank, source_trend: trend }), previous === "NR" ? null : Number(previous), `previous rank for ${team}`);
-    return { rank, team, record, trend, ...(rankText.endsWith("*") && { playoff_berth: true }) };
+    assert.equal(impliedPreviousRank({ rank: ranked.rank, source_trend: trend }), previous === "NR" ? null : Number(previous), `previous rank for ${team}`);
+    return { ...ranked, team, record, trend };
   });
   return { label: `${month === "11" ? "Nov." : "Dec."} ${day}`, release_date, games_through, source, rows };
 }
@@ -111,8 +116,8 @@ export function parseCapture(html) {
   assert.ok(start > 0, "Full Rankings section not found");
   const end = html.indexOf("Related News", start);
   const section = html.slice(start, end > 0 ? end : undefined);
-  const rows = [...section.matchAll(/text-center">(\d+)<\/span>[\s\S]*?alt="([^"]+)"[\s\S]*?font-bold">(\d+-\d+)<\/span>[\s\S]*?aria-label="Trend: ([^"]+)"/g)]
-    .map(match => ({ rank: Number(match[1]), team: decodeEntities(match[2]), record: match[3], trend: match[4] }));
+  const rows = [...section.matchAll(/text-center">(\d+\*?)<\/span>[\s\S]*?alt="([^"]+)"[\s\S]*?font-bold">(\d+-\d+)<\/span>[\s\S]*?aria-label="Trend: ([^"]+)"/g)]
+    .map(match => ({ ...parseRank(match[1]), team: decodeEntities(match[2]), record: match[3], trend: match[4] }));
   return { label, release_date, rows };
 }
 

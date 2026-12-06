@@ -80,6 +80,8 @@ test("the capture parser reads the selected edition and refuses a short table", 
     { rank: 1, team: "Georgia", record: "10-1", trend: "no change" },
     { rank: 2, team: "Texas A&M", record: "9-2", trend: "up 3" },
   ]);
+  const berth = parseCapture(html.replace('text-center">1</span>', 'text-center">1*</span>'));
+  assert.deepEqual(berth.rows, [{ ...parsed.rows[0], playoff_berth: true }, parsed.rows[1]]);
   assert.throws(() => buildEdition(parsed, new Set(["georgia", "texas-am"])), /25 teams/);
   assert.equal(impliedPreviousRank({ rank: 2, source_trend: "up 3" }), 5);
   assert.equal(impliedPreviousRank({ rank: 9, source_trend: "down 4" }), 5);
