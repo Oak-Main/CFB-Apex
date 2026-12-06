@@ -936,7 +936,7 @@ function RankingsPage() {
                     <td><b>{entry.rank}</b>{entry.tied ? <small> T</small> : null}</td>
                     <td>
                       <a href={team ? `/teams/${team.slug}` : "/rankings"}>{team ? team.name : entry.team}</a>
-                      <small> {team?.conference ?? ""}</small>
+                      <small> {team?.conference ?? ""}{entry.playoff_berth ? " · Playoff berth" : ""}</small>
                     </td>
                     <td>{entry.record ?? "—"}</td>
                     <td>{entry.points?.toLocaleString() ?? "—"}</td>
@@ -971,7 +971,7 @@ function RankingsPage() {
                   <MobileDataCard
                     key={`mobile-poll-${entry.rank}-${entry.team_slug}`}
                     title={team?.name ?? entry.team}
-                    subtitle={team?.conference ?? table.name}
+                    subtitle={entry.playoff_berth ? `${team?.conference ?? table.name} · Playoff berth` : team?.conference ?? table.name}
                     summary={[
                       { label: "Rank", value: `${entry.tied ? "T" : ""}${entry.rank}` },
                       { label: "Record", value: entry.record ?? "—" },

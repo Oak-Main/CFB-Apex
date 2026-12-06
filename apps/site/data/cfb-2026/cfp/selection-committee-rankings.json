@@ -14,77 +14,88 @@
      "team": "Georgia",
      "team_slug": "georgia",
      "record": "12-1",
-     "source_trend": "no change"
+     "source_trend": "no change",
+     "playoff_berth": true
     },
     {
      "rank": 2,
      "team": "Utah",
      "team_slug": "utah",
      "record": "13-0",
-     "source_trend": "no change"
+     "source_trend": "no change",
+     "playoff_berth": true
     },
     {
      "rank": 3,
      "team": "Notre Dame",
      "team_slug": "notre-dame",
      "record": "11-1",
-     "source_trend": "up 1"
+     "source_trend": "up 1",
+     "playoff_berth": true
     },
     {
      "rank": 4,
      "team": "Wake Forest",
      "team_slug": "wake-forest",
      "record": "12-1",
-     "source_trend": "up 3"
+     "source_trend": "up 3",
+     "playoff_berth": true
     },
     {
      "rank": 5,
      "team": "Texas",
      "team_slug": "texas",
      "record": "10-3",
-     "source_trend": "down 2"
+     "source_trend": "down 2",
+     "playoff_berth": true
     },
     {
      "rank": 6,
      "team": "Tennessee",
      "team_slug": "tennessee",
      "record": "10-2",
-     "source_trend": "down 1"
+     "source_trend": "down 1",
+     "playoff_berth": true
     },
     {
      "rank": 7,
      "team": "Miami",
      "team_slug": "miami-fl",
      "record": "11-2",
-     "source_trend": "down 1"
+     "source_trend": "down 1",
+     "playoff_berth": true
     },
     {
      "rank": 8,
      "team": "BYU",
      "team_slug": "byu",
      "record": "10-2",
-     "source_trend": "no change"
+     "source_trend": "no change",
+     "playoff_berth": true
     },
     {
      "rank": 9,
      "team": "Indiana",
      "team_slug": "indiana",
      "record": "11-2",
-     "source_trend": "up 2"
+     "source_trend": "up 2",
+     "playoff_berth": true
     },
     {
      "rank": 10,
      "team": "Texas Tech",
      "team_slug": "texas-tech",
      "record": "11-2",
-     "source_trend": "down 1"
+     "source_trend": "down 1",
+     "playoff_berth": true
     },
     {
      "rank": 11,
      "team": "Iowa",
      "team_slug": "iowa",
      "record": "10-2",
-     "source_trend": "down 1"
+     "source_trend": "down 1",
+     "playoff_berth": true
     },
     {
      "rank": 12,

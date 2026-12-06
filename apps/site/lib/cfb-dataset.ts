@@ -1094,6 +1094,7 @@ export function getTeamLeaders(slug: string): TeamLeaderRow[] {
 /* ------------------------------------------------------------- polls (full) */
 
 export interface PollRanking {
+  playoff_berth?: boolean;
   rank: number;
   team_slug: string | null;
   team: string;
