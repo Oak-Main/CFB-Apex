@@ -64,11 +64,25 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   const archive = visibleText(await (await fetchRoute("/watch?week=13")).text());
   assert.match(archive, /Schedule checked November 23, 2026/);
   assert.doesNotMatch(archive, /Schedule checked December 3, 2026/);
-  const command = visibleText(await (await fetchRoute("/gameday?week=14")).text());
-  assert.match(command, /Game of the Week SEC Championship (?:Upcoming|Result pending) Texas vs\. Georgia/);
+  const gameDay = await fetchRoute("/gameday?week=14");
+  assert.equal(gameDay.status, 200);
+  const gameDayHtml = await gameDay.text();
+  const command = visibleText(gameDayHtml);
+  assert.match(command, /Game of the Week SEC Championship final Texas vs\. Georgia/i);
+  const cards = [...gameDayHtml.matchAll(/<article class="gd-game">[\s\S]*?<\/article>/g)].map(([card]) => card);
+  const finals = {
+    "2026-12-05-texas-at-georgia": "FINAL · 17–34 ABC · Mercedes-Benz Stadium Final",
+    "2026-12-05-ucla-at-indiana": "FINAL · 21–31 FOX · Lucas Oil Stadium Final",
+    "2026-12-05-north-texas-at-utsa": "FINAL · 38–39 ABC · Alamodome Final/OT",
+  };
+  for (const [id, result] of Object.entries(finals)) {
+    const card = cards.find((html) => html.includes(`href="/games/${id}"`));
+    assert.ok(card, id + ": missing GameDay card");
+    assert.ok(visibleText(card).includes(result), id + ": incorrect score or status");
+  }
+  assert.doesNotMatch(command, /Kickoff passed; result not yet verified/);
   assert.match(command, /AP Top 25 · Nov 29, 2026/);
   assert.match(command, /Saturday, Dec 5 1:00 PM PT \/ 4:00 PM ET Watch ABC Neutral site Mercedes-Benz Stadium · Atlanta, GA View game details/);
-  const gameDayHtml = await (await fetchRoute("/gameday?week=14")).text();
   assert.match(gameDayHtml, /class="gd-primary" href="\/games\/2026-12-05-texas-at-georgia"/);
   assert.match(gameDayHtml, /href="#gd-timeline"/);
   assert.match(gameDayHtml, /href="#gd-finder"/);
@@ -601,8 +615,8 @@ test("Friday and Saturday finals and current records agree across the Command Ce
   }
   const records = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/evidence/2026-11-22-week12-refresh.json", import.meta.url), "utf8")).records;
   const snapshot = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/verified-refresh.json", import.meta.url), "utf8"));
-  const partial = snapshot.team_records_review?.partial_update;
-  const current = { ...records, ...partial?.records };
+  const partial = snapshot.team_records_review?.follow_up ?? snapshot.team_records_review?.partial_update;
+  const current = { ...records, ...snapshot.team_records_review?.partial_update?.records, ...partial?.records };
   for (const team of feed.teams) assert.equal(team.record.replace("–", "-"), current[team.slug]);
   if (partial) {
     assert.deepEqual(feed.partialRecordReview, { checkedAt: partial.as_of, teams: Object.keys(partial.records) });

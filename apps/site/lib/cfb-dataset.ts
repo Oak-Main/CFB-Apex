@@ -102,6 +102,7 @@ interface VerifiedRefresh {
     withheld: string[];
     note: string;
     partial_update?: { as_of: string; source_url: string; source_urls?: string[]; records: Record<string, string> };
+    follow_up?: { as_of: string; source_url: string; source_urls?: string[]; records: Record<string, string> };
   };
   excludedGames?: Array<{ provider_id: string; name: string; reason: string; date: string; espn_conference_ids?: { home: number; away: number } }>;
   source_urls?: string[];
@@ -129,8 +130,12 @@ interface VerifiedRefresh {
 export const verifiedRefresh = (bundle as unknown as { refreshData?: VerifiedRefresh }).refreshData ?? null;
 export const fullRecordsVerifiedAt = verifiedRefresh?.records_verified_at ?? verifiedRefresh?.retrieved_at ?? null;
 const partialRecords = verifiedRefresh?.team_records_review?.partial_update;
-export const partialRecordsReview = partialRecords && fullRecordsVerifiedAt &&
+const followUpRecords = verifiedRefresh?.team_records_review?.follow_up;
+const validPartialRecords = partialRecords && fullRecordsVerifiedAt &&
   Date.parse(partialRecords.as_of) > Date.parse(fullRecordsVerifiedAt) ? partialRecords : null;
+const validFollowUpRecords = followUpRecords && fullRecordsVerifiedAt &&
+  Date.parse(followUpRecords.as_of) > Date.parse(validPartialRecords?.as_of ?? fullRecordsVerifiedAt) ? followUpRecords : null;
+export const partialRecordsReview = validFollowUpRecords ?? validPartialRecords;
 /** Board weeks in calendar order; a snapshot without them covers only its own week. */
 export const boardWeeks: BoardWeekRow[] = verifiedRefresh
   ? (verifiedRefresh.board_weeks ?? [{ week: verifiedRefresh.week ?? 0, start: verifiedRefresh.reference_date, end: verifiedRefresh.reference_date, label: "", cutover_utc: verifiedRefresh.reference_date }])
@@ -316,6 +321,7 @@ interface PlayedGame {
   home_slug: string;
   away_slug: string;
   site: string | null;
+  city?: string;
   tv: string | null;
   neutral_site: boolean;
   title: string;
@@ -348,7 +354,7 @@ for (const game of playedGames) {
 }
 
 function recordFor(slug: string) {
-  if (verifiedRefresh) return (partialRecordsReview?.records[slug] ?? verifiedRefresh.teamRecords[slug])?.replace("-", "–") ?? "Not published";
+  if (verifiedRefresh) return (validFollowUpRecords?.records[slug] ?? validPartialRecords?.records[slug] ?? verifiedRefresh.teamRecords[slug])?.replace("-", "–") ?? "Not published";
   const wins = winsBySlug.get(slug) ?? 0;
   const losses = lossesBySlug.get(slug) ?? 0;
   return `${wins}–${losses}`;
@@ -726,7 +732,7 @@ export const games: Game[] = [
       homeScore: home?.points,
       venueSlug: game.home_slug,
       venue: game.site ?? `${home?.name ?? "Home"} stadium`,
-      city: "",
+      city: game.city ?? "",
       broadcast: broadcastFor(easternDate(game.kickoff_utc ?? game.date), game.away_slug, game.home_slug)?.tv ?? game.tv ?? null,
       weather: null,
       neutralSite: game.neutral_site,
