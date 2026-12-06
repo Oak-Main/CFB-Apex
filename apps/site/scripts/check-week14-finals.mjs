@@ -2,16 +2,23 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
+import { pathToFileURL } from "node:url";
 import { htmlText, isSourceEvidenceFresh } from "./gameday-source-validation.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const snapshot = read("data/cfb-2026/refresh/verified-refresh.json");
 const evidence = read("data/cfb-2026/refresh/evidence/2026-12-05-week14-finals.json");
 const schedule = read("data/cfb-2026/refresh/evidence/2026-12-01-week14-championships.json");
-export function verifyWeek14Finals(snapshot, evidence, documents) {
+function assertFreshCaptures(evidence, now) {
+  for (const source of evidence.sources) {
+    assert.ok(isSourceEvidenceFresh(source.checkedAt, now), "Expired or invalid capture: " + source.url);
+  }
+}
+
+export function verifyWeek14Finals(snapshot, evidence, documents, gateStarted) {
+  assertFreshCaptures(evidence, gateStarted);
   const week = snapshot.board_weeks.find(row => row.week === 14);
   assert.equal(week.schedule_verified_at, schedule.checkedAt);
-  assert.equal(week.results_partial, true);
   assert.equal(week.results_verified_at, evidence.checkedAt);
   assert.equal(snapshot.results_verified_at, evidence.checkedAt);
   assert.equal(evidence.checkedAt, evidence.sources.map(source => source.checkedAt).sort().at(-1));
@@ -28,17 +35,14 @@ export function verifyWeek14Finals(snapshot, evidence, documents) {
   const published = snapshot.playedGames.filter(row => row.week === 14);
   const remaining = snapshot.scheduledGames.filter(row => row.week === 14);
   const sorted = values => [...values].sort();
-  assert.equal(published.length, 7);
-  assert.equal(remaining.length, 3);
+  assert.equal(week.results_partial, remaining.length > 0 ? true : undefined);
   assert.deepEqual(sorted(published.map(row => row.provider_id)), sorted(evidence.finals.map(row => row.providerId)));
   assert.deepEqual(sorted([...published, ...remaining].map(row => row.provider_id)), sorted(schedule.games.map(row => row.provider_id)));
 
-  const gateStarted = Date.now();
   const requiredSources = new Set([...evidence.scoreboards, ...evidence.finals.flatMap(final => final.official.map(source => source.url))]);
   assert.equal(evidence.sources.length, requiredSources.size);
   assert.deepEqual(new Set(evidence.sources.map(source => source.url)), requiredSources);
   for (const source of evidence.sources) {
-    assert.ok(isSourceEvidenceFresh(source.checkedAt, gateStarted), `Expired or invalid capture: ${source.url}`);
     assert.equal(source.status, 200);
     assert.ok(Number.isSafeInteger(source.bytes) && source.bytes > 0, source.url);
     assert.match(source.sha256, /^[a-f0-9]{64}$/);
@@ -70,6 +74,11 @@ export function verifyWeek14Finals(snapshot, evidence, documents) {
     assert.equal(row.source_url, final.official[0].url, final.gameId);
     assert.deepEqual(row.meta.sources, [url, ...final.official.map(source => source.url)], final.gameId);
     assert.deepEqual(final.teams.map(team => team.side), ["away", "home"], final.gameId);
+    const period = final.teams[0].periods.length;
+    const finalStatus = period === 4 ? "Final" : "Final/" + (period === 5 ? "OT" : (period - 4) + "OT");
+    assert.equal(competition.status.period, period, final.gameId + ": ESPN final period");
+    assert.equal(competition.status.type.shortDetail, finalStatus, final.gameId + ": ESPN final status");
+    assert.equal(row.title, finalStatus, final.gameId + ": published final status");
     for (const source of final.official) {
       assert.ok(source.visibleText && htmlText(documents.get(source.url)).includes(source.visibleText),
         `${final.gameId}: official result no longer matches ${source.url}`);
@@ -79,13 +88,15 @@ export function verifyWeek14Finals(snapshot, evidence, documents) {
       assert.equal(Number(teams[team.side].score), team.score, final.gameId);
       assert.match(team.record, /^\d+-\d+$/, team.slug);
       assert.equal(teams[team.side].records.find(record => record.type === "total")?.summary, team.record, team.slug);
+      assert.equal(team.periods.length, period, team.slug + ": line score period count");
       assert.deepEqual(teams[team.side].linescores.map(period => period.value), team.periods, final.gameId);
       assert.equal(team.periods.reduce((sum, score) => sum + score, 0), team.score, final.gameId);
       assert.equal(row.teams.find(entry => entry.slug === team.slug)?.points, team.score, final.gameId);
       assert.deepEqual(row.meta.line_score[team.slug], team.periods, final.gameId);
     }
   }
-  return {finals: published.length, pending: remaining.length, checkedAt: evidence.checkedAt};
+  assertFreshCaptures(evidence, Date.now());
+  return { finals: published.length, pending: remaining.length, checkedAt: evidence.checkedAt };
 }
 
 export async function fetchWeek14FinalsSource(url) {
@@ -99,7 +110,11 @@ export async function fetchWeek14FinalsSource(url) {
       const date = Date.parse(response.headers.get("date") ?? "");
       const age = Number(response.headers.get("age") ?? 0);
       if (response.status === 200 && date <= now + 60_000 && date > now - 7_200_000 &&
-          Number.isFinite(age) && age >= 0 && age < 7200) return response;
+          Number.isFinite(age) && age >= 0 && age < 7200) {
+        const body = Buffer.from(await response.arrayBuffer());
+        if (body.length === 0) throw new Error("Empty response body: " + url);
+        return { status: response.status, body };
+      }
       await response.body?.cancel();
       throw new Error(`Invalid or stale HTTP response (${response.status}): ${url}`);
     } catch (error) {
@@ -110,10 +125,16 @@ export async function fetchWeek14FinalsSource(url) {
 }
 
 export async function checkWeek14Finals() {
+  const gateStarted = Date.now();
+  assertFreshCaptures(evidence, gateStarted);
   const documents = new Map(await Promise.all(evidence.sources.map(async ({ url }) => {
-    const response = await fetchWeek14FinalsSource(url);
-    return [url, await response.text()];
+    const { body } = await fetchWeek14FinalsSource(url);
+    return [url, body.toString("utf8")];
   })));
-  const {finals, pending, checkedAt} = verifyWeek14Finals(snapshot, evidence, documents);
+  const { finals, pending, checkedAt } = verifyWeek14Finals(snapshot, evidence, documents, gateStarted);
   console.log(`PASS: ${finals} official Week 14 finals and ${pending} remaining fixtures verified; ${checkedAt}`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await checkWeek14Finals();
 }

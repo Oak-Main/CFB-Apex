@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T23:35:04.853Z",
+  "checkedAt": "2026-12-06T11:26:55.285Z",
   "scoreboards": [
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200"
@@ -7,87 +7,122 @@
   "sources": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80&limit=200",
-      "checkedAt": "2026-12-05T23:35:02.862Z",
+      "checkedAt": "2026-12-06T11:26:52.888Z",
       "status": 200,
       "bytes": 82111,
       "sha256": "1a840fb5028cc5fb48a321af9564b22857de9da487b9ab0817c5b2a8a956e06a"
     },
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80&limit=200",
-      "checkedAt": "2026-12-05T23:35:02.857Z",
+      "checkedAt": "2026-12-06T11:26:53.166Z",
       "status": 200,
-      "bytes": 84742,
-      "sha256": "fa5c64a30f1194d00fc95c139c418067f8bab51d54fd10618c4ef48de090e3d3"
+      "bytes": 73105,
+      "sha256": "2964eef3354e6789d963fbb5840c6080f10645a2dc47a599d732283ac1fe93a7"
     },
     {
       "url": "https://godeacs.com/sports/football/opponent-history/university-of-miami/86",
-      "checkedAt": "2026-12-05T23:35:03.788Z",
+      "checkedAt": "2026-12-06T11:26:53.998Z",
       "status": 200,
-      "bytes": 248620,
-      "sha256": "8ff73fdf096cb13f700437744ff66d3618bf1c5d6c5156d673c31cb5c849bebc"
+      "bytes": 248768,
+      "sha256": "80ca8d327f473629f974a26d9b8efebb8b0b6860566c9e289af6339d51278d36"
     },
     {
       "url": "https://theacc.com/news/2026/12/5/football-2026-acc-championship-game-notes.aspx",
-      "checkedAt": "2026-12-05T23:35:03.077Z",
+      "checkedAt": "2026-12-06T11:26:54.365Z",
       "status": 200,
-      "bytes": 548161,
-      "sha256": "0f93003098cfbd92b6ebf6b29d2b6b0057ca8b836975ad903294fba7ab55b3f5"
+      "bytes": 549028,
+      "sha256": "bc565b23999f6ae173588a3c3e0725321821a64c75c5f2a7f0c8e658260e0361"
     },
     {
       "url": "https://big12sports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPyLeI%2FglaGGyhx0dbdG13BdrupovHcLWJXP%2FEF7rrzg%2FWeAErbadslOXdfNviN%2FE338R72jQOYoxqACsznrrW3xWpWLcvPPjsyrKAhcGQE7g%3D&path=football",
-      "checkedAt": "2026-12-05T23:35:03.858Z",
+      "checkedAt": "2026-12-06T11:26:54.180Z",
       "status": 200,
       "bytes": 820408,
-      "sha256": "6cf8fd37060eb4290f7afcb9dff95c578d316d5d6759502e2cefefb17fff3982"
+      "sha256": "297b1bbc2df3c59581041bb5ae80d946c73203e0b0fcfc0d37afdc99cde0f9a5"
     },
     {
       "url": "https://jaxstatesports.com/news/2026/12/4/football-rippas-kick-secures-cusa-title",
-      "checkedAt": "2026-12-05T23:35:03.898Z",
+      "checkedAt": "2026-12-06T11:26:54.163Z",
       "status": 200,
-      "bytes": 687808,
-      "sha256": "d4482f0a8071cc7fffc0c2c5ea225dafb86e8f139a3d55a11d10a05255cd55f1"
+      "bytes": 687942,
+      "sha256": "0b1c5806c9e8aa69034e6fc681829fb4d624df587ebb7cc37bcb0def7f2ab47e"
     },
     {
       "url": "https://jaxstatesports.com/sports/football/stats/2026/liberty/boxscore/9131",
-      "checkedAt": "2026-12-05T23:35:04.000Z",
+      "checkedAt": "2026-12-06T11:26:54.015Z",
       "status": 200,
-      "bytes": 1707199,
-      "sha256": "c727afd2b1ca23cc58000f8f0ff8b5aec102be48f957e9c07215999894accb06"
+      "bytes": 1707333,
+      "sha256": "2eced55fd39dbae787f94c5531be9c2037584cc048ed1f8e007347773e50c649"
     },
     {
       "url": "https://getsomemaction.com/news/2026/12/5/toledo-wins-2026-mac-football-championship-title.aspx",
-      "checkedAt": "2026-12-05T23:35:03.849Z",
+      "checkedAt": "2026-12-06T11:26:54.351Z",
       "status": 200,
-      "bytes": 274929,
-      "sha256": "6b0cdb3c5ff4caa6f88b20f00d69f6f9d3e1276eddb7dc8d2a1e3b93e4823f31"
+      "bytes": 275030,
+      "sha256": "a286bcd5998715a9f42a6b6fd9810989685dd75ba7dc239ae60760957f0c7a36"
     },
     {
       "url": "https://broncosports.com/sports/football/stats/2026/san-diego-state/boxscore/22969",
-      "checkedAt": "2026-12-05T23:35:04.853Z",
+      "checkedAt": "2026-12-06T11:26:55.030Z",
       "status": 200,
       "bytes": 1646225,
-      "sha256": "cc1582727169086fee53a5028683794d1fb05e79cb550bf46b715cbe46455e22"
+      "sha256": "9cf812073ac7e68db7a893e99e4cb8686950e575d8ceff6023b3ac2f625881ed"
     },
     {
       "url": "https://sunbeltsports.org/news/2026/12/5/georgia-southern-topples-louisiana-tech-in-2026-sun-belt-football-championship-game.aspx",
-      "checkedAt": "2026-12-05T23:35:04.097Z",
+      "checkedAt": "2026-12-06T11:26:54.815Z",
       "status": 200,
       "bytes": 192162,
-      "sha256": "566785399ac5a4214f4529974d13eaa3e35d9532dc6fb394a80c1f037a861221"
+      "sha256": "edbb9e0b0489e08a94fa2118e036fc2e080af87740d7bb7aeed02e23eb1f19ea"
     },
     {
       "url": "https://gobison.com/news/2026/12/5/football-new-mexico-beats-north-dakota-state-for-mountain-west-championship-30-27",
-      "checkedAt": "2026-12-05T23:35:03.991Z",
+      "checkedAt": "2026-12-06T11:26:53.917Z",
       "status": 200,
-      "bytes": 903096,
-      "sha256": "5f52d681178ffedb66d33887f51dbd7ff2e0588f9bc2345fc0a270e9cc988f8b"
+      "bytes": 903230,
+      "sha256": "919e74c6281e25ca19850ab0acaa4a64dc925734d432d27df3a6b348b54598cf"
     },
     {
       "url": "https://golobos.com/news/2026/12/05/champions-romeros-late-fg-lifts-unm-30-27",
-      "checkedAt": "2026-12-05T23:35:04.110Z",
+      "checkedAt": "2026-12-06T11:26:55.214Z",
       "status": 200,
       "bytes": 539908,
-      "sha256": "1c1b1f76988d1e9c99b08a65688f32630628e17aa77c29a3c36e0898b4101003"
+      "sha256": "93463f28e87783786197e54a4b26a3e531d23e6a6eebae9324529f43804bbf63"
+    },
+    {
+      "url": "https://georgiadogs.com/sports/football/stats/2026/texas/boxscore/26986",
+      "checkedAt": "2026-12-06T11:26:54.577Z",
+      "status": 200,
+      "bytes": 1820190,
+      "sha256": "d2f03d095ac0d75806ee7d75b5333c83f438ca4ada87c7d18dd5ff6e724a4855"
+    },
+    {
+      "url": "https://texaslonghorns.com/sports/football/stats/2026/georgia/boxscore/24006",
+      "checkedAt": "2026-12-06T11:26:55.134Z",
+      "status": 200,
+      "bytes": 1738516,
+      "sha256": "2fc947bd62d8755f83384c77543de9c7eced9b2fafe84108c6659a6f359873db"
+    },
+    {
+      "url": "https://iuhoosiers.com/game-center/29217",
+      "checkedAt": "2026-12-06T11:26:55.285Z",
+      "status": 200,
+      "bytes": 575297,
+      "sha256": "990709645ed8cde61e56fa9a681641c519fa9434e4d04e7d429d4213ca2d66e7"
+    },
+    {
+      "url": "https://goutsa.com/news/2026/12/06/roadrunners-capture-american-conference-championship-in-saturday-night-thriller",
+      "checkedAt": "2026-12-06T11:26:55.160Z",
+      "status": 200,
+      "bytes": 440935,
+      "sha256": "dbae5e684038571171076f4f1bff23c098e20322150c7d6a84310ce06721a1ef"
+    },
+    {
+      "url": "https://meangreensports.com/news/2026/12/6/football-unt-drops-american-championship-in-heartbreaker",
+      "checkedAt": "2026-12-06T11:26:55.096Z",
+      "status": 200,
+      "bytes": 521114,
+      "sha256": "97d9ece874309cb2380bed769a7235e49e33b239b3aeea6179b0020885c1a7e8"
     }
   ],
   "finals": [
@@ -368,6 +403,136 @@
           "record": "9-4"
         }
       ]
+    },
+    {
+      "providerId": "401869545",
+      "gameId": "2026-12-05-texas-at-georgia",
+      "official": [
+        {
+          "url": "https://georgiadogs.com/sports/football/stats/2026/texas/boxscore/26986",
+          "visibleText": "Texas 3 7 0 7 17 Georgia 10 14 0 10 34"
+        },
+        {
+          "url": "https://texaslonghorns.com/sports/football/stats/2026/georgia/boxscore/24006",
+          "visibleText": "Georgia 10 14 0 10 34 Texas 3 7 0 7 17"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "texas",
+          "name": "Texas Longhorns",
+          "score": 17,
+          "periods": [
+            3,
+            7,
+            0,
+            7
+          ],
+          "record": "10-3"
+        },
+        {
+          "side": "home",
+          "slug": "georgia",
+          "name": "Georgia Bulldogs",
+          "score": 34,
+          "periods": [
+            10,
+            14,
+            0,
+            10
+          ],
+          "record": "12-1"
+        }
+      ]
+    },
+    {
+      "providerId": "401869534",
+      "gameId": "2026-12-05-ucla-at-indiana",
+      "official": [
+        {
+          "url": "https://iuhoosiers.com/game-center/29217",
+          "visibleText": "UCL 7 7 0 7 21 IU 3 14 7 7 31"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "ucla",
+          "name": "UCLA Bruins",
+          "score": 21,
+          "periods": [
+            7,
+            7,
+            0,
+            7
+          ],
+          "record": "10-3"
+        },
+        {
+          "side": "home",
+          "slug": "indiana",
+          "name": "Indiana Hoosiers",
+          "score": 31,
+          "periods": [
+            3,
+            14,
+            7,
+            7
+          ],
+          "record": "11-2"
+        }
+      ]
+    },
+    {
+      "providerId": "401869532",
+      "gameId": "2026-12-05-north-texas-at-utsa",
+      "official": [
+        {
+          "url": "https://goutsa.com/news/2026/12/06/roadrunners-capture-american-conference-championship-in-saturday-night-thriller",
+          "visibleText": "in overtime and lift UTSA to a 39-38 victory over North Texas"
+        },
+        {
+          "url": "https://meangreensports.com/news/2026/12/6/football-unt-drops-american-championship-in-heartbreaker",
+          "visibleText": "OT Final F North Texas 7 3 18 3 7 38 UTSA 7 7 7 10 8 39"
+        }
+      ],
+      "teams": [
+        {
+          "side": "away",
+          "slug": "north-texas",
+          "name": "North Texas Mean Green",
+          "score": 38,
+          "periods": [
+            7,
+            3,
+            18,
+            3,
+            7
+          ],
+          "record": "8-5"
+        },
+        {
+          "side": "home",
+          "slug": "utsa",
+          "name": "UTSA Roadrunners",
+          "score": 39,
+          "periods": [
+            7,
+            7,
+            7,
+            10,
+            8
+          ],
+          "record": "11-2"
+        }
+      ],
+      "sourceConflict": {
+        "url": "https://theamerican.org/news/2026/12/6/utsa-wins-2026-llh-healthcare-american-football-championship-defeats-unt-39-38-in-overtime.aspx",
+        "headline": "UTSA 39-38 North Texas in overtime",
+        "syndicatedBody": "UTSA 38-37 North Texas in overtime",
+        "resolution": "Both schools report 39-38 in overtime. The native event must match their scores and one overtime period."
+      }
     }
   ]
 }

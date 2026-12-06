@@ -30,17 +30,20 @@ const headers = {
 	"user-agent": "Mozilla/5.0 CFB-Apex-verification/1.0",
 };
 const finalsVerification = finals ? await import("./check-week14-finals.mjs") : null;
+async function fetchScheduleSource(url) {
+	const response = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+	return { status: response.status, body: Buffer.from(await response.arrayBuffer()) };
+}
 const captures = await Promise.all(
 	evidence.sources.map(async ({ url }) => {
 		try {
-			const response = finalsVerification
+			const { status, body } = finalsVerification
 				? await finalsVerification.fetchWeek14FinalsSource(url)
-				: await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
-			const body = Buffer.from(await response.arrayBuffer());
+				: await fetchScheduleSource(url);
 			return {
 				url,
 				checkedAt: new Date().toISOString(),
-				status: response.status,
+				status,
 				bytes: body.length,
 				sha256: createHash("sha256").update(body).digest("hex"),
 				body: body.toString("utf8"),
@@ -75,7 +78,8 @@ if (finals) {
 	for (const row of snapshot.playedGames)
 		if (row.week === 14) row.verified_at = checkedAt;
 	snapshot.team_records_review.follow_up.as_of = checkedAt;
-	finalsVerification.verifyWeek14Finals(snapshot, evidence, new Map(captures.map(row => [row.url, row.body])));
+	const documents = new Map(captures.map(row => [row.url, row.body]));
+	finalsVerification.verifyWeek14Finals(snapshot, evidence, documents, Date.now());
 } else {
 	board.schedule_verified_at = checkedAt;
 	if (snapshot.schedule_verified_at === previous)

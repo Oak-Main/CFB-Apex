@@ -167,9 +167,10 @@ test("Week 13 is an archive: all 69 games are verified finals, Tuesday–Friday 
   const latestRecords = { ...evidenceRecords, ...followUp?.records };
   for (const [slug, record] of Object.entries(latestRecords)) assert.equal(boardRecords[slug], record, slug);
   for (const [slug, record] of Object.entries({
-    utah: "12-0", georgia: "11-1", "texas-tech": "11-1", "ohio-state": "8-4", michigan: "6-6", texas: "10-2",
-    alabama: "9-3", auburn: "8-4", usc: "9-3", ucla: "10-2", iowa: "10-2", "ole-miss": "8-4",
-  })) assert.equal(evidenceRecords[slug], record, slug);
+    utah: "13-0", georgia: "12-1", "texas-tech": "11-2", "ohio-state": "8-4", michigan: "6-6", texas: "10-3",
+    alabama: "9-3", auburn: "8-4", usc: "9-3", ucla: "10-3", iowa: "10-2", "ole-miss": "8-4",
+    indiana: "11-2", "north-texas": "8-5", utsa: "11-2",
+  })) assert.equal(boardRecords[slug], record, slug);
   assert.equal(board.sourceDates.records, verifiedRefresh?.team_records_review?.as_of);
   assert.deepEqual(board.partialRecordReview, {
     checkedAt: followUp?.as_of ?? latestEspnCheck,
@@ -275,8 +276,8 @@ test("the Week 12 finals story is generated from the verified finals and the pre
 });
 
 
-test("Week 14 championship board keeps all ten fixtures separate from the Week 13 archive", () => {
-  const board = gameDaySnapshot(Date.parse("2026-12-05T23:30:00Z"), "14");
+test("Week 14 archives ten championship finals separately from Week 13", () => {
+  const board = gameDaySnapshot(Date.parse("2026-12-06T12:00:00Z"), "14");
   assert.equal(board.selectedWeek, 14);
   assert.equal(board.games.length, 10);
   const finals = board.games.filter(game => game.status === "final");
@@ -286,23 +287,27 @@ test("Week 14 championship board keeps all ten fixtures separate from the Week 1
     ["2026-12-04-north-dakota-state-at-new-mexico", 27, 30, false],
     ["2026-12-04-san-diego-state-at-boise-state", 17, 28, false],
     ["2026-12-04-texas-tech-at-utah", 33, 34, true],
+    ["2026-12-05-north-texas-at-utsa", 38, 39, false],
+    ["2026-12-05-texas-at-georgia", 17, 34, true],
     ["2026-12-05-toledo-at-buffalo", 17, 16, true],
+    ["2026-12-05-ucla-at-indiana", 21, 31, true],
     ["2026-12-05-wake-forest-at-miami-fl", 34, 31, true],
   ]);
-  assert.deepEqual(board.games.filter(game => game.status === "scheduled").map(game => game.id).sort(), [
-    "2026-12-05-north-texas-at-utsa",
-    "2026-12-05-texas-at-georgia",
-    "2026-12-05-ucla-at-indiana",
-  ]);
+  assert.equal(board.games.find(game => game.id === "2026-12-05-north-texas-at-utsa")?.statusDetail, "Final/OT");
   const metadata = boardWeeks.find(row => row.week === 14);
   assert.equal(reviewedWeekContractViolation(14, metadata, board.games), null);
-  assert.equal(metadata?.results_partial, true);
+  assert.equal(metadata?.results_partial, undefined);
   const records = new Map(board.teams.map(team => [team.slug, team.record]));
   assert.equal(records.get("utah"), "13–0");
   assert.equal(records.get("texas-tech"), "11–2");
-  assert.equal(records.get("indiana"), "10–2");
+  assert.equal(records.get("indiana"), "11–2");
+  assert.equal(records.get("georgia"), "12–1");
+  assert.equal(records.get("texas"), "10–3");
+  assert.equal(records.get("ucla"), "10–3");
+  assert.equal(records.get("north-texas"), "8–5");
+  assert.equal(records.get("utsa"), "11–2");
   const resultsChecked = metadata?.results_verified_at;
-  assert.ok(resultsChecked && Date.parse(resultsChecked) >= Date.parse("2026-12-05T17:00Z"));
+  assert.ok(resultsChecked && Date.parse(resultsChecked) >= Date.parse("2026-12-06T05:06Z"));
   assert.ok(finals.every(game => getGame(game.id)?.provenance.verifiedAt === resultsChecked));
   const mountain = board.games.find(game => game.id === "2026-12-04-north-dakota-state-at-new-mexico");
   const bigTen = board.games.find(game => game.id === "2026-12-05-ucla-at-indiana");
