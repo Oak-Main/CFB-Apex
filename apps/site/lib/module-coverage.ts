@@ -1,6 +1,5 @@
 /** Coverage is independent of the scoreboard release and never advances on build. */
 export const moduleCoverage: Record<string, string> = {
-  heisman: "Historical watch: Week 8, published October 20. Player evidence and any disclosed market prices retain those dates; a Week 13 watch is unavailable.",
   highlight: "Historical selection: Week 7 performances, October 13–17. No Week 8 winner or runners-up have been published following editorial review.",
   panel: "Historical editorial brief: Week 8, October 20. These editorial analyst personas discuss the facts available then; this is not a Week 13 preview.",
   "upset-watch": "Historical board: Week 8, October 20. Week 13 picks and current market lines are unavailable.",

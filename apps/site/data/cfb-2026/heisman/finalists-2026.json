@@ -1,0 +1,18 @@
+{
+  "announcement": {
+    "date": "2026-12-07",
+    "label": "December 7",
+    "url": "https://www.heisman.com/articles/dampier-lopez-mensah-smith-named-2026-heisman-finalists/"
+  },
+  "finalists": [
+    { "name": "Devon Dampier", "school": "Utah", "position": "Quarterback" },
+    { "name": "Gio Lopez", "school": "Wake Forest", "position": "Quarterback" },
+    { "name": "Darian Mensah", "school": "Miami", "position": "Quarterback" },
+    { "name": "Jeremiah Smith", "school": "Ohio State", "position": "Wide receiver" }
+  ],
+  "ceremony": {
+    "dateTime": "2026-12-12T16:00:00-08:00",
+    "label": "Saturday, December 12 at 4 p.m. PT",
+    "network": "ABC"
+  }
+}

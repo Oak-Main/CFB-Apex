@@ -7,6 +7,7 @@ import { Trophy, Star, GraduationCap, Brain, Users, TrendingUp, ShieldAlert, Ext
 import { noNames, noNamesByPosition, noNamesTeamCounts, type NoNamePlayer } from "@/lib/no-names";
 import { teams, getTeamBySlug } from "@/lib/cfb-dataset";
 import { heismanWeekCopy } from "@/lib/editorial-week-copy";
+import { announcement, ceremony, finalists } from "@/data/cfb-2026/heisman/finalists-2026.json";
 import {
   heismanBoard,
   heismanWatch,
@@ -168,19 +169,29 @@ export function HeismanPage({ cleanMode = true, onModeRequest }: { cleanMode?: b
       <div className="apex-container">
         <div className="apex-home-intro">
           <div>
-            <span className="apex-eyebrow">HEISMAN TROPHY WATCH</span>
-            <h1>The most outstanding player in college football</h1>
+            <h1>2026 Heisman Trophy finalists</h1>
             <p>
-              {hasBoard
-                ? `${weekCopy.watch} watch list — ${board.length} selected contenders with verified ${weekCopy.statistics} box scores and dated sources. Reviewed ${heismanWatch.as_of ?? ""}. Cases for and against are editorial analysis.`
-                : heismanWatch.notes ?? "The current Heisman watch is pending source verification."}
+              The Heisman Trophy Trust confirmed the field in its{" "}
+              <a href={announcement.url}><time dateTime={announcement.date}>{announcement.label}</time> announcement</a>.
+              {" "}The winner has yet to be announced. The ceremony airs on {ceremony.network} on{" "}
+              <time dateTime={ceremony.dateTime}>{ceremony.label}</time>.
             </p>
           </div>
           <span className="apex-season-label"><span /><span className="apex-season-word">2026</span> SEASON</span>
         </div>
 
-        {hasBoard ? (
-          <>
+        <div className="apex-lane">
+          <ul aria-label="Confirmed finalists">
+            {finalists.map(({ name, school, position }) => (
+              <li key={name}><strong>{name}</strong> — {school}, {position}</li>
+            ))}
+          </ul>
+        </div>
+
+        {hasBoard && (
+          <details className="apex-lane">
+            <summary>Archive · {weekCopy.watch} watch list{heismanWatch.as_of && ` · ${heismanWatch.as_of}`}</summary>
+            <p>This editorial watch used verified {weekCopy.statistics} box scores and the sources available at the time.</p>
             <div className="apex-lane">
               <div className="apex-lane-heading">
                 <div>
@@ -271,7 +282,7 @@ export function HeismanPage({ cleanMode = true, onModeRequest }: { cleanMode?: b
               <div className="apex-lane-heading">
                 <div>
                   <span className="apex-eyebrow">METHODOLOGY</span>
-                  <h2>How this board is built</h2>
+                  <h2>How the archived watch was built</h2>
                 </div>
               </div>
               <p style={{ fontSize: 13, color: "var(--muted-foreground)", lineHeight: 1.6, marginTop: 0 }}>
@@ -281,15 +292,7 @@ export function HeismanPage({ cleanMode = true, onModeRequest }: { cleanMode?: b
                 market compilation, so confidence is capped at medium even when multiple book labels appear.
               </p>
             </div>
-          </>
-        ) : (
-          <div className="apex-lane" style={{ textAlign: "center", padding: "48px 24px", border: "1px solid var(--border)", borderRadius: 16, background: "var(--card)" }}>
-            <Trophy size={48} style={{ color: "var(--primary)", marginBottom: 16 }} aria-hidden />
-            <h2 style={{ fontSize: 28, textTransform: "uppercase", marginBottom: 8 }}>Watch List Pending</h2>
-            <p style={{ color: "var(--muted-foreground)", maxWidth: 480, margin: "0 auto" }}>
-              {heismanWatch.notes ?? "The current watch list publishes after its player statistics and source dates have been verified."}
-            </p>
-          </div>
+          </details>
         )}
       </div>
     </div>
