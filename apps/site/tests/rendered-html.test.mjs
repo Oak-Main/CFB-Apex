@@ -367,7 +367,7 @@ test("weekly release renders current data, truthful pending states and both arch
   assert.match(pages.get("/injuries"), /Week 8 research completed/);
   assert.match(pages.get("/injuries"), /Nico Iamaleava/);
   assert.match(pages.get("/injuries"), /rest of the season/);
-  assert.match(pages.get("/heisman"), /7 contenders/);
+  assert.match(pages.get("/heisman"), /2026 Heisman Trophy finalists/);
   assert.doesNotMatch(pages.get("/heisman"), /BetMGM|FanDuel|DraftKings/);
   assert.match(pages.get("/upset-watch"), /3 picks this week/);
   assert.match(pages.get("/highlight"), /WEEK 7 CHAMPION/);
@@ -622,6 +622,34 @@ test("Friday and Saturday finals and current records agree across the Command Ce
     assert.deepEqual(feed.partialRecordReview, { checkedAt: partial.as_of, teams: Object.keys(partial.records) });
     assert.ok(command.includes(`Records for ${Object.keys(partial.records).length} teams rechecked ${partial.as_of}`));
   }
+});
+
+test("official Heisman finalists lead the page and the dated editorial watch stays in the archive", async () => {
+  const response = await fetchRoute("/heisman");
+  assert.equal(response.status, 200);
+  const html = withoutComments(await response.text());
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main);
+  const archive = main.match(/<details\b[^>]*>[\s\S]*?<\/details>/)?.[0];
+  assert.ok(archive);
+  assert.doesNotMatch(archive, /^<details\b[^>]*\bopen\b/);
+  assert.match(visibleText(archive), /Archive · Week 8 watch list · 2026-10-20/);
+  assert.match(visibleText(archive), /7 contenders/);
+
+  const current = main.replace(archive, "");
+  const field = current.match(/<ul aria-label="Confirmed finalists">([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(field);
+  assert.deepEqual([...field.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => visibleText(row)), [
+    "Devon Dampier — Utah, Quarterback",
+    "Gio Lopez — Wake Forest, Quarterback",
+    "Darian Mensah — Miami, Quarterback",
+    "Jeremiah Smith — Ohio State, Wide receiver",
+  ]);
+  assert.ok(main.indexOf(field) < main.indexOf(archive));
+  assert.ok(current.includes('href="https://www.heisman.com/articles/dampier-lopez-mensah-smith-named-2026-heisman-finalists/"'));
+  assert.match(visibleText(current), /winner has yet to be announced/i);
+  assert.match(visibleText(current), /ABC on Saturday, December 12 at 4 p\.m\. PT/);
+  assert.doesNotMatch(visibleText(current), /Week [0-9]|contenders|odds|case for|next test|Trinidad Chambliss|Jesse Legree|Bear Bachmeier|Malachi Toney|Conner Weigman/i);
 });
 
 test("injury and Heisman week copy retain the actual reviewed weeks and one statistics label", async () => {

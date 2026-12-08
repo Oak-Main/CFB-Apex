@@ -54,7 +54,7 @@ export const STATIC_ROOT_TITLES: Record<string, string> = {
   "playoff-bracket": "College Football Playoff Bracket",
   injuries: "College Football Injury Report",
   "no-names": "The Names Behind the Numbers",
-  heisman: "Heisman Trophy Race",
+  heisman: "2026 Heisman Trophy Finalists",
   nil: "NIL Deals & Valuations",
   panel: "CFB Apex Panel",
   coaches: "College Football Coaching Ledger",
