@@ -209,3 +209,20 @@ test("dataset build rejects a directly edited malformed official row before gene
     assert.doesNotMatch(result.stderr,/ENOENT/);
   } finally { rmSync(scratch,{recursive:true,force:true}); }
 });
+
+test("Week 15 leads with one unscored neutral fixture and retains the championship archive", () => {
+  const cutoff = Date.parse("2026-12-09T20:00Z");
+  const current = gameDaySnapshot(cutoff);
+  assert.equal(current.selectedWeek, 15);
+  assert.equal(current.games.length, 1);
+  const [game] = current.games;
+  assert.deepEqual(
+    [game.id, Date.parse(game.date), game.venue, game.broadcast, game.neutralSite, game.status, game.awayScore, game.homeScore],
+    ["2026-12-12-navy-at-army", Date.parse("2026-12-12T20:00Z"), "MetLife Stadium", "CBS", true, "scheduled", null, null],
+  );
+  const previous = gameDaySnapshot(cutoff, "14");
+  assert.equal(previous.games.length, 10);
+  assert.deepEqual(current.previousFinals, previous.games);
+  assert.deepEqual(current.polls.map(poll => [poll.poll, poll.release_date]), [["ap", "2026-11-29"], ["coaches", "2026-12-06"]]);
+  assert.deepEqual(previous.polls.map(poll => poll.release_date), ["2026-11-29", "2026-11-29"]);
+});

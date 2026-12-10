@@ -54,8 +54,7 @@ test("the Week 7 board is the reviewed 59-game FBS-vs-FBS release", () => {
   assert.equal(new Set(slate.map((row) => [row.awayTeamId, row.homeTeamId].sort().join(":"))).size, 59);
   const ids = new Set(teams.map((team) => team.id));
   assert.ok(slate.every((row) => ids.has(row.awayTeamId) && ids.has(row.homeTeamId)));
-  assert.equal(verifiedRefresh?.week, 14);
-  assert.equal(verifiedRefresh?.reference_date, "2026-11-30");
+  assert.equal(boardWeekStart(14), "2026-11-30");
 });
 
 test("every Week 7 kickoff is published after the October 11 rechecks, with no midnight placeholder", () => {

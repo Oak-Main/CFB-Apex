@@ -209,3 +209,5 @@ A designation correction can change a game's ID. The earlier ID keeps working th
 ## December 6, 2026, CFP Selection Day
 
 Committee rank and playoff seed are separate. USC is ranked 12th and Boise State has the 12th playoff seed. The published graphic specifies the paths. A bowl date alone does not establish which team plays at that site. [Final rankings](https://collegefootballplayoff.com/news/2026/12/6/rankings) · [Committee bracket](https://x.com/CFBPlayoff/status/2129630574021399025/photo/1)
+
+- Week 15 uses the official Army-Navy kickoff window and a neutral-site designation. The December 6 Coaches Poll and the retained AP and composite editions each keep their source dates.
