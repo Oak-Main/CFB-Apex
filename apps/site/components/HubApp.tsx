@@ -40,7 +40,7 @@ import {
   boardWeeks,
 } from "@/lib/cfb-dataset";
 import { cfpPollTable, cfpRankings } from "@/lib/cfp-rankings";
-import { november29Ap, november29Coaches, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
+import { december6Coaches, november29Ap, november29Coaches, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGamesFor } from "@/lib/homepage-data";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
@@ -1051,6 +1051,8 @@ function RankingsPage() {
         ) : null}
         {table === november29Ap ? (
           <p className="panel-note">The Associated Press released this ballot on November 29. <a href={november29Ap.source_urls[0]}>Read the AP poll on NCAA.com</a>.</p>
+        ) : table === december6Coaches ? (
+          <p className="panel-note"><a href={december6Coaches.source_urls[0]}>Read the December 6 Coaches Poll from the AFCA</a>.</p>
         ) : table === november29Coaches ? (
           <p className="panel-note"><a href={november29Coaches.source_urls[0]}>Read the November 29 Coaches Poll from the AFCA</a>.</p>
         ) : table.poll !== "cfp" && pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}

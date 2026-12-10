@@ -9,10 +9,12 @@ import { fileURLToPath } from "node:url";
 import { gameDaySnapshot, isReviewedGameDayRefresh, publicGame } from "../lib/gameday-shared.ts";
 import { heismanWeekCopy, reportingWeekLabel } from "../lib/editorial-week-copy.ts";
 import { parseWeekParam, selectBoardWeek } from "../lib/week-cutover.ts";
-import { boardWeeks, games } from "../lib/cfb-dataset.ts";
+import { boardWeeks, games, verifiedRefresh } from "../lib/cfb-dataset.ts";
 import { compareGameDates, easternDate } from "../lib/game-calendar.ts";
 import { injuryResearch, officialAvailabilityNote } from "../lib/injury-report.ts";
 import { acquireWriterLock, recoverWriterLock, releaseWriterLock } from "../scripts/weekly-writer-lock.mjs";
+
+import { teamWithWeekRank } from "../lib/week14-ap.ts";
 
 const now = Date.parse("2026-10-20T22:00Z");
 
@@ -208,4 +210,25 @@ test("dataset build rejects a directly edited malformed official row before gene
     assert.match(result.stderr,/Invalid official availability report/);
     assert.doesNotMatch(result.stderr,/ENOENT/);
   } finally { rmSync(scratch,{recursive:true,force:true}); }
+});
+
+test("Week 15 leads with one unscored neutral fixture and retains the championship archive", () => {
+  const cutoff = Date.parse("2026-12-09T20:00Z");
+  const current = gameDaySnapshot(cutoff);
+  assert.equal(current.selectedWeek, 15);
+  assert.equal(verifiedRefresh?.week, 15);
+  assert.equal(verifiedRefresh?.reference_date, "2026-12-07");
+  assert.equal(parseWeekParam("15", current.weeks), 15);
+  assert.equal(teamWithWeekRank({ slug: "georgia", rank: 1 }, 15).rank, undefined);
+  assert.equal(current.games.length, 1);
+  const [game] = current.games;
+  assert.deepEqual(
+    [game.id, game.awayTeamId, game.homeTeamId, Date.parse(game.date), game.venue, game.broadcast, game.neutralSite, game.status, game.awayScore, game.homeScore],
+    ["2026-12-12-navy-at-army", "navy", "army", Date.parse("2026-12-12T20:00Z"), "MetLife Stadium", "CBS", true, "scheduled", null, null],
+  );
+  const previous = gameDaySnapshot(cutoff, "14");
+  assert.equal(previous.games.length, 10);
+  assert.deepEqual(current.previousFinals, previous.games);
+  assert.deepEqual(current.polls.map(poll => [poll.poll, poll.release_date]), [["ap", "2026-11-29"], ["coaches", "2026-12-06"]]);
+  assert.deepEqual(previous.polls.map(poll => poll.release_date), ["2026-11-29", "2026-11-29"]);
 });

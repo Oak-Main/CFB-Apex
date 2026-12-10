@@ -317,7 +317,7 @@ test("both sides of the November 8 13:00Z cutover: Week 11 default, Weeks 9-10 a
   assert.equal(parseWeekParam("12", weeks), 12);
   assert.equal(parseWeekParam("13", weeks), 13);
   assert.equal(parseWeekParam("14", weeks), 14);
-  assert.equal(parseWeekParam("15", weeks), null);
+  assert.equal(parseWeekParam("99", weeks), null);
   assert.equal(parseWeekParam("8junk", weeks), null);
   assert.equal(parseWeekParam("", weeks), null);
   assert.equal(parseWeekParam("-1", weeks), null);

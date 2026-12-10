@@ -27,7 +27,7 @@ test("Week 13 becomes the default at 14:00Z on November 22 and Week 12 stays an 
   assert.equal(week13?.results_verified_at, finalsPass.checkedAt);
   // Every game is a verified final, so Week 13 is a reviewed archive.
   assert.equal(week13?.results_partial, undefined);
-  assert.deepEqual(boardWeeks.map((row) => row.week), [6, 7, 8, 9, 10, 11, 12, 13, 14]);
+  assert.deepEqual(boardWeeks.filter((row) => row.week <= 14).map((row) => row.week), [6, 7, 8, 9, 10, 11, 12, 13, 14]);
   assert.equal(gameDaySnapshot(Date.parse("2026-11-22T13:59:59Z")).selectedWeek, 12);
   assert.equal(gameDaySnapshot(Date.parse("2026-11-22T14:00:00Z")).selectedWeek, 13);
   assert.equal(gameDaySnapshot(now).selectedWeek, 13);
@@ -40,8 +40,7 @@ test("Week 13 becomes the default at 14:00Z on November 22 and Week 12 stays an 
   assert.equal(clockWeek(weeks, selectBoardWeek(weeks, Date.parse("2026-11-22T13:59:59Z"))), 12);
   assert.equal(parseWeekParam("13", weeks), 13);
   assert.equal(parseWeekParam("14", weeks), 14);
-  assert.equal(parseWeekParam("15", weeks), null);
-  assert.equal(verifiedRefresh?.week, 14);
+  assert.equal(parseWeekParam("99", weeks), null);
 });
 
 test("all 66 Week 12 games are verified finals with stable ids, scores and quarter sums", () => {

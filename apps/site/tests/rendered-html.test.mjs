@@ -144,10 +144,24 @@ test("Command Center serves the same dated public snapshot and reviewed archives
     assert.ok(text.includes("Archived schedules also show the latest reviewed records."));
     assert.equal(doc.revision, snapshot.revision);
   }
-  for (const week of ["15", "8junk", "", "-1"]) assert.equal((await fetchRoute(`/api/gameday?week=${week}`)).status, 400);
+  for (const week of ["99", "8junk", "", "-1"]) assert.equal((await fetchRoute(`/api/gameday?week=${week}`)).status, 400);
   const options = await fetchRoute("/api/gameday", {method:"OPTIONS"});
   assert.equal(options.status, 204);
   assert.equal((await fetchRoute("/api/gameday", {method:"POST"})).status, 405);
+});
+
+test("the Week 15 homepage leads with the reviewed Army-Navy marquee", async () => {
+  const response = await fetchRoute("/?week=15");
+  assert.equal(response.status, 200);
+  const html = withoutComments(await response.text());
+  const marquee = html.match(/<section[^>]*aria-labelledby="marquee-title"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(marquee);
+  assert.match(visibleText(marquee), /Navy vs Army/);
+  assert.match(visibleText(marquee), /MetLife Stadium/);
+  assert.match(visibleText(marquee), /CBS/);
+  assert.match(marquee, /href="\/games\/2026-12-12-navy-at-army"/);
+  assert.match(visibleText(marquee), /3:00 PM ET/i);
+  assert.match(visibleText(html), /noon PT/);
 });
 
 test("the upcoming neutral-site marquee uses the verified event venue across native surfaces", async () => {
@@ -425,9 +439,9 @@ test("Week 13 finals, Tuesday through Saturday, render correctly on the detail a
   }
   // A fixture still on the schedule keeps rendering as a preview.
   const preview = await read("/games/2026-12-12-navy-at-army");
-  assert.ok(visibleText(preview).includes("Navy Midshipmen at Army Black Knights game preview"));
+  assert.ok(visibleText(preview).includes("Navy Midshipmen vs Army Black Knights game preview"));
   assert.ok(visibleText(preview).includes("CBS"));
-  assert.doesNotMatch(visibleText(preview), /Navy Midshipmen at Army Black Knights final/);
+  assert.doesNotMatch(visibleText(preview), /Navy Midshipmen vs Army Black Knights final/);
 });
 
 test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", async () => {

@@ -339,3 +339,7 @@ ESPN event 401869534 lists UCLA as away and Indiana as home, so the game now use
 ## December 6, 2026, CFP Selection Day
 
 Use the dated committee table for the CFP rankings and the committee's published bracket for the playoff route. Keep the forecast model withheld. The pre-deployment check requires 100% traffic on Worker v154 (`10e57f93-d1f7-47b3-9438-b4dd07ddd9e3`). Cloudflare deployment `db5c3357-0a64-4884-ba7e-b3180fe93812` served that rollback version before release.
+
+## 2026-12-09 Week 15 rollover
+
+The Week 15 board selects Navy at Army and preserves all championship results. Source evidence is recorded in `data/cfb-2026/refresh/evidence/2026-12-09-week15-army-navy.json`. The production gate checks the serving Heisman-release Worker version `08975dd1-d17b-4461-87b4-44dc5647bcc4` before publishing the Week 15 update.

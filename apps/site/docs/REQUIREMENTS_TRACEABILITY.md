@@ -248,3 +248,7 @@ Production concurrency guard: immediately before deployment, read Wrangler’s a
 ## December 6, 2026, CFP Selection Day
 
 The acceptance criteria for the CFP tab are the committee's 25 ranked teams, records and berth markers through December 5. The bracket shows the 12 seeds, first-round hosts, quarterfinal opponents and semifinal paths. The rankings tests check the dated source and berth markers. The rendered Worker test checks all four bracket paths. Bowl dates on the bracket come from the [December 6 release](https://collegefootballplayoff.com/news/2026/12/6/rankings). Before merge, all 25 candidate rows matched the numbered table. Production acceptance requires signed-out readback of both routes against that release and the [official bracket](https://x.com/CFBPlayoff/status/2129630574021399025/photo/1), plus the serving Worker ID in the existing #4 Station receipt.
+
+## Week 15 schedule and poll
+
+GameDay, Scores, Watch, and the homepage use the same reviewed Army-Navy fixture. The Week 14 archive retains all ten verified finals. The source gate checks all 25 rows and the receiving-votes list in the [Dec. 6 AFCA ballot](https://www.afca.com/georgia-rolls-into-cfp-at-no-1/). See the [source gate](../scripts/check-week15-army-navy.mjs), [receipt](../data/cfb-2026/refresh/evidence/2026-12-09-week15-army-navy.json), and [GameDay tests](../tests/gameday.test.ts).

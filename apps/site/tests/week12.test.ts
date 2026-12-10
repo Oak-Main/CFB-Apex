@@ -34,7 +34,6 @@ test("Week 12 becomes the default at 14:00Z on November 15 and Week 11 stays an 
   assert.equal(clockWeek(weeks, selectBoardWeek(weeks, Date.parse("2026-11-15T13:59:59Z"))), 11);
   assert.equal(parseWeekParam("12", weeks), 12);
   assert.equal(parseWeekParam("13", weeks), 13);
-  assert.equal(verifiedRefresh?.week, 14);
 });
 
 test("all 67 Week 11 games are verified finals with stable ids, scores and quarter sums", () => {
