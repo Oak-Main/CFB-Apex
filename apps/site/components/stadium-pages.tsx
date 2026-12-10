@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   Bus,
   Car,
+  Clock,
   ExternalLink,
   MapPin,
   Search,
@@ -14,7 +15,8 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { Stadium, Team } from "@/lib/types";
+import type { PlayoffGuide, Stadium, Team } from "@/lib/types";
+import { playoffGuideFor } from "@/lib/playoff-venues";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
@@ -45,6 +47,32 @@ function formatVerifiedDate(value: string) {
     timeZone: "UTC",
   }).format(date);
 }
+
+function formatPlayoffDate(value: string) {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.valueOf())) return value;
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function playoffSortKey(playoff: PlayoffGuide) {
+  return `${playoff.date}T${playoff.kickoffEt24}`;
+}
+
+function playoffMatchup(playoff: PlayoffGuide, hostName: string) {
+  return `No. ${playoff.visitorSeed} ${playoff.visitor} at No. ${playoff.hostSeed} ${hostName}`;
+}
+
+const PLAYOFF_ICONS: Record<PlayoffGuide["entries"][number]["topic"], LucideIcon> = {
+  bag: ShieldAlert,
+  parking: Car,
+  accessibility: AccessibilityIcon,
+  entry: Clock,
+};
 
 function hostnameFor(source: string) {
   try {
@@ -84,6 +112,20 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
     .map((stadium) => stadium.lastVerified)
     .sort()
     .at(-1);
+  // The first-round slate is derived from the verified playoff guides, so the
+  // directory and the host guides can never disagree.
+  const playoffGames = useMemo(
+    () =>
+      stadiums
+        .map((stadium) => ({ stadium, playoff: playoffGuideFor(stadium.slug) }))
+        .filter((row): row is { stadium: Stadium; playoff: PlayoffGuide } => row.playoff !== null)
+        .sort((a, b) => playoffSortKey(a.playoff).localeCompare(playoffSortKey(b.playoff))),
+    [stadiums],
+  );
+  const playoffVerified = playoffGames
+    .map(({ playoff }) => playoff.lastVerified)
+    .sort()
+    .at(-1);
 
   return (
     <div className="lt-page">
@@ -102,7 +144,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
         </div>
       </header>
 
-      <section className="lt-section" aria-labelledby="first-round-title">
+      <section className="lt-section lt-playoff-section" aria-labelledby="first-round-title">
         <div className="lt-section-heading">
           <div>
             <span className="lt-eyebrow">COLLEGE FOOTBALL PLAYOFF</span>
@@ -110,12 +152,63 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
               First Round
             </h2>
           </div>
+          {playoffVerified ? (
+            <span className="lt-verified-badge">
+              <BadgeCheck aria-hidden="true" />
+              Verified {formatVerifiedDate(playoffVerified)}
+            </span>
+          ) : null}
         </div>
-        <aside className="lt-venue-note" aria-labelledby="first-round-title">
-          <p>
-            The College Football Playoff First Round is played on campus. Seeds 5 to 12 play at the higher seed&apos;s home stadium: one game on Friday, Dec. 18, and three on Saturday, Dec. 19. The four host stadiums are not known yet. The bracket is set on Selection Day, Sunday, Dec. 6. Once it is out, look up each host&apos;s guide in the directory below.
-          </p>
-        </aside>
+
+        {playoffGames.length ? (
+          <>
+            <p className="lt-playoff-lede">
+              The first round is played on campus at the higher seed&apos;s home stadium. Pick your game to open that host&apos;s venue guide.
+            </p>
+            <ul className="lt-playoff-list">
+              {playoffGames.map(({ stadium, playoff }) => {
+                const team = teamsById.get(stadium.teamId);
+                return (
+                  <li key={stadium.slug}>
+                    <a
+                      className="lt-playoff-card"
+                      href={`/stadiums/${stadium.slug}`}
+                      style={teamColorStyle(team?.color)}
+                    >
+                      <span className="lt-playoff-card__when">
+                        {formatPlayoffDate(playoff.date)} · {playoff.kickoff}
+                      </span>
+                      <strong className="font-display text-balance">
+                        {playoffMatchup(playoff, team?.shortName ?? stadium.name)}
+                      </strong>
+                      <span className="lt-playoff-card__where">
+                        <MapPin aria-hidden="true" />
+                        {stadium.name} · {stadium.city}
+                      </span>
+                      <span className="lt-playoff-card__cta">
+                        Open venue guide
+                        <ExternalLink aria-hidden="true" />
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="lt-playoff-note">
+              Matchups, dates and kickoff times were checked against the{" "}
+              <a href="https://collegefootballplayoff.com/sports/2024/12/2/bracket" rel="noopener noreferrer" target="_blank">
+                official CFP bracket
+              </a>{" "}
+              and each host&apos;s athletics release. Confirm time-sensitive details with the host before you travel.
+            </p>
+          </>
+        ) : (
+          <aside className="lt-venue-note" aria-labelledby="first-round-title">
+            <p>
+              The College Football Playoff First Round is played on campus at the higher seed&apos;s home stadium. Host guides appear here once each matchup is verified against the official bracket.
+            </p>
+          </aside>
+        )}
       </section>
 
       <section className="lt-section" aria-labelledby="stadium-directory-title">
@@ -195,7 +288,66 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
   );
 }
 
+function PlayoffSection({ stadium, team, playoff }: { stadium: Stadium; team: Team; playoff: PlayoffGuide }) {
+  return (
+    <section className="lt-section lt-playoff lt-playoff-section" aria-labelledby="playoff-guide-title">
+      <div className="lt-section-heading">
+        <div>
+          <span className="lt-eyebrow">{playoff.round}</span>
+          <h2 id="playoff-guide-title" className="font-display text-balance">
+            {playoffMatchup(playoff, team.shortName)}
+          </h2>
+        </div>
+        <span className="lt-verified-badge">
+          <BadgeCheck aria-hidden="true" />
+          Verified {formatVerifiedDate(playoff.lastVerified)}
+        </span>
+      </div>
+
+      <p className="lt-playoff-when">
+        {formatPlayoffDate(playoff.date)} · {playoff.kickoff} · {stadium.name}, {stadium.city}
+      </p>
+
+      <div className="lt-guide-grid">
+        {playoff.entries.map((entry) => {
+          const Icon = PLAYOFF_ICONS[entry.topic] ?? ShieldAlert;
+          return (
+            <article className="lt-guide-card" key={`${entry.topic}-${entry.title}`}>
+              <div className="lt-guide-card__icon">
+                <Icon aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="font-display">{entry.title}</h3>
+                <p className="lt-scope-chip">
+                  {entry.scope === "playoff" ? "Playoff-specific policy" : "Regular venue policy"}
+                </p>
+                <p>{entry.text}</p>
+                <a className="lt-playoff-source" href={entry.source} rel="nofollow noreferrer noopener" target="_blank">
+                  {hostnameFor(entry.source)}
+                  <ExternalLink aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="lt-playoff-cta">
+        <a href={playoff.eventUrl} rel="noopener noreferrer" target="_blank">
+          <strong>{playoff.eventLabel}</strong>
+          <ExternalLink aria-hidden="true" />
+        </a>
+      </div>
+
+      <p className="lt-playoff-note">
+        Playoff-specific policies supersede the regular-season guide below where the two differ. Confirm time-sensitive details with the host before you travel.
+      </p>
+    </section>
+  );
+}
+
 export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
+  const playoff = playoffGuideFor(stadium.slug);
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
     { title: "Transit & shuttle", copy: stadium.transit, icon: Bus },
@@ -273,6 +425,10 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
         </aside>
         </div>
       </header>
+
+      {playoff ? (
+        <PlayoffSection stadium={stadium} team={team} playoff={playoff} />
+      ) : null}
 
       <section className="lt-section" aria-labelledby="venue-guide-title">
         <div className="lt-section-heading">

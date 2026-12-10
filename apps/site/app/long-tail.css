@@ -502,6 +502,125 @@
   line-height: 1.6;
 }
 
+/* ---------------------------------------- playoff first-round directory */
+
+.lt-playoff-section .lt-section-heading {
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
+}
+
+.lt-playoff-lede {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  padding-top: 0.75rem;
+}
+
+.lt-playoff-list {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.lt-playoff-card {
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--team-color, var(--accent));
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 88px;
+  padding: 1.1rem;
+  text-decoration: none;
+}
+
+.lt-playoff-card:hover {
+  border-color: color-mix(in srgb, var(--team-color, var(--accent)) 55%, var(--border));
+}
+
+.lt-playoff-card strong {
+  font-size: 1.35rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.lt-playoff-card__when {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lt-playoff-card__where,
+.lt-playoff-card__cta,
+.lt-playoff-source {
+  align-items: center;
+  color: var(--muted-foreground);
+  display: flex;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.lt-playoff-card__cta {
+  color: var(--foreground);
+  font-weight: 600;
+  padding-top: 0.2rem;
+}
+
+.lt-playoff-card svg,
+.lt-playoff-source svg,
+.lt-playoff-cta svg {
+  height: 0.95rem;
+  width: 0.95rem;
+}
+
+/* ------------------------------------------- playoff block on host guide */
+
+.lt-playoff-when {
+  font-weight: 600;
+  padding-top: 0.75rem;
+}
+
+.lt-scope-chip {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding-top: 0.4rem;
+  text-transform: uppercase;
+}
+
+.lt-playoff-source {
+  padding-top: 0.65rem;
+}
+
+.lt-playoff-cta {
+  padding-top: 1rem;
+}
+
+.lt-playoff-cta a {
+  align-items: center;
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: var(--radius);
+  display: inline-flex;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.1rem;
+  text-decoration: none;
+}
+
+.lt-playoff-note {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding-top: 0.9rem;
+}
+
 .lt-source-strip {
   align-items: flex-start;
   border-block: 1px solid var(--border);
@@ -1057,6 +1176,10 @@
   }
 
   .lt-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lt-playoff-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
