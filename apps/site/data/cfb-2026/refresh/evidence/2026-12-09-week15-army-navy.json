@@ -1,25 +1,28 @@
 {
-  "checkedAt": "2026-12-10T00:35:35.409Z",
+  "checkedAt": "2026-12-10T00:47:26.015Z",
   "sources": [
     {
       "requestedUrl": "https://armynavygame.com/news/2026/12/07/how-to-follow-the-127th-army-navy-game-presented-by-usaa",
       "url": "https://armynavygame.com/news/2026/12/07/how-to-follow-the-127th-army-navy-game-presented-by-usaa",
-      "checkedAt": "2026-12-10T00:35:34.932Z",
-      "sha256": "fe2fa1618e76b74c2141435ed604f8ad67b12a809c8a530a3da234908445780d",
+      "status": 200,
+      "checkedAt": "2026-12-10T00:47:25.483Z",
+      "sha256": "8ee4460f196a4e760e61f5521549d3b78d811d1a744cd9051cca2f1965f33452",
       "bytes": 291239
     },
     {
       "requestedUrl": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261212&groups=80&limit=200",
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261212&groups=80&limit=200",
-      "checkedAt": "2026-12-10T00:35:35.047Z",
+      "status": 200,
+      "checkedAt": "2026-12-10T00:47:25.424Z",
       "sha256": "5a95482b7fada02afc2890b766da230749c0bfddd25385fc85487d4acb26bf61",
       "bytes": 22858
     },
     {
       "requestedUrl": "https://www.afca.com/georgia-rolls-into-cfp-at-no-1/",
       "url": "https://www.afca.com/georgia-rolls-into-cfp-at-no-1/",
-      "checkedAt": "2026-12-10T00:35:35.348Z",
-      "sha256": "6cc13d9523148a751a1a59660fb68f37ebb9e032cceb2b754b262849198bd7cb",
+      "status": 200,
+      "checkedAt": "2026-12-10T00:47:25.926Z",
+      "sha256": "b1c36d3dcf89800782c4bb747bb12b291448a7981d05ab575ec023b7e0c19c65",
       "bytes": 76133
     }
   ],

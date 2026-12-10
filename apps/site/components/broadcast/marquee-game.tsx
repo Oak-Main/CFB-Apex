@@ -136,7 +136,7 @@ export function MarqueeGame({
           {venue || game.venue || "Venue not published"}
         </span>
         <a href="/rankings">
-          Rankings: latest published AP poll
+          {away.rank != null || home.rank != null ? "Rankings: latest published AP poll" : "College football rankings"}
           <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </div>

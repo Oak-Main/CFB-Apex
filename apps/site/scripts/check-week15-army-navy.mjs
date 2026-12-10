@@ -14,7 +14,7 @@ export async function observeWeek15() {
     const response = await fetch(requestedUrl, { signal: AbortSignal.timeout(30_000) });
     assert.equal(response.status, 200, requestedUrl);
     const body = await response.text();
-    return { body, requestedUrl, url: response.url, checkedAt: new Date().toISOString(),
+    return { body, requestedUrl, url: response.url, status: response.status, checkedAt: new Date().toISOString(),
       sha256: createHash("sha256").update(body).digest("hex"), bytes: Buffer.byteLength(body) };
   }));
 
@@ -37,6 +37,8 @@ export async function observeWeek15() {
     ["2426", "349", "5-6", "6-5"],
   );
 
+  const publishedOn = new Date(poll.release_date + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  assert.ok(htmlText(afca.body).includes(publishedOn), "AFCA edition date");
   const ballot = htmlTables(afca.body).find(table => table[0]?.[1] === "School (1st votes)");
   assert.equal(ballot?.length, 26, "AFCA Top 25 table");
   const rows = ballot.slice(1).map(([rank, school, points, previous, record]) => {
@@ -64,9 +66,18 @@ export async function observeWeek15() {
 
 export async function verifyWeek15() {
   const receipt = read(evidencePath);
-  assert.ok(receipt.sources.every(row => isSourceEvidenceFresh(row.checkedAt, Date.now())),
-    "Week 15 evidence exceeded two hours; capture the current sources before release");
+  const now = Date.now();
+  assert.ok(isSourceEvidenceFresh(receipt.checkedAt, now), "Recheck the Week 15 source receipt before release");
   const observed = await observeWeek15();
+  assert.equal(receipt.sources.length, observed.sources.length, "Expected three source receipts");
+  for (const [index, row] of receipt.sources.entries()) {
+    assert.equal(row.requestedUrl, observed.sources[index].requestedUrl);
+    assert.equal(row.url, observed.sources[index].url);
+    assert.equal(row.status, 200);
+    assert.match(row.sha256, /^[a-f0-9]{64}$/);
+    assert.ok(Number.isInteger(row.bytes) && row.bytes > 0);
+    assert.ok(isSourceEvidenceFresh(row.checkedAt, now) && Date.parse(row.checkedAt) <= Date.parse(receipt.checkedAt));
+  }
   const snapshot = read("data/cfb-2026/refresh/verified-refresh.json");
   const schedule = snapshot.scheduledGames.filter(row => row.week === 15);
   assert.deepEqual(schedule, [{ ...observed.fixture, verified_at: receipt.checkedAt }]);

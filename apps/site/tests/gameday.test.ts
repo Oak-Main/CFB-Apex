@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { gameDaySnapshot, isReviewedGameDayRefresh, publicGame } from "../lib/gameday-shared.ts";
 import { heismanWeekCopy, reportingWeekLabel } from "../lib/editorial-week-copy.ts";
 import { parseWeekParam, selectBoardWeek } from "../lib/week-cutover.ts";
-import { boardWeeks, games } from "../lib/cfb-dataset.ts";
+import { boardWeeks, games, verifiedRefresh } from "../lib/cfb-dataset.ts";
 import { compareGameDates, easternDate } from "../lib/game-calendar.ts";
 import { injuryResearch, officialAvailabilityNote } from "../lib/injury-report.ts";
 import { acquireWriterLock, recoverWriterLock, releaseWriterLock } from "../scripts/weekly-writer-lock.mjs";
@@ -216,12 +216,15 @@ test("Week 15 leads with one unscored neutral fixture and retains the championsh
   const cutoff = Date.parse("2026-12-09T20:00Z");
   const current = gameDaySnapshot(cutoff);
   assert.equal(current.selectedWeek, 15);
+  assert.equal(verifiedRefresh?.week, 15);
+  assert.equal(verifiedRefresh?.reference_date, "2026-12-07");
+  assert.equal(parseWeekParam("15", current.weeks), 15);
   assert.equal(teamWithWeekRank({ slug: "georgia", rank: 1 }, 15).rank, undefined);
   assert.equal(current.games.length, 1);
   const [game] = current.games;
   assert.deepEqual(
-    [game.id, Date.parse(game.date), game.venue, game.broadcast, game.neutralSite, game.status, game.awayScore, game.homeScore],
-    ["2026-12-12-navy-at-army", Date.parse("2026-12-12T20:00Z"), "MetLife Stadium", "CBS", true, "scheduled", null, null],
+    [game.id, game.awayTeamId, game.homeTeamId, Date.parse(game.date), game.venue, game.broadcast, game.neutralSite, game.status, game.awayScore, game.homeScore],
+    ["2026-12-12-navy-at-army", "navy", "army", Date.parse("2026-12-12T20:00Z"), "MetLife Stadium", "CBS", true, "scheduled", null, null],
   );
   const previous = gameDaySnapshot(cutoff, "14");
   assert.equal(previous.games.length, 10);

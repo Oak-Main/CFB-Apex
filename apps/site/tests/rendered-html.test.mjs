@@ -159,7 +159,8 @@ test("the Week 15 homepage leads with the reviewed Army-Navy marquee", async () 
   assert.match(visibleText(marquee), /Navy vs Army/);
   assert.match(visibleText(marquee), /MetLife Stadium/);
   assert.match(visibleText(marquee), /CBS/);
-  assert.match(html, /2026-12-12-navy-at-army/);
+  assert.match(marquee, /href="\/games\/2026-12-12-navy-at-army"/);
+  assert.match(visibleText(marquee), /3:00 PM ET/i);
   assert.match(visibleText(html), /noon PT/);
 });
 
