@@ -14,6 +14,8 @@ import { compareGameDates, easternDate } from "../lib/game-calendar.ts";
 import { injuryResearch, officialAvailabilityNote } from "../lib/injury-report.ts";
 import { acquireWriterLock, recoverWriterLock, releaseWriterLock } from "../scripts/weekly-writer-lock.mjs";
 
+import { teamWithWeekRank } from "../lib/week14-ap.ts";
+
 const now = Date.parse("2026-10-20T22:00Z");
 
 test("week copy preserves zero, null fallbacks and the actual statistics week", () => {
@@ -214,6 +216,7 @@ test("Week 15 leads with one unscored neutral fixture and retains the championsh
   const cutoff = Date.parse("2026-12-09T20:00Z");
   const current = gameDaySnapshot(cutoff);
   assert.equal(current.selectedWeek, 15);
+  assert.equal(teamWithWeekRank({ slug: "georgia", rank: 1 }, 15).rank, undefined);
   assert.equal(current.games.length, 1);
   const [game] = current.games;
   assert.deepEqual(
