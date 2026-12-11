@@ -673,6 +673,12 @@ export function WatchPage({
 							<p>Seeds 1 to 4 get first-round byes. Seeds 5 to 12 play the First Round at the higher seed's home stadium. The Cotton, Peach and Rose bowls host the three Jan. 1 quarterfinals; which game takes which window is set on Selection Day.</p>
 						</div>
 					</header>
+					<aside className="watch-board-note" aria-label="Championship weekend in Las Vegas">
+						<strong>Free music before the championship.</strong>{" "}
+						Grand Prix Plaza hosts <a href="https://mainstagebpm.com/events/cfp-playoff-playlist-live-2027">AT&amp;T Playoff Playlist Live on Jan. 23–24</a>.
+						Gates open at 3 p.m. Pacific both days. The all-ages festival has limited space, and the CFP encourages free registration through its app.
+						Game tickets for Jan. 25 are separate.
+					</aside>
 					{postseasonTables.map(({ caption, columns, rows }) => (
 						<div className="data-table-wrap" key={caption}>
 							<table className="data-table">
