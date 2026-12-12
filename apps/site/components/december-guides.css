@@ -1,0 +1,29 @@
+.feature-visual { margin-block: 0; margin-inline: 0; }
+.feature-visual img { border-radius: 12px; }
+.feature-heading h1 { font-size: clamp(32px, 3.25vw, 48px); }
+.feature-airtime { flex-shrink: 0; }
+.feature-story { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 6%; margin-top: 24px; }
+.feature-story h2 { font-size: clamp(24px, 2.2vw, 32px); font-weight: 730; letter-spacing: -.03em; line-height: 1.18; }
+.feature-story p { font-size: 17px; line-height: 1.6; color: #d5dee6; margin: 12px 0 0; }
+.feature-story ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 14px 0 0; padding: 0; }
+.feature-story a { display: inline-block; padding-block: 4px; font-size: 15px; color: #ffda95; }
+.feature-nav {
+  margin-top: 32px; border-block: 1px solid var(--border); display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 0 26px; padding: 12px 0; font: 560 15px/1.4 var(--body-family);
+}
+.feature-nav strong { color: var(--gold); font: 600 13px/1.4 var(--display-family); text-transform: uppercase; letter-spacing: .08em; }
+.feature-nav a { padding: 10px 0; }
+.feature-nav span { font-size: 13px; color: #b9c7d5; }
+.apex-home.feature-page--army { padding-bottom: 0; }
+@media (max-width: 900px) {
+  .feature-story { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .feature-nav { display: grid; grid-template-columns: 1fr; padding-block: 16px 6px; }
+}
+@media (max-width: 600px) {
+  .feature-heading h1 { font-size: clamp(28px, 7.5vw, 36px); }
+  .feature-visual { margin-inline: calc(0px - var(--space-page)); }
+  .feature-visual img { border-radius: 0; }
+  .feature-visual figcaption { padding-inline: var(--space-page); }
+  .feature-airtime { font-size: 13px; }
+  .feature-story p { font-size: 16px; }
+}

@@ -69,6 +69,8 @@ import { BroadcastFooter } from "./broadcast/footer";
 import { BroadcastHeader } from "./broadcast/header";
 import { BroadcastHomepage } from "./broadcast/homepage";
 import { ScoreTicker } from "./broadcast/score-ticker";
+import { DecemberGame } from "./december-guides";
+import { armyNavyId, decemberGuide } from "@/lib/december-guides";
 import { WatchPage } from "./broadcast/watch-page";
 import { CoachingLedger } from "./coaching-ledger";
 import { FantasyNotesBoard } from "./fantasy-notes-board";
@@ -543,10 +545,13 @@ function SchedulePage(props: HomeProps) {
 }
 
 function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId: string }) {
+  const guide = decemberGuide(gameId);
+  if (guide && guide.id !== armyNavyId) return <DecemberGame guide={guide} />;
   const game = getGame(gameId) ?? games[0];
   const away = teamFor(game.awayTeamId, game.week);
   const home = teamFor(game.homeTeamId, game.week);
   const gameday = broadcastEventForGame(game);
+  const GameHeading = guide ? "p" : "h1";
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
   const metrics = [
     ["Play value / drive", away.strength - 65, home.strength - 65],
@@ -558,6 +563,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
 
   return (
     <>
+      {guide && <DecemberGame guide={guide} />}
       <div className="game-hero">
         <div className="game-hero__meta">
           <span className={`status status--${game.status}`}>{game.statusDetail}</span>
@@ -572,9 +578,9 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         <div className="game-hero__matchup">
           <TeamHero team={away} score={game.awayScore} />
           <div className="game-hero__center">
-            <h1 className="sr-only">
+            <GameHeading className="sr-only">
               {away.name} {game.neutralSite ? "vs" : "at"} {home.name} {game.status === "final" ? "final" : "game preview"}
-            </h1>
+            </GameHeading>
             <span>{game.kickoffLabel}</span>
             <strong>{game.broadcast ?? "Broadcast provider not configured"}</strong>
             <small>{game.venue} · {game.city}</small>
@@ -592,7 +598,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </div>
       </div>
 
-      {game.id === "2026-12-12-navy-at-army" && (
+      {game.id === armyNavyId && (
         <section className="content-section" aria-labelledby="army-navy-gameday-heading">
           <h2 id="army-navy-gameday-heading">College GameDay at Army–Navy</h2>
           <p>

@@ -7,6 +7,7 @@ import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "@/lib/seo-titl
 import { STATIC_ROOTS } from "@/lib/static-roots";
 import { selectBoardWeek } from "@/lib/week-cutover";
 import { brand, environment } from "@/lib/config";
+import { decemberGuide, heismanFeature } from "@/lib/december-guides";
 import { watchUpdatedOn } from "@/lib/watch-postseason";
 
 // The scoreboard and ticker follow the request's server clock; never cache.
@@ -33,7 +34,7 @@ function isKnownPath(parts: string[]) {
     if (root === "conferences") return getConferenceHub(id) != null;
     return false;
   }
-  if (root === "games") return getGame(id) != null;
+  if (root === "games") return getGame(id) != null || (parts.length === 2 && decemberGuide(id) != null);
   if (root === "players") {
     return (
       portalEvents.some((event) => event.playerSlug === id) ||
@@ -61,6 +62,18 @@ export async function generateMetadata({
   const selfCanonical = { alternates: { canonical: canonicalGame ? `/games/${canonicalGame.id}` : `/${slug.join("/")}` } };
   const buildMeta = async (): Promise<Metadata> => {
   const [root, detail] = slug;
+  const feature = root === "heisman" ? heismanFeature : root === "games" ? decemberGuide(detail) : null;
+  if (feature) {
+    const { title, description, image, alt } = feature;
+    const url = new URL(selfCanonical.alternates.canonical, environment.siteUrl).href;
+    const images = [{ url: new URL("/images/" + image + "-share.jpg", url).href, width: 1200, height: 630, alt: "Illustration: " + alt }];
+    const social = { title: title + " | " + brand.name, description, images };
+    return {
+      title, description,
+      openGraph: { type: "website", siteName: brand.name, url, ...social },
+      twitter: { card: "summary_large_image", ...social },
+    };
+  }
   if (root === "stadiums") {
     const stadium = detail ? stadiums.find((candidate) => candidate.slug === detail) : undefined;
     const team = stadium ? teams.find((candidate) => candidate.id === stadium.teamId) : undefined;
@@ -210,10 +223,30 @@ export async function generateMetadata({
 export default async function RoutePage({ params, searchParams }: RoutePageProps) {
   const { slug } = await params;
   if (!isKnownPath(slug)) notFound();
+  const guide = slug[0] === "games" ? decemberGuide(slug[1]) : null;
   // Reviewed board archives share the same explicit week selection.
   const week = ["scores", "watch", "gameday"].includes(slug[0]) ? (await searchParams)?.week : undefined;
   return (
     <>
+      {guide && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SportsEvent",
+            name: guide.series + ": " + guide.teams.join(" vs "),
+            sport: "American football",
+            startDate: guide.dateTime,
+            description: guide.description,
+            url: new URL("/games/" + guide.id, environment.siteUrl).href,
+            image: new URL("/images/" + guide.image + "-2098.webp", environment.siteUrl).href,
+            competitor: guide.teams.map(name => ({ "@type": "SportsTeam", name })),
+            location: {
+              "@type": "Place", name: guide.venue,
+              address: { "@type": "PostalAddress", addressLocality: guide.city, addressRegion: guide.region, addressCountry: "US" },
+            },
+          }).replace(/</g, "\\u003c")}
+        </script>
+      )}
       {slug[0] === "watch" && (
         <script type="application/ld+json">
           {JSON.stringify({

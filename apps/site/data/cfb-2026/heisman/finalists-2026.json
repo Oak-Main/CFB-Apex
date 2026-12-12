@@ -5,27 +5,84 @@
     "url": "https://www.heisman.com/articles/dampier-lopez-mensah-smith-named-2026-heisman-finalists/"
   },
   "finalists": [
-    { "name": "Devon Dampier", "school": "Utah", "position": "Quarterback" },
-    { "name": "Gio Lopez", "school": "Wake Forest", "position": "Quarterback" },
-    { "name": "Darian Mensah", "school": "Miami", "position": "Quarterback" },
-    { "name": "Jeremiah Smith", "school": "Ohio State", "position": "Wide receiver" }
+    {
+      "name": "Devon Dampier",
+      "school": "Utah",
+      "position": "Quarterback",
+      "team": "utah",
+      "stat": "3,329 pass yds · 33 TD"
+    },
+    {
+      "name": "Gio Lopez",
+      "school": "Wake Forest",
+      "position": "Quarterback",
+      "team": "wake-forest",
+      "stat": "3,123 pass yds · 25 TD"
+    },
+    {
+      "name": "Darian Mensah",
+      "school": "Miami",
+      "position": "Quarterback",
+      "team": "miami-fl",
+      "stat": "3,970 pass yds · 36 TD"
+    },
+    {
+      "name": "Jeremiah Smith",
+      "school": "Ohio State",
+      "position": "Wide receiver",
+      "team": "ohio-state",
+      "stat": "1,572 rec yds · 20 TD"
+    }
   ],
   "releasedPlacements": {
     "date": "2026-12-10",
     "url": "https://www.heisman.com/articles/2026-heisman-trophy-top-10-announced/",
     "rows": [
-      { "place": "5th", "name": "Gunner Stockton", "school": "Georgia" },
-      { "place": "6th", "name": "CJ Carr", "school": "Notre Dame" },
-      { "place": "Tied 7th", "name": "Aiden Flora", "school": "Iowa State" },
-      { "place": "Tied 7th", "name": "Malachi Toney", "school": "Miami" },
-      { "place": "9th", "name": "Nate Sheppard", "school": "Duke" },
-      { "place": "Tied 10th", "name": "DeSean Bishop", "school": "Tennessee" },
-      { "place": "Tied 10th", "name": "Drew Mestemaker", "school": "Oklahoma State" }
+      {
+        "place": "5th",
+        "name": "Gunner Stockton",
+        "school": "Georgia"
+      },
+      {
+        "place": "6th",
+        "name": "CJ Carr",
+        "school": "Notre Dame"
+      },
+      {
+        "place": "Tied 7th",
+        "name": "Aiden Flora",
+        "school": "Iowa State"
+      },
+      {
+        "place": "Tied 7th",
+        "name": "Malachi Toney",
+        "school": "Miami"
+      },
+      {
+        "place": "9th",
+        "name": "Nate Sheppard",
+        "school": "Duke"
+      },
+      {
+        "place": "Tied 10th",
+        "name": "DeSean Bishop",
+        "school": "Tennessee"
+      },
+      {
+        "place": "Tied 10th",
+        "name": "Drew Mestemaker",
+        "school": "Oklahoma State"
+      }
     ]
   },
   "ceremony": {
     "dateTime": "2026-12-12T16:00:00-08:00",
     "label": "Saturday, December 12 at 4 p.m. PT",
     "network": "ABC"
+  },
+  "otherAwards": {
+    "date": "2026-12-11",
+    "smith": "https://ohiostatebuckeyes.com/news/2026/12/11/football-smith-earns-2026-walter-camp-all-america-honors",
+    "dampier": "https://utahutes.com/news/2026/12/11/football-dampier-becomes-first-utah-quarterback-to-win-davey-o-brien-award"
   }
 }

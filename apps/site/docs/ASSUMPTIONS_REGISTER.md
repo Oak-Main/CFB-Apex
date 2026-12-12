@@ -213,3 +213,7 @@ A designation correction can change a game's ID. The earlier ID keeps working th
 Committee rank and playoff seed are separate. USC is ranked 12th and Boise State has the 12th playoff seed. The published graphic specifies the paths. A bowl date alone does not establish which team plays at that site. [Final rankings](https://collegefootballplayoff.com/news/2026/12/6/rankings) · [Committee bracket](https://x.com/CFBPlayoff/status/2129630574021399025/photo/1)
 
 - Week 15 uses the official Army-Navy kickoff window and a neutral-site designation. The December 6 Coaches Poll and the retained AP and composite editions each keep their source dates.
+
+## 2026-12-12 · Heisman finalists and Saturday broadcasts
+
+The ceremony time, other awards and fan vote do not establish a Heisman winner. Only the Trust’s official result can change that status. The two FCS guides describe the scheduled broadcasts and prior results. They do not infer a score from elapsed time. Art depicts the subjects editorially and is labeled as illustration.

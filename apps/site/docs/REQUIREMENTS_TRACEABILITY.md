@@ -254,3 +254,7 @@ The acceptance criteria for the CFP tab are the committee's 25 ranked teams, rec
 ## Week 15 schedule and poll
 
 GameDay, Scores, Watch, and the homepage use the same reviewed Army-Navy fixture. The Week 14 archive retains all ten verified finals. The source gate checks all 25 rows and the receiving-votes list in the [Dec. 6 AFCA ballot](https://www.afca.com/georgia-rolls-into-cfp-at-no-1/). See the [source gate](../scripts/check-week15-army-navy.mjs), [receipt](../data/cfb-2026/refresh/evidence/2026-12-09-week15-army-navy.json), and [GameDay tests](../tests/gameday.test.ts).
+
+## 2026-12-12 · Heisman finalists and Saturday broadcasts
+
+The Heisman page pairs the four unranked finalists with the Trust’s December 7 stats, the December 10 placements and separately sourced December 11 awards. The dated Watch links lead to three national broadcasts. Rendered tests cover each guide’s canonical URL, image candidates, event time and venue, and check that FCS games stay off the FBS board.
