@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { FantasyNote } from "@/lib/cfb-dataset";
+import { environment } from "@/lib/config";
 import { playerSlugForName, reviewedPlayerProfile, type RosterPlayerRecord } from "@/lib/player-records";
 import type { PortalEvent, Team } from "@/lib/types";
 import { TeamMark } from "./broadcast/primitives";
@@ -59,6 +60,42 @@ function TeamLink({ team, fallback }: { team?: Team; fallback: string }) {
   return team ? <a href={`/teams/${team.slug}`}>{team.shortName}</a> : <span>{fallback}</span>;
 }
 
+// Structured data for the player page. Every value is one the page already
+// renders: the name from the h1, the roster name and position as listed, and the
+// team the page links to. Nothing is added from another source.
+function playerPersonEntity({
+  name,
+  rosterName,
+  position,
+  team,
+  slug,
+}: {
+  name: string;
+  rosterName?: string;
+  position: string;
+  team?: Team;
+  slug: string;
+}) {
+  const url = new URL(`/players/${slug}`, environment.siteUrl).href;
+  const entity: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": url,
+    url,
+    name,
+  };
+  if (rosterName && rosterName !== name) entity.alternateName = rosterName;
+  if (position !== "Position not listed") entity.jobTitle = position;
+  if (team) {
+    entity.affiliation = {
+      "@type": "SportsTeam",
+      name: team.name,
+      url: new URL(`/teams/${team.slug}`, environment.siteUrl).href,
+    };
+  }
+  return entity;
+}
+
 export function PlayerRecordPage({
   slug,
   portalEvents,
@@ -79,9 +116,23 @@ export function PlayerRecordPage({
   const destinationTeam = portalEvent?.toTeamId
     ? teams.find((team) => team.id === portalEvent.toTeamId)
     : undefined;
+  // A roster-only entry renders the empty state, so it describes no record and
+  // gets no entity.
+  const person = profile || portalEvent || fantasyNote
+    ? playerPersonEntity({
+        name: playerName,
+        rosterName: profile?.rosterName,
+        position,
+        team: currentTeam,
+        slug,
+      })
+    : null;
 
   return (
     <div className="lt-page">
+      {person ? (
+        <script type="application/ld+json">{JSON.stringify(person).replaceAll("<", "\\u003c")}</script>
+      ) : null}
       <header className="lt-player-hero">
         <div className="lt-player-hero__copy">
           <span className="lt-eyebrow">PLAYER RECORD</span>
