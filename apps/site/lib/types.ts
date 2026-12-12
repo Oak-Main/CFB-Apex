@@ -176,6 +176,40 @@ export interface DfsPlayer {
   provenance: Provenance;
 }
 
+/**
+ * One verified entry-guidance item for a postseason game at a venue.
+ *
+ * `scope` records what the host actually published: "playoff" when the page
+ * speaks to this specific game, "venue" when only the standing venue policy
+ * exists. Nothing here may be inferred — every item carries the official page
+ * it was read from.
+ */
+export interface PlayoffEntry {
+  topic: "bag" | "parking" | "accessibility" | "entry";
+  title: string;
+  scope: "playoff" | "venue";
+  text: string;
+  source: string;
+}
+
+export interface PlayoffGuide {
+  round: string;
+  visitor: string;
+  visitorSeed: number;
+  hostSeed: number;
+  /** Local game date, YYYY-MM-DD. */
+  date: string;
+  /** Kickoff exactly as the host publishes it, e.g. "8:00 PM ET". */
+  kickoff: string;
+  /** 24-hour Eastern kickoff, used only to order the first-round list. */
+  kickoffEt24: string;
+  eventUrl: string;
+  eventLabel: string;
+  entries: PlayoffEntry[];
+  lastVerified: string;
+  sources: string[];
+}
+
 export interface Stadium {
   slug: string;
   name: string;

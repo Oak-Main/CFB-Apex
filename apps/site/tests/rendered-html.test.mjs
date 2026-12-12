@@ -214,8 +214,15 @@ test("critical product routes render dataset-backed content", async () => {
     ["/stadiums", /Bryant-Denny Stadium/],
     ["/stadiums", /138/],
     ["/stadiums", /First Round/],
-    ["/stadiums", /The four host stadiums are not known yet\./],
-    ["/stadiums", /Selection Day, Sunday, Dec\. 6\./],
+    ["/stadiums", /No\. 9 Indiana at No\. 8 BYU/],
+    ["/stadiums", /No\. 12 Boise State at No\. 5 Texas/],
+    ["/stadiums", /No\. 11 Iowa at No\. 6 Tennessee/],
+    ["/stadiums", /No\. 10 Texas Tech at No\. 7 Miami/],
+    ["/stadiums/byu", /no-bag policy/i],
+    ["/stadiums/byu", /College Football Playoff First Round/],
+    ["/stadiums/texas", /Boise State/],
+    ["/stadiums/tennessee", /Iowa/],
+    ["/stadiums/miami-fl", /Texas Tech/],
     ["/stadiums/alabama", /Bag policy/],
     ["/stadiums/northwestern", /It can be opaque/],
     ["/stadiums/kentucky", /Backpacks and drawstring bags are prohibited/],
@@ -269,6 +276,26 @@ test("critical product routes render dataset-backed content", async () => {
     assert.equal(response.status, 200, path);
     assert.match(await response.text(), pattern, path);
   }
+});
+
+test("the stadium directory lists the verified first round and drops the pre-bracket copy", async () => {
+  const directory = visibleText(await (await fetchRoute("/stadiums")).text());
+  assert.doesNotMatch(directory, /not known yet/i);
+  assert.doesNotMatch(directory, /Selection Day/);
+  assert.match(directory, /Fri, Dec 18 · 8:00 PM ET/);
+  assert.match(directory, /Sat, Dec 19 · 12:00 PM ET/);
+  assert.match(directory, /Sat, Dec 19 · 3:30 PM ET/);
+  assert.match(directory, /Sat, Dec 19 · 7:30 PM ET/);
+  // A visitor arriving straight on a host guide reaches entry guidance without
+  // passing through the directory.
+  const byu = visibleText(await (await fetchRoute("/stadiums/byu")).text());
+  assert.match(byu, /No\. 9 Indiana at No\. 8 BYU/);
+  assert.match(byu, /no-bag policy/i);
+  assert.match(byu, /Verified Dec 9, 2026/);
+  // Control: an unrelated venue keeps its regular guide and gains no playoff block.
+  const control = visibleText(await (await fetchRoute("/stadiums/alabama")).text());
+  assert.doesNotMatch(control, /College Football Playoff First Round/);
+  assert.match(control, /Bag policy/);
 });
 
 test("spoofed admin-identity headers never reach the app (NF-1)", async () => {
