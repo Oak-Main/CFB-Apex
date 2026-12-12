@@ -23,6 +23,7 @@ import {
 	watchUpdatedOn,
 } from "@/lib/watch-postseason";
 import { TeamMark } from "./primitives";
+import { DecemberLinks } from "../december-guides";
 import { withPacific } from "@/lib/kickoff-zones";
 
 export interface WatchPageProps {
@@ -343,6 +344,7 @@ export function WatchPage({
 			</nav>
 
 			<div className="apex-container">
+				{week === 15 && <DecemberLinks />}
 				<section
 					className="watch-section"
 					id="tv-board"

@@ -347,3 +347,7 @@ Use the dated committee table for the CFP rankings and the committee's published
 ## 2026-12-09 Week 15 rollover
 
 The Week 15 board selects Navy at Army and preserves all championship results. Source evidence is recorded in `data/cfb-2026/refresh/evidence/2026-12-09-week15-army-navy.json`. The production gate checks the serving Heisman-release Worker version `08975dd1-d17b-4461-87b4-44dc5647bcc4` before publishing the Week 15 update.
+
+## 2026-12-12 · Heisman finalists and Saturday broadcasts
+
+Use the existing Army–Navy URL and two explicitly listed FCS guide IDs. Keep FBS data independent. Each page has a responsive original GPT illustration and a separate sharing image. School roster portraits informed the editorial brief. No roster photography is bundled. The trophy and finalists have equal treatment pending an official announcement. Release run 48904599188 recorded the previous Worker version 081671f2-358b-4a93-9d93-c4b1626f2973 at full traffic. The production guard still requires an exact match.

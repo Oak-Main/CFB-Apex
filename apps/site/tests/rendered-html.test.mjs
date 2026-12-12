@@ -655,12 +655,17 @@ test("official Heisman finalists lead the page and the dated editorial watch sta
   const field = current.match(/<ul aria-label="Confirmed finalists">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(field);
   assert.deepEqual([...field.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => visibleText(row)), [
-    "Devon Dampier — Utah, Quarterback",
-    "Gio Lopez — Wake Forest, Quarterback",
-    "Darian Mensah — Miami, Quarterback",
-    "Jeremiah Smith — Ohio State, Wide receiver",
+    "Devon Dampier — Utah, Quarterback 3,329 pass yds · 33 TD",
+    "Gio Lopez — Wake Forest, Quarterback 3,123 pass yds · 25 TD",
+    "Darian Mensah — Miami, Quarterback 3,970 pass yds · 36 TD",
+    "Jeremiah Smith — Ohio State, Wide receiver 1,572 rec yds · 20 TD",
   ]);
   assert.ok(main.indexOf(field) < main.indexOf(archive));
+  assert.match(current, /heisman-2026-2098.webp 2098w/);
+  assert.match(visibleText(current), /AI illustration by CFB Apex/);
+  assert.match(visibleText(current), /Dec\. 11 awards Jeremiah Smith won the Maxwell and Biletnikoff awards.*Devon Dampier.*Davey O’Brien Award/);
+  assert.match(current, /ohiostatebuckeyes.com\/news\/2026\/12\/11/);
+  assert.match(current, /utahutes.com\/news\/2026\/12\/11/);
   assert.ok(current.includes('href="https://www.heisman.com/articles/dampier-lopez-mensah-smith-named-2026-heisman-finalists/"'));
   assert.match(visibleText(current), /winner has yet to be announced/i);
   assert.match(visibleText(current), /ABC on Saturday, December 12 at 4 p\.m\. PT/);
@@ -788,4 +793,34 @@ test("image endpoints never redirect to another origin", async () => {
       assert.ok(response.status >= 400 && response.status < 500, `${endpoint} ${source} -> ${response.status}`);
     }
   }
+});
+
+test("December 12 has three distinct game guides, without adding FCS fixtures to the FBS board", async () => {
+  const watch = await (await fetchRoute("/watch?week=15")).text();
+  const home = visibleText(await (await fetchRoute("/")).text());
+  assert.doesNotMatch(home, /Prairie View A&M|Youngstown State/);
+  const cases = [
+    ["2026-12-12-navy-at-army", "army-navy", "2026-12-12T15:00:00-05:00", "CBS", "MetLife Stadium"],
+    ["2026-12-12-celebration-bowl", "celebration-bowl", "2026-12-12T12:00:00-05:00", "ABC", "Mercedes-Benz Stadium"],
+    ["2026-12-12-youngstown-state-at-south-dakota-state", "ysu-sdsu", "2026-12-12T11:00:00-06:00", "ESPN", "Dana J. Dykhouse Stadium"],
+  ];
+  for (const [id, art, start, network, venue] of cases) {
+    const path = "/games/" + id;
+    assert.ok(watch.includes('href="' + path + '"'), path);
+    const response = await fetchRoute(path);
+    assert.equal(response.status, 200, path);
+    const html = withoutComments(await response.text());
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+    assert.ok(html.includes('rel="canonical" href="https://cfbapex.com' + path + '"'));
+    assert.ok(html.includes(art + "-2026-share.jpg"));
+    assert.ok(html.includes(art + "-2026-2098.webp 2098w"));
+    assert.ok(visibleText(html).includes(network));
+    const event = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m => JSON.parse(m[1])).find(d => d["@type"] === "SportsEvent");
+    assert.equal(event.startDate, start);
+    assert.equal(event.url, "https://cfbapex.com" + path);
+    assert.equal(event.location.name, venue);
+    assert.equal(event.competitor.length, 2);
+  }
+  assert.equal((await fetchRoute("/games/2026-12-12-celebration-bowl/not-a-game")).status, 404);
 });

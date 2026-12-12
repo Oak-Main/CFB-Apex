@@ -1,3 +1,4 @@
+import { decemberGuides } from "@/lib/december-guides";
 import type { MetadataRoute } from "next";
 import { coaches, conferenceHubSlugs, teams } from "@/lib/cfb-dataset";
 import { environment } from "@/lib/config";
@@ -46,5 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "daily",
     priority: 0.8,
   }));
-  return [...homeRoute, ...rootRoutes, ...teamRoutes, ...coachRoutes, ...conferenceRoutes];
+  const guides = decemberGuides.map(({ id }) => ({ url: `${origin}/games/${id}`, lastModified: "2026-12-12" }));
+  return [...homeRoute, ...rootRoutes, ...guides, ...teamRoutes, ...coachRoutes, ...conferenceRoutes];
 }
