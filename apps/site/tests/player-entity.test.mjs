@@ -43,7 +43,7 @@ async function fetchRoute(path) {
 // Every structured-data object in the page, nested nodes included.
 function structuredData(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-    .map(([script, body]) => ({ script, data: JSON.parse(body.replaceAll("&quot;", "\"").replaceAll("&amp;", "&")) }))
+    .map(([script, body]) => ({ script, data: JSON.parse(body.replaceAll("&quot;", '"').replaceAll("&amp;", "&")) }))
     .flatMap(({ script, data }) => {
       const nodes = [];
       const walk = (value) => {
