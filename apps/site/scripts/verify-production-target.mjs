@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { stripVTControlCharacters } from "node:util";
 
-// Main b5520ba (PR 105) deployed in run 48904599188. Cloudflare deployment
-// 5de998f0-4382-4ece-888e-9b85b85de52d serves this version at 100%.
-export const reviewedProductionVersion = "081671f2-358b-4a93-9d93-c4b1626f2973";
+// Main 1d3a6c7 (PR 107) deployed in run 48955411234. Cloudflare deployment
+// d3a5ddac-7b76-4eb5-add1-ac8989e754fb serves this version at 100%.
+export const reviewedProductionVersion = "93630cfb-eb8b-4924-a095-d88b03d77c49";
 
 /** Wrangler's JSON list is oldest-first. Never assume its first entry is active. */
 export function verifyProductionTarget(deployments, expectedVersion) {
