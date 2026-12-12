@@ -10,6 +10,19 @@
     { "name": "Darian Mensah", "school": "Miami", "position": "Quarterback" },
     { "name": "Jeremiah Smith", "school": "Ohio State", "position": "Wide receiver" }
   ],
+  "releasedPlacements": {
+    "date": "2026-12-10",
+    "url": "https://www.heisman.com/articles/2026-heisman-trophy-top-10-announced/",
+    "rows": [
+      { "place": "5th", "name": "Gunner Stockton", "school": "Georgia" },
+      { "place": "6th", "name": "CJ Carr", "school": "Notre Dame" },
+      { "place": "Tied 7th", "name": "Aiden Flora", "school": "Iowa State" },
+      { "place": "Tied 7th", "name": "Malachi Toney", "school": "Miami" },
+      { "place": "9th", "name": "Nate Sheppard", "school": "Duke" },
+      { "place": "Tied 10th", "name": "DeSean Bishop", "school": "Tennessee" },
+      { "place": "Tied 10th", "name": "Drew Mestemaker", "school": "Oklahoma State" }
+    ]
+  },
   "ceremony": {
     "dateTime": "2026-12-12T16:00:00-08:00",
     "label": "Saturday, December 12 at 4 p.m. PT",

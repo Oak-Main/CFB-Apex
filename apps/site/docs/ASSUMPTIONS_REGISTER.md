@@ -1,5 +1,7 @@
 # Assumptions register
 
+The Heisman Trust released places five through ten on December 10. ESPN lists all four finalists as scheduled College GameDay guests. DukeDaily redirects to DukeFantasy, so the Duke football note is published on the CFB Apex Duke team hub.
+
 The two Week 13 Friday finals are cited results. The four teams' overall records were rechecked alongside them. Automated feed redistribution rights and a contractual refresh cadence are unverified. Snapshot publication requires a reviewed release.
 
 Affiliate link configuration is evidence of a URL only; network approval, attributed clicks, commissions and payouts remain unknown until confirmed by the partner dashboard. Notices use conditional language and do not certify legal review.
