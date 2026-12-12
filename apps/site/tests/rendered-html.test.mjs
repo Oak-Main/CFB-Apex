@@ -441,6 +441,7 @@ test("Week 13 finals, Tuesday through Saturday, render correctly on the detail a
   const preview = await read("/games/2026-12-12-navy-at-army");
   assert.ok(visibleText(preview).includes("Navy Midshipmen vs Army Black Knights game preview"));
   assert.ok(visibleText(preview).includes("CBS"));
+  assert.match(visibleText(preview), /College GameDay at Army.Navy.*7.9 a\.m\. PT.*noon PT on CBS/);
   assert.doesNotMatch(visibleText(preview), /Navy Midshipmen vs Army Black Knights final/);
 });
 
@@ -663,7 +664,20 @@ test("official Heisman finalists lead the page and the dated editorial watch sta
   assert.ok(current.includes('href="https://www.heisman.com/articles/dampier-lopez-mensah-smith-named-2026-heisman-finalists/"'));
   assert.match(visibleText(current), /winner has yet to be announced/i);
   assert.match(visibleText(current), /ABC on Saturday, December 12 at 4 p\.m\. PT/);
-  assert.doesNotMatch(visibleText(current), /Week [0-9]|contenders|odds|case for|next test|Trinidad Chambliss|Jesse Legree|Bear Bachmeier|Malachi Toney|Conner Weigman/i);
+  assert.doesNotMatch(visibleText(current), /Week [0-9]|contenders|odds|case for|next test|Trinidad Chambliss|Jesse Legree|Bear Bachmeier|Conner Weigman/i);
+  const placements = current.match(/<ul aria-label="Released voting placements">([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(placements);
+  assert.deepEqual([...placements.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => visibleText(row)), [
+    "5th — Gunner Stockton, Georgia",
+    "6th — CJ Carr, Notre Dame",
+    "Tied 7th — Aiden Flora, Iowa State",
+    "Tied 7th — Malachi Toney, Miami",
+    "9th — Nate Sheppard, Duke",
+    "Tied 10th — DeSean Bishop, Tennessee",
+    "Tied 10th — Drew Mestemaker, Oklahoma State",
+  ]);
+  const duke = visibleText(await (await fetchRoute("/teams/duke")).text());
+  assert.match(duke, /Nate Sheppard finishes ninth in Heisman voting.*Jay Wilkinson also placed ninth in 1963/);
 });
 
 test("injury and Heisman week copy retain the actual reviewed weeks and one statistics label", async () => {

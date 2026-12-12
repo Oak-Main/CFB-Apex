@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-11 Heisman and Army–Navy coverage
+
+Show the Heisman Trust’s released vote placements alongside the alphabetical finalist list. Link from the Duke football hub. Put College GameDay on the existing Army–Navy matchup page alongside the CBS kickoff reference. The FBS board remains a game schedule.
+
 ## D-2026-10-30 — Truthful affiliate disclosure and guarded release
 
 Affiliate URLs being configured does not prove partner approval, tracked transactions, earnings or payout. Replace the earnings claim with conditional commission disclosure, place notices before ticket and travel links on stadium, team and watch surfaces, and label configured links without asserting official-partner status. Keep existing URLs and network settings unchanged. The previous production run for #58 verified Worker version `28d602a4-9150-4f72-87ba-b50e84359637` at 100%; the release guard checks this expected version against the current provider deployment before any publish, and must stop if another deployment has superseded it.

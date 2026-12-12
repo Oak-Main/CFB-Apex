@@ -7,7 +7,7 @@ import { Trophy, Star, GraduationCap, Brain, Users, TrendingUp, ShieldAlert, Ext
 import { noNames, noNamesByPosition, noNamesTeamCounts, type NoNamePlayer } from "@/lib/no-names";
 import { teams, getTeamBySlug } from "@/lib/cfb-dataset";
 import { heismanWeekCopy } from "@/lib/editorial-week-copy";
-import { announcement, ceremony, finalists } from "@/data/cfb-2026/heisman/finalists-2026.json";
+import { announcement, ceremony, finalists, releasedPlacements } from "@/data/cfb-2026/heisman/finalists-2026.json";
 import {
   heismanBoard,
   heismanWatch,
@@ -187,6 +187,23 @@ export function HeismanPage({ cleanMode = true, onModeRequest }: { cleanMode?: b
             ))}
           </ul>
         </div>
+
+        <section className="apex-lane" id="released-placements" aria-labelledby="released-placements-heading">
+          <h2 id="released-placements-heading">Heisman voting results · 5th through 10th</h2>
+          <p>
+            Duke running back Nate Sheppard finished ninth, the first Blue Devil in the top 10
+            since Jay Wilkinson also placed ninth in 1963.
+          </p>
+          <ul aria-label="Released voting placements">
+            {releasedPlacements.rows.map(({ place, name, school }) => (
+              <li key={name}><strong>{place}</strong> — {name}, {school}</li>
+            ))}
+          </ul>
+          <p className="apex-data-note">
+            <a href={releasedPlacements.url}>Heisman Trophy Trust voting release</a> ·{" "}
+            <time dateTime={releasedPlacements.date}>December 10, 2026</time>
+          </p>
+        </section>
 
         {hasBoard && (
           <details className="apex-lane">

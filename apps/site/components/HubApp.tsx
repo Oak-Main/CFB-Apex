@@ -592,6 +592,21 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </div>
       </div>
 
+      {game.id === "2026-12-12-navy-at-army" && (
+        <section className="content-section" aria-labelledby="army-navy-gameday-heading">
+          <h2 id="army-navy-gameday-heading">College GameDay at Army–Navy</h2>
+          <p>
+            ESPN’s pregame show airs Saturday, December 12, from <strong>7–9 a.m. PT</strong>.
+            All four Heisman finalists are scheduled to join the show at MetLife Stadium.
+            The game kicks off at <strong>noon PT on CBS</strong>.
+          </p>
+          <ul>
+            <li><a href="https://espnpressroom.com/press-release/college-gameday-marks-10th-visit-to-army-navy-game/">ESPN’s College GameDay schedule</a></li>
+            <li><a href="https://armynavygame.com/news/2026/12/07/how-to-follow-the-127th-army-navy-game-presented-by-usaa">Official Army–Navy broadcast guide</a></li>
+          </ul>
+        </section>
+      )}
+
       <section className="content-section" style={{ paddingBottom: 0 }}>
         <GamedayPlannerCard
           game={{

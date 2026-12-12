@@ -264,6 +264,13 @@ export function TeamHub(props: TeamHubProps) {
           </a>
         ) : null}
         <WeekGames school={team.shortName} displayName={team.name} />
+        {team.slug === "duke" && season === 2026 && (
+          <section className="hub-section" aria-labelledby="duke-heisman-heading">
+            <h2 id="duke-heisman-heading">Nate Sheppard finishes ninth in Heisman voting</h2>
+            <p>Duke’s running back is the program’s first top-10 finisher since Jay Wilkinson also placed ninth in 1963.</p>
+            <a href="/heisman#released-placements">See the Heisman voting results</a>
+          </section>
+        )}
         <ScheduleSection
           key={`schedule-${team.slug}`}
           schedule={props.schedule}
