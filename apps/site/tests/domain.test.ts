@@ -222,10 +222,14 @@ test("forced outcomes improve the selected team's path", () => {
 });
 
 test("forced outcomes reject nonparticipants and iterations are whole", () => {
-  const nonparticipant = teams.find(
-    (team) => team.id !== scenarioGames[0].awayTeamId && team.id !== scenarioGames[0].homeTeamId,
-  )!;
-  assert.deepEqual(normalizeForcedOutcomes({ [scenarioGames[0].id]: nonparticipant.id }), {});
+  const [away, home, nonparticipant] = teams;
+  const fixture = { id: "test-nonparticipant", awayTeamId: away.id, homeTeamId: home.id, week: 15 };
+  scenarioGames.push(fixture);
+  try {
+    assert.deepEqual(normalizeForcedOutcomes({ [fixture.id]: nonparticipant.id }), {});
+  } finally {
+    scenarioGames.pop();
+  }
   const result = runPlayoffSimulation("fractional", {}, 1_000.5);
   assert.equal(result.iterations, 1_000);
   assert.ok(Math.abs(result.results.reduce((sum, item) => sum + item.title, 0) - 1) < 0.001);
