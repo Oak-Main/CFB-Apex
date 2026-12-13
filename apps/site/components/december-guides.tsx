@@ -20,9 +20,9 @@ export function DecemberLinks({ omit }: { omit?: string }) {
     <nav className="feature-nav" aria-label="December 12 football guides">
       <strong>Dec. 12, 2026</strong>
       {decemberGuides.filter(g => g.id !== omit).map(g => (
-        <a key={g.id} href={`/games/${g.id}`}>{g.short} <span>· {g.network}</span></a>
+        <a key={g.id} href={`/games/${g.id}`}>{g.short} <span>· Final</span></a>
       ))}
-      {omit !== "heisman" && <a href="/heisman">Heisman Trophy <span>· ABC</span></a>}
+      {omit !== "heisman" && <a href="/heisman">Heisman Trophy <span>· Results</span></a>}
     </nav>
   );
 }
@@ -38,7 +38,8 @@ export function DecemberGame({ guide }: { guide: DecemberGuide }) {
           <h1>{first} <em>{guide.matchup}</em> {second}</h1>
         </div>
         <div className="feature-airtime">
-          <p><time dateTime={guide.dateTime}>Dec. 12, 2026 · {guide.kickoff}</time> · <b>{guide.network}</b></p>
+          <p><b>Final</b> · {guide.final}</p>
+          <p>Scheduled kickoff <time dateTime={guide.dateTime}>Dec. 12, 2026 · {guide.kickoff}</time> · <b>{guide.network}</b></p>
           <p>{guide.venue} · {guide.city}, {guide.region}</p>
         </div>
       </header>
@@ -67,7 +68,7 @@ export function DecemberGame({ guide }: { guide: DecemberGuide }) {
           {guide.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </section>
         <section>
-          <h2>{army ? "Pregame and kickoff" : "TV and radio"}</h2>
+          <h2>Broadcast and sources</h2>
           <p>{guide.coverage}</p>
           <ul>
             {guide.sources.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}

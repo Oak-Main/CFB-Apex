@@ -75,14 +75,39 @@
       }
     ]
   },
-  "ceremony": {
-    "dateTime": "2026-12-12T16:00:00-08:00",
-    "label": "Saturday, December 12 at 4 p.m. PT",
-    "network": "ABC"
-  },
   "otherAwards": {
     "date": "2026-12-11",
     "smith": "https://ohiostatebuckeyes.com/news/2026/12/11/football-smith-earns-2026-walter-camp-all-america-honors",
     "dampier": "https://utahutes.com/news/2026/12/11/football-dampier-becomes-first-utah-quarterback-to-win-davey-o-brien-award"
+  },
+  "voting": {
+    "date": "2026-12-12",
+    "url": "https://www.heisman.com/heisman-winners/jeremiah-smith/",
+    "rows": [
+      {
+        "name": "Jeremiah Smith",
+        "school": "Ohio State",
+        "points": "2,341",
+        "firstPlace": 618
+      },
+      {
+        "name": "Devon Dampier",
+        "school": "Utah",
+        "points": "1,844",
+        "firstPlace": 253
+      },
+      {
+        "name": "Gio Lopez",
+        "school": "Wake Forest",
+        "points": "623",
+        "firstPlace": 23
+      },
+      {
+        "name": "Darian Mensah",
+        "school": "Miami",
+        "points": "286",
+        "firstPlace": 10
+      }
+    ]
   }
 }

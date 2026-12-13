@@ -18,6 +18,7 @@ import type { Stadium, Team } from "@/lib/types";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
+import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
 
 interface StadiumDirectoryProps {
   stadiums: readonly Stadium[];
@@ -112,9 +113,15 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
           </div>
         </div>
         <aside className="lt-venue-note" aria-labelledby="first-round-title">
-          <p>
-            The College Football Playoff First Round is played on campus. Seeds 5 to 12 play at the higher seed&apos;s home stadium: one game on Friday, Dec. 18, and three on Saturday, Dec. 19. The four host stadiums are not known yet. The bracket is set on Selection Day, Sunday, Dec. 6. Once it is out, look up each host&apos;s guide in the directory below.
-          </p>
+          <ul>
+            {firstRoundVenues.map((game) => (
+              <li key={game.slug}>
+                <a href={`/stadiums/${game.slug}`}>{game.matchup} · {game.venue}</a>
+                {" · "}<time dateTime={game.dateTime}>{game.kickoff}</time>
+              </li>
+            ))}
+          </ul>
+          <p><a href="https://collegefootballplayoff.com/sports/football/schedule/2026-27">Official CFP schedule</a></p>
         </aside>
       </section>
 
@@ -196,10 +203,12 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
 }
 
 export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
+  const firstRound = firstRoundVenues.find((game) => game.slug === stadium.slug);
+  const entry = firstRoundEntry(stadium.slug);
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
     { title: "Transit & shuttle", copy: stadium.transit, icon: Bus },
-    { title: "Bag policy", copy: stadium.clearBag, icon: ShieldAlert },
+    { title: "Bag policy", copy: entry?.bags ?? stadium.clearBag, icon: ShieldAlert },
     { title: "Tailgating", copy: stadium.tailgating, icon: Tent },
     { title: "Visitor section", copy: stadium.visitorSection, icon: Users },
     { title: "Accessibility", copy: stadium.accessibility, icon: AccessibilityIcon },
@@ -273,6 +282,19 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
         </aside>
         </div>
       </header>
+
+      {entry && firstRound && (
+        <section className="lt-section" aria-labelledby="cfp-host-entry">
+          <div className="lt-section-heading">
+            <h2 className="font-display" id="cfp-host-entry">CFP First Round · {firstRound.matchup}</h2>
+          </div>
+          <div className="lt-venue-note">
+            <p><time dateTime={firstRound.dateTime}>{firstRound.kickoff}</time> · <a href={entry.event}>Official host event notice</a></p>
+            <p>{entry.gates} <a href={entry.gatesUrl}>Gate information</a></p>
+            <p>{entry.bags} <a href={entry.bagsUrl}>Official bag policy</a></p>
+          </div>
+        </section>
+      )}
 
       <section className="lt-section" aria-labelledby="venue-guide-title">
         <div className="lt-section-heading">

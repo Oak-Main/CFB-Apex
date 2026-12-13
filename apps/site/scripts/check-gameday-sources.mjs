@@ -5,6 +5,11 @@ import { htmlText, ncaaInventory } from "./gameday-source-validation.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const snapshot = read("data/cfb-2026/refresh/verified-refresh.json");
+if (snapshot.refresh_log.at(-1)?.script === "week15-army-navy-final-2026-12-12") {
+  const { verifyWeek15Final } = await import("./check-week15-army-navy-final.mjs");
+  await verifyWeek15Final();
+  process.exit(0);
+}
 if (snapshot.refresh_log.at(-1)?.script === "week15-army-navy-2026-12-09") {
   const { verifyWeek15 } = await import("./check-week15-army-navy.mjs");
   await verifyWeek15();

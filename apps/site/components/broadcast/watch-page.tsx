@@ -671,8 +671,8 @@ export function WatchPage({
 							<h2 id="postseason-title" className="font-display text-balance">
 								Bowls and the Playoff, every window on one board.
 							</h2>
-							<p>The postseason opens Saturday, Dec. 12, with the Celebration Bowl in Atlanta and ends Monday, Jan. 25, with the national championship at Allegiant Stadium in Las Vegas. Matchups fill in on Selection Day, Sunday, Dec. 6. The windows and networks are set now. All times Eastern.</p>
-							<p>Seeds 1 to 4 get first-round byes. Seeds 5 to 12 play the First Round at the higher seed's home stadium. The Cotton, Peach and Rose bowls host the three Jan. 1 quarterfinals; which game takes which window is set on Selection Day.</p>
+							<p>Prairie View A&amp;M opened the postseason with a 51–34 win over South Carolina State in the Celebration Bowl. The national championship is Monday, Jan. 25, at Allegiant Stadium in Las Vegas. All times Eastern.</p>
+							<p>Seeds 1 to 4 get first-round byes. Seeds 5 to 12 play the First Round at the higher seed's home stadium. See the <a href="/stadiums">first-round stadium cards</a> for host information.</p>
 						</div>
 					</header>
 					<aside className="watch-board-note" aria-label="Championship weekend in Las Vegas">

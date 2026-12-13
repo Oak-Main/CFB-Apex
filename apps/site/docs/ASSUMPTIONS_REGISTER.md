@@ -217,3 +217,5 @@ Committee rank and playoff seed are separate. USC is ranked 12th and Boise State
 ## 2026-12-12 · Heisman finalists and Saturday broadcasts
 
 The ceremony time, other awards and fan vote do not establish a Heisman winner. Only the Trust’s official result can change that status. The two FCS guides describe the scheduled broadcasts and prior results. They do not infer a score from elapsed time. Art depicts the subjects editorially and is labeled as illustration.
+
+- 2026-12-13. Army–Navy retains its reviewed kickoff, CBS and MetLife Stadium. The final uses both official box scores and Navy’s written recap. BYU’s gate timing comes from standing venue policy.

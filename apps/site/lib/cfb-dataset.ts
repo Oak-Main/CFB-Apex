@@ -102,6 +102,7 @@ interface VerifiedRefresh {
     withheld: string[];
     note: string;
     partial_update?: { as_of: string; source_url: string; source_urls?: string[]; records: Record<string, string> };
+    result_update?: { as_of: string; source_url: string; source_urls?: string[]; records: Record<string, string> };
     follow_up?: { as_of: string; source_url: string; source_urls?: string[]; records: Record<string, string> };
   };
   excludedGames?: Array<{ provider_id: string; name: string; reason: string; date: string; espn_conference_ids?: { home: number; away: number } }>;
@@ -135,7 +136,10 @@ const validPartialRecords = partialRecords && fullRecordsVerifiedAt &&
   Date.parse(partialRecords.as_of) > Date.parse(fullRecordsVerifiedAt) ? partialRecords : null;
 const validFollowUpRecords = followUpRecords && fullRecordsVerifiedAt &&
   Date.parse(followUpRecords.as_of) > Date.parse(validPartialRecords?.as_of ?? fullRecordsVerifiedAt) ? followUpRecords : null;
-export const partialRecordsReview = validFollowUpRecords ?? validPartialRecords;
+const resultRecords = verifiedRefresh?.team_records_review?.result_update;
+const validResultRecords = resultRecords && fullRecordsVerifiedAt &&
+  Date.parse(resultRecords.as_of) > Date.parse(validFollowUpRecords?.as_of ?? validPartialRecords?.as_of ?? fullRecordsVerifiedAt) ? resultRecords : null;
+export const partialRecordsReview = validResultRecords ?? validFollowUpRecords ?? validPartialRecords;
 /** Board weeks in calendar order; a snapshot without them covers only its own week. */
 export const boardWeeks: BoardWeekRow[] = verifiedRefresh
   ? (verifiedRefresh.board_weeks ?? [{ week: verifiedRefresh.week ?? 0, start: verifiedRefresh.reference_date, end: verifiedRefresh.reference_date, label: "", cutover_utc: verifiedRefresh.reference_date }])
@@ -354,7 +358,7 @@ for (const game of playedGames) {
 }
 
 function recordFor(slug: string) {
-  if (verifiedRefresh) return (validFollowUpRecords?.records[slug] ?? validPartialRecords?.records[slug] ?? verifiedRefresh.teamRecords[slug])?.replace("-", "–") ?? "Not published";
+  if (verifiedRefresh) return (validResultRecords?.records[slug] ?? validFollowUpRecords?.records[slug] ?? validPartialRecords?.records[slug] ?? verifiedRefresh.teamRecords[slug])?.replace("-", "–") ?? "Not published";
   const wins = winsBySlug.get(slug) ?? 0;
   const losses = lossesBySlug.get(slug) ?? 0;
   return `${wins}–${losses}`;

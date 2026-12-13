@@ -1,22 +1,21 @@
 import {
-  announcement, ceremony, finalists, releasedPlacements, otherAwards,
+  announcement, finalists, releasedPlacements, otherAwards, voting,
 } from "@/data/cfb-2026/heisman/finalists-2026.json";
 import { heismanFeature } from "@/lib/december-guides";
 import { DecemberLinks, FeatureArt } from "./december-guides";
 
 export function HeismanField() {
+  const [winner] = voting.rows;
   return (
     <>
       <header className="heisman-heading">
         <div>
           <p className="heisman-kicker">92nd ceremony <span>·</span> New York City</p>
-          <h1>2026 Heisman Trophy <em>finalists</em></h1>
+          <h1>Jeremiah Smith wins the <em>2026 Heisman Trophy</em></h1>
         </div>
         <div className="heisman-airtime">
-          <p>The winner has yet to be announced.</p>
-          <p><span className="sr-only">Watch on </span><b>{ceremony.network}</b> on{" "}
-            <time dateTime={ceremony.dateTime}>{ceremony.label}</time>
-          </p>
+          <p>{winner.school} · {winner.points} points · {winner.firstPlace} first-place votes</p>
+          <p><a href={voting.url}>Official Heisman Trophy Trust results</a> · <time dateTime={voting.date}>Dec. 12</time></p>
         </div>
       </header>
 
@@ -36,6 +35,17 @@ export function HeismanField() {
         <a href={announcement.url}>Heisman Trophy Trust · Finalists and stats, <time dateTime={announcement.date}>{announcement.label}</time></a>
         <span>AI illustration by CFB Apex</span>
       </div>
+      <section className="heisman-places" aria-labelledby="heisman-voting-title">
+        <div>
+          <h2 id="heisman-voting-title">Final voting</h2>
+          <p>Points and first-place votes for the four finalists.</p>
+        </div>
+        <ol>
+          {voting.rows.map(({ name, school, points, firstPlace }) => (
+            <li key={name}><strong>{name}</strong> · {school} · {points} points · {firstPlace} first-place votes</li>
+          ))}
+        </ol>
+      </section>
       <aside className="heisman-honors" aria-labelledby="heisman-honors-label">
         <h2 className="heisman-kicker" id="heisman-honors-label"><time dateTime={otherAwards.date}>Dec. 11</time> awards</h2>
         <p>Jeremiah Smith won the <a href={otherAwards.smith}>Maxwell and Biletnikoff awards</a>.{" "}

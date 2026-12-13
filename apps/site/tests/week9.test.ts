@@ -111,8 +111,9 @@ test("corrected finals replace one stable event, reconcile records idempotently 
 });
 
 test("postponed, canceled and delayed games never become scheduled or inferred finals", () => {
-  // Any reviewed fixture still on the schedule (Week 13 is now all finals).
-  const game = games.find(g => g.status === "scheduled"); assert.ok(game);
+  const rivalry = games.find(g => g.id === "2026-12-12-navy-at-army");
+  assert.ok(rivalry);
+  const game = { ...rivalry, homeScore: undefined, awayScore: undefined };
   for (const status of ["postponed", "canceled", "delayed"] as const) {
     assert.equal(reviewedScheduleStatus(status), status);
     const projected = publicGame({...game,status,date:"2026-10-01T00:00Z"}, now);

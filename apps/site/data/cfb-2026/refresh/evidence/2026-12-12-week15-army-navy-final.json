@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-13T09:31:35.390Z",
+  "sources": [
+    {
+      "requestedUrl": "https://goarmywestpoint.com/sports/football/stats/2026/navy/boxscore/20144",
+      "url": "https://goarmywestpoint.com/sports/football/stats/2026/navy/boxscore/20144",
+      "status": 200,
+      "checkedAt": "2026-12-13T09:31:33.996Z",
+      "sha256": "3a5357d0ef05999b8f25edf46ccee2a1e26fc5466a386d69812640dc2b9b2e03",
+      "bytes": 1627391
+    },
+    {
+      "requestedUrl": "https://navysports.com/sports/football/stats/2026/army/boxscore/27704",
+      "url": "https://navysports.com/sports/football/stats/2026/army/boxscore/27704",
+      "status": 200,
+      "checkedAt": "2026-12-13T09:31:33.754Z",
+      "sha256": "b83d6718435ea8dd0105b6b78cd1974ef103a44bbbe318308cd4a89c478798a8",
+      "bytes": 1174670
+    },
+    {
+      "requestedUrl": "https://navysports.com/news/2026/12/12/football-navy-falls-to-army-27-24-in-highest-scoring-army-navy-game-in-21-years.aspx",
+      "url": "https://navysports.com/news/2026/12/12/football-navy-falls-to-army-27-24-in-highest-scoring-army-navy-game-in-21-years.aspx",
+      "status": 200,
+      "checkedAt": "2026-12-13T09:31:34.144Z",
+      "sha256": "1f99650d165fe144365bfa604dc3eb67d49206be85ce00665256ef621d680ed6",
+      "bytes": 851090
+    }
+  ]
+}
