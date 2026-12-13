@@ -1,6 +1,6 @@
 import { decemberGuides } from "@/lib/december-guides";
 import type { MetadataRoute } from "next";
-import { coaches, conferenceHubSlugs, teams } from "@/lib/cfb-dataset";
+import { coaches, conferenceHubSlugs, portalCountsFor, teams } from "@/lib/cfb-dataset";
 import { environment } from "@/lib/config";
 import { SITEMAP_EXCLUDED_ROOTS, STATIC_ROOTS } from "@/lib/static-roots";
 
@@ -26,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 0.6,
   }));
+  // A team detail route can exist even when it has no recorded moves.
+  // Keep a populated ledger with a zero net balance. Omit invented dates.
+  const portalRoutes: MetadataRoute.Sitemap = teams.filter(({ slug }) => {
+    const { incoming, outgoing } = portalCountsFor(slug);
+    return incoming > 0 || outgoing > 0;
+  }).map(({ slug }) => ({ url: origin + "/transfer-portal/" + slug }));
   const coachRoutes: MetadataRoute.Sitemap = coaches.map((coach) => ({
     url: `${origin}/coaches/${coach.slug}`,
     lastModified: now,
@@ -48,5 +54,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
   const guides = decemberGuides.map(({ id }) => ({ url: `${origin}/games/${id}`, lastModified: "2026-12-12" }));
-  return [...homeRoute, ...rootRoutes, ...guides, ...teamRoutes, ...coachRoutes, ...conferenceRoutes];
+  return [...homeRoute, ...rootRoutes, ...guides, ...teamRoutes, ...portalRoutes, ...coachRoutes, ...conferenceRoutes];
 }

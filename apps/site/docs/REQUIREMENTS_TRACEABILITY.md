@@ -260,3 +260,5 @@ GameDay, Scores, Watch, and the homepage use the same reviewed Army-Navy fixture
 The Heisman page pairs the four unranked finalists with the Trust’s December 7 stats, the December 10 placements and separately sourced December 11 awards. The dated Watch links lead to three national broadcasts. Rendered tests cover each guide’s canonical URL, image candidates, event time and venue, and check that FCS games stay off the FBS board.
 
 - 2026-12-13. The verified Week 15 result drives the Army–Navy matchup, ticker, scoreboard and GameDay. The October Heisman archive and Week 14 results are retained. CFP links resolve to the existing campus guides.
+
+- 2026-12-13. The sitemap includes populated transfer ledgers and leaves empty teams out. See app/sitemap.ts and tests/seo.test.mjs.

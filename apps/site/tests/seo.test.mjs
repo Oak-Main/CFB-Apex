@@ -29,3 +29,10 @@ test("metadata is centralized on the brand", () => {
   assert.match(config, /name:\s*"CFB Apex"/);
   assert.match(config, /https:\/\/cfbapex\.com/);
 });
+
+test("portal entries follow recorded moves, including balanced ledgers", () => {
+  assert.ok(sitemap.includes("portalCountsFor(slug)"));
+  assert.ok(sitemap.includes("incoming > 0 || outgoing > 0"));
+  assert.ok(sitemap.includes('origin + "/transfer-portal/" + slug'));
+  assert.ok(sitemap.includes("...portalRoutes,"));
+});
