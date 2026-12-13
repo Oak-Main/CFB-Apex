@@ -212,8 +212,8 @@ test("dataset build rejects a directly edited malformed official row before gene
   } finally { rmSync(scratch,{recursive:true,force:true}); }
 });
 
-test("Week 15 leads with one unscored neutral fixture and retains the championship archive", () => {
-  const cutoff = Date.parse("2026-12-09T20:00Z");
+test("Week 15 records the neutral-site final and retains the championship archive", () => {
+  const cutoff = Date.parse("2026-12-13T09:00Z");
   const current = gameDaySnapshot(cutoff);
   assert.equal(current.selectedWeek, 15);
   assert.equal(verifiedRefresh?.week, 15);
@@ -224,7 +224,7 @@ test("Week 15 leads with one unscored neutral fixture and retains the championsh
   const [game] = current.games;
   assert.deepEqual(
     [game.id, game.awayTeamId, game.homeTeamId, Date.parse(game.date), game.venue, game.broadcast, game.neutralSite, game.status, game.awayScore, game.homeScore],
-    ["2026-12-12-navy-at-army", "navy", "army", Date.parse("2026-12-12T20:00Z"), "MetLife Stadium", "CBS", true, "scheduled", null, null],
+    ["2026-12-12-navy-at-army", "navy", "army", Date.parse("2026-12-12T20:00Z"), "MetLife Stadium", "CBS", true, "final", 24, 27],
   );
   const previous = gameDaySnapshot(cutoff, "14");
   assert.equal(previous.games.length, 10);

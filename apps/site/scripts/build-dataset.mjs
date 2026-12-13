@@ -1038,6 +1038,8 @@ if (refreshSnapshot) {
       const hSlug = espnSlugFor(homeName);
       const aSlug = espnSlugFor(awayName);
       const date = etDate(ev.date); // board keys use the Eastern date; late games roll UTC+1
+      // A provider response can include postseason games outside the requested day.
+      if (date.replaceAll("-", "") !== day) continue;
       const key = `${date}:${[aSlug, hSlug].sort().join(":")}`;
       if (!scheduledPairs.has(key) && !playedPairs.has(key)) {
         missing.push(`${date} ${awayName} at ${homeName} → ${aSlug} @ ${hSlug}`);

@@ -1,4 +1,4 @@
-export const watchUpdatedOn = "2026-11-19";
+export const watchUpdatedOn = "2026-12-13";
 export const championshipWeek = 14;
 
 export const postseasonTables = [
@@ -6,10 +6,10 @@ export const postseasonTables = [
 		caption: "College Football Playoff",
 		columns: ["Round", "Game", "Date", "Time (ET)", "Network"],
 		rows: [
-			["First Round", "Campus site", "Fri, Dec. 18", "8:00 PM", "ESPN"],
-			["First Round", "Campus site", "Sat, Dec. 19", "Noon", "ABC and ESPN"],
-			["First Round", "Campus site", "Sat, Dec. 19", "3:30 PM", "TNT, truTV and HBO Max"],
-			["First Round", "Campus site", "Sat, Dec. 19", "7:30 PM", "TNT, truTV and HBO Max"],
+			["First Round", "Indiana at BYU, LaVell Edwards Stadium", "Fri, Dec. 18", "8:00 PM", "ESPN"],
+			["First Round", "Iowa at Tennessee, Neyland Stadium", "Sat, Dec. 19", "Noon", "ABC and ESPN"],
+			["First Round", "Boise State at Texas, DKR–Texas Memorial Stadium", "Sat, Dec. 19", "3:30 PM", "TNT, truTV and HBO Max"],
+			["First Round", "Texas Tech at Miami, Hard Rock Stadium", "Sat, Dec. 19", "7:30 PM", "TNT, truTV and HBO Max"],
 			["Quarterfinal", "Fiesta Bowl, Glendale, Ariz.", "Wed, Dec. 30", "7:30 PM", "TNT, truTV and HBO Max"],
 			["Quarterfinal", "Cotton, Peach or Rose", "Fri, Jan. 1", "Noon", "TNT, truTV and HBO Max"],
 			["Quarterfinal", "Cotton, Peach or Rose", "Fri, Jan. 1", "4:00 PM", "ABC and ESPN"],
@@ -23,7 +23,7 @@ export const postseasonTables = [
 		caption: "Bowls run by ESPN Events",
 		columns: ["Bowl", "Date", "Time (ET)", "Network"],
 		rows: [
-			["Celebration Bowl, Atlanta", "Sat, Dec. 12", "Noon", "ABC"],
+			["Celebration Bowl · Final: Prairie View A&M 51, South Carolina State 34", "Sat, Dec. 12", "Noon", "ABC"],
 			["Salute to Veterans Bowl, Montgomery, Ala.", "Tue, Dec. 15", "5:30 PM", "ESPN"],
 			["Frisco Football Classic, Frisco, Texas", "Tue, Dec. 15", "9:00 PM", "ESPN"],
 			["Boca Raton Bowl", "Fri, Dec. 18", "11:00 AM", "ESPN"],

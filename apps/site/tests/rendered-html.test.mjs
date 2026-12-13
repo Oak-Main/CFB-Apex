@@ -160,8 +160,10 @@ test("the Week 15 homepage leads with the reviewed Army-Navy marquee", async () 
   assert.match(visibleText(marquee), /MetLife Stadium/);
   assert.match(visibleText(marquee), /CBS/);
   assert.match(marquee, /href="\/games\/2026-12-12-navy-at-army"/);
-  assert.match(visibleText(marquee), /3:00 PM ET/i);
-  assert.match(visibleText(html), /noon PT/);
+  assert.match(visibleText(marquee), /FINAL · Navy 24, Army 27/i);
+  const api = await (await fetchRoute('/api/gameday?week=15')).json();
+  const [final] = api.games;
+  assert.deepEqual([final.status, final.awayScore, final.homeScore], ['final', 24, 27]);
 });
 
 test("the upcoming neutral-site marquee uses the verified event venue across native surfaces", async () => {
@@ -214,8 +216,8 @@ test("critical product routes render dataset-backed content", async () => {
     ["/stadiums", /Bryant-Denny Stadium/],
     ["/stadiums", /138/],
     ["/stadiums", /First Round/],
-    ["/stadiums", /The four host stadiums are not known yet\./],
-    ["/stadiums", /Selection Day, Sunday, Dec\. 6\./],
+    ["/stadiums", /Indiana at BYU · LaVell Edwards Stadium/],
+    ["/stadiums", /Iowa at Tennessee · Neyland Stadium/],
     ["/stadiums/alabama", /Bag policy/],
     ["/stadiums/northwestern", /It can be opaque/],
     ["/stadiums/kentucky", /Backpacks and drawstring bags are prohibited/],
@@ -381,7 +383,7 @@ test("weekly release renders current data, truthful pending states and both arch
   assert.match(pages.get("/injuries"), /Week 8 research completed/);
   assert.match(pages.get("/injuries"), /Nico Iamaleava/);
   assert.match(pages.get("/injuries"), /rest of the season/);
-  assert.match(pages.get("/heisman"), /2026 Heisman Trophy finalists/);
+  assert.match(pages.get("/heisman"), /Jeremiah Smith wins the/);
   assert.doesNotMatch(pages.get("/heisman"), /BetMGM|FanDuel|DraftKings/);
   assert.match(pages.get("/upset-watch"), /3 picks this week/);
   assert.match(pages.get("/highlight"), /WEEK 7 CHAMPION/);
@@ -437,12 +439,10 @@ test("Week 13 finals, Tuesday through Saturday, render correctly on the detail a
       assert.fail(id + " is expected to be a Week 13 final");
     }
   }
-  // A fixture still on the schedule keeps rendering as a preview.
-  const preview = await read("/games/2026-12-12-navy-at-army");
-  assert.ok(visibleText(preview).includes("Navy Midshipmen vs Army Black Knights game preview"));
-  assert.ok(visibleText(preview).includes("CBS"));
-  assert.match(visibleText(preview), /College GameDay at Army.Navy.*7.9 a\.m\. PT.*noon PT on CBS/);
-  assert.doesNotMatch(visibleText(preview), /Navy Midshipmen vs Army Black Knights final/);
+  const rivalry = visibleText(await read("/games/2026-12-12-navy-at-army"));
+  assert.match(rivalry, /Final · Army 27, Navy 24/);
+  assert.match(rivalry, /Scheduled kickoff Dec\. 12, 2026 · 3 p\.m\. ET \/ noon PT · CBS/);
+  assert.match(rivalry, /Navy Midshipmen vs Army Black Knights final/);
 });
 
 test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", async () => {
@@ -639,7 +639,7 @@ test("Friday and Saturday finals and current records agree across the Command Ce
   }
 });
 
-test("official Heisman finalists lead the page and the dated editorial watch stays in the archive", async () => {
+test("official Heisman winner leads and the dated editorial watch stays in the archive", async () => {
   const response = await fetchRoute("/heisman");
   assert.equal(response.status, 200);
   const html = withoutComments(await response.text());
@@ -667,8 +667,9 @@ test("official Heisman finalists lead the page and the dated editorial watch sta
   assert.match(current, /ohiostatebuckeyes.com\/news\/2026\/12\/11/);
   assert.match(current, /utahutes.com\/news\/2026\/12\/11/);
   assert.ok(current.includes('href="https://www.heisman.com/articles/dampier-lopez-mensah-smith-named-2026-heisman-finalists/"'));
-  assert.match(visibleText(current), /winner has yet to be announced/i);
-  assert.match(visibleText(current), /ABC on Saturday, December 12 at 4 p\.m\. PT/);
+  assert.match(visibleText(current), /Jeremiah Smith wins the 2026 Heisman Trophy/);
+  assert.match(visibleText(current), /2,341 points · 618 first-place votes/);
+  assert.doesNotMatch(visibleText(current), /winner has yet to be announced|ABC on Saturday/i);
   assert.doesNotMatch(visibleText(current), /Week [0-9]|contenders|odds|case for|next test|Trinidad Chambliss|Jesse Legree|Bear Bachmeier|Conner Weigman/i);
   const placements = current.match(/<ul aria-label="Released voting placements">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(placements);
