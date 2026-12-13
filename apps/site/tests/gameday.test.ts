@@ -31,8 +31,9 @@ test("week copy preserves zero, null fallbacks and the actual statistics week", 
 });
 
 test("elapsed scheduled kickoffs stay unconfirmed and zero final scores survive projection", () => {
-  const scheduled = games.find(game => game.status === "scheduled");
-  assert.ok(scheduled);
+  const rivalry = games.find(game => game.id === "2026-12-12-navy-at-army");
+  assert.ok(rivalry);
+  const scheduled = { ...rivalry, status: "scheduled" as const, homeScore: undefined, awayScore: undefined };
   const before = publicGame(scheduled, Date.parse(scheduled.date) - 1);
   const after = publicGame(scheduled, Date.parse(scheduled.date) + 1);
   assert.equal(before.status, "scheduled");

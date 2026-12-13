@@ -163,7 +163,8 @@ test("Week 13 is an archive: all 69 games are verified finals, Tuesday–Friday 
   assert.equal(Object.keys(evidenceRecords).length, 138);
   const boardRecords = Object.fromEntries(board.teams.map((team) => [team.slug, team.record?.replace("–", "-")]));
   const followUp = verifiedRefresh?.team_records_review?.follow_up;
-  const latestRecords = { ...evidenceRecords, ...followUp?.records };
+  const resultUpdate = verifiedRefresh?.team_records_review?.result_update;
+  const latestRecords = { ...evidenceRecords, ...followUp?.records, ...resultUpdate?.records };
   for (const [slug, record] of Object.entries(latestRecords)) assert.equal(boardRecords[slug], record, slug);
   for (const [slug, record] of Object.entries({
     utah: "13-0", georgia: "12-1", "texas-tech": "11-2", "ohio-state": "8-4", michigan: "6-6", texas: "10-3",
@@ -172,8 +173,8 @@ test("Week 13 is an archive: all 69 games are verified finals, Tuesday–Friday 
   })) assert.equal(boardRecords[slug], record, slug);
   assert.equal(board.sourceDates.records, verifiedRefresh?.team_records_review?.as_of);
   assert.deepEqual(board.partialRecordReview, {
-    checkedAt: followUp?.as_of ?? latestEspnCheck,
-    teams: Object.keys(followUp?.records ?? evidenceRecords),
+    checkedAt: resultUpdate?.as_of ?? followUp?.as_of ?? latestEspnCheck,
+    teams: Object.keys(resultUpdate?.records ?? followUp?.records ?? evidenceRecords),
   });
   assert.equal(board.sourceDates.previousResults, gameDaySnapshot(now, "12").sourceDates.results);
   const perDay: Record<string, number> = {};
