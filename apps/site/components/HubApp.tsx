@@ -1344,8 +1344,8 @@ function PolicyPage({ kind }: { kind: string }) {
     privacy: {
       eyebrow: "DRAFT FOR COUNSEL",
       title: "Privacy notice — preview draft",
-      intro: "This site stores only device-local mode and favorite preferences. No production analytics, email, advertising, or precise location provider is active.",
-      sections: [["Data minimization", "Future services may process account identity, newsletter email, coarse consent attestation, and short-lived abuse logs only for stated purposes."], ["Your choices", "Production activation requires access, correction, deletion, consent withdrawal, and processor workflows reviewed by counsel."], ["Privacy contact", "Privacy questions, access requests, and deletion requests: privacy@cfbapex.com."]],
+      intro: "This site stores device-local mode and favorite preferences in your browser. It measures visits with Google Analytics 4 and Cloudflare Web Analytics, described below. No email, advertising, or precise location provider is active.",
+      sections: [["Analytics", "Google Analytics 4 (Google LLC) counts visits and shows which pages are read. It sets first-party cookies (_ga and _ga_<ID>) that hold a random identifier, and it records approximate location, device and browser type, the referring page and the pages viewed. Cloudflare Web Analytics (Cloudflare, Inc.) counts page views and page-load speed without cookies. We do not use either to identify you. You can block these cookies in your browser or use Google's opt-out at tools.google.com/dlpage/gaoptout."], ["Data minimization", "Future services may process account identity, newsletter email, coarse consent attestation, and short-lived abuse logs only for stated purposes."], ["Your choices", "Production activation requires access, correction, deletion, consent withdrawal, and processor workflows reviewed by counsel."], ["Privacy contact", "Privacy questions, access requests, and deletion requests: privacy@cfbapex.com."]],
     },
     terms: {
       eyebrow: "DRAFT FOR COUNSEL",
