@@ -353,3 +353,5 @@ The Week 15 board selects Navy at Army and preserves all championship results. S
 Use the existing Army–Navy URL and two explicitly listed FCS guide IDs. Keep FBS data independent. Each page has a responsive original GPT illustration and a separate sharing image. School roster portraits informed the editorial brief. No roster photography is bundled. The trophy and finalists have equal treatment pending an official announcement. Release run 48904599188 recorded the previous Worker version 081671f2-358b-4a93-9d93-c4b1626f2973 at full traffic. The production guard still requires an exact match.
 
 - 2026-12-13. Published the Heisman victory and voting, the Army–Navy FBS final, the Celebration Bowl and FCS guide results, and the first-round campus slate. The South Dakota–Tarleton State result appears as context in the existing South Dakota State guide.
+
+- 2026-12-13. List team transfer ledgers with at least one recorded move. Omit a modification date because per-ledger update timestamps are unavailable.
