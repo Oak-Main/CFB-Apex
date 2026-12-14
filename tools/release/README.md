@@ -30,6 +30,12 @@ Both ledger branches use the independently pinned ruleset `29479376`, named `cfb
 
 GitHub redacts `bypass_actors` from callers without ruleset write access. The isolated credential-free [publisher-token probe](https://github.com/Oak-Main/CFB-Apex/actions/runs/49316052328) returned HTTP 200 and omitted the field; the owner-admin read returned an explicit empty array. An omitted field is never interpreted as an empty list. See the [GitHub ruleset API contract](https://docs.github.com/en/rest/repos/rules#get-a-repository-ruleset).
 
+## Release requests
+
+PRs and relevant main pushes run credential-free verification. Production publication is requested explicitly with `workflow_dispatch` on current `main`, using `deploy-site.yml` or `deploy-data-api.yml`. Initial releases name their reviewed bootstrap manifest; ordinary releases leave `transition` blank. Each dispatch builds and tests its own artifact, then waits for the protected environment approval. Main pushes cannot publish. Only dispatches retain a one-day build artifact; main builds still validate the package.
+
+Both callers pin controller commit `eeca4942b4e2846c105f092b3e368741b10afa9f`. Updating the publisher requires a separately reviewed controller anchor and caller update. Never substitute a moving branch reference.
+
 ## Owner lease
 
 After read-only provider/main/queue checks and after the exact workflow attempt starts, use the owner's authenticated admin session to read the exact ledger ruleset. Require an own `bypass_actors` field containing an actual empty array. Retain that response as preflight evidence. Build the witness digest with `hash(canonical(rulesetProjection(response)))` from the reviewed controller; it covers identity, enforcement, all conditions/rules and normalized `updated_at`, excluding requester-dependent fields. Then set the protected environment variable to:

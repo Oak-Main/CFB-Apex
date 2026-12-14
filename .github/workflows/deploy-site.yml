@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       transition:
-        description: "Reviewed bootstrap transition filename (ordinary releases leave blank)"
+        description: "Reviewed bootstrap or reconciliation filename; ordinary releases leave blank"
         type: string
         required: false
 
@@ -91,7 +91,7 @@ jobs:
         run: node --experimental-strip-types tools/release/pack.mjs site "$RUNNER_TEMP/cfb-build"
       - name: Retain tested build for the publisher
         id: package
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cfb-build-site-${{ github.run_id }}-${{ github.run_attempt }}
@@ -101,5 +101,24 @@ jobs:
           overwrite: false
           retention-days: 1
 
-  # The publisher is deliberately connected only after the immutable controller
-  # revision, environment, writer controls and reviewed bootstrap are established.
+  publish-site:
+    needs: verify-site
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'Oak-Main/CFB-Apex' &&
+      github.repository_id == '1318732659'
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    uses: Oak-Main/CFB-Apex/.github/workflows/production-publisher.yml@eeca4942b4e2846c105f092b3e368741b10afa9f
+    with:
+      target: site
+      artifact-id: ${{ needs.verify-site.outputs.artifact-id }}
+      transition: ${{ inputs.transition || '' }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

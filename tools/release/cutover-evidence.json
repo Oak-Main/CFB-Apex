@@ -1,0 +1,99 @@
+{
+  "schema": "cfb-apex-cutover-evidence/v1",
+  "repository": "Oak-Main/CFB-Apex",
+  "repositoryId": 1318732659,
+  "accountId": "820e7cee61fccc60d14c8e20bc686942",
+  "controllerSha": "c10550c73407c712712e8d34a302f23ae80d923d",
+  "environment": {
+    "name": "cfb-apex-production",
+    "id": 30704536312,
+    "requiredReviewerId": 264014544,
+    "branch": "main",
+    "siteLedgerRoot": "c7c26360818a6da9feb684a915c518ff657b7789",
+    "dataApiLedgerRoot": "cde96f48946edb7f2632a52f5a889ebe70464545",
+    "ledgerRulesetId": 29479376
+  },
+  "credentialCutover": {
+    "seal": {
+      "runId": "49303678331",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "protectedProbe": {
+      "runId": "49304192152",
+      "attempt": 1,
+      "conclusion": "success",
+      "reviewerId": 264014544,
+      "tokenSecretUpdatedAt": "2026-12-14T14:03:34Z"
+    },
+    "repository": {
+      "repositorySecretCount": 0,
+      "apiTokenDeletedAt": "2026-12-14T14:36:00Z",
+      "accountIdSecretDeletedAt": "2026-12-14T14:36:17Z",
+      "deleteStatus": 204,
+      "metadataReadbackVerifiedAt": "2026-12-14T14:38:55Z",
+      "protectedCopyPresent": true
+    },
+    "organizationFallback": {
+      "repository": "Oak-Main/CFB-Apex",
+      "pages": 1,
+      "sharedSecretCount": 1,
+      "cloudflareFallback": [],
+      "observedAt": "2026-12-14T14:11:15.8455310Z"
+    }
+  },
+  "providerProbe": [
+    {
+      "target": "site",
+      "deploymentId": "7ef6288c-1a1a-472f-afec-9b5018ac5aa1",
+      "versionId": "bc05c848-da88-4ef7-b779-aae18470ea69",
+      "percentage": 100,
+      "observedAt": "2026-12-14T14:06:06.3488653Z"
+    },
+    {
+      "target": "data-api",
+      "deploymentId": "754c8b47-610b-4e49-9d0d-9da1242d358f",
+      "versionId": "6bfc4e83-cb1b-4a00-9004-7ff4df25748d",
+      "percentage": 100,
+      "observedAt": "2026-12-14T14:06:06.4995449Z"
+    }
+  ],
+  "drainedWorkflows": {
+    "observedAt": "2026-12-14T14:32:16Z",
+    "statuses": [
+      "queued",
+      "in_progress",
+      "waiting",
+      "requested",
+      "pending"
+    ],
+    "totalActive": 0
+  },
+  "stationPreflight": {
+    "observedAt": "2026-12-14T14:32:16.333Z",
+    "cfb": [
+      {
+        "id": "97452ce8-cf80-4b10-8e89-1c75ff378f5e",
+        "title": "CFB Apex · Recover stadium/portal search analysis",
+        "status": "blocked",
+        "stage": "packet_ready"
+      },
+      {
+        "id": "bc3469b3-e9cc-442d-9a30-bcd23ebba63f",
+        "title": "CFB Apex · Sunday CFP official reveal readback",
+        "status": "done",
+        "stage": "verified"
+      },
+      {
+        "id": "1049b36a-695d-4900-953d-3e9fe13df2ff",
+        "title": "CFB Apex #96 · Review and release Week 14 finals",
+        "status": "cancelled",
+        "stage": "cancelled"
+      }
+    ]
+  },
+  "operatingRule": "Owner-controlled single production writer during each bounded exact-run lease. Independent dashboard/CLI writers remain paused. Missing or changed provider evidence holds publication.",
+  "authorization": "Owner explicitly approved implementation, PRs, merges, production deployment and refreshed/cold public verification; no additional spend.",
+  "cost": "Existing Cloudflare services and public standard GitHub runners; no paid reviewer, new plan, service subscription or larger runner; dispatch artifacts bounded to 100 MiB with one-day retention.",
+  "legacyEvidence": "tools/release/bootstrap-evidence.json"
+}

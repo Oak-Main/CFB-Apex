@@ -11,6 +11,7 @@ import { ChevronLeft, ChevronRight, CircleOff } from "lucide-react";
 import {
   broadcastAsOf,
   broadcastEventForGame,
+  broadcastFor,
   broadcastNote,
   coaches,
   fantasyNotes,
@@ -555,6 +556,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
   const away = teamFor(game.awayTeamId, game.week);
   const home = teamFor(game.homeTeamId, game.week);
   const gameday = broadcastEventForGame(game);
+  const broadcastWeek = broadcastFor(easternDate(game.date), game.awayTeamId, game.homeTeamId)?.week;
   const GameHeading = guide ? "p" : "h1";
   const homeEdge = Math.round(game.modelHomeWinProbability * 100);
   const metrics = [
@@ -593,7 +595,9 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </div>
         <div className="game-action-row">
           {game.status === "final" && sourceHref(game.provenance.sourceUrl) ? <a href={sourceHref(game.provenance.sourceUrl) ?? undefined}>Cited result</a> : null}
-          <a href={game.status === "final" ? `/watch?week=${game.week}#tv-board` : "/watch"}>{game.status === "final" ? "Broadcast archive" : "Watch status"}</a>
+          {game.status === "final" ? (
+            broadcastWeek != null && tvWeeks().includes(broadcastWeek) ? <a href={`/watch?week=${broadcastWeek}#tv-board`}>Broadcast archive</a> : <span>Broadcast archive unavailable</span>
+          ) : <a href="/watch">Watch status</a>}
           <a href="/watch#radio">Audio status</a>
           {game.neutralSite ? <span>Neutral venue guide unavailable</span> : <a href={`/stadiums/${game.venueSlug}`}>Venue guide</a>}
           <a href="/playoff-bracket">Bracket</a>
@@ -1560,7 +1564,7 @@ function NotFoundPage() {
   return <EmptyState title="That route is not in the field." copy="The URL may be old, incomplete, or intentionally unavailable." href="/scores" action="Return to scores" />;
 }
 
-export function HubApp({ path = "/", boardWeek }: { path?: string; boardWeek?: BoardWeekSelection }) {
+export function HubApp({ path = "/", boardWeek, watchWeek }: { path?: string; boardWeek?: BoardWeekSelection; watchWeek?: number | null }) {
   const [mode, setMode] = useState<Mode>("clean");
   const [modeDialogOpen, setModeDialogOpen] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -1682,7 +1686,7 @@ export function HubApp({ path = "/", boardWeek }: { path?: string; boardWeek?: B
   else if (root === "watch") {
     content = (
       <WatchPage
-        defaultWeek={boardWeek?.week ?? null}
+        defaultWeek={watchWeek ?? boardWeek?.week ?? null}
         tvRows={tvRows}
         tvWeeks={tvWeeks}
         broadcastAsOf={broadcastAsOf}

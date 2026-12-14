@@ -4,7 +4,7 @@ Production uses the controlled release flow in [tools/release/README.md](../tool
 
 ## Release sequence
 
-A current-main merge runs source checks, tests and credential-free builds. The pinned publisher receives only the tested artifact, its numeric artifact ID and independently anchored controller/environment state. Owner approval and an exact-run writer lease are required before the environment releases its credential. Promotion requires the latest signed receipt to match the exact active provider deployment and one version at 100%.
+A current-main merge runs source checks, tests and credential-free builds. Request publication explicitly through `workflow_dispatch` on current `main`; an ordinary release leaves `transition` blank. The dispatch builds its own exact-run artifact and waits for protected environment approval. The pinned publisher receives only the tested artifact, its numeric artifact ID and independently anchored controller/environment state. GitHub requires owner approval before releasing the environment credential to the pinned publisher. The trusted prepare step then validates the exact-run writer lease before any provider operation. Promotion requires the latest signed receipt to match the exact active provider deployment and one version at 100%.
 
 The credential belongs in the protected `cfb-apex-production` environment, not repository secrets. Missing credentials or unavailable verification fail. The old manual `npm run deploy` entrypoint refuses production writes. Do not restore repository-secret or local CLI deployment instructions as a shortcut.
 

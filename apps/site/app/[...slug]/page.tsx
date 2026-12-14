@@ -1,11 +1,11 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { HubApp } from "@/components/HubApp";
-import { boardWeeks, coaches, fantasyNotes, getGame, getConferenceHub, portalEvents, stadiums, teams } from "@/lib/cfb-dataset";
+import { boardWeeks, coaches, fantasyNotes, getGame, getConferenceHub, portalEvents, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "@/lib/player-records";
 import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "@/lib/seo-titles";
 import { STATIC_ROOTS } from "@/lib/static-roots";
-import { selectBoardWeek } from "@/lib/week-cutover";
+import { parseWeekParam, selectBoardWeek } from "@/lib/week-cutover";
 import { brand, environment } from "@/lib/config";
 import { decemberGuide, heismanFeature } from "@/lib/december-guides";
 import { december15Bowls, watchDescription, watchTitle, watchUpdatedOn } from "@/lib/watch-postseason";
@@ -225,6 +225,9 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   const guide = slug[0] === "games" ? decemberGuide(slug[1]) : null;
   // Reviewed board archives share the same explicit week selection.
   const week = ["scores", "watch", "gameday"].includes(slug[0]) ? (await searchParams)?.week : undefined;
+  // Broadcast archives include early-season weeks absent from the reviewed
+  // GameDay board. Keep their explicit selection local to the watch board.
+  const watchWeek = slug[0] === "watch" ? parseWeekParam(week, tvWeeks().map((week) => ({ week }))) : null;
   return (
     <>
       {guide && (
@@ -260,7 +263,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
           }).replace(/</g, "\\u003c")}
         </script>
       )}
-      <HubApp path={`/${slug.join("/")}`} boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} />
+      <HubApp path={`/${slug.join("/")}`} boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} watchWeek={watchWeek} />
     </>
   );
 }
