@@ -1,0 +1,38 @@
+name: CFB publisher token capability probe
+on:
+  push:
+    branches: [codex/cfb-release-token-probe-20261214]
+    paths: [.github/workflows/release-token-probe.yml]
+permissions:
+  contents: read
+jobs:
+  read-ruleset:
+    if: github.repository_id == '1318732659' && github.actor_id == '264014544'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - name: Read exact ledger protection with publisher token permissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const response = await fetch('https://api.github.com/repos/Oak-Main/CFB-Apex/rulesets/29479376', {
+            redirect: 'error', signal: AbortSignal.timeout(30000),
+            headers: {Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          });
+          assert.equal(response.status, 200, 'Ruleset read must succeed');
+          const ruleset = await response.json();
+          const present = Object.hasOwn(ruleset, 'bypass_actors');
+          const array = Array.isArray(ruleset.bypass_actors);
+          console.log(JSON.stringify({rulesetId: ruleset.id, updatedAt: ruleset.updated_at, bypassActorsPresent: present, bypassActorsArray: array, bypassCount: array ? ruleset.bypass_actors.length : null}));
+          assert.equal(ruleset.id, 29479376);
+          assert.equal(present && array && ruleset.bypass_actors.length === 0, true, 'Publisher must observe an explicit empty bypass list; omission fails closed');
+          JS
