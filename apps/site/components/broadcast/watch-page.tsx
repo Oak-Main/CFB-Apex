@@ -19,6 +19,7 @@ import { boardWeeks, timeEtLabel, type RadioStation, type TvRow } from "@/lib/cf
 import type { Stadium, Team } from "@/lib/types";
 import {
 	championshipWeek,
+	december15Bowls,
 	postseasonTables,
 	watchUpdatedOn,
 } from "@/lib/watch-postseason";
@@ -705,9 +706,16 @@ export function WatchPage({
 						Sources: <a href="https://collegefootballplayoff.com/news/2026/6/1/26-27-broadcast-sked">College Football Playoff 2026-27 broadcast schedule</a> (June 1, 2026);{" "}
 						<a href="https://espnpressroom.com/press-release/espn-events-announces-17-game-college-football-bowl-schedule-for-2026-27-season/">ESPN Press Room 2026-27 bowl schedule</a> (June 3, 2026). Checked Nov. 18, 2026.
 					</p>
-					<p className="watch-board-note">
-						Dec. 15 matchups and kickoff times confirmed by <a href="https://tulsahurricane.com/news/2026/12/13/football-tulsa-kennesaw-state-set-to-meet-in-is4s-salute-to-veterans-bowl">Tulsa Athletics</a> and <a href="https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl">Buffalo Athletics</a>.
-					</p>
+					<section className="watch-board-note" id="december-15-bowls" aria-labelledby="december-15-bowls-title">
+						<h3 id="december-15-bowls-title">December 15 bowl kickoff times on ESPN</h3>
+						<ul>
+							{december15Bowls.map(({ bowl, teams, city, timePt, timeEt, utc, source }) => (
+								<li key={bowl}>
+									<a href={source}>{teams}</a> in {city} · <time dateTime={utc}>{timePt} PT / {timeEt} ET</time>
+								</li>
+							))}
+						</ul>
+					</section>
 				</section>
 			</div>
 		</div>
