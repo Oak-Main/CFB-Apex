@@ -849,3 +849,44 @@ test("December 12 has three distinct game guides, without adding FCS fixtures to
   }
   assert.equal((await fetchRoute("/games/2026-12-12-celebration-bowl/not-a-game")).status, 404);
 });
+
+
+test("home statistics retain their cutoff and disclose later finals", async () => {
+  const html = await (await fetchRoute("/?week=15")).text();
+  const text = visibleText(html);
+  assert.match(text, /NCAA FBS season totals through games of Nov 21, 2026/);
+  assert.match(text, /80 later finals in the game history are outside these totals/);
+  assert.doesNotMatch(text, /through games of Through games/);
+  assert.ok(html.includes("https://www.ncaa.com/stats/football/fbs/current/individual/453"));
+});
+test("final actions retain game week and separate record and check dates", async () => {
+  const html = withoutComments(await (await fetchRoute("/games/2026-12-12-navy-at-army")).text());
+  const text = visibleText(html);
+  assert.ok(html.includes('href="/watch?week=15#tv-board">Broadcast archive</a>'));
+  assert.match(text, /Record as of Dec 12, 2026/);
+  assert.match(text, /Check recorded 2026-12-13 09:31 UTC/);
+  assert.match(text, /Archived broadcast and venue information/);
+  assert.doesNotMatch(text, /win probabilities resume once|R3_CITED_FACTS/);
+});
+test("conference tables render the published percentage order", async () => {
+  const html = withoutComments(await (await fetchRoute("/rankings")).text());
+  const acc = html.match(/aria-label="Atlantic Coast Conference conference standings"[\s\S]*?<\/table>/)?.[0];
+  assert.ok(acc, "ACC standings region is present");
+  const text = visibleText(acc);
+  assert.ok(text.indexOf("Louisville") < text.indexOf("SMU"));
+  assert.ok(text.indexOf("Louisville") < text.indexOf("Virginia Tech"));
+  assert.match(text, /Tied for 4 by conference winning percentage/);
+});
+test("correction page prepares a draft without claiming delivery", async () => {
+  const text = visibleText(await (await fetchRoute("/corrections")).text());
+  assert.match(text, /Prepare correction email/);
+  assert.match(text, /admin@cfbapex.com/);
+  assert.doesNotMatch(text, /Correction received|CORR-2026-104|report has been submitted/);
+});
+test("public release identity is exact and cannot be cached", async () => {
+  const response = await fetchRoute("/api/release");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("cache-control"), /no-store/);
+  const expected = JSON.parse(readFileSync(new URL("../lib/release-identity.generated.json", import.meta.url)));
+  assert.deepEqual(await response.json(), expected);
+});

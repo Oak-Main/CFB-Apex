@@ -33,8 +33,8 @@ const asOf = "2026-09-05";
 export interface CurrentMetrics {
   source_url: string;
   through_games: string;
-  verified_at: string;
-  categories: Array<{ name: string; unit: string; rows: Array<{ name: string; team: string; value: number }> }>;
+  verified_at?: string;
+  categories: Array<{ name: string; unit: string; source_url?: string; verified_at?: string; rows: Array<{ name: string; team: string; value: number }> }>;
 }
 export interface BroadcastEventRow {
   type: string;

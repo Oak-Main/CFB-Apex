@@ -1,61 +1,27 @@
-# Deploying the data API
+# Deploying CFB Apex and the data API
 
-`apps/data-api` is a Cloudflare Worker that serves the dataset in `data/dist`.
-It is deployed **from this repository by CI**, so merging to `main` is what
-changes what it serves. That is deliberate: it is the one surface here that
-behaves the way the whole project should, and it doubles as a working example of
-the CI/CD that audit Issue 9 says the site is missing.
+Production uses the controlled release flow in [tools/release/README.md](../tools/release/README.md). The site Worker `cfb-apex` and data Worker `cfb-apex-data` remain separate targets. Both use one protected production environment and a shared writer group because the legacy account credential can edit both.
 
-It is a **separate Worker** from the `cfb-apex` site Worker. Sharing a name
-would let a CI deploy silently overwrite a `wrangler deploy` from the owner's
-machine, or the reverse.
+## Release sequence
 
-## One-time setup
+A current-main merge runs source checks, tests and credential-free builds. The pinned publisher receives only the tested artifact, its numeric artifact ID and independently anchored controller/environment state. Owner approval and an exact-run writer lease are required before the environment releases its credential. Promotion requires the latest signed receipt to match the exact active provider deployment and one version at 100%.
 
-Add two repository secrets (Settings → Secrets and variables → Actions):
+The credential belongs in the protected `cfb-apex-production` environment, not repository secrets. Missing credentials or unavailable verification fail. The old manual `npm run deploy` entrypoint refuses production writes. Do not restore repository-secret or local CLI deployment instructions as a shortcut.
 
-| Secret | Value |
-|---|---|
-| `CLOUDFLARE_API_TOKEN` | An API token with **Edit Cloudflare Workers** on the account |
-| `CLOUDFLARE_ACCOUNT_ID` | The account ID that already hosts the `cfb-apex` Worker |
+The data build preserves ETL validation and 138-team/fixture-exclusion checks. The data API public base is `https://cfb-apex-data.kevynsgrin.workers.dev`, confirmed through the authenticated Cloudflare account subdomain. Smoke tests never skip successfully for a missing URL.
 
-Until both exist, `.github/workflows/deploy-data-api.yml` reports what is
-missing in the job summary and exits successfully — an absent credential should
-not look like a broken build.
-
-Optionally add a repository **variable** `DATA_API_BASE_URL` (e.g.
-`https://cfb-apex-data.<subdomain>.workers.dev`) to turn on the post-deploy
-smoke test.
-
-## What a merge does
-
-1. `data-build.yml` rebuilds `data/dist` from `data/source` and fails if the
-   committed output differs — so no artifact can be hand-edited.
-2. `validate.py` checks provenance, cross-dataset references, index/file
-   agreement, and that no fixture-pack name survived.
-3. `deploy-data-api.yml` stages `data/dist` into the Worker's asset directory
-   and runs `wrangler deploy --env production`.
-4. The smoke test asserts the deployment serves 138 real teams and **no** fixture
-   data.
-
-Deploys are serialised with a concurrency group, so two merges cannot race.
-
-## Deploying by hand
+## Local development and verification
 
 ```bash
 npm ci
-npm run build          # builds the reader, stages data/dist into apps/data-api/public/v1
-npm run deploy         # wrangler deploy --env production
-
-SMOKE_BASE_URL=https://cfb-apex-data.<subdomain>.workers.dev \
-  node apps/data-api/scripts/smoke.mjs
+npm run build
+npm run typecheck
+npm test
+node --test tools/release/tests/*.test.mjs
+npm run dev
 ```
 
-Locally:
-
-```bash
-npm run dev            # wrangler dev on http://127.0.0.1:8787
-```
+Credential-free compilation uses the pinned toolchain and an **absolute** output path with Wrangler 4.118.0. Publish only the packaged, verified output through the controlled workflow. A normal release must not refresh a source-code UUID pin.
 
 ## What it serves
 
@@ -77,30 +43,10 @@ npm run dev            # wrangler dev on http://127.0.0.1:8787
 | `/api/injuries` | Latest availability report |
 | `/api/search?q=` | Team lookup |
 
-## Configuration
+## Configuration and rollback
 
-Set in `apps/data-api/wrangler.toml`:
+`apps/data-api/wrangler.toml` remains the reviewed build configuration. The publisher uses `tools/release/config/data-api.json`, with the same current compatibility settings and variables, plus exact public source/input identity. Changes to candidate deployment configuration require a reviewed controller update; routing, origins, paid resources and independent service settings are not implicitly changed by publication.
 
-- **`ALLOWED_ORIGINS`** — defaults to `*`. Narrow it to the site's origins once
-  the front end consumes the API.
-- **`DATASET_VERSION`** — reported by `/api/health`.
-- **Custom domain** — a commented `[[env.production.routes]]` block is ready for
-  a hostname such as `data.cfbapex.com`; uncomment it once the DNS record exists.
+The dataset stays in Worker static assets. No KV, R2 or database is added. Preserve existing cache behavior for data resources and existing browse-page indexing restrictions. `/api/release` is intentionally uncached so release verification can identify the actual source.
 
-## Notes
-
-- The dataset is served from Cloudflare's static-asset store, not KV or R2. There
-  is no database to drift out of sync with the repository: the deploy *is* the
-  update.
-- Responses carry `max-age=300, stale-while-revalidate=86400`. A deploy publishes
-  a new asset set with new ETags, so a merge is visible on the next request
-  rather than after the cache expires.
-- The browse pages send `noindex, nofollow`. This is an internal verification
-  surface and must not be indexed; the site's own launch gates are unaffected by
-  it either way.
-- `wrangler dev` warns that it is falling back from the configured
-  `compatibility_date = "2026-09-01"` to the newest date its bundled local
-  runtime knows. That is a local-only notice — the deployed runtime honours the
-  configured date. `npm i -D wrangler@4` in `apps/data-api` silences it; the
-  pipeline is validated against the pinned v3 line, so re-run
-  `npx wrangler deploy --dry-run` and the smoke test after upgrading.
+Use a reviewed revert PR for rollback. A manual emergency deployment invalidates ordinary receipt matching and requires an explicit reviewed reconciliation. Never auto-rollback after failed verification or retry an ambiguous traffic-changing request. See the release README for pending-intent recovery and exclusive-writer limitations.

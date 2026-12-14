@@ -6,11 +6,20 @@ on:
     paths:
       - 'apps/site/**'
       - '.github/workflows/deploy-site.yml'
+      - '.github/workflows/production-publisher.yml'
+      - 'tools/release/**'
   pull_request:
     paths:
       - 'apps/site/**'
       - '.github/workflows/deploy-site.yml'
+      - '.github/workflows/production-publisher.yml'
+      - 'tools/release/**'
   workflow_dispatch:
+    inputs:
+      transition:
+        description: "Reviewed bootstrap transition filename (ordinary releases leave blank)"
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -20,14 +29,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify-and-deploy:
+  verify-site:
+    name: verify-site
     runs-on: ubuntu-24.04
+    outputs:
+      artifact-id: ${{ steps.package.outputs.artifact-id }}
     defaults:
       run:
         working-directory: apps/site
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exclude transition metadata from the build tree
+        working-directory: .
+        run: rm -rf .release/transitions
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: '22'
           cache: npm
@@ -67,110 +85,21 @@ jobs:
         run: npm run gameday:source-gate
       - name: Audit production site dependencies
         run: npm audit --omit=dev --fetch-retries=0 --fetch-timeout=20000
-      - name: Check production credentials
+      - name: Package the exact tested output
         if: github.event_name != 'pull_request'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo '::error::Production was not deployed: set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets.'
-            exit 1
-          fi
-          if [ "$CLOUDFLARE_ACCOUNT_ID" != "820e7cee61fccc60d14c8e20bc686942" ]; then
-            echo '::error::Production account does not match the verified CFB Apex account.'
-            exit 1
-          fi
-      - name: Verify the reviewed production version is still active
+        working-directory: .
+        run: node --experimental-strip-types tools/release/pack.mjs site "$RUNNER_TEMP/cfb-build"
+      - name: Retain tested build for the publisher
+        id: package
         if: github.event_name != 'pull_request'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          npx wrangler deployments list --config wrangler.deploy.jsonc --json > .wrangler/deployments-before.json
-          node scripts/verify-production-target.mjs .wrangler/deployments-before.json
-      - name: Deploy verified build to CFBAPEX.COM
-        if: github.event_name != 'pull_request'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -o pipefail
-          npx wrangler deploy --config wrangler.deploy.jsonc | tee .wrangler/deployment-output.log
-      - name: Verify the deployed version receives all production traffic
-        if: github.event_name != 'pull_request'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          npx wrangler deployments list --config wrangler.deploy.jsonc --json > .wrangler/deployments-after.json
-          node scripts/verify-production-target.mjs .wrangler/deployments-after.json .wrangler/deployment-output.log
-      - name: Check production snapshot across surfaces
-        if: github.event_name != 'pull_request'
-        run: |
-          node --experimental-strip-types --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import { readFileSync } from 'node:fs';
-          import { pollsForWeek } from './lib/week14-ap.ts';
-          const snapshot = JSON.parse(readFileSync('data/cfb-2026/refresh/verified-refresh.json', 'utf8'));
-          import { withoutHtmlComments as clean } from './scripts/gameday-source-validation.mjs';
-          const cacheBust = '?release=' + encodeURIComponent(snapshot.audit_applied_at ?? snapshot.retrieved_at);
-          // A new Worker version takes a few seconds to reach every edge, so
-          // wait (up to two minutes) for this release before asserting on it.
-          let home;
-          let homeHtml = '';
-          let lastError;
-          for (let attempt = 0; attempt < 12; attempt++) {
-            try {
-              home = await fetch('https://cfbapex.com/' + cacheBust + '&attempt=' + attempt);
-              homeHtml = clean(await home.text());
-              if (home.status === 200 && homeHtml.includes(snapshot.reference_date) && homeHtml.includes(snapshot.retrieved_at)) break;
-            } catch (error) {
-              // A transient connection failure is retried like a stale edge.
-              lastError = error;
-            }
-            await new Promise((resolve) => setTimeout(resolve, 10_000));
-          }
-          assert.ok(home, 'homepage unreachable: ' + (lastError?.message ?? 'no response'));
-          assert.equal(home.status, 200, 'homepage');
-          assert.ok(homeHtml.includes(snapshot.reference_date), 'Production snapshot date is stale');
-          assert.ok(homeHtml.includes(snapshot.retrieved_at), 'Production source retrieval timestamp is stale');
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cfb-build-site-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cfb-build/
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 1
 
-          // The default board follows the server clock: once a board week's
-          // cutover passes, the homepage must show that week.
-          const boards = snapshot.board_weeks ?? [];
-          const live = boards.filter((row) => Date.now() >= Date.parse(row.cutover_utc)).at(-1);
-          if (live) assert.ok(homeHtml.includes(`WEEK ${live.week} · ${live.label.toUpperCase()}`), `Homepage is not on Week ${live.week}`);
-          assert.match(home.headers.get('cache-control') ?? '', /no-store/, 'clock-dependent homepage must not be cached');
-          const marquee = boards.find((row) => row.marquee_game_id)?.marquee_game_id;
-          if (marquee) {
-            const page = await fetch('https://cfbapex.com/games/' + marquee + cacheBust);
-            assert.equal(page.status, 200, 'marquee game page ' + marquee);
-          }
-
-          const rankings = await fetch('https://cfbapex.com/rankings' + cacheBust);
-          assert.equal(rankings.status, 200, 'rankings page');
-          const rankingsHtml = clean(await rankings.text());
-          const poll = pollsForWeek(snapshot.polls, live?.week).find((entry) => entry.poll === 'ap');
-          const expected = poll.rankings.slice(0, 5).map((row) => [row.rank, row.team_slug]);
-          const rendered = [...rankingsHtml.matchAll(/<tr><td><b>(\d+)<\/b><\/td><td><a href="\/teams\/([^"]+)">/g)]
-            .slice(0, 5).map(([, rank, slug]) => [Number(rank), slug]);
-          assert.deepEqual(rendered, expected, 'Published AP top five must match the active board in order');
-          assert.ok(!/\b0\s+others receiving votes/i.test(rankingsHtml), 'rankings page prints zero others receiving votes');
-
-          // One game page must carry the same verified retrieval time.
-          // The game may be upcoming or already a verified final.
-          const scheduled = snapshot.scheduledGames.find((row) => row.home === 'alabama' && row.away === 'georgia');
-          const played = snapshot.playedGames.find((row) => row.home_slug === 'alabama' && row.away_slug === 'georgia' && row.date === '2026-10-10');
-          const game = scheduled ?? played;
-          assert.ok(game, 'Georgia at Alabama is in the snapshot');
-          const gameId = scheduled ? `${game.date}-${game.away}-at-${game.home}` : played.game_id;
-          const gamePage = await fetch('https://cfbapex.com/games/' + gameId + cacheBust);
-          assert.equal(gamePage.status, 200, 'game page ' + gameId);
-          const gameHtml = clean(await gamePage.text());
-          assert.ok(gameHtml.includes(game.kickoff_utc.slice(0, 10)), 'game page kickoff date missing');
-          console.log('Production verified across home, rankings and game page:', snapshot.retrieved_at);
-          JS
-      - name: Verify exact public GameDay data revision and archive parity
-        if: github.event_name != 'pull_request'
-        run: node --experimental-strip-types scripts/smoke-gameday.mjs
+  # The publisher is deliberately connected only after the immutable controller
+  # revision, environment, writer controls and reviewed bootstrap are established.

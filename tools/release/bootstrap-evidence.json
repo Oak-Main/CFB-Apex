@@ -1,0 +1,44 @@
+{
+  "schema": "cfb-apex-bootstrap-evidence/v1",
+  "repository": "Oak-Main/CFB-Apex",
+  "repositoryId": 1318732659,
+  "accountId": "820e7cee61fccc60d14c8e20bc686942",
+  "observedAt": "2026-12-14T13:20:18Z",
+  "currentMain": "488eebde737af939f7a97e5d740fc194b97a57c4",
+  "site": {
+    "worker": "cfb-apex",
+    "deploymentId": "7ef6288c-1a1a-472f-afec-9b5018ac5aa1",
+    "versionId": "bc05c848-da88-4ef7-b779-aae18470ea69",
+    "percentage": 100,
+    "sourceSha": "488eebde737af939f7a97e5d740fc194b97a57c4",
+    "runId": "49282977373",
+    "runAttempt": 1,
+    "workflowId": 375168080,
+    "runUrl": "https://github.com/Oak-Main/CFB-Apex/actions/runs/49282977373",
+    "legacyCheckedInVersion": "427ed3f0-ab26-4846-9928-9c6b71a8d465",
+    "gamedayRevision": "35cee6d3a555ca02bda6ff4d364762628926c255dbeadde478e6176188a592be",
+    "historicalEvidence": "Successful legacy workflow and matching authenticated provider deployment. This is reviewed bootstrap evidence, not a signed controller receipt."
+  },
+  "dataApi": {
+    "worker": "cfb-apex-data",
+    "deploymentId": "754c8b47-610b-4e49-9d0d-9da1242d358f",
+    "versionId": "6bfc4e83-cb1b-4a00-9004-7ff4df25748d",
+    "percentage": 100,
+    "sourceSha": "21ecaae5926d2c2c3ec5aa3811010e59f8507a3f",
+    "runId": "37135252080",
+    "runAttempt": 1,
+    "workflowId": 351125448,
+    "runUrl": "https://github.com/Oak-Main/CFB-Apex/actions/runs/37135252080",
+    "historicalEvidence": "Legacy deploy log maps source/version; historical smoke skipped because its base URL was absent. Fresh read-only health and teams checks returned 138 teams; rankings returned two polls.",
+    "publicUrl": "https://cfb-apex-data.kevynsgrin.workers.dev"
+  },
+  "cost": {
+    "plan": "GitHub Enterprise Cloud",
+    "repositoryVisibility": "public",
+    "decemberActionsStorageGBHours": 5671.255775168004,
+    "decemberActionsStorageNetUSD": 0,
+    "newServiceSubscriptions": 0,
+    "artifactRetentionDays": 1
+  },
+  "authorization": "Owner explicitly approved implementation, PRs, merges, deployments and cold verification on 2026-12-14; zero additional spend."
+}

@@ -1,0 +1,48 @@
+{
+  "name": "cfb-apex",
+  "main": "./dist/server/index.js",
+  "compatibility_date": "2026-08-03",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "**/*.js",
+        "**/*.mjs"
+      ]
+    }
+  ],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "vars": {
+    "SITE_URL": "https://cfbapex.com",
+    "DEMO_MODE": "false",
+    "CORE_DATA_RIGHTS_APPROVED": "true",
+    "POLL_RIGHTS_APPROVED": "true",
+    "MARKS_POLICY_APPROVED": "true",
+    "PROVIDER_CREDENTIALS_CONFIGURED": "true",
+    "ENTITY_CROSSWALK_VERIFIED": "true",
+    "SHADOW_PILOT_PASSED": "true",
+    "INGESTION_RECOVERY_DRILL_PASSED": "true",
+    "KILL_SWITCH_DRILL_PASSED": "true",
+    "ON_CALL_OWNER_ASSIGNED": "true",
+    "LEGAL_LAUNCH_APPROVED": "true",
+    "PUBLIC_LAUNCH_APPROVED": "true",
+    "DISABLE_LIVE_PROVIDERS": "false",
+    "DISABLE_OFFICIAL_POLLS": "false",
+    "DISABLE_ODDS": "true",
+    "DISABLE_ADS": "true",
+    "DISABLE_EMAIL_SEND": "true"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

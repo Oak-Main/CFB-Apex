@@ -11,7 +11,7 @@
     "gameday:recapture-week14": "node scripts/recapture-week14-sources.mjs && npm run dataset:build && npm run gameday:source-gate",
     "predataset:check": "node scripts/build-dataset.mjs",
     "predev": "node scripts/build-dataset.mjs",
-    "prebuild": "node scripts/build-dataset.mjs",
+    "prebuild": "node ../../tools/release/build-identity.mjs && node scripts/build-dataset.mjs",
     "pretest": "node scripts/build-dataset.mjs",
     "dev": "vinext dev",
     "build": "vinext build",
@@ -19,7 +19,7 @@
     "start": "vinext start",
     "typecheck": "tsc --noEmit",
     "check:security-floor": "node scripts/check-security-floor.mjs",
-    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/live-data.test.ts tests/ncaaf-scoreboard.test.ts tests/site-helpers.test.ts tests/refresh.test.ts tests/injury-accuracy.test.ts tests/week7.test.ts tests/week8.test.ts tests/week9.test.ts tests/week12.test.ts tests/week13.test.ts tests/cfp-rankings.test.ts tests/gameday.test.ts tests/security-floor.test.ts",
+    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/live-data.test.ts tests/ncaaf-scoreboard.test.ts tests/site-helpers.test.ts tests/refresh.test.ts tests/injury-accuracy.test.ts tests/week7.test.ts tests/week8.test.ts tests/week9.test.ts tests/week12.test.ts tests/week13.test.ts tests/cfp-rankings.test.ts tests/gameday.test.ts tests/security-floor.test.ts tests/reader-utilities.test.ts",
     "test:integration": "node --test --test-concurrency=1 tests/rendered-html.test.mjs tests/affiliate-disclosure.test.mjs",
     "test:e2e": "node --test --test-concurrency=1 tests/rendered-html.test.mjs tests/affiliate-disclosure.test.mjs",
     "test:a11y": "node --test tests/a11y.test.mjs",
@@ -33,9 +33,11 @@
     "sync:data": "node --experimental-strip-types scripts/sync-data.ts",
     "generate:social": "node scripts/generate-social-content.mjs",
     "cf:types": "wrangler types --config wrangler.deploy.jsonc .wrangler/deploy-types.d.ts",
-    "deploy:dry-run": "npm run build && wrangler deploy --config wrangler.deploy.jsonc --dry-run",
-    "deploy:production": "npm run verify && wrangler deploy --config wrangler.deploy.jsonc",
-    "verify": "npm run typecheck && npm run lint && npm run test && npm run build && npm run test:integration && npm run test:a11y && npm run test:seo && npm run test:links && npm run test:visual && npm run db:migrate && npm run db:seed"
+    "deploy:dry-run": "wrangler deploy --config wrangler.deploy.jsonc --dry-run",
+    "deploy:production": "node ../../tools/release/refuse-direct-deploy.mjs",
+    "verify": "npm run test:release && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:integration && npm run test:a11y && npm run test:seo && npm run test:links && npm run test:visual && npm run db:migrate && npm run db:seed",
+    "pretypecheck": "node ../../tools/release/build-identity.mjs",
+    "test:release": "node --test ../../tools/release/tests/*.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",

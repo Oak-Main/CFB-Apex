@@ -262,3 +262,16 @@ The Heisman page pairs the four unranked finalists with the Trust’s December 7
 - 2026-12-13. The verified Week 15 result drives the Army–Navy matchup, ticker, scoreboard and GameDay. The October Heisman archive and Week 14 results are retained. CFP links resolve to the existing campus guides.
 
 - 2026-12-13. The sitemap includes populated transfer ledgers and leaves empty teams out. See app/sitemap.ts and tests/seo.test.mjs.
+
+
+## 2026-12-14 release and reader quality
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Reject newer/manual/split/concurrent production | `tools/release/policy.mjs`, `promotion-guard.mjs`, `github.mjs`, `cloudflare.mjs` | Deterministic provider, exact attempt, CAS, delayed request and expiry tests |
+| Reviewed artifact with independent credential boundary | `production-publisher.yml`, `pack.mjs`, `bundle.mjs`, `unzip.py` | Inventory/digest/archive tests; real credential-free dry runs; immutable caller reference |
+| Durable signed release evidence and conservative recovery | Git `release-state/*`, `validate-transitions.mjs` | Numeric signer/repository/attempt checks, intent-parent linkage, typed recovery fixtures |
+| Exact public source and data acceptance | `/api/release`, `smoke.mjs`, `freshness.mjs` | Uncached identity and rendered/API comparisons; strict evidence expiry at promotion |
+| Conference order/ties and honest source dates | `standings.ts`, `source-display.ts`, `SourceMeta.tsx` | Reader utility tests and rendered conference/source-date checks |
+| Honest statistics freshness and correction reporting | `current-metrics.tsx`, `correction-composer.tsx` | Actual 775-game fixture produces 80 later finals; draft encoding/error tests; no delivery claim |
+| Mobile and keyboard usability | `broadcast.css`, bounded conference regions, accessible draft focus | Rendered semantics and post-release cold browser checks |

@@ -221,3 +221,12 @@ The ceremony time, other awards and fan vote do not establish a Heisman winner. 
 - 2026-12-13. Army–Navy retains its reviewed kickoff, CBS and MetLife Stadium. The final uses both official box scores and Navy’s written recap. BYU’s gate timing comes from standing venue policy.
 
 - 2026-12-13. The portal ledger and sitemap share the bundled team slugs and inbound and outbound event counts. A zero net balance may still represent transfers.
+
+
+## 2026-12-14 release and reader-quality assumptions
+
+- The existing Enterprise allowance covers public standard runners and the bounded one-day artifacts. Authenticated December billing showed Actions storage net $0 at inspection. No new service or plan is introduced.
+- Cloudflare exposes no conditional deployment create/CAS. The owner must pause independent CLI/dashboard writers, drain queued and running legacy jobs, and issue the exact-run lease. A job snapshots its lease; deleting the variable does not revoke an active job. Cancellation requires draining and recovery of any persisted intent.
+- A reviewed source-content digest covers all tracked regular-file bytes and modes except `.release/transitions/**`. It is not a claim of a hermetic or network-free build. Final source SHA, full payload hashes and reviewed code bind the actual artifact.
+- Retained metrics stop at November 21, 2026. Later finals are outside those totals; no statistics refresh is invented. Existing checked-in final scores, poll records and provenance remain authoritative.
+- Preparing/copying a correction draft performs no delivery. The visitor sends it in their own email application.

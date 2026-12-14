@@ -21,6 +21,8 @@ export interface Env {
   /** Comma-separated allow-list; `*` (the default) allows any origin. */
   ALLOWED_ORIGINS?: string;
   DATASET_VERSION?: string;
+  CFB_RELEASE_SOURCE_SHA?: string;
+  CFB_RELEASE_INPUT_SHA256?: string;
 }
 
 const JSON_HEADERS = {
@@ -87,6 +89,13 @@ const ROUTES = [
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/release" && (request.method === "GET" || request.method === "HEAD")) {
+      return new Response(request.method === "HEAD" ? null : JSON.stringify({
+        schema: "cfb-apex-public-release/v1",
+        sourceSha: env.CFB_RELEASE_SOURCE_SHA ?? null,
+        inputSha256: env.CFB_RELEASE_INPUT_SHA256 ?? null,
+      }), {headers: {"content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff"}});
+    }
 
     if (request.method === "OPTIONS") {
       return new Response(null, {

@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-14 — Verified releases and reader trust
+
+Replace the recurring production UUID edit with a SHA-pinned publisher, protected main/environment, one shared production writer group, exact-run owner lease, authenticated provider reads, signed append-only intent and receipt branches, and reviewed bootstrap/reconciliation manifests. Build and test without production credentials; publish the exact hashed output with trusted configuration. The site and data API share the legacy credential, so both move together. Never retry an ambiguous promotion or roll back automatically. See `tools/release/README.md` and ADR 0010.
+
+Improve reader quality without rewriting reviewed sports data: percentage-sorted conference standings with explicit ties; readable and separately labeled record/check dates; statistics cutoff parsing and 80 later finals disclosed; historical ratings and composite methodology; final-game broadcast archive navigation; a correction draft composer with honest delivery language; narrow-screen table containment.
+
 ## 2026-12-11 Heisman and Army–Navy coverage
 
 Show the Heisman Trust’s released vote placements alongside the alphabetical finalist list. Link from the Duke football hub. Put College GameDay on the existing Army–Navy matchup page alongside the CBS kickoff reference. The FBS board remains a game schedule.
