@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ACCOUNT, ENVIRONMENT, OWNER_ID, PUBLISHER, REPOSITORY, REPOSITORY_ID, SHA, canonical, hash, requireThat, targetFor, validateRecord, validateRun, verifyCertificate, verifyIntentLink, providerCompletion } from './policy.mjs';
+import { LEDGER_RULESET_ID, validateWriterLease, verifyLedgerProtection } from './ruleset.mjs';
 
 export function github(token, fetcher = fetch, verifyAttestation = (args, options) => execFileSync('gh', args, options)) {
   requireThat(typeof token === 'string' && token.length > 10, 'HOLD_GITHUB_CREDENTIAL');
@@ -131,9 +132,9 @@ export function github(token, fetcher = fetch, verifyAttestation = (args, option
 }
 
 /** The gate is an exact-run owner approval plus an expiring operational writer lease. */
-export async function verifyAuthority(gh, context, {checkOidc = true} = {}) {
+export async function verifyAuthority(gh, context, {checkOidc = true, now = Date.now} = {}) {
   const t = targetFor(context.target);
-  validateRun(await gh.run(context.runId, context.runAttempt), context.target, {attempt: context.runAttempt, sourceSha: context.sourceSha});
+  const run = validateRun(await gh.run(context.runId, context.runAttempt), context.target, {attempt: context.runAttempt, sourceSha: context.sourceSha});
   requireThat(await gh.currentMain() === context.sourceSha, 'HOLD_STALE_CANDIDATE');
   const main = await gh.api('/branches/main');
   requireThat(main.protected === true, 'HOLD_MAIN_UNPROTECTED');
@@ -146,16 +147,11 @@ export async function verifyAuthority(gh, context, {checkOidc = true} = {}) {
   const prs = await gh.api(`/commits/${context.sourceSha}/pulls`);
   requireThat(prs.some(pr => pr.merged_at && pr.merge_commit_sha === context.sourceSha && pr.base?.ref === 'main' && pr.base.repo?.id === REPOSITORY_ID), 'HOLD_MERGE_MAPPING');
   const lease = JSON.parse(process.env.CFB_WRITER_LEASE || 'null');
-  requireThat(lease?.schema === 'cfb-apex-writer-lease/v1' && lease.repositoryId === REPOSITORY_ID && lease.accountId === ACCOUNT && lease.target === context.target && lease.runId === context.runId && lease.runAttempt === context.runAttempt && lease.sourceSha === context.sourceSha && lease.controllerSha === context.controllerSha && lease.operatorId === OWNER_ID, 'HOLD_UNCONTROLLED_WRITER');
-  const expiry = Date.parse(lease.expiresAt);
-  requireThat(Number.isFinite(expiry) && expiry > Date.now() && expiry - Date.now() <= 3600000 && SHA.test(lease.preflightEvidenceCommit), 'HOLD_WRITER_LEASE_EXPIRED');
+  const authority = validateWriterLease(lease, context, {now: now(), runStartedAt: run.run_started_at});
   // Confirm the lease's preflight evidence is an immutable reviewed main ancestor.
   requireThat(await gh.ancestor(lease.preflightEvidenceCommit, context.sourceSha), 'HOLD_WRITER_EVIDENCE');
-  const rulesets = await gh.api('/rulesets?includes_parents=true');
-  const rule = rulesets.find(row => row.name === 'cfb-apex-release-ledgers' && row.enforcement === 'active');
-  requireThat(rule, 'HOLD_LEDGER_UNPROTECTED');
-  const protection = await gh.api(`/rulesets/${rule.id}`);
-  requireThat(protection.bypass_actors?.length === 0 && protection.conditions?.ref_name?.exclude?.length === 0 && protection.conditions.ref_name.include.includes(`refs/heads/${t.branch}`) && ['deletion', 'non_fast_forward'].every(type => protection.rules.some(row => row.type === type)), 'HOLD_LEDGER_UNPROTECTED');
+  const protection = await gh.api(`/rulesets/${LEDGER_RULESET_ID}`);
+  verifyLedgerProtection(protection, lease.ledgerRulesetWitness);
   if (checkOidc) {
     const requestUrl = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
     requireThat(requestUrl.protocol === 'https:', 'HOLD_OIDC_URL');
@@ -168,5 +164,5 @@ export async function verifyAuthority(gh, context, {checkOidc = true} = {}) {
     requireThat(claims.iss === 'https://token.actions.githubusercontent.com' && claims.aud === 'cfb-apex-release' && Number(claims.repository_id) === REPOSITORY_ID && claims.repository === REPOSITORY && claims.ref === 'refs/heads/main' && claims.sha === context.sourceSha && claims.run_id === context.runId && Number(claims.run_attempt) === context.runAttempt && claims.environment === ENVIRONMENT, 'HOLD_OIDC_CONTEXT');
     requireThat(claims.job_workflow_ref === `${REPOSITORY}/${PUBLISHER}@${context.controllerSha}` && claims.job_workflow_sha === context.controllerSha && claims.workflow_ref === `${REPOSITORY}/${t.workflow}@refs/heads/main` && claims.runner_environment === 'github-hosted', 'HOLD_SIGNER');
   }
-  return {leaseExpiresAt: expiry};
+  return authority;
 }

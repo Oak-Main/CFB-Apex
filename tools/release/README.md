@@ -8,7 +8,7 @@ Normal release authority is the **latest** authenticated successful receipt in `
 
 Before the single traffic-changing POST, the publisher signs and durably appends an intent. It rereads its exact head/hash, current main, provider identity, source freshness and approval expiry. Git updates use direct-child commits and `force:false`; only one competing child wins. A provider timeout is ambiguous and receives no retry. Public source identity, content/archive parity and a final provider read must pass before the verified receipt is signed and appended. Consumers also require the exact producer attempt to finish successfully.
 
-Cloudflare has no deployment CAS. An inactive upload can update reserved service-group metadata, but changes no traffic. The owner must pause independent CLI/dashboard writers and drain queued/running legacy jobs before issuing a lease. Repository concurrency and the signed ledger coordinate compliant publishers; they cannot exclude an independent account administrator.
+Cloudflare has no deployment CAS. An inactive upload can update reserved service-group metadata, but changes no traffic. The owner must pause independent CLI/dashboard writers and administrators changing release protections, and drain queued/running legacy jobs before issuing a lease. Repository concurrency and the signed ledger coordinate compliant publishers; they cannot exclude an independent account administrator.
 
 ## Independent anchors
 
@@ -26,11 +26,13 @@ Environment variables:
 
 The environment holds `CLOUDFLARE_API_TOKEN`. The old repository secret must be removed after the environment copy passes its read-only probe and all old queued/running jobs are drained. Repository secrets are captured when a run is queued. Do not revoke a shared Cloudflare token without checking other repositories. The one-time cutover seals the token to a fixed GitHub environment public key; plaintext never leaves the runner. Remove the cutover workflow after migration.
 
-Both ledger branches use active `cfb-apex-release-ledgers` rules with `non_fast_forward` and `deletion`, exact branch names, no exclusions and no bypass actors. A root commit contains only a reviewed `cfb-apex-ledger-root/v1` record with repository/target/account/worker identity. Later commits contain `record.json` and its retained Sigstore `bundle.json`, one parent each. The signed record binds branch, root and actual parent. Receipt checks additionally verify the parent intent's bytes and operation fields.
+Both ledger branches use the independently pinned ruleset `29479376`, named `cfb-apex-release-ledgers`, with `non_fast_forward` and `deletion`, exact branch names, no exclusions and no bypass actors. A root commit contains only a reviewed `cfb-apex-ledger-root/v1` record with repository/target/account/worker identity. Later commits contain `record.json` and its retained Sigstore `bundle.json`, one parent each. The signed record binds branch, root and actual parent. Receipt checks additionally verify the parent intent's bytes and operation fields.
+
+GitHub redacts `bypass_actors` from callers without ruleset write access. The isolated credential-free [publisher-token probe](https://github.com/Oak-Main/CFB-Apex/actions/runs/49316052328) returned HTTP 200 and omitted the field; the owner-admin read returned an explicit empty array. An omitted field is never interpreted as an empty list. See the [GitHub ruleset API contract](https://docs.github.com/en/rest/repos/rules#get-a-repository-ruleset).
 
 ## Owner lease
 
-After read-only provider/main/queue checks, set the environment variable to:
+After read-only provider/main/queue checks and after the exact workflow attempt starts, use the owner's authenticated admin session to read the exact ledger ruleset. Require an own `bypass_actors` field containing an actual empty array. Retain that response as preflight evidence. Build the witness digest with `hash(canonical(rulesetProjection(response)))` from the reviewed controller; it covers identity, enforcement, all conditions/rules and normalized `updated_at`, excluding requester-dependent fields. Then set the protected environment variable to:
 
 ```json
 {
@@ -44,11 +46,25 @@ After read-only provider/main/queue checks, set the environment variable to:
   "controllerSha": "APPROVED_CONTROLLER_SHA",
   "operatorId": 264014544,
   "expiresAt": "ISO_UTC_WITHIN_ONE_HOUR",
-  "preflightEvidenceCommit": "REVIEWED_MAIN_ANCESTOR_SHA"
+  "preflightEvidenceCommit": "REVIEWED_MAIN_ANCESTOR_SHA",
+  "candidateInputSha256": "ACTUAL_REVIEWED_SOURCE_CONTENT_DIGEST",
+  "releaseProtectionChangesPaused": true,
+  "ledgerRulesetWitness": {
+    "schema": "cfb-apex-ruleset-witness/v1",
+    "rulesetId": 29479376,
+    "observedAt": "ADMIN_READ_TIME_AFTER_THIS_ATTEMPT_STARTED",
+    "updatedAt": "EXACT_RULESET_UPDATED_AT",
+    "visibleSha256": "CANONICAL_SECURITY_PROJECTION_DIGEST",
+    "bypassActors": []
+  }
 }
 ```
 
 Then approve that exact pending environment deployment. Site and data API serialize through the same production concurrency group; approve and lease one target at a time. The job snapshots the lease. Clearing or editing the variable does **not** revoke an already running job; cancel it, drain it, and investigate any persisted intent. The actual promotion guard rechecks the absolute expiry immediately before the POST.
+
+The lease and witness are always required, including when a token can see an empty bypass list. They bind the exact repository, account, target, run, attempt, source, actual input digest, controller and owner. Witness observation must follow this attempt's start, must not be future-dated, and bounds the lease to one hour. Runtime reads must match the exact pinned ruleset's security projection and update time. Any visible nonempty or malformed bypass field blocks even with a witness. A same-named replacement ruleset is not automatically adopted. Authorization is checked before any provider operation and again by the real promotion guard; its lease and witness hashes are retained in the signed intent and receipt.
+
+This is an explicit owner-admin assertion through the protected environment, not a GitHub-signed ruleset attestation. `updated_at` is not a compare-and-swap or guaranteed monotonic security revision. A hidden bypass change with an indistinguishable timestamp/projection cannot be detected from the redacted response. Independent production writers and protection administrators must therefore remain paused for the entire lease; otherwise hold the release. No admin credential is added to the publisher.
 
 ## Reviewed transition manifests
 
