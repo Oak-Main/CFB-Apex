@@ -12,6 +12,7 @@ import { ArrowRight, Search as SearchIcon } from "lucide-react";
 import type { PlayerIndexEntry } from "@/lib/cfb-dataset";
 import { playerSlugForName } from "@/lib/player-records";
 import type { Coach, Team } from "@/lib/types";
+import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { TeamMark } from "./broadcast/primitives";
 
 interface PlayerSearchResult extends PlayerIndexEntry {
@@ -176,6 +177,67 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const native = event.nativeEvent as WebMcpSubmitEvent;
+    if (native.agentInvoked && typeof native.respondWith === "function") {
+      const submittedQuery = String(
+        new FormData(event.currentTarget).get("q") ?? query,
+      ).trim();
+      const lower = submittedQuery.toLowerCase();
+      setQuery(submittedQuery);
+      setDebouncedQuery(submittedQuery);
+      const matchedTeams = lower
+        ? teams
+            .filter((team) =>
+              `${team.name} ${team.shortName} ${team.abbreviation} ${team.conference}`
+                .toLowerCase()
+                .includes(lower),
+            )
+            .slice(0, 8)
+            .map((team) => ({
+              name: team.name,
+              conference: team.conference,
+              record: team.record,
+              href: `/teams/${team.slug}`,
+            }))
+        : [];
+      const matchedCoaches = lower
+        ? coaches
+            .filter((coach) => {
+              const team = teamsById.get(coach.teamId);
+              return `${coach.name} ${coach.title} ${team?.name ?? ""}`
+                .toLowerCase()
+                .includes(lower);
+            })
+            .slice(0, 8)
+            .map((coach) => ({
+              name: coach.name,
+              title: coach.title,
+              team: teamsById.get(coach.teamId)?.name ?? coach.teamId,
+              href: `/coaches/${coach.slug}`,
+            }))
+        : [];
+      const matchedPlayers = submittedQuery
+        ? searchPlayers(submittedQuery, 10).map((player) => ({
+            name: player.n,
+            position: player.p ?? "Position not listed",
+            team: teamsById.get(player.t)?.name ?? player.teamName,
+            href: `/players/${playerSlugForName(player.n)}`,
+          }))
+        : [];
+      native.respondWith(
+        Promise.resolve({
+          query: submittedQuery,
+          datasetSeason: 2026,
+          totalResults:
+            matchedTeams.length + matchedCoaches.length + matchedPlayers.length,
+          teams: matchedTeams,
+          coaches: matchedCoaches,
+          players: matchedPlayers,
+          sourceUrl: "https://cfbapex.com/search",
+        }),
+      );
+      return;
+    }
     navigateToActive();
   }
 
@@ -196,17 +258,25 @@ export function SiteSearchPage({ teams, coaches, searchPlayers }: SiteSearchPage
 
       <section className="lt-search-shell lt-section" aria-labelledby="site-search-heading">
         <h2 className="sr-only" id="site-search-heading">Site-wide search</h2>
-        <form className="lt-search-form" aria-label="Site-wide search" onSubmit={handleSubmit}>
+        <form
+          className="lt-search-form"
+          aria-label="Site-wide search"
+          toolname="search_cfb_apex_fbs"
+          tooldescription="Search all 138 NCAA Division I FBS teams, head coaches, and rostered players in the verified 2026 CFB Apex dataset (non-PII public lookup)."
+          onSubmit={handleSubmit}
+        >
           <SearchIcon aria-hidden="true" />
           <label className="sr-only" htmlFor="site-wide-search">Search teams, coaches, and players</label>
           <input
             ref={searchInputRef}
             id="site-wide-search"
+            name="q"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search teams, coaches, or players"
+            toolparamdescription="School name, team abbreviation, conference, head coach name, or player name for public 2026 FBS directory lookup."
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}

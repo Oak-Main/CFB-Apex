@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Stadium, Team } from "@/lib/types";
+import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
@@ -75,12 +76,25 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
     [teams],
   );
   const normalizedQuery = query.trim().toLowerCase();
+  const filterStadiums = (raw: string) => {
+    const normalized = raw.trim().toLowerCase();
+    if (!normalized) return stadiums;
+    return stadiums.filter((stadium) => {
+      const team = teamsById.get(stadium.teamId);
+      return `${stadium.name} ${stadium.city} ${team?.name ?? ""}`
+        .toLowerCase()
+        .includes(normalized);
+    });
+  };
   const visibleStadiums = useMemo(() => {
     if (!normalizedQuery) return stadiums;
-    return stadiums.filter((stadium) =>
-      `${stadium.name} ${stadium.city}`.toLowerCase().includes(normalizedQuery),
-    );
-  }, [normalizedQuery, stadiums]);
+    return stadiums.filter((stadium) => {
+      const team = teamsById.get(stadium.teamId);
+      return `${stadium.name} ${stadium.city} ${team?.name ?? ""}`
+        .toLowerCase()
+        .includes(normalizedQuery);
+    });
+  }, [normalizedQuery, stadiums, teamsById]);
   const newestVerification = [...stadiums]
     .map((stadium) => stadium.lastVerified)
     .sort()
@@ -141,7 +155,38 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
         <form
           className="lt-filter"
           aria-label="Search stadiums"
-          onSubmit={(event) => event.preventDefault()}
+          toolname="search_cfb_apex_stadiums"
+          tooldescription="Search verified 2026 NCAA Division I FBS stadium gameday guides by stadium name, host city, or school (non-PII public lookup)."
+          onSubmit={(event) => {
+            event.preventDefault();
+            const native = event.nativeEvent as WebMcpSubmitEvent;
+            if (native.agentInvoked && typeof native.respondWith === "function") {
+              const submitted = String(
+                new FormData(event.currentTarget).get("query") ?? query,
+              ).trim();
+              setQuery(submitted);
+              const matched = filterStadiums(submitted);
+              const venues = matched.slice(0, 12).map((stadium) => ({
+                name: stadium.name,
+                city: stadium.city,
+                capacity: stadium.capacity,
+                team: teamsById.get(stadium.teamId)?.name ?? stadium.teamId,
+                lastVerified: stadium.lastVerified,
+                href: `/stadiums/${stadium.slug}`,
+              }));
+              native.respondWith(
+                Promise.resolve({
+                  query: submitted,
+                  datasetSeason: 2026,
+                  totalVenues: matched.length,
+                  returnedVenues: venues.length,
+                  truncated: matched.length > venues.length,
+                  venues,
+                  sourceUrl: "https://cfbapex.com/stadiums",
+                }),
+              );
+            }
+          }}
         >
           <Search aria-hidden="true" />
           <label className="sr-only" htmlFor="stadium-filter">
@@ -149,10 +194,12 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
           </label>
           <input
             id="stadium-filter"
+            name="query"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by stadium name or city"
+            toolparamdescription="Campus stadium name, city, state, or FBS school name for public gameday guide filtering."
             autoComplete="off"
           />
         </form>

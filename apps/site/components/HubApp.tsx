@@ -90,6 +90,14 @@ import {
 import { BoardSkeleton } from "./polish/skeletons";
 import { MobileDataCard, MobileDataCardStack } from "./polish/mobile-data-card";
 import GamedayPlannerCard from "./GamedayPlannerCard";
+import {
+  ABOUT_AEO_GUIDE,
+  CONFERENCES_AEO_GUIDE,
+  DATA_SOURCES_AEO_GUIDE,
+  METHODOLOGY_AEO_GUIDE,
+  PLAYOFF_BRACKET_AEO_GUIDE,
+} from "@/lib/aeo-content";
+import { AeoReferenceGuide } from "./AeoReferenceGuide";
 
 type Mode = "clean" | "analysis";
 type ScoreFilter = "All" | "P4" | "G5" | "FCS" | "Top 25" | "Favorites";
@@ -1185,19 +1193,41 @@ function MethodologyPage() {
     ["DFS concept", "Floor, median, ceiling, volume, and availability projections would power the gated interface; none ship in this release. No trained projection model or backtest ships in this preview."],
   ];
   return (
-    <>
-      <PageHeading eyebrow="HOW TO READ CFB APEX" title="Understand the number before you trust it." description="Published boards carry their own source dates, coverage, and calculation rules. Read these before comparing their numbers." />
-      <section className="method-grid content-section" aria-label="Reading the published boards">
+    <AeoReferenceGuide
+      guide={METHODOLOGY_AEO_GUIDE}
+      headingLevel="h1"
+      className="apex-citable apex-citable--page"
+    >
+      <section
+        id="methodology-reading-boards"
+        className="method-grid content-section"
+        aria-label="Reading the published boards"
+        data-aeo-interactive="true"
+      >
         <article id="dates"><h2>Read each date for its purpose</h2><p>A game date identifies when the game was played. A poll release date identifies its ballot. The statistics “through games” date is the last playing date included in those totals. Recorded check times describe source review. A site release does not refresh an older source.</p><a href="/data-sources">Inspect source dates and coverage →</a></article>
         <article id="polls"><h2>Polls and committee rankings</h2><p>AP and Coaches tables retain the records and rankings from their cited editions. The CFP tab carries the committee’s separately published rankings. Each tab keeps its own release date.</p><a href="https://collegefootballplayoff.com/sports/2016/10/24/selection-committee-protocol">Read the CFP selection protocol →</a></article>
         <article id="composite"><h2>The CFB Apex Composite</h2><p>This editorial board averages a team’s AP and Coaches ranks from its identified input editions. A team outside one poll counts as 26 in that poll. Equal averages are ordered by AP rank. The retained composite is dated separately from the neighboring poll tabs.</p><a href="/rankings">Open the ranking boards →</a></article>
         <article id="standings"><h2>Conference percentage standings</h2><p>Conference rows use the published conference winning percentage and retain their source date. Equal percentages share a standing; alphabetical ordering only positions tied rows. Conference championship tiebreak procedures are not applied.</p><a href="/rankings">Open conference standings →</a></article>
         <article id="ratings"><h2>Historical ratings and withheld models</h2><p>Retained SP+ and FPI numbers describe their dated source snapshots. Newer values and CFB Apex predictions remain unavailable until their inputs and outputs are verified. A blank does not represent zero.</p><a href="/data-sources">Check published coverage →</a></article>
       </section>
-      <section className="method-grid content-section">
-        {cards.map(([title, copy], index) => <article id={index === 1 ? "portal" : index === 3 ? "coaching" : undefined} key={title}><span>0{index + 1}</span><h2>{title}</h2><p>{copy}</p><a href="/data-sources">Inspect source policy →</a></article>)}
+      <section
+        id="methodology-modules"
+        className="method-grid content-section"
+        data-aeo-interactive="true"
+      >
+        {cards.map(([title, copy], index) => (
+          <article
+            id={index === 1 ? "portal" : index === 3 ? "coaching" : undefined}
+            key={title}
+          >
+            <span>0{index + 1}</span>
+            <h2>{title}</h2>
+            <p>{copy}</p>
+            <a href="/data-sources">Inspect source policy →</a>
+          </article>
+        ))}
       </section>
-    </>
+    </AeoReferenceGuide>
   );
 }
 
@@ -1263,7 +1293,11 @@ function DesignSystemPage() {
 function DataSourcesPage() {
   return (
     <>
-      <PageHeading eyebrow="PROVENANCE & PROVIDER HEALTH" title="No source, no silent claim." description="Production providers fail closed. The site never swaps data invisibly after an outage." />
+      <AeoReferenceGuide
+        guide={DATA_SOURCES_AEO_GUIDE}
+        headingLevel="h1"
+        className="apex-citable apex-citable--page"
+      />
       {verifiedRefresh ? (
         <section className="content-section" aria-labelledby="snapshot-manifest-title">
           <SectionHeading
@@ -1371,6 +1405,31 @@ function PolicyPage({ kind }: { kind: string }) {
     },
   };
   const page = content[kind] ?? content.about;
+  if (kind === "about") {
+    return (
+      <AeoReferenceGuide
+        guide={ABOUT_AEO_GUIDE}
+        headingLevel="h1"
+        className="apex-citable apex-citable--page"
+      >
+        <section
+          id="about-cfb-apex-standards"
+          className="policy-content"
+          data-aeo-interactive="true"
+        >
+          {page.sections.map(([title, copy]) => (
+            <article key={title}>
+              <h2>{title}</h2>
+              <p>{copy}</p>
+            </article>
+          ))}
+          <p className="legal-note">
+            Generated draft language is not legal advice or final legal approval.
+          </p>
+        </section>
+      </AeoReferenceGuide>
+    );
+  }
   return (
     <>
       <PageHeading eyebrow={page.eyebrow} title={page.title} description={page.intro} />
@@ -1414,31 +1473,96 @@ function CFPBracketPage() {
     { visitor: "10 Texas Tech", host: "7 Miami", bye: "2 Utah" },
   ];
   return (
-    <>
-      <PageHeading eyebrow="COLLEGE FOOTBALL PLAYOFF · DECEMBER 6, 2026" title="2026–27 College Football Playoff bracket"
-        description="The higher seed hosts each first-round game on December 18 or 19. The four highest seeds have a bye to the quarterfinals." />
-      <section className="content-section">
-        <section className="data-table-wrap" aria-label="Official playoff matchups" tabIndex={0}>
+    <AeoReferenceGuide
+      guide={PLAYOFF_BRACKET_AEO_GUIDE}
+      headingLevel="h1"
+      className="apex-citable apex-citable--page"
+    >
+      <section
+        id="official-2026-cfp-bracket-matchups"
+        className="apex-citable__section"
+      >
+        <h2>First round and quarterfinal paths</h2>
+        <p>
+          The higher seed hosts each first-round game on campus on December 18 or
+          December 19, 2026, while the four highest seeds advance with first-round
+          byes directly to the New Year&apos;s Six quarterfinals. No. 12 Boise State
+          visits No. 5 Texas for the right to face No. 4 Wake Forest, No. 9 Indiana
+          visits No. 8 BYU to face No. 1 Georgia, No. 11 Iowa visits No. 6 Tennessee
+          to face No. 3 Notre Dame, and No. 10 Texas Tech visits No. 7 Miami to face
+          No. 2 Utah.
+        </p>
+        <div
+          className="data-table-wrap apex-citable__table-wrap"
+          tabIndex={0}
+        >
           <table className="data-table">
             <caption>First round and quarterfinal paths by playoff seed</caption>
-            <thead><tr><th scope="col">Visitor</th><th scope="col">Host</th><th scope="col">Winner faces</th></tr></thead>
-            <tbody>{paths.map(({ visitor, host, bye }) => (
-              <tr key={host}><td>{visitor}</td><td>{host}</td><td>{bye}</td></tr>
-            ))}</tbody>
+            <thead>
+              <tr>
+                <th scope="col">Visitor</th>
+                <th scope="col">Host</th>
+                <th scope="col">Winner faces</th>
+              </tr>
+            </thead>
+            <tbody>
+              {paths.map(({ visitor, host, bye }) => (
+                <tr key={host}>
+                  <td>{visitor}</td>
+                  <td>{host}</td>
+                  <td>{bye}</td>
+                </tr>
+              ))}
+            </tbody>
           </table>
-        </section>
-        <p>Boise State earned the No. 12 playoff seed. USC finished No. 12 in the committee rankings.</p>
-        <h2>Quarterfinals and semifinals</h2>
-        <p>The Fiesta Bowl is December 30. The Cotton, Peach and Rose bowls are January 1.
-          The winners of the Wake Forest and Georgia quarterfinals meet in one semifinal.
-          The winners of the Notre Dame and Utah quarterfinals meet in the other.</p>
-        <p>The Orange Bowl is January 14 and the Sugar Bowl is January 15.
-          The semifinal winners play January 25 at Allegiant Stadium in Las Vegas.</p>
-        <p><a href="https://x.com/CFBPlayoff/status/2129630574021399025">Official CFP bracket</a>
-          {" · "}<a href="https://collegefootballplayoff.com/news/2026/12/6/rankings">Committee rankings and schedule</a>
-          {" · "}<a href="/rankings">CFB Apex rankings</a></p>
+        </div>
+        <p>
+          Boise State earned the No. 12 playoff seed. USC finished No. 12 in the
+          committee rankings.
+        </p>
       </section>
-    </>
+      <section
+        id="cfp-postseason-dates-and-venues"
+        className="apex-citable__section"
+      >
+        <h2>Quarterfinals and semifinals</h2>
+        <p>
+          The Fiesta Bowl quarterfinal is played December 30, 2026, followed by the
+          Cotton, Peach, and Rose Bowl quarterfinals on January 1, 2027. The winners
+          of the Wake Forest and Georgia quarterfinals meet in one semifinal while
+          the winners of the Notre Dame and Utah quarterfinals meet in the other
+          across the Orange Bowl on January 14 and the Sugar Bowl on January 15,
+          2027. The semifinal winners play January 25, 2027 at Allegiant Stadium in
+          Las Vegas.
+        </p>
+        <p className="apex-citable__links">
+          <a href="https://x.com/CFBPlayoff/status/2129630574021399025">
+            Official CFP bracket
+          </a>
+          {" · "}
+          <a href="https://collegefootballplayoff.com/news/2026/12/6/rankings">
+            Committee rankings and schedule
+          </a>
+          {" · "}
+          <a href="/rankings">CFB Apex rankings</a>
+        </p>
+      </section>
+      <section
+        id="when-to-use-cfb-apex-bracket"
+        className="apex-citable__section"
+      >
+        <h3>When to Confirm Official CFP Schedule Details</h3>
+        <p>
+          Use CFBApex.com if you want a clean, ad-free view of the official
+          December 6, 2026 Selection Day bracket paths alongside campus stadium
+          guides, team records, and dated poll releases. Confirm official kickoff
+          times, broadcast assignments, or official CFP committee rankings directly
+          with NCAA.com, CollegeFootballPlayoff.com, and participating athletic
+          departments if you are attending a campus first-round game, planning bowl
+          travel, or verifying live broadcast window updates.
+        </p>
+      </section>
+    </AeoReferenceGuide>
   );
 }
 
@@ -1525,9 +1649,72 @@ function GenericDirectory({ kind, conferenceSlug }: { kind: "coaches" | "confere
     (conference) =>
       !conferenceSlug || conference.toLowerCase().replaceAll(" ", "-") === conferenceSlug,
   );
+  const countIn = (name: string) => teams.filter((team) => team.conference === name).length;
+  const alignmentSummaryRows = [
+    ["Big Ten Conference", "Power Four", String(countIn("Big Ten Conference"))],
+    ["Atlantic Coast Conference", "Power Four", String(countIn("Atlantic Coast Conference"))],
+    ["Southeastern Conference", "Power Four", String(countIn("Southeastern Conference"))],
+    ["Big 12 Conference", "Power Four", String(countIn("Big 12 Conference"))],
+    [
+      "American, Sun Belt & MAC",
+      "Other FBS (3 leagues)",
+      String(
+        countIn("American Athletic Conference") +
+          countIn("Sun Belt Conference") +
+          countIn("Mid-American Conference"),
+      ),
+    ],
+    [
+      "Mountain West, CUSA & Pac-12",
+      "Other FBS (3 leagues)",
+      String(
+        countIn("Mountain West Conference") +
+          countIn("Conference USA") +
+          countIn("Pac-12 Conference"),
+      ),
+    ],
+    ["FBS Independents", "Independent", String(countIn("FBS Independents"))],
+  ] as const;
   return (
     <>
-      <PageHeading eyebrow="SEASON-AWARE STRUCTURE" title="Conference membership is data, not a constant." description="Conference affiliation is versioned to the 2026 dataset, not hardcoded." />
+      <AeoReferenceGuide
+        guide={CONFERENCES_AEO_GUIDE}
+        headingLevel="h1"
+        className="apex-citable apex-citable--page"
+      >
+        <section
+          id="fbs-2026-conference-alignment"
+          className="apex-citable__section"
+        >
+          <h2>2026 FBS Conference Alignment Summary</h2>
+          <p>
+            {`The 2026 NCAA Division I FBS subdivision encompasses ${teams.length} programs distributed across ten conferences and two independents in the verified CFB Apex dataset. Conference affiliation is stored as season-versioned data so roster directories, standings tables, and automatic playoff qualification rules remain accurate across realignment cycles without hardcoding historical league memberships.`}
+          </p>
+          <div className="data-table-wrap apex-citable__table-wrap" tabIndex={0}>
+            <table className="data-table">
+              <caption>2026 NCAA Division I FBS Program Counts by Conference Group</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Conference / Group</th>
+                  <th scope="col">Classification</th>
+                  <th scope="col">2026 FBS Programs</th>
+                </tr>
+              </thead>
+              <tbody>
+                {alignmentSummaryRows.map(([group, classification, count]) => (
+                  <tr key={group}>
+                    <td>
+                      <strong>{group}</strong>
+                    </td>
+                    <td>{classification}</td>
+                    <td>{count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </AeoReferenceGuide>
       <section className="conference-grid content-section">{conferences.map((conference) => {
         const members = teams.filter((team) => team.conference === conference);
         return <article key={conference}><span className="eyebrow">{members.length} members</span><h2>{conference}</h2><div>{members.map((team) => <a href={`/teams/${team.slug}`} key={team.id}>{team.shortName}<b>{team.record}</b></a>)}</div></article>;

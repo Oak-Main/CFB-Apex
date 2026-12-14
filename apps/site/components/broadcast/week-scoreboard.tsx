@@ -39,7 +39,7 @@ function WeekGameCard({
 
   return (
     <>
-      <article
+      <div
         className={`apex-game-card apex-game-card--actions${rankedBoth ? " apex-game-card--ranked" : ""}${gameday ? " apex-game-card--gameday" : ""}`}
         {...actions.longPressProps}
       >
@@ -98,7 +98,7 @@ function WeekGameCard({
           label={`More actions for ${gameLabel}`}
           onClick={() => actions.setOpen(true)}
         />
-      </article>
+      </div>
       <GameActionSheet
         open={actions.open}
         onOpenChange={actions.setOpen}

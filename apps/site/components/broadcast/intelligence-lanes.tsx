@@ -297,7 +297,7 @@ export function GamedayLane({
         linkLabel="All stadium guides"
       />
       {stadium ? (
-        <article
+        <div
           className="apex-gameday-card"
           style={teamStyle(team?.color ?? "var(--primary)")}
         >
@@ -341,7 +341,7 @@ export function GamedayLane({
               Explore the stadium guide
             </BroadcastButton>
           </div>
-        </article>
+        </div>
       ) : (
         <p className="apex-empty">Stadium guide not published.</p>
       )}

@@ -284,3 +284,12 @@ The Heisman page pairs the four unranked finalists with the Trust’s December 7
 | Final-game archive links reach the matching broadcast | `HubApp.tsx` derives the edition from `broadcastFor()` using the Eastern game date and team identities; missing archives are labeled unavailable | Rendered Hawaii–Stanford final links to Week 0 and its destination contains the exact matchup; Army–Navy retains its Week 15 archive |
 
 | Week 15 AP edition | Dated ballot in polls/2026-12-06-ap.json, week14-ap.ts selectors and build revision | week15-ap.test.mjs, gameday.test.ts, rendered-html.test.mjs and gameday:source-gate verify 25 ranks, 11 other teams, provenance and archive separation. |
+
+## 2026-12-14 Wave 3B4 Master AEO, CITABLE DOM & Native Worker AX
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| CITABLE `<main><article>` landmarks, 12-team CFP format table, and synchronized JSON-LD under strict layout freeze | `lib/aeo-content.ts`, `components/AeoReferenceGuide.tsx`, `components/HubApp.tsx`, `components/broadcast/homepage.tsx`, `app/layout.tsx`, `app/page.tsx`, `app/[...slug]/page.tsx`, `app/broadcast.css` | `scripts/compile_md_mirrors.py`, `scripts/aeo_build_linter.py --mode master`, `tests/aeo-integration.test.mjs`, `tests/rendered-html.test.mjs` |
+| Native `cfb-apex` Worker AX serving `/llms.txt`, `/*.md`, `/aeo/*.md`, `Accept: text/markdown`, `Link` alternates on mirrored routes, and query-stripped AI telemetry | `worker/aeo.ts`, `worker/index.ts`, `wrangler.jsonc`, `wrangler.deploy.jsonc` (`AEO_MD_KV` + `AEO_DB`) | `tests/aeo-worker.test.ts`, `tests/aeo-integration.test.mjs`, `npm run cf:types`, `npm run deploy:dry-run` |
+| Safe non-PII WebMCP instrumentation on public directory lookup forms only (zero `toolautosubmit`, zero PII forms) | `components/site-search-page.tsx`, `components/stadium-pages.tsx`, `types/webmcp.d.ts` | `scripts/aeo_build_linter.py --mode master`, `tests/aeo-integration.test.mjs` |
+| Automated AEO CI gate producing `kv_upload.json` for central KV bulk upload | `.github/workflows/aeo-gate.yml`, `aeo.config.json`, `apps/site/scripts/render-aeo-html.mjs`, vendored `scripts/*.py` | GitHub Actions `Oak & Main AEO Gate` uploading `aeo-kv-upload` artifact (`llms.txt < 4096` bytes, zero UTM params) |
