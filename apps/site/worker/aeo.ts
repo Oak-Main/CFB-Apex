@@ -134,7 +134,30 @@ export function canonicalMdPathFor(pathname: string): string {
 
 export function acceptsMarkdown(request: Request): boolean {
   const accept = request.headers.get("Accept") || "";
-  return /\btext\/markdown\b/i.test(accept);
+  if (!accept) return false;
+  let markdownQ = -1;
+  let htmlQ = -1;
+  for (const rawRange of accept.split(",")) {
+    const parts = rawRange.split(";").map((part) => part.trim()).filter(Boolean);
+    if (parts.length === 0) continue;
+    const mediaType = parts[0].toLowerCase();
+    if (mediaType !== "text/markdown" && mediaType !== "text/html") continue;
+    let q = 1;
+    for (const param of parts.slice(1)) {
+      const [key, val] = param.split("=").map((item) => item.trim());
+      if (key?.toLowerCase() === "q") {
+        const parsed = Number.parseFloat(val ?? "");
+        q = Number.isFinite(parsed) && parsed >= 0 && parsed <= 1 ? parsed : 0;
+        break;
+      }
+    }
+    if (mediaType === "text/markdown") {
+      markdownQ = Math.max(markdownQ, q);
+    } else {
+      htmlQ = Math.max(htmlQ, q);
+    }
+  }
+  return markdownQ > 0 && markdownQ >= htmlQ;
 }
 
 export function isNoTelemetryHost(hostname: string, env: AeoEnv): boolean {
