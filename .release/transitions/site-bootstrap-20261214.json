@@ -6,7 +6,7 @@
   "target": "site",
   "worker": "cfb-apex",
   "ledgerHead": "c7c26360818a6da9feb684a915c518ff657b7789",
-  "candidateInputSha256": "d9b87a2ca1881439e31746b4585c98d65cfd70fd1eb196865e9d414fc0d8f1ae",
+  "candidateInputSha256": "e486359ae425a800cd7b7fb75edc54f90952b26cb2059c214b60cc51669ce701",
   "expected": {
     "deploymentId": "7ef6288c-1a1a-472f-afec-9b5018ac5aa1",
     "versionId": "bc05c848-da88-4ef7-b779-aae18470ea69"

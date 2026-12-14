@@ -31,11 +31,12 @@ const target = targetFor(context.target);
 requireThat(SHA.test(context.controllerSha) && execFileSync('git', ['-C', controller, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim() === context.controllerSha, 'HOLD_CONTROLLER_CHECKOUT');
 
 if (phase === 'prepare') {
-  await verifyAuthority(gh, context);
   requireThat(SHA.test(context.ledgerRoot), 'HOLD_LEDGER_ROOT');
   const candidateRepo = resolve(process.env.GITHUB_WORKSPACE, 'candidate');
   requireThat(execFileSync('git', ['-C', candidateRepo, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim() === context.sourceSha, 'HOLD_CANDIDATE_CHECKOUT');
   const {inputSha256} = candidateInputs(candidateRepo, context.sourceSha);
+  context.inputSha256 = inputSha256;
+  const authority = await verifyAuthority(gh, context);
   const zip = resolve(temp, 'build.zip'), unpacked = resolve(temp, 'build');
   context.artifact = await gh.downloadArtifact(process.env.CFB_ARTIFACT_ID, context, zip);
   execFileSync('python3', [resolve(controller, 'tools/release/unzip.py'), zip, unpacked], {stdio: 'pipe'});
@@ -91,6 +92,7 @@ if (phase === 'prepare') {
       controllerSha: context.controllerSha, ledgerRoot: context.ledgerRoot, ledgerParentSha: ledger.head,
       before: context.before, candidateVersionId: context.candidateVersionId, observedAt: new Date().toISOString(),
       evidence, artifactId: context.artifact.id, artifactDigest: context.artifact.digest,
+      authorization: authority.authorization,
     };
     write('intent.json', context.intent);
     write('context.json', context);

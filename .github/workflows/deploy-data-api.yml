@@ -92,7 +92,7 @@ jobs:
       id-token: write
       attestations: write
       artifact-metadata: write
-    uses: Oak-Main/CFB-Apex/.github/workflows/production-publisher.yml@c10550c73407c712712e8d34a302f23ae80d923d
+    uses: Oak-Main/CFB-Apex/.github/workflows/production-publisher.yml@eeca4942b4e2846c105f092b3e368741b10afa9f
     with:
       target: data-api
       artifact-id: ${{ needs.verify-data-api.outputs.artifact-id }}
