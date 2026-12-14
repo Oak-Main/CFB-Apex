@@ -45,7 +45,7 @@ import {
   boardWeeks,
 } from "@/lib/cfb-dataset";
 import { cfpPollTable, cfpRankings } from "@/lib/cfp-rankings";
-import { december6Coaches, november29Ap, november29Coaches, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
+import { december6Ap, december6Coaches, november29Ap, november29Coaches, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGamesFor } from "@/lib/homepage-data";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
@@ -929,6 +929,9 @@ function RankingsPage() {
           : `${table.name}${table.release_date ? ` · released ${table.release_date}` : ""}. Records belong to this ballot's release date.`}
       />
       {boardControls}
+      {table === december6Ap ? (
+        <p className="panel-note">Wake Forest climbed from No. 7 to No. 4. New Mexico entered at No. 25 as Liberty dropped out. <a href={december6Ap.source_urls[0]}>December 6 AP poll on NCAA.com</a> · <a href="/gameday?week=14#gd-polls">November 29 top tens</a></p>
+      ) : null}
       <section className="content-section">
         <div className="scoreboard-summary">
           <div><span>{table.rankings.length}</span><small>RANKED</small></div>
@@ -947,7 +950,7 @@ function RankingsPage() {
               <table className="data-table">
             <thead>
               <tr>
-                <th>Rank</th><th>Team</th><th>Record</th><th>Points</th><th>First votes</th><th>Prev.</th>
+                <th>Rank</th><th>Team</th><th>Record</th><th>Points</th><th>First-place votes</th><th>Change</th>
               </tr>
             </thead>
             <tbody>
@@ -1079,7 +1082,7 @@ function RankingsPage() {
           <p className="panel-note"><a href={december6Coaches.source_urls[0]}>Read the December 6 Coaches Poll from the AFCA</a>.</p>
         ) : table === november29Coaches ? (
           <p className="panel-note"><a href={november29Coaches.source_urls[0]}>Read the November 29 Coaches Poll from the AFCA</a>.</p>
-        ) : table.poll !== "cfp" && pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
+        ) : table !== december6Ap && table.poll !== "cfp" && pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
       </section>
       <section className="content-section">
       {conferenceStandings.length ? (

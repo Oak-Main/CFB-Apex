@@ -282,3 +282,5 @@ The Heisman page pairs the four unranked finalists with the Trust’s December 7
 |---|---|---|
 | Honor retained Watch editions independently of GameDay weeks | `app/[...slug]/page.tsx` validates the Watch query against `tvWeeks()`; `HubApp.tsx` passes the explicit selection to Watch | `tests/rendered-html.test.mjs`: weeks 0, 1, 5, 6, 14 and 15; invalid/unavailable values; repeated query selects its first value; exactly one selected week |
 | Final-game archive links reach the matching broadcast | `HubApp.tsx` derives the edition from `broadcastFor()` using the Eastern game date and team identities; missing archives are labeled unavailable | Rendered Hawaii–Stanford final links to Week 0 and its destination contains the exact matchup; Army–Navy retains its Week 15 archive |
+
+| Week 15 AP edition | Dated ballot in polls/2026-12-06-ap.json, week14-ap.ts selectors and build revision | week15-ap.test.mjs, gameday.test.ts, rendered-html.test.mjs and gameday:source-gate verify 25 ranks, 11 other teams, provenance and archive separation. |

@@ -83,6 +83,7 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   }
   assert.doesNotMatch(command, /Kickoff passed; result not yet verified/);
   assert.match(command, /AP Top 25 · Nov 29, 2026/);
+  assert.match(visibleText(await (await fetchRoute("/gameday?week=15")).text()), /AP Top 25 · Dec 6, 2026/);
   assert.match(command, /Saturday, Dec 5 1:00 PM PT \/ 4:00 PM ET Watch ABC Neutral site Mercedes-Benz Stadium · Atlanta, GA View game details/);
   assert.match(gameDayHtml, /class="gd-primary" href="\/games\/2026-12-05-texas-at-georgia"/);
   assert.match(gameDayHtml, /href="#gd-timeline"/);
@@ -490,8 +491,12 @@ test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", as
   const troy = await visible("/teams/troy");
   assert.match(troy, /Oct 6 vs Southern Miss[\s\S]{0,80}W 55–34 FINAL/);
   const rankings = await visible("/rankings");
-  assert.match(rankings, /AP Top 25 · released 2026-11-29/);
-  assert.match(rankings, /The Associated Press released this ballot on November 29/);
+  assert.match(rankings, /AP Top 25 · released 2026-12-06/);
+  assert.match(rankings, /Wake Forest climbed from No\. 7 to No\. 4/);
+  assert.match(rankings, /December 6 AP poll on NCAA\.com/);
+  assert.match(rankings, /New Mexico Lobos[\s\S]{0,80}11-2 137 0 NEW/);
+  assert.match(rankings, /Kentucky 117 pts/);
+  assert.doesNotMatch(rankings, /released 2026-11-29|The Associated Press released this ballot on November 29/);
   assert.doesNotMatch(rankings, /WEEK MOVEMENT · AP, 2026-11-22/);
   // The committee's rankings are offered beside the polls, under their own name.
   assert.match(rankings, /AP Top 25[\s\S]{0,400}CFP Selection Committee Rankings[\s\S]{0,200}SP\+ \/ FPI board/);

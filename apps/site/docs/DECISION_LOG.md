@@ -373,3 +373,7 @@ Use the existing Army–Navy URL and two explicitly listed FCS guide IDs. Keep F
 ## 2026-12-14 — Independent Watch broadcast archives
 
 Validate explicit Watch weeks against the retained broadcast editions independently of the reviewed GameDay weeks. Pass the valid Watch selection separately so early-season archives remain reachable. Final-game links derive their edition from the matching broadcast row rather than the game's historical week number; a missing archive stays unavailable. The rendered regression covers early and current editions, invalid and repeated query values, and the Hawaii–Stanford final's exact matchup in the Week 0 destination. This navigation correction preserves data and source dates; production acceptance remains a separate release check.
+
+## 2026-12-14 — Week 15 Associated Press ballot
+
+Use the December 6 AP Top 25 for Week 15, including matchup ranks. Keep championship-week and earlier editions, the November 22 composite and all result dates intact. Show the AP movement summary only with its own ballot. GameDay displays civil release dates and links back to the previous top tens.

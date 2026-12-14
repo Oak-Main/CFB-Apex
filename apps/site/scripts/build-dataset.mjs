@@ -1056,7 +1056,7 @@ if (refreshSnapshot) {
 }
 
 // Dated editions used by the reviewed week selector contribute to the public revision.
-const reviewedPolls = ["2026-11-29-ap", "2026-11-29-coaches", "2026-12-06-coaches"]
+const reviewedPolls = ["2026-11-29-ap", "2026-11-29-coaches", "2026-12-06-ap", "2026-12-06-coaches"]
   .map(edition => read(`polls/${edition}.json`));
 const sharedDataRevision = createHash("sha256")
   .update(JSON.stringify(payload))
