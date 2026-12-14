@@ -21,7 +21,7 @@ node --test tools/release/tests/*.test.mjs
 npm run dev
 ```
 
-Credential-free compilation uses the pinned toolchain and an **absolute** output path with Wrangler 4.118.0. Publish only the packaged, verified output through the controlled workflow. A normal release must not refresh a source-code UUID pin.
+Credential-free compilation uses the pinned toolchain and an **absolute** output path with Wrangler 4.173.1. Publish only the packaged, verified output through the controlled workflow. A normal release must not refresh a source-code UUID pin.
 
 ## What it serves
 

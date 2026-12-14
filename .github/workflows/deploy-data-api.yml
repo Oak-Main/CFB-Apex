@@ -48,6 +48,10 @@ jobs:
         run: |
           npm ci --workspaces --include-workspace-root
           npm ci --prefix tools/release --ignore-scripts
+      - name: Audit workspace and publisher dependencies
+        run: |
+          npm audit --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
+          npm audit --prefix tools/release --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
       - name: Verify source, types and deterministic release policy
         run: |
           python3 tools/etl/build.py --check

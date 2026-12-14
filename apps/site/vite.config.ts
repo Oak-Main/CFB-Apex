@@ -43,6 +43,13 @@ export default defineConfig(async () => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    // Vinext emits server-only sidecars beside each server entry. Keep chunks
+    // there too so the Cloudflare wrapper's relative sidecar imports resolve.
+    // Client asset URLs retain Vinext's normal hashed static paths.
+    environments: {
+      rsc: { build: { rolldownOptions: { output: { chunkFileNames: "[name]-[hash].js" } } } },
+      ssr: { build: { rolldownOptions: { output: { chunkFileNames: "[name]-[hash].js" } } } },
+    },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,

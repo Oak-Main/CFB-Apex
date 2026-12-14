@@ -156,7 +156,7 @@ export function SaturdayBoard({
         </p>
       )}
       <p className="apex-data-note">
-        Kickoffs and TV designations as scheduled · rankings reflect the latest AP poll ·
+        Kickoffs and TV designations as scheduled · rankings reflect the reviewed AP edition ·
         times Eastern.
       </p>
     </section>

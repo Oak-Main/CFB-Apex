@@ -126,11 +126,12 @@ export function decideRelease({active, evidence, candidate, mainSha, lineage, wr
   requireThat(lineage === true, 'HOLD_SOURCE_LINEAGE');
   return 'PROMOTE';
 }
-export function parseUploadOutput(text) {
+export function parseUploadOutput(text, worker) {
+  requireThat(Object.values(TARGETS).some(target => target.worker === worker), 'HOLD_UPLOAD_WORKER');
   requireThat(typeof text === 'string' && text.length < 1024 * 1024, 'HOLD_UPLOAD_OUTPUT');
   const rows = text.trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
   const uploads = rows.filter(row => row.type === 'version-upload');
-  requireThat(uploads.length === 1 && UUID.test(uploads[0].version_id), 'HOLD_UPLOAD_IDENTITY');
+  requireThat(uploads.length === 1 && uploads[0].version === 1 && uploads[0].worker_name === worker && UUID.test(uploads[0].version_id), 'HOLD_UPLOAD_IDENTITY');
   requireThat(!rows.some(row => /error|fail/.test(row.type ?? '')), 'HOLD_UPLOAD_FAILURE');
   return uploads[0].version_id;
 }

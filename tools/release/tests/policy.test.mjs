@@ -47,8 +47,11 @@ for (const [name, versions] of [
 test('same version under a new deployment ID never matches the old receipt', () => assert.throws(() => matchProduction(row(ids[2]), expected), /PRODUCTION_CHANGED/));
 test('a historical matching row never hides newer work', () => assert.throws(() => matchProduction(currentDeployment(envelope([row(ids[2], ids[2]), row()]), request), expected), /PRODUCTION_CHANGED/));
 test('structured upload requires exactly one typed version identity', () => {
-  assert.equal(parseUploadOutput(JSON.stringify({type: 'version-upload', version_id: ids[1]})), ids[1]);
-  for (const value of ['', '{}', JSON.stringify({type: 'version-upload', version_id: '-'.repeat(36)}), `${JSON.stringify({type:'version-upload', version_id:ids[1]})}\n${JSON.stringify({type:'version-upload', version_id:ids[2]})}`, `{"type":"error"}\n${JSON.stringify({type:'version-upload', version_id:ids[1]})}`]) assert.throws(() => parseUploadOutput(value));
+  const upload = {type: 'version-upload', version: 1, worker_name: 'cfb-apex', version_id: ids[1]};
+  const text = JSON.stringify(upload);
+  assert.equal(parseUploadOutput(`{"type":"session"}\n${text}`, 'cfb-apex'), ids[1]);
+  for (const value of ['', '{}', JSON.stringify({...upload, version_id: '-'.repeat(36)}), `${text}\n${text}`, `{"type":"error"}\n${text}`, JSON.stringify({...upload, version_id: null}), JSON.stringify({...upload, version: 2}), JSON.stringify({...upload, worker_name: 'cfb-apex-data'}), JSON.stringify({type: 'version-upload', version_id: ids[1]})]) assert.throws(() => parseUploadOutput(value, 'cfb-apex'));
+  assert.throws(() => parseUploadOutput(text));
 });
 const run = () => ({repository: {id: REPOSITORY_ID, full_name: REPOSITORY}, head_repository: {id: REPOSITORY_ID}, head_branch: 'main', head_sha: sha, event: 'push', path: '.github/workflows/deploy-site.yml', run_attempt: 1, status: 'completed', conclusion: 'success'});
 for (const [name, mutation] of [

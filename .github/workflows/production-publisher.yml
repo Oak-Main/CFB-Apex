@@ -39,7 +39,6 @@ jobs:
       attestations: write
       artifact-metadata: write
     env:
-      GH_TOKEN: ${{ github.token }}
       CFB_TARGET: ${{ inputs.target }}
       CFB_ARTIFACT_ID: ${{ inputs.artifact-id }}
       CFB_TRANSITION: ${{ inputs.transition }}
@@ -71,9 +70,13 @@ jobs:
       - name: Install only the reviewed publisher toolchain
         working-directory: controller/tools/release
         run: npm ci --ignore-scripts
+      - name: Audit the reviewed publisher toolchain
+        working-directory: controller/tools/release
+        run: npm audit --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
       - name: Verify authorization and prepare inactive version
         id: prepare
         env:
+          GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node controller/tools/release/publish.mjs prepare
       - name: Sign promotion intent
@@ -85,16 +88,19 @@ jobs:
       - name: Persist and authenticate promotion intent
         if: steps.prepare.outputs.noop != 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           CFB_BUNDLE_PATH: ${{ steps.intent-signature.outputs.bundle-path }}
         run: node controller/tools/release/publish.mjs persist-intent
       - name: Promote once after final identity checks
         if: steps.prepare.outputs.noop != 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node controller/tools/release/publish.mjs promote
       - name: Verify public release and final provider identity
         if: steps.prepare.outputs.noop != 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node controller/tools/release/publish.mjs verify
       - name: Sign verified receipt
@@ -106,5 +112,6 @@ jobs:
       - name: Persist verified receipt
         if: steps.prepare.outputs.noop != 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           CFB_BUNDLE_PATH: ${{ steps.receipt-signature.outputs.bundle-path }}
         run: node controller/tools/release/publish.mjs persist-receipt

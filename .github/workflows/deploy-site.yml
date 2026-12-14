@@ -83,8 +83,8 @@ jobs:
       - name: Freshly verify reviewed GameDay results and records
         if: steps.gameday-scope.outputs.publishes_data != 'false'
         run: npm run gameday:source-gate
-      - name: Audit production site dependencies
-        run: npm audit --omit=dev --fetch-retries=0 --fetch-timeout=20000
+      - name: Audit site and build-tool dependencies
+        run: npm audit --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
       - name: Package the exact tested output
         if: github.event_name != 'pull_request'
         working-directory: .

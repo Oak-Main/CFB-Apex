@@ -9,7 +9,7 @@
     "apps/data-api"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "data:build": "python3 tools/etl/build.py",

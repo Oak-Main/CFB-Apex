@@ -3,7 +3,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
-import { Miniflare } from "miniflare";
+import { Miniflare, convertV4MiniflareOptions } from "miniflare";
+import { parse } from "parse5";
 import { visibleText, withoutComments } from "./html-text.mjs";
 
 // vinext 1.2 emits a native `cloudflare:workers` import that Node cannot load.
@@ -14,7 +15,7 @@ const compatibilityDate = config.match(/"compatibility_date":\s*"([\d-]+)"/)[1];
 const compatibilityFlags = JSON.parse(config.match(/"compatibility_flags":\s*(\[[^\]]*\])/)[1]);
 const modulesRoot = fileURLToPath(new URL("../dist/server", import.meta.url));
 const scripts = readdirSync(modulesRoot, { recursive: true }).filter((path) => /\.m?js$/.test(path) && path !== "index.js");
-const runtime = new Miniflare({
+const runtime = new Miniflare(convertV4MiniflareOptions({
   modulesRoot,
   modules: ["index.js", ...scripts].map((path) => ({ type: "ESModule", path: join(modulesRoot, path) })),
   compatibilityDate,
@@ -23,7 +24,7 @@ const runtime = new Miniflare({
   // request gets a deterministic upstream failure.
   outboundService: () => new Response("Outbound requests are disabled in rendered tests", { status: 503 }),
   serviceBindings: { ASSETS: () => new Response("Not found", { status: 404 }) },
-});
+}));
 after(() => runtime.dispose());
 // Miniflare's loopback transport sets Host to 127.0.0.1:<port>, which the root
 // layout would use as metadataBase. Send the host cfbapex.com requests carry;
@@ -857,7 +858,13 @@ test("home statistics retain their cutoff and disclose later finals", async () =
   assert.match(text, /NCAA FBS season totals through games of Nov 21, 2026/);
   assert.match(text, /80 later finals in the game history are outside these totals/);
   assert.doesNotMatch(text, /through games of Through games/);
-  assert.ok(html.includes("https://www.ncaa.com/stats/football/fbs/current/individual/453"));
+  const links = [];
+  const collectLinks = node => {
+    if (node.tagName === "a") {const href = node.attrs.find(attr => attr.name === "href")?.value; if (href) links.push(href);}
+    for (const child of node.childNodes ?? []) collectLinks(child);
+  };
+  collectLinks(parse(html));
+  assert.ok(links.some(href => href === "https://www.ncaa.com/stats/football/fbs/current/individual/453"));
 });
 test("final actions retain game week and separate record and check dates", async () => {
   const html = withoutComments(await (await fetchRoute("/games/2026-12-12-navy-at-army")).text());
@@ -889,4 +896,12 @@ test("public release identity is exact and cannot be cached", async () => {
   assert.match(response.headers.get("cache-control"), /no-store/);
   const expected = JSON.parse(readFileSync(new URL("../lib/release-identity.generated.json", import.meta.url)));
   assert.deepEqual(await response.json(), expected);
+});
+
+
+test("retained poll editions do not claim automatic or latest coverage", async () => {
+  for (const path of ["/", "/rankings", "/scores", "/gameday"]) {
+    const html = withoutComments(await (await fetchRoute(path)).text());
+    assert.doesNotMatch(html, /latest (?:published )?AP poll|Latest AP:|current AP Top 25|updated as the polls publish/i, path);
+  }
 });

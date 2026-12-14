@@ -82,7 +82,7 @@ if (phase === 'prepare') {
     requireThat(!existsSync(output), 'HOLD_STALE_UPLOAD_OUTPUT');
     const env = {PATH: process.env.PATH, HOME: process.env.HOME, CI: 'true', WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_ACCOUNT_ID: ACCOUNT, CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN, WRANGLER_OUTPUT_FILE_PATH: output};
     execFileSync(process.execPath, [resolve(controller, 'tools/release/node_modules/wrangler/bin/wrangler.js'), 'versions', 'upload', '--config', configPath, '--tag', context.sourceSha.slice(0, 16), '--message', `CFB Apex ${context.runId}/${context.runAttempt}`], {env, cwd: context.payload, stdio: 'pipe', maxBuffer: 4 * 1024 * 1024, timeout: 180000});
-    context.candidateVersionId = parseUploadOutput(readFileSync(output, 'utf8'));
+    context.candidateVersionId = parseUploadOutput(readFileSync(output, 'utf8'), target.worker);
     context.intent = {
       schema: 'cfb-apex-release/v1', kind: 'promotion-intent', target: context.target, ledgerBranch: target.branch,
       repositoryId: REPOSITORY_ID, accountId: ACCOUNT, worker: target.worker, environment: ENVIRONMENT,
