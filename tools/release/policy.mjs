@@ -92,6 +92,7 @@ export function validateRecord(record, {target, parentSha, controllerSha, ledger
   requireThat(['promotion-intent', 'verified-release', 'aborted-before-send'].includes(record.kind), 'HOLD_RECORD_KIND');
   requireThat(UUID.test(record.before?.deploymentId) && UUID.test(record.before?.versionId) && UUID.test(record.candidateVersionId), 'HOLD_RECORD_IDENTITY');
   validTimestamp(record.observedAt);
+  if (record.authorization !== undefined) requireThat(DIGEST.test(record.authorization?.leaseSha256) && DIGEST.test(record.authorization?.ledgerRulesetWitnessSha256), 'HOLD_RECORD_AUTHORIZATION');
   if (record.kind === 'verified-release') {
     requireThat(UUID.test(record.after?.deploymentId) && record.after?.versionId === record.candidateVersionId && record.after?.percentage === 100, 'HOLD_RECEIPT_TRAFFIC');
     requireThat(record.publicChecks?.releaseIdentity === true && record.publicChecks?.content === true && record.publicChecks?.finalProviderRead === true, 'HOLD_PUBLIC_CHECKS');
@@ -150,7 +151,7 @@ export function verifyCertificate(results, record) {
 }
 export function verifyIntentLink(receipt, intent, bytes) {
   requireThat(intent?.kind === 'promotion-intent' && receipt.intentSha256 === hash(bytes), 'HOLD_INTENT_LINK');
-  for (const field of ['target', 'ledgerBranch', 'repositoryId', 'accountId', 'worker', 'environment', 'operationId', 'runId', 'runAttempt', 'sourceSha', 'inputSha256', 'payloadSha256', 'controllerSha', 'ledgerRoot', 'candidateVersionId', 'artifactId', 'artifactDigest', 'before', 'evidence']) {
+  for (const field of ['target', 'ledgerBranch', 'repositoryId', 'accountId', 'worker', 'environment', 'operationId', 'runId', 'runAttempt', 'sourceSha', 'inputSha256', 'payloadSha256', 'controllerSha', 'ledgerRoot', 'candidateVersionId', 'artifactId', 'artifactDigest', 'before', 'evidence', 'authorization']) {
     requireThat(canonical(receipt[field]) === canonical(intent[field]), 'HOLD_INTENT_LINK');
   }
 }

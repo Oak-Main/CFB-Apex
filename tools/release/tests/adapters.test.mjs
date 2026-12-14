@@ -111,9 +111,10 @@ test('source evidence expiry is strict; unchanged data exemption is exact',()=>{
 });
 function promotionFixture() {
   let now=Date.parse('2026-12-14T12:00:00Z');
-  const bytes=Buffer.from('{"kind":"promotion-intent"}');
-  const c={sourceSha:sha,intentCommit:root,intentSha256:hash(bytes),before:{deploymentId:ids[0],versionId:ids[1]}};
-  const io={authority:async()=>({leaseExpiresAt:now+1000}),readIntent:async()=>({head:root,bytes,record:{kind:'promotion-intent'}}),freshness:async()=>({mode:'UNCHANGED_DATA'}),current:async()=>({id:ids[0],strategy:'percentage',created_on:'2026-12-14T11:00:00Z',versions:[{version_id:ids[1],percentage:100}]}),main:async()=>sha,now:()=>now,advance:ms=>{now+=ms;}};
+  const authorization={leaseSha256:'a'.repeat(64),ledgerRulesetWitnessSha256:'b'.repeat(64)};
+  const intent={kind:'promotion-intent',authorization};const bytes=Buffer.from(JSON.stringify(intent));
+  const c={sourceSha:sha,intent,intentCommit:root,intentSha256:hash(bytes),before:{deploymentId:ids[0],versionId:ids[1]}};
+  const io={authority:async()=>({leaseExpiresAt:now+1000,authorization}),readIntent:async()=>({head:root,bytes,record:intent}),freshness:async()=>({mode:'UNCHANGED_DATA'}),current:async()=>({id:ids[0],strategy:'percentage',created_on:'2026-12-14T11:00:00Z',versions:[{version_id:ids[1],percentage:100}]}),main:async()=>sha,now:()=>now,advance:ms=>{now+=ms;}};
   return {c,io};
 }
 test('actual pre-POST guard catches lease expiry during final read',async()=>{
