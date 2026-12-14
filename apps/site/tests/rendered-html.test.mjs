@@ -89,6 +89,26 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   assert.doesNotMatch(command, /Texas at Georgia/);
 });
 
+test("Tuesday bowl matchups and TV windows stay in the ESPN Events table", async () => {
+  const response = await fetchRoute("/watch");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const bowls = html.match(/<caption[^>]*>Bowls run by ESPN Events<\/caption>[\s\S]*?<\/table>/)?.[0];
+  const playoff = html.match(/<caption[^>]*>College Football Playoff<\/caption>[\s\S]*?<\/table>/)?.[0];
+  assert.ok(bowls);
+  assert.ok(playoff);
+  const rows = [...bowls.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, row]) =>
+    [...row.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(([, cell]) => visibleText(cell)),
+  );
+  assert.deepEqual(rows.find(([bowl]) => bowl?.includes("Kennesaw State")), [
+    "Salute to Veterans Bowl · Kennesaw State vs. Tulsa · Montgomery, Ala.", "Tue, Dec. 15", "5:30 PM", "ESPN",
+  ]);
+  assert.deepEqual(rows.find(([bowl]) => bowl?.includes("North Texas")), [
+    "Frisco Football Classic · Buffalo vs. North Texas · Frisco, Texas", "Tue, Dec. 15", "9:00 PM", "ESPN",
+  ]);
+  assert.doesNotMatch(visibleText(playoff), /Kennesaw State|North Texas/);
+});
+
 test("server-renders the finished home utility", async () => {
   const response = await fetchRoute("/");
   assert.equal(response.status, 200);

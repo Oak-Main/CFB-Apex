@@ -24,8 +24,8 @@ export const postseasonTables = [
 		columns: ["Bowl", "Date", "Time (ET)", "Network"],
 		rows: [
 			["Celebration Bowl · Final: Prairie View A&M 51, South Carolina State 34", "Sat, Dec. 12", "Noon", "ABC"],
-			["Salute to Veterans Bowl, Montgomery, Ala.", "Tue, Dec. 15", "5:30 PM", "ESPN"],
-			["Frisco Football Classic, Frisco, Texas", "Tue, Dec. 15", "9:00 PM", "ESPN"],
+			["Salute to Veterans Bowl · Kennesaw State vs. Tulsa · Montgomery, Ala.", "Tue, Dec. 15", "5:30 PM", "ESPN"],
+			["Frisco Football Classic · Buffalo vs. North Texas · Frisco, Texas", "Tue, Dec. 15", "9:00 PM", "ESPN"],
 			["Boca Raton Bowl", "Fri, Dec. 18", "11:00 AM", "ESPN"],
 			["Gasparilla Bowl, Tampa", "Fri, Dec. 18", "2:30 PM", "ESPN"],
 			["Myrtle Beach Bowl, Conway, S.C.", "Mon, Dec. 21", "11:00 AM", "ESPN"],
