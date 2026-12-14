@@ -22,6 +22,19 @@
   "images": {
     "binding": "IMAGES"
   },
+  "kv_namespaces": [
+    {
+      "binding": "AEO_MD_KV",
+      "id": "acdfe3e449874e9482758b647bac0559"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "AEO_DB",
+      "database_name": "master-aeo-db",
+      "database_id": "08051b3e-2423-4900-813b-774f368ec210"
+    }
+  ],
   "vars": {
     "SITE_URL": "https://cfbapex.com",
     "DEMO_MODE": "false",

@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "domain": "cfbapex.com",
+  "origin": "https://cfbapex.com",
+  "site_url": "https://cfbapex.com",
+  "name": "CFB Apex",
+  "description": "Independent 2026 NCAA Division I FBS college football reference workspace covering all 138 programs, dated schedules, finals, polls, official 12-team CFP bracket, and stadium guides.",
+  "master_checks": true,
+  "stale_blacklist": [
+    "Red Mesa",
+    "Blue Ridge State",
+    "Lorem ipsum",
+    "TODO_FILL",
+    "Your site is taking shape",
+    "Starter Project"
+  ],
+  "canonical_facts": [
+    {
+      "id": "cfb-12-team-cfp-format-2026",
+      "value": "five highest-ranked conference champions and the seven highest-ranked at-large programs",
+      "jurisdiction": "US-NCAA",
+      "applies_to": "2026-27 College Football Playoff 12-team postseason format",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "Official CFP Selection Day Rankings",
+      "source_url": "https://collegefootballplayoff.com/news/2026/12/6/rankings"
+    },
+    {
+      "id": "cfb-138-fbs-programs-2026",
+      "value": "138 NCAA Division I FBS",
+      "jurisdiction": "US-NCAA",
+      "applies_to": "2026 FBS program directory and conference alignment",
+      "effective_on": "2026-12-14",
+      "verified_on": "2026-12-14",
+      "source_title": "NCAA FBS Statistics",
+      "source_url": "https://www.ncaa.com/stats/football/fbs"
+    }
+  ],
+  "pages": [
+    {
+      "id": "index",
+      "path": "/",
+      "file": "index.html",
+      "section": "cfb-apex-home",
+      "title": "CFB Apex — 2026 FBS & 12-Team College Football Playoff Guide",
+      "description": "Verified 2026 NCAA Division I FBS schedules, dated finals, polls, official 12-team CFP structure, and 138 stadium gameday guides in Clean Mode.",
+      "fact_ids": [
+        "cfb-12-team-cfp-format-2026",
+        "cfb-138-fbs-programs-2026"
+      ]
+    },
+    {
+      "id": "playoff-bracket",
+      "path": "/playoff-bracket",
+      "file": "playoff-bracket/index.html",
+      "section": "cfp-bracket-2026",
+      "title": "2026–27 College Football Playoff Bracket",
+      "description": "Official December 6, 2026 CFP Selection Day 12-team bracket seeds, campus first-round hosts, New Year's Six quarterfinals, semifinals, and Las Vegas championship date.",
+      "fact_ids": []
+    },
+    {
+      "id": "methodology",
+      "path": "/methodology",
+      "file": "methodology/index.html",
+      "section": "cfb-apex-methodology",
+      "title": "CFB Apex Methodology & Model Governance",
+      "description": "Source-dating standards, fail-closed model governance, and why uncalibrated playoff simulations and matchup probabilities stay withheld.",
+      "fact_ids": [
+        "cfb-138-fbs-programs-2026"
+      ]
+    },
+    {
+      "id": "data-sources",
+      "path": "/data-sources",
+      "file": "data-sources/index.html",
+      "section": "cfb-apex-data-sources",
+      "title": "CFB Apex Data Sources & Provenance Manifest",
+      "description": "Audit every primary source, per-week schedule and finals timestamp, excluded fixture, and provider health state in the 2026 FBS dataset.",
+      "fact_ids": []
+    },
+    {
+      "id": "conferences",
+      "path": "/conferences",
+      "file": "conferences/index.html",
+      "section": "cfb-apex-conferences",
+      "title": "2026 FBS Conference Alignment & Hubs",
+      "description": "Season-versioned 2026 conference alignment across all 138 NCAA Division I FBS programs, ten leagues, and two independents.",
+      "fact_ids": [
+        "cfb-138-fbs-programs-2026"
+      ]
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "file": "about/index.html",
+      "section": "cfb-apex-about",
+      "title": "About CFB Apex — Independence & Non-Affiliation",
+      "description": "Published by Oak and Main Developers LLC as an independent, conference-neutral college football utility with zero NCAA or CFP affiliation.",
+      "fact_ids": []
+    }
+  ],
+  "fanout_queries": [
+    {
+      "query": "How does the 2026-27 12-team College Football Playoff bracket work and how does CFB Apex verify FBS game schedules and team stats?",
+      "page_id": "index"
+    }
+  ],
+  "vector_targets": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "college-football-playoff-12-team-format-2026",
+      "queries": [
+        "How does the 2026-27 12-team College Football Playoff bracket work?",
+        "Which teams get first-round byes and host campus games in the 2026-27 12-team CFP?"
+      ]
+    },
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "fbs-dataset-verification-and-coverage",
+      "queries": [
+        "How does CFB Apex verify 2026 FBS game schedules, scores, and team stats?"
+      ]
+    }
+  ]
+}

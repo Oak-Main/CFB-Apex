@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
+import { buildGlobalStructuredData } from "@/lib/aeo-content";
 import { brand, environment } from "@/lib/config";
 import "./globals.css";
 import "./broadcast.css";
@@ -86,18 +87,7 @@ export default async function RootLayout({
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
   const origin = host ? `${protocol}://${host}` : environment.siteUrl;
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: brand.name,
-    description: brand.description,
-    url: origin,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${origin}/search?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
-  };
+  const structuredData = buildGlobalStructuredData(origin);
 
   return (
     <html lang="en" data-environment="dataset" className="bg-background">

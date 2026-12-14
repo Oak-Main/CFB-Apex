@@ -1,6 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { HubApp } from "@/components/HubApp";
+import { AEO_GUIDES_BY_ROOT, buildFaqStructuredData } from "@/lib/aeo-content";
 import { boardWeeks, coaches, fantasyNotes, getGame, getConferenceHub, portalEvents, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "@/lib/player-records";
 import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "@/lib/seo-titles";
@@ -223,6 +224,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   const { slug } = await params;
   if (!isKnownPath(slug)) notFound();
   const guide = slug[0] === "games" ? decemberGuide(slug[1]) : null;
+  const aeoGuide = slug.length === 1 ? AEO_GUIDES_BY_ROOT[slug[0]] : undefined;
   // Reviewed board archives share the same explicit week selection.
   const week = ["scores", "watch", "gameday"].includes(slug[0]) ? (await searchParams)?.week : undefined;
   // Broadcast archives include early-season weeks absent from the reviewed
@@ -230,6 +232,11 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   const watchWeek = slug[0] === "watch" ? parseWeekParam(week, tvWeeks().map((week) => ({ week }))) : null;
   return (
     <>
+      {aeoGuide && aeoGuide.faqs.length > 0 && (
+        <script type="application/ld+json">
+          {JSON.stringify(buildFaqStructuredData(aeoGuide, environment.siteUrl)).replace(/</g, "\\u003c")}
+        </script>
+      )}
       {guide && (
         <script type="application/ld+json">
           {JSON.stringify({

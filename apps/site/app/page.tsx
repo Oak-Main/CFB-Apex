@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HubApp } from "@/components/HubApp";
+import { buildFaqStructuredData, HOME_AEO_GUIDE } from "@/lib/aeo-content";
 import { boardWeeks } from "@/lib/cfb-dataset";
 import { environment } from "@/lib/config";
 import { selectBoardWeek } from "@/lib/week-cutover";
@@ -21,5 +22,13 @@ export default async function Home({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { week } = await searchParams;
-  return <HubApp path="/" boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} />;
+  const faqSchema = buildFaqStructuredData(HOME_AEO_GUIDE, environment.siteUrl);
+  return (
+    <>
+      <script type="application/ld+json">
+        {JSON.stringify(faqSchema).replaceAll("<", "\\u003c")}
+      </script>
+      <HubApp path="/" boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} />
+    </>
+  );
 }

@@ -3,6 +3,8 @@
 import { finalsAfterCutoff } from "@/lib/source-display";
 
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
+import { HOME_AEO_GUIDE } from "@/lib/aeo-content";
+import { AeoReferenceGuide } from "@/components/AeoReferenceGuide";
 import { pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { easternDate } from "@/lib/game-calendar";
 import { broadcastEventForGame, refreshStorylines, reviewedPublicGameId, verifiedRefresh, type BoardWeekRow } from "@/lib/cfb-dataset";
@@ -147,7 +149,7 @@ export function BroadcastHomepage({
             const gameId = row ? reviewedPublicGameId(`${row.date}-${row.away}-at-${row.home}`, row.provider_id) : null;
             const isRecap = (story.result_provider_ids?.length ?? 0) > 0;
             return (
-              <article className="apex-storyline" key={story.id}>
+              <div className="apex-storyline" key={story.id}>
                 <h3>{story.headline}</h3>
                 <p>{story.body}</p>
                 <p className="apex-data-note">
@@ -166,7 +168,7 @@ export function BroadcastHomepage({
                     </span>
                   ))}
                 </p>
-              </article>
+              </div>
             );
           })}
         </section>
@@ -203,6 +205,7 @@ export function BroadcastHomepage({
         teams={data.teams}
       />
       <GamedayLane stadium={stadium} team={stadiumTeam} />
+      <AeoReferenceGuide guide={HOME_AEO_GUIDE} />
       <p className="apex-data-note">
         Independent college football intelligence · Latest release: board week of{" "}
         {data.datasetAsOf} · Reviewed {data.verifiedAt ?? "Not published"} · Module source dates shown separately ·{" "}
