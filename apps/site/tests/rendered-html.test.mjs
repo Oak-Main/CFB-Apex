@@ -107,6 +107,9 @@ test("Tuesday bowl matchups and TV windows stay in the ESPN Events table", async
     "Frisco Football Classic · Buffalo vs. North Texas · Frisco, Texas", "Tue, Dec. 15", "9:00 PM", "ESPN",
   ]);
   assert.doesNotMatch(visibleText(playoff), /Kennesaw State|North Texas/);
+  assert.match(html, /<title>2026–27 College Football Bowl &amp; CFP TV Schedule/);
+  assert.match(html.replaceAll("<!-- -->", ""), /<time dateTime="2026-12-15T22:30:00Z">2:30 PM PT/);
+  assert.match(html.replaceAll("<!-- -->", ""), /<time dateTime="2026-12-16T02:00:00Z">6:00 PM PT/);
 });
 
 test("server-renders the finished home utility", async () => {

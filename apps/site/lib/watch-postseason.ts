@@ -1,4 +1,11 @@
-export const watchUpdatedOn = "2026-12-13";
+export const watchUpdatedOn = "2026-12-14";
+export const watchTitle = "2026–27 College Football Bowl & CFP TV Schedule";
+export const watchDescription = "See 2026–27 college football bowl and College Football Playoff dates, kickoff times, TV channels, and sources. Find official team radio and ticket links.";
+
+export const december15Bowls = [
+  { bowl: "Salute to Veterans Bowl", teams: "Kennesaw State vs. Tulsa", city: "Montgomery, Ala.", timeEt: "5:30 PM", timePt: "2:30 PM", utc: "2026-12-15T22:30:00Z", source: "https://tulsahurricane.com/news/2026/12/13/football-tulsa-kennesaw-state-set-to-meet-in-is4s-salute-to-veterans-bowl" },
+  { bowl: "Frisco Football Classic", teams: "Buffalo vs. North Texas", city: "Frisco, Texas", timeEt: "9:00 PM", timePt: "6:00 PM", utc: "2026-12-16T02:00:00Z", source: "https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl" },
+] as const;
 export const championshipWeek = 14;
 
 export const postseasonTables = [
@@ -24,8 +31,7 @@ export const postseasonTables = [
 		columns: ["Bowl", "Date", "Time (ET)", "Network"],
 		rows: [
 			["Celebration Bowl · Final: Prairie View A&M 51, South Carolina State 34", "Sat, Dec. 12", "Noon", "ABC"],
-			["Salute to Veterans Bowl · Kennesaw State vs. Tulsa · Montgomery, Ala.", "Tue, Dec. 15", "5:30 PM", "ESPN"],
-			["Frisco Football Classic · Buffalo vs. North Texas · Frisco, Texas", "Tue, Dec. 15", "9:00 PM", "ESPN"],
+			...december15Bowls.map(({ bowl, teams, city, timeEt }) => [`${bowl} · ${teams} · ${city}`, "Tue, Dec. 15", timeEt, "ESPN"]),
 			["Boca Raton Bowl", "Fri, Dec. 18", "11:00 AM", "ESPN"],
 			["Gasparilla Bowl, Tampa", "Fri, Dec. 18", "2:30 PM", "ESPN"],
 			["Myrtle Beach Bowl, Conway, S.C.", "Mon, Dec. 21", "11:00 AM", "ESPN"],

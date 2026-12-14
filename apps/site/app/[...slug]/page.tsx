@@ -8,7 +8,7 @@ import { STATIC_ROOTS } from "@/lib/static-roots";
 import { selectBoardWeek } from "@/lib/week-cutover";
 import { brand, environment } from "@/lib/config";
 import { decemberGuide, heismanFeature } from "@/lib/december-guides";
-import { watchUpdatedOn } from "@/lib/watch-postseason";
+import { december15Bowls, watchDescription, watchTitle, watchUpdatedOn } from "@/lib/watch-postseason";
 
 // The scoreboard and ticker follow the request's server clock; never cache.
 export const dynamic = "force-dynamic";
@@ -140,9 +140,8 @@ export async function generateMetadata({
   }
   if (root === "watch") {
     return {
-      title: "Where to Watch College Football",
-      description:
-        "Find weekly college football TV windows, verified local radio flagships, and official team ticket destinations.",
+      title: watchTitle,
+      description: watchDescription,
     };
   }
   if (root === "transfer-portal") {
@@ -254,8 +253,10 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
             "@type": "WebPage",
             "@id": new URL("/watch", environment.siteUrl).href,
             url: new URL("/watch", environment.siteUrl).href,
-            name: "Where to Watch College Football",
+            name: watchTitle,
+            description: watchDescription,
             dateModified: watchUpdatedOn,
+            citation: december15Bowls.map(({ source }) => source),
           }).replace(/</g, "\\u003c")}
         </script>
       )}
