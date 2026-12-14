@@ -1,5 +1,9 @@
 "use client";
 
+import { displayStandings } from "@/lib/standings";
+import { sourceHref } from "@/lib/source-display";
+import { CorrectionComposer } from "./correction-composer";
+
 import { easternDate, sourceDateLabel } from "@/lib/game-calendar";
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
@@ -432,7 +436,7 @@ function ScoresPage({ mode, favorites, onFavorite, selection }: HomeProps & { se
             </button>
             <span>
               <small>2026 · WEEK {week}</small>
-              <strong>{weekGames.length} games published</strong>
+              <strong>{weekGames.length} game{weekGames.length === 1 ? "" : "s"} published</strong>
             </span>
             <button
               type="button"
@@ -482,10 +486,10 @@ function ScoresPage({ mode, favorites, onFavorite, selection }: HomeProps & { se
         }}
       >
         <span className="sr-only" aria-live="polite" aria-atomic="true">
-          {`Week ${week}. ${filtered.length} games shown${filter === "All" ? "" : ` for ${filter}`}.`}
+          {`Week ${week}. ${filtered.length} game${filtered.length === 1 ? "" : "s"} shown${filter === "All" ? "" : ` for ${filter}`}.`}
         </span>
         <div className="scoreboard-summary">
-          <div><span>{weekGames.length}</span><small>WEEK {week} GAMES</small></div>
+          <div><span>{weekGames.length}</span><small>WEEK {week} GAME{weekGames.length === 1 ? "" : "S"}</small></div>
           <div><span>{weekGames.filter((game) => game.status === "final").length}</span><small>FINAL</small></div>
           <div><span>{weekGames.filter((game) => game.status === "scheduled").length}</span><small>SCHEDULED</small></div>
           <div><span>{teams.length}</span><small>PROGRAMS</small></div>
@@ -588,7 +592,8 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
           <TeamHero team={home} score={game.homeScore} />
         </div>
         <div className="game-action-row">
-          <a href="/watch">Watch status</a>
+          {game.status === "final" && sourceHref(game.provenance.sourceUrl) ? <a href={sourceHref(game.provenance.sourceUrl) ?? undefined}>Cited result</a> : null}
+          <a href={game.status === "final" ? `/watch?week=${game.week}#tv-board` : "/watch"}>{game.status === "final" ? "Broadcast archive" : "Watch status"}</a>
           <a href="/watch#radio">Audio status</a>
           {game.neutralSite ? <span>Neutral venue guide unavailable</span> : <a href={`/stadiums/${game.venueSlug}`}>Venue guide</a>}
           <a href="/playoff-bracket">Bracket</a>
@@ -612,7 +617,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
         </section>
       )}
 
-      <section className="content-section" style={{ paddingBottom: 0 }}>
+      <GameInformation final={game.status === "final"}>
         <GamedayPlannerCard
           game={{
             awayTeam: { name: away.name, abbreviation: away.abbreviation, color: away.color, logo: away.logo },
@@ -638,7 +643,7 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
           ticketUrl={null}
         />
         <p className="panel-note">Radio listings and venue guides retain independent source dates. A station listing does not verify carriage of this game. Neutral venue parking and travel guidance are unavailable unless individually sourced.</p>
-      </section>
+      </GameInformation>
 
       <section className="content-section game-layout">
         <div className="game-main">
@@ -663,8 +668,8 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
             </>
           ) : (
             <p className="panel-note">
-              No matchup model yet this season — win probabilities resume once in-season results
-              accumulate. Game facts and supporting guides retain their individual source dates.
+              Matchup estimates are not published. Game facts and supporting guides retain their individual source dates.{" "}
+              <a href="/methodology#ratings">Read the methodology</a>.
             </p>
           )}
 
@@ -742,6 +747,11 @@ function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId:
   );
 }
 
+function GameInformation({ final, children }: { final: boolean; children: React.ReactNode }) {
+  return final ? <details className="content-section source-details"><summary>Archived broadcast and venue information</summary>{children}</details>
+    : <section className="content-section" style={{ paddingBottom: 0 }}>{children}</section>;
+}
+
 function TeamHero({ team, score }: { team: Team; score?: number }) {
   return (
     <div className="team-hero">
@@ -797,6 +807,14 @@ function RankingsPage() {
     ...pollsForWeek(pollTables, verifiedRefresh?.week),
     cfpPollTable,
   ];
+  const boardControls = <div className="sticky-tools">
+    <fieldset className="filter-chips">
+      <legend className="sr-only">Ranking board</legend>
+      {rankingTables.map(poll => <button type="button" key={poll.poll} aria-pressed={poll.poll === pollId} onClick={() => startTransition(() => setPollId(poll.poll))}>{poll.name}</button>)}
+      <button type="button" aria-pressed={pollId === "ratings"} onClick={() => startTransition(() => setPollId("ratings"))}>SP+ / FPI board</button>
+    </fieldset>
+    <p className="panel-note"><a href="/methodology#polls">How to read these boards</a></p>
+  </div>;
   const table = rankingTables.find((poll) => poll.poll === pollId) ?? rankingTables[0];
   const ratingsRows = [...teams]
     .map((team) => ({ team, rating: getPreseasonRating(team.slug) }))
@@ -809,19 +827,9 @@ function RankingsPage() {
         <PageHeading
           eyebrow="2026 RATINGS"
           title="SP+ and FPI, as published."
-          description={`Bill Connelly's latest SP+ (after Week 4) and ESPN's FPI, plus playoff odds exactly as each outlet reported them${ratingsAsOf ? ` · compiled through ${ratingsAsOf}` : ""}. Blank means the number was not published.`}
+          description={`Retained SP+ and FPI source snapshots${ratingsAsOf ? ` · compiled through ${ratingsAsOf}` : ""}. Newer values have not been verified here. Blank means the number was not published.`}
         />
-        <div className="sticky-tools">
-          <fieldset className="filter-chips">
-            <legend className="sr-only">Board</legend>
-            {pollTables.map((poll) => (
-              <button type="button" key={poll.poll} aria-pressed={poll.poll === pollId} onClick={() => startTransition(() => setPollId(poll.poll))}>
-                {poll.poll === "ap" ? "AP Top 25" : "Coaches Poll"}
-              </button>
-            ))}
-            <button type="button" aria-pressed={true} onClick={() => startTransition(() => setPollId("ratings"))}>SP+ / FPI board</button>
-          </fieldset>
-        </div>
+      {boardControls}
         <section className="content-section">
           <div className="scoreboard-summary">
             <div><span>{ratingsRows.length}</span><small>RATED (SP+)</small></div>
@@ -832,7 +840,7 @@ function RankingsPage() {
             <BoardSkeleton rows={3} />
           ) : (
             <>
-              <section className="data-table-wrap mobile-data-table-desktop" tabIndex={0} aria-label="Preseason ratings board">
+              <section className="data-table-wrap mobile-data-table-desktop" tabIndex={0} aria-label="Historical ratings board">
                 <table className="data-table">
               <thead>
                 <tr>
@@ -856,7 +864,7 @@ function RankingsPage() {
               </tbody>
                 </table>
               </section>
-              <MobileDataCardStack label="Preseason ratings">
+              <MobileDataCardStack label="Historical ratings">
                 {ratingsRows.map(({ team, rating }) => (
                   <MobileDataCard
                     key={`mobile-rating-${team.id}`}
@@ -905,30 +913,22 @@ function RankingsPage() {
             ? "2026 SEASON RANKINGS"
             : "2026 PRESEASON RANKINGS"
         }
-        title={table.poll === "cfp" ? table.name : "AP and Coaches, straight from the release."}
+        title={table.poll === "cfp" || table.poll === "composite" ? table.name : "AP and Coaches, straight from the release."}
         description={table.poll === "cfp" ? (
           <>
             <a href={cfpRankings.source}>College Football Playoff</a> · Released{" "}
             <time dateTime={cfpRankings.release_date}>{sourceDateLabel(cfpRankings.release_date)}</time>
             {cfpRankings.games_through && <> · Games through <time dateTime={cfpRankings.games_through}>{sourceDateLabel(cfpRankings.games_through)}</time></>}
           </>
-        ) : `${table.name}${table.release_date ? ` · released ${table.release_date}` : ""}. AP and Coaches rows cite the release directly; the CFB Apex Composite averages the two polls.`}
+        ) : table.poll === "composite"
+          ? `Reviewed editorial average from AP ${pollTables.find(poll => poll.poll === "ap")?.release_date ?? "date unavailable"} and Coaches ${pollTables.find(poll => poll.poll === "coaches")?.release_date ?? "date unavailable"}. Unranked teams count as 26; equal averages are ordered by AP rank.`
+          : `${table.name}${table.release_date ? ` · released ${table.release_date}` : ""}. Records belong to this ballot's release date.`}
       />
-      <div className="sticky-tools">
-        <fieldset className="filter-chips">
-          <legend className="sr-only">Poll</legend>
-          {rankingTables.map((poll) => (
-            <button type="button" key={poll.poll} aria-pressed={poll.poll === pollId} onClick={() => startTransition(() => setPollId(poll.poll))}>
-              {poll.name}
-            </button>
-          ))}
-          <button type="button" aria-pressed={pollId === "ratings"} onClick={() => startTransition(() => setPollId("ratings"))}>SP+ / FPI board</button>
-        </fieldset>
-      </div>
+      {boardControls}
       <section className="content-section">
         <div className="scoreboard-summary">
           <div><span>{table.rankings.length}</span><small>RANKED</small></div>
-          {table.poll === "cfp" ? null : <div><span>{table.rankings[0]?.first_place_votes ?? "—"}</span><small>FIRST-PLACE VOTES (NO. 1)</small></div>}
+          {table.poll === "cfp" || table.poll === "composite" ? null : <div><span>{table.rankings[0]?.first_place_votes ?? "—"}</span><small>FIRST-PLACE VOTES (NO. 1)</small></div>}
           {table.poll === "cfp" ? null : table.poll === "composite" ? (
             <div><span>{new Set(table.rankings.map((row) => row.team_slug)).size}</span><small>TEAMS ACROSS BOTH POLLS</small></div>
           ) : (
@@ -962,7 +962,7 @@ function RankingsPage() {
                     <td>{entry.points?.toLocaleString() ?? "—"}</td>
                     <td>{entry.first_place_votes ?? "—"}</td>
                     <td>
-                      {movement == null
+                      {table.poll === "composite" ? <span><span className="sr-only">Movement not published</span><span aria-hidden="true">—</span></span> : movement == null
                         ? <span className="poll-badge poll-badge--new">NEW</span>
                         : movement === 0
                           ? "—"
@@ -980,7 +980,7 @@ function RankingsPage() {
               {table.rankings.map((entry) => {
                 const team = entry.team_slug ? getTeamBySlug(entry.team_slug) : undefined;
                 const movement = entry.previous_rank == null ? null : entry.rank - entry.previous_rank;
-                const movementLabel = movement == null
+                const movementLabel = table.poll === "composite" ? "Not published" : movement == null
                   ? "New to the poll"
                   : movement === 0
                     ? "No change"
@@ -1082,7 +1082,7 @@ function RankingsPage() {
         <section className="content-section">
           <SectionHeading eyebrow="CONFERENCE RACES" title="Who leads every league" />
           <p className="panel-note">
-            Conference records from ESPN{verifiedRefresh?.retainedBaseline?.as_of ? `, as of ${verifiedRefresh.retainedBaseline.as_of}` : ""} — the overall record sits beside each league mark. Ordered by conference win percentage; equal percentages remain tied here. Championship tiebreak procedures are not applied. Rows link to team hubs.
+            Conference records from ESPN{verifiedRefresh?.retainedBaseline?.as_of ? `, as of ${verifiedRefresh.retainedBaseline.as_of}` : ""} — the overall record sits beside each league mark. Ordered by published conference winning percentage. T marks a tied percentage standing; names order tied rows. Championship tiebreak procedures are not applied. Rows link to team hubs.
           </p>
           <div className="conf-race-grid">
             {conferenceStandings.map((conf) => (
@@ -1090,21 +1090,22 @@ function RankingsPage() {
                 <h3>
                   <a href={`/conferences/${conf.slug}`}>{conf.name}</a>
                 </h3>
-                <table className="data-table conf-race-table">
+                <section className="conf-race-scroll" aria-label={`${conf.name} conference standings`} tabIndex={0}><table className="data-table conf-race-table">
                   <thead>
                     <tr><th>Team</th><th>W</th><th>L</th><th>T</th><th>PCT</th><th>Ovr</th></tr>
                   </thead>
                   <tbody>
-                    {conf.rows.map((row, i) => (
-                      <tr className={i === 0 ? "conf-race-leader" : undefined} key={row.team_slug ?? row.team}>
+                    {displayStandings(conf.rows).map(({ row, place, tied, leader }) => (
+                      <tr className={leader ? "conf-race-leader" : undefined} key={row.team_slug ?? row.team}>
                         <td>
+                          {place !== null ? <small><span className="sr-only">{tied ? `Tied for ${place} by conference winning percentage` : `${place} by conference winning percentage`}</span><span aria-hidden="true">{tied ? `T${place}` : place}{" "}</span></small> : null}
                           {row.team_slug ? <a href={`/teams/${row.team_slug}`}>{row.team}</a> : row.team}
                         </td>
                         <td>{row.w}</td><td>{row.l}</td><td>{row.t}</td><td>{row.pct}</td><td>{row.overall ?? "—"}</td>
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></section>
               </div>
             ))}
           </div>
@@ -1162,21 +1163,10 @@ function NewsletterPage() {
 }
 
 function CorrectionsPage() {
-  const [submitted, setSubmitted] = useState(false);
-  if (submitted) return <SimpleStatus title="Correction received." copy="Case CORR-2026-104 was created locally. No personal information was transmitted." action={() => setSubmitted(false)} actionLabel="Report another issue" />;
-  return (
-    <>
-      <PageHeading eyebrow="TRUST WORKFLOW" title="See something wrong? Put it on the record." description="Corrections append a new version; they never silently rewrite historical predictions or source lineage." />
-      <form className="correction-form content-section" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
-        <label>Page or record ID<input name="record" defaultValue="Current page" maxLength={120} /></label>
-        <label>Issue category<select><option>Score or schedule</option><option>Roster or transfer</option><option>Contract or coach</option><option>Stadium guide</option><option>Source or rights</option><option>Other</option></select></label>
-        <label>What should we review?<textarea required minLength={20} maxLength={1200} placeholder="Describe the discrepancy and include a public source when possible." /></label>
-        <label>Public source URL (optional)<input type="url" placeholder="https://..." /></label>
-        <p>No sensitive medical details, private forum content, or paywalled material. High-risk identity, privacy, and rights issues are quarantined first. Data and site issues can also be reported to <a href="mailto:admin@cfbapex.com">admin@cfbapex.com</a>.</p>
-        <button className="button button--gold" type="submit">Submit correction</button>
-      </form>
-    </>
-  );
+  return <>
+    <PageHeading eyebrow="CORRECTIONS" title="Help us correct the record." description="Prepare an email with the page, issue, and public source. Review the draft, then send it from your email app." />
+    <CorrectionComposer />
+  </>;
 }
 
 function MethodologyPage() {
@@ -1189,7 +1179,14 @@ function MethodologyPage() {
   ];
   return (
     <>
-      <PageHeading eyebrow="MODEL GOVERNANCE" title="Understand the number before you trust it." description="Every consequential estimate carries a model version, as-of time, source state, confidence, and accessible explanation." />
+      <PageHeading eyebrow="HOW TO READ CFB APEX" title="Understand the number before you trust it." description="Published boards carry their own source dates, coverage, and calculation rules. Read these before comparing their numbers." />
+      <section className="method-grid content-section" aria-label="Reading the published boards">
+        <article id="dates"><h2>Read each date for its purpose</h2><p>A game date identifies when the game was played. A poll release date identifies its ballot. The statistics “through games” date is the last playing date included in those totals. Recorded check times describe source review. A site release does not refresh an older source.</p><a href="/data-sources">Inspect source dates and coverage →</a></article>
+        <article id="polls"><h2>Polls and committee rankings</h2><p>AP and Coaches tables retain the records and rankings from their cited editions. The CFP tab carries the committee’s separately published rankings. Each tab keeps its own release date.</p><a href="https://collegefootballplayoff.com/sports/2016/10/24/selection-committee-protocol">Read the CFP selection protocol →</a></article>
+        <article id="composite"><h2>The CFB Apex Composite</h2><p>This editorial board averages a team’s AP and Coaches ranks from its identified input editions. A team outside one poll counts as 26 in that poll. Equal averages are ordered by AP rank. The retained composite is dated separately from the neighboring poll tabs.</p><a href="/rankings">Open the ranking boards →</a></article>
+        <article id="standings"><h2>Conference percentage standings</h2><p>Conference rows use the published conference winning percentage and retain their source date. Equal percentages share a standing; alphabetical ordering only positions tied rows. Conference championship tiebreak procedures are not applied.</p><a href="/rankings">Open conference standings →</a></article>
+        <article id="ratings"><h2>Historical ratings and withheld models</h2><p>Retained SP+ and FPI numbers describe their dated source snapshots. Newer values and CFB Apex predictions remain unavailable until their inputs and outputs are verified. A blank does not represent zero.</p><a href="/data-sources">Check published coverage →</a></article>
+      </section>
       <section className="method-grid content-section">
         {cards.map(([title, copy], index) => <article id={index === 1 ? "portal" : index === 3 ? "coaching" : undefined} key={title}><span>0{index + 1}</span><h2>{title}</h2><p>{copy}</p><a href="/data-sources">Inspect source policy →</a></article>)}
       </section>

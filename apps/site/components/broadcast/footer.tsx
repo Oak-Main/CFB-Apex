@@ -11,7 +11,7 @@ const columns = [
       ["All teams", "/teams"],
       ["Rankings", "/rankings"],
       ["Transfer portal", "/transfer-portal"],
-      ["Injury report", "/injuries"],
+      ["Search teams & players", "/search"],
       ["Newsletter", "/newsletter"],
     ],
   },

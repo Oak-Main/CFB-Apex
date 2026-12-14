@@ -1,5 +1,7 @@
 "use client";
 
+import { finalsAfterCutoff } from "@/lib/source-display";
+
 import { featuredGame, weekGames, type HomepageData } from "@/lib/homepage";
 import { pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { easternDate } from "@/lib/game-calendar";
@@ -82,12 +84,7 @@ export function BroadcastHomepage({
       : `WEEK ${verifiedRefresh.week} · AS OF ${verifiedRefresh.reference_date}`
     : null;
   // Finals on the board that post-date the stats cutoff are not in the leader totals.
-  const metricsThrough = data.metrics?.through_games ?? null;
-  const finalsAfterMetrics = metricsThrough
-    ? data.games.filter(
-        (game) => game.status === "final" && easternDate(game.date) > metricsThrough,
-      ).length
-    : 0;
+  const finalsAfterMetrics = finalsAfterCutoff(data.games, data.metrics?.through_games);
   const featured =
     slate.find((game) => game.id === board?.marquee_game_id) ??
     featuredGame(slate, boardTeams);

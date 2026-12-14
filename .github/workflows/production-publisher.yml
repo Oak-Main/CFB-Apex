@@ -1,0 +1,117 @@
+name: Controlled production publisher
+
+on:
+  workflow_call:
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+    inputs:
+      target:
+        type: string
+        required: true
+      artifact-id:
+        type: string
+        required: true
+      transition:
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'Oak-Main/CFB-Apex' &&
+      github.repository_id == '1318732659' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    environment: cfb-apex-production
+    concurrency:
+      group: cfb-apex-production-820e7cee61fccc60d14c8e20bc686942-cfb-apex
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      CFB_TARGET: ${{ inputs.target }}
+      CFB_ARTIFACT_ID: ${{ inputs.artifact-id }}
+      CFB_TRANSITION: ${{ inputs.transition }}
+      CFB_CONTROLLER_SHA: ${{ vars.CFB_CONTROLLER_SHA }}
+      CFB_LEDGER_ROOT: ${{ inputs.target == 'site' && vars.CFB_SITE_LEDGER_ROOT || vars.CFB_DATA_LEDGER_ROOT }}
+      CFB_PREDECESSOR_CONTROLLERS: ${{ vars.CFB_PREDECESSOR_CONTROLLERS }}
+      CFB_WRITER_LEASE: ${{ vars.CFB_WRITER_LEASE }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Validate independently anchored controller reference
+        shell: bash
+        run: |
+          [[ "$CFB_CONTROLLER_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          [[ "$CFB_LEDGER_ROOT" =~ ^[0-9a-f]{40}$ ]] || exit 1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ vars.CFB_CONTROLLER_SHA }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22'
+      - name: Install only the reviewed publisher toolchain
+        working-directory: controller/tools/release
+        run: npm ci --ignore-scripts
+      - name: Audit the reviewed publisher toolchain
+        working-directory: controller/tools/release
+        run: npm audit --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
+      - name: Verify authorization and prepare inactive version
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node controller/tools/release/publish.mjs prepare
+      - name: Sign promotion intent
+        if: steps.prepare.outputs.noop != 'true'
+        id: intent-signature
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/cfb-release/intent.json
+      - name: Persist and authenticate promotion intent
+        if: steps.prepare.outputs.noop != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CFB_BUNDLE_PATH: ${{ steps.intent-signature.outputs.bundle-path }}
+        run: node controller/tools/release/publish.mjs persist-intent
+      - name: Promote once after final identity checks
+        if: steps.prepare.outputs.noop != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node controller/tools/release/publish.mjs promote
+      - name: Verify public release and final provider identity
+        if: steps.prepare.outputs.noop != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node controller/tools/release/publish.mjs verify
+      - name: Sign verified receipt
+        if: steps.prepare.outputs.noop != 'true'
+        id: receipt-signature
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/cfb-release/receipt.json
+      - name: Persist verified receipt
+        if: steps.prepare.outputs.noop != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CFB_BUNDLE_PATH: ${{ steps.receipt-signature.outputs.bundle-path }}
+        run: node controller/tools/release/publish.mjs persist-receipt

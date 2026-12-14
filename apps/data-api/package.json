@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy --env production",
+    "deploy": "node ../../tools/release/refuse-direct-deploy.mjs",
     "typecheck": "tsc --noEmit",
     "smoke": "node scripts/smoke.mjs"
   },
@@ -17,6 +17,6 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250109.0",
     "typescript": "^5.6.3",
-    "wrangler": "^3.99.0"
+    "wrangler": "4.173.1"
   }
 }

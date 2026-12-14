@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
-import { Miniflare } from "miniflare";
+import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { visibleText } from "./html-text.mjs";
 
 // Same harness as rendered-html.test.mjs: the built Worker runs in workerd, so
@@ -14,14 +14,14 @@ const compatibilityDate = config.match(/"compatibility_date":\s*"([\d-]+)"/)[1];
 const compatibilityFlags = JSON.parse(config.match(/"compatibility_flags":\s*(\[[^\]]*\])/)[1]);
 const modulesRoot = fileURLToPath(new URL("../dist/server", import.meta.url));
 const scripts = readdirSync(modulesRoot, { recursive: true }).filter((path) => /\.m?js$/.test(path) && path !== "index.js");
-const runtime = new Miniflare({
+const runtime = new Miniflare(convertV4MiniflareOptions({
   modulesRoot,
   modules: ["index.js", ...scripts].map((path) => ({ type: "ESModule", path: join(modulesRoot, path) })),
   compatibilityDate,
   compatibilityFlags,
   outboundService: () => new Response("Outbound requests are disabled in rendered tests", { status: 503 }),
   serviceBindings: { ASSETS: () => new Response("Not found", { status: 404 }) },
-});
+}));
 after(() => runtime.dispose());
 const worker = {
   fetch(request) {

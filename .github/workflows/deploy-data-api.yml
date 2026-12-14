@@ -1,99 +1,81 @@
 name: Deploy data API
 
-# Merging to main publishes the dataset to Cloudflare. This is the piece that
-# makes "merge the PR, refresh the site" true: the API is deployed straight from
-# this repository, so what is on main is what is being served.
-#
-# Requires two repository secrets. Until they are set the job reports what is
-# missing and exits successfully, so the absence of credentials never shows up as
-# a spurious red build:
-#   CLOUDFLARE_API_TOKEN   - token with "Edit Cloudflare Workers" on the account
-#   CLOUDFLARE_ACCOUNT_ID  - the account the cfb-apex Worker already lives in
-
 on:
   push:
     branches: [main]
     paths:
-      - "data/dist/**"
-      - "apps/data-api/**"
-      - "packages/cfb-data/**"
-      - ".github/workflows/deploy-data-api.yml"
+      - 'data/dist/**'
+      - 'apps/data-api/**'
+      - 'packages/cfb-data/**'
+      - '.github/workflows/deploy-data-api.yml'
+      - '.github/workflows/production-publisher.yml'
+      - 'tools/release/**'
+  pull_request:
+    paths:
+      - 'data/dist/**'
+      - 'apps/data-api/**'
+      - 'packages/cfb-data/**'
+      - '.github/workflows/deploy-data-api.yml'
+      - '.github/workflows/production-publisher.yml'
+      - 'tools/release/**'
   workflow_dispatch:
     inputs:
-      environment:
-        description: "Wrangler environment to deploy"
+      transition:
+        description: 'Reviewed bootstrap transition filename (ordinary releases leave blank)'
+        type: string
         required: false
-        default: "production"
 
 permissions:
   contents: read
 
-concurrency:
-  group: deploy-data-api
-  cancel-in-progress: false
-
 jobs:
-  deploy:
-    name: Publish cfb-apex-data to Cloudflare
-    runs-on: ubuntu-latest
+  verify-data-api:
+    name: verify-data-api
+    runs-on: ubuntu-24.04
+    outputs:
+      artifact-id: ${{ steps.package.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          python-version: "3.11"
-
-      - uses: actions/setup-node@v4
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exclude transition metadata from the build tree
+        run: rm -rf .release/transitions
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
-          node-version: "22"
-
-      - name: Check for deploy credentials
-        id: creds
-        env:
-          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          node-version: '22'
+      - name: Install data workspace and pinned build toolchain
         run: |
-          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            {
-              echo "### Data API not deployed"
-              echo
-              echo "Set these repository secrets to enable automatic deploys on merge:"
-              echo
-              [ -z "$TOKEN" ] && echo "- \`CLOUDFLARE_API_TOKEN\`"
-              [ -z "$ACCOUNT" ] && echo "- \`CLOUDFLARE_ACCOUNT_ID\`"
-              echo
-              echo "See \`docs/DEPLOYMENT.md\`. The dataset itself is still committed and valid."
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Install dependencies
-        if: steps.creds.outputs.ready == 'true'
-        run: npm ci --workspaces --include-workspace-root
-
-      - name: Verify the dataset before publishing it
-        if: steps.creds.outputs.ready == 'true'
+          npm ci --workspaces --include-workspace-root
+          npm ci --prefix tools/release --ignore-scripts
+      - name: Audit workspace and publisher dependencies
+        run: |
+          npm audit --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
+          npm audit --prefix tools/release --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
+      - name: Verify source, types and deterministic release policy
         run: |
           python3 tools/etl/build.py --check
           python3 tools/etl/validate.py
-
-      - name: Stage dataset into the worker's asset directory
-        if: steps.creds.outputs.ready == 'true'
-        run: npm run -w @cfb-apex/data build && npm run -w @cfb-apex/data-api build
-
-      - name: Deploy
-        if: steps.creds.outputs.ready == 'true'
-        uses: cloudflare/wrangler-action@v3
+          npm run typecheck
+          npm test
+          node --test tools/release/tests/*.test.mjs
+      - name: Stage assets and compile without production credentials
+        run: |
+          npm run build
+          node tools/release/node_modules/wrangler/bin/wrangler.js deploy --config apps/data-api/wrangler.toml --env production --dry-run --outdir "$GITHUB_WORKSPACE/apps/data-api/.wrangler/release"
+      - name: Package the tested output
+        if: github.event_name != 'pull_request'
+        run: node tools/release/pack.mjs data-api "$RUNNER_TEMP/cfb-build"
+      - name: Retain tested build for the publisher
+        if: github.event_name != 'pull_request'
+        id: package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: apps/data-api
-          command: deploy --env ${{ inputs.environment || 'production' }}
+          name: cfb-build-data-api-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cfb-build/
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 1
 
-      - name: Smoke-test the deployment
-        if: steps.creds.outputs.ready == 'true'
-        run: node apps/data-api/scripts/smoke.mjs
-        env:
-          SMOKE_BASE_URL: ${{ vars.DATA_API_BASE_URL }}
+  # Immutable publisher invocation is connected by the reviewed cutover change.

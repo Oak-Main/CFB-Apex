@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
-import { Miniflare } from "miniflare";
+import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { parse } from "parse5";
 
 const config = readFileSync(new URL("../wrangler.deploy.jsonc", import.meta.url), "utf8");
@@ -11,14 +11,14 @@ const compatibilityDate = config.match(/"compatibility_date":\s*"([\d-]+)"/)[1];
 const compatibilityFlags = JSON.parse(config.match(/"compatibility_flags":\s*(\[[^\]]*\])/)[1]);
 const modulesRoot = fileURLToPath(new URL("../dist/server", import.meta.url));
 const scripts = readdirSync(modulesRoot, { recursive: true }).filter((path) => /\.m?js$/.test(path) && path !== "index.js");
-const runtime = new Miniflare({
+const runtime = new Miniflare(convertV4MiniflareOptions({
   modulesRoot,
   modules: ["index.js", ...scripts].map((path) => ({ type: "ESModule", path: join(modulesRoot, path) })),
   compatibilityDate,
   compatibilityFlags,
   outboundService: () => new Response("Outbound requests are disabled", { status: 503 }),
   serviceBindings: { ASSETS: () => new Response("Not found", { status: 404 }) },
-});
+}));
 after(() => runtime.dispose());
 
 function walk(node, result = []) {

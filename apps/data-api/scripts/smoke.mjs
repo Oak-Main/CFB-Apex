@@ -7,16 +7,14 @@
  *
  *   SMOKE_BASE_URL=https://cfb-apex-data.<subdomain>.workers.dev node scripts/smoke.mjs
  *
- * With no base URL it exits 0 and says so, rather than failing a deploy that
- * simply has not been given a hostname yet.
+ * A missing base URL fails closed; skipped verification is not a passing smoke test.
  */
 
 const base = (process.env.SMOKE_BASE_URL ?? "").replace(/\/+$/, "");
 
 if (!base) {
-  console.log("SMOKE_BASE_URL not set — skipping smoke test.");
-  console.log("Set the DATA_API_BASE_URL repository variable to enable it.");
-  process.exit(0);
+  console.error("SMOKE_BASE_URL is required; no production verification was performed.");
+  process.exit(1);
 }
 
 /** Team names from the fixture pack this dataset replaces. */

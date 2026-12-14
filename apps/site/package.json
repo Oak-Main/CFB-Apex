@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dataset:build": "node scripts/build-dataset.mjs",
@@ -11,7 +11,7 @@
     "gameday:recapture-week14": "node scripts/recapture-week14-sources.mjs && npm run dataset:build && npm run gameday:source-gate",
     "predataset:check": "node scripts/build-dataset.mjs",
     "predev": "node scripts/build-dataset.mjs",
-    "prebuild": "node scripts/build-dataset.mjs",
+    "prebuild": "node ../../tools/release/build-identity.mjs && node scripts/build-dataset.mjs",
     "pretest": "node scripts/build-dataset.mjs",
     "dev": "vinext dev",
     "build": "vinext build",
@@ -19,7 +19,7 @@
     "start": "vinext start",
     "typecheck": "tsc --noEmit",
     "check:security-floor": "node scripts/check-security-floor.mjs",
-    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/live-data.test.ts tests/ncaaf-scoreboard.test.ts tests/site-helpers.test.ts tests/refresh.test.ts tests/injury-accuracy.test.ts tests/week7.test.ts tests/week8.test.ts tests/week9.test.ts tests/week12.test.ts tests/week13.test.ts tests/cfp-rankings.test.ts tests/gameday.test.ts tests/security-floor.test.ts",
+    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/live-data.test.ts tests/ncaaf-scoreboard.test.ts tests/site-helpers.test.ts tests/refresh.test.ts tests/injury-accuracy.test.ts tests/week7.test.ts tests/week8.test.ts tests/week9.test.ts tests/week12.test.ts tests/week13.test.ts tests/cfp-rankings.test.ts tests/gameday.test.ts tests/security-floor.test.ts tests/reader-utilities.test.ts",
     "test:integration": "node --test --test-concurrency=1 tests/rendered-html.test.mjs tests/affiliate-disclosure.test.mjs",
     "test:e2e": "node --test --test-concurrency=1 tests/rendered-html.test.mjs tests/affiliate-disclosure.test.mjs",
     "test:a11y": "node --test tests/a11y.test.mjs",
@@ -33,9 +33,11 @@
     "sync:data": "node --experimental-strip-types scripts/sync-data.ts",
     "generate:social": "node scripts/generate-social-content.mjs",
     "cf:types": "wrangler types --config wrangler.deploy.jsonc .wrangler/deploy-types.d.ts",
-    "deploy:dry-run": "npm run build && wrangler deploy --config wrangler.deploy.jsonc --dry-run",
-    "deploy:production": "npm run verify && wrangler deploy --config wrangler.deploy.jsonc",
-    "verify": "npm run typecheck && npm run lint && npm run test && npm run build && npm run test:integration && npm run test:a11y && npm run test:seo && npm run test:links && npm run test:visual && npm run db:migrate && npm run db:seed"
+    "deploy:dry-run": "wrangler deploy --config wrangler.deploy.jsonc --dry-run",
+    "deploy:production": "node ../../tools/release/refuse-direct-deploy.mjs",
+    "verify": "npm run test:release && npm run typecheck && npm run lint && npm run test && npm run build && npm run test:integration && npm run test:a11y && npm run test:seo && npm run test:links && npm run test:visual && npm run db:migrate && npm run db:seed",
+    "pretypecheck": "node ../../tools/release/build-identity.mjs",
+    "test:release": "node --test ../../tools/release/tests/*.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.23",
@@ -48,7 +50,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.6",
-    "@cloudflare/vite-plugin": "1.50.0",
+    "@cloudflare/vite-plugin": "1.72.2",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
@@ -56,26 +58,32 @@
     "@vitejs/plugin-react": "6.0.2",
     "@vitejs/plugin-rsc": "0.5.38",
     "drizzle-kit": "0.31.10",
-    "miniflare": "5.20260730.0-alpha",
+    "miniflare": "5.20261208.1",
     "parse5": "8.0.1",
     "react-server-dom-webpack": "19.2.9",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "vinext": "1.2.0",
-    "vite": "8.2.0",
-    "wrangler": "4.118.0"
+    "vite": "8.2.4",
+    "wrangler": "4.173.1"
   },
   "overrides": {
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
     },
-    "postcss": "8.5.25",
-    "next": {
-      "sharp": "0.35.5"
-    },
+    "postcss": "8.5.26",
     "nanoid": "3.3.18",
     "source-map-js": "1.2.2",
-    "baseline-browser-mapping": "2.11.0"
+    "baseline-browser-mapping": "2.11.0",
+    "sharp": "0.35.5",
+    "fflate": "0.7.5",
+    "browserslist": "4.28.7",
+    "fast-uri": "3.1.9",
+    "terser": "5.51.3",
+    "@cloudflare/vite-plugin": {
+      "wrangler": "$wrangler",
+      "miniflare": "$miniflare"
+    }
   },
   "type": "module"
 }

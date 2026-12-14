@@ -1,5 +1,19 @@
 # Decision log
 
+## 2026-12-14 — Patched release tooling
+
+The complete dependency audit found high-severity development-tool advisories despite clean production-only dependency audits. Pin Wrangler 4.173.1, Cloudflare Vite plugin 1.72.2, Miniflare 5.20261208.1 and Vite 8.2.4; raise the Node minimum to 22.19.0. Use compatible patched transitive versions for sharp, fflate, browserslist, fast-uri and terser; preserve Vinext 1.2.0 rather than accept an unrelated framework downgrade. Full dependency audits now gate both build and publisher jobs. Replace regex comment removal and an imprecise URL assertion with parsed HTML checks after CodeQL flagged them.
+
+Use Miniflare's exported v4-options converter in all three existing Worker test harnesses. Keep RSC and SSR chunks beside Vinext's generated server sidecars through per-environment output configuration; the upgraded plugin otherwise placed the wrapper under a static directory with unresolved relative imports. Client asset paths remain hashed and unchanged in structure. The actual Worker passes 40 rendered checks and three player-page checks, and both targets pass package/extract/inventory/version-upload dry runs with unchanged payload bytes. Require structured upload event version 1, the exact target Worker name and a non-null version UUID.
+
+The bounded source review also found that official AP coverage has advanced beyond the retained November 29 edition. Remove claims of automatic/latest AP coverage from metadata, scoreboard, marquee and GameDay copy; retain the actual reviewed data and its dates. This is a labeling correction, not a claim to have refreshed the poll.
+
+## 2026-12-14 — Verified releases and reader trust
+
+Replace the recurring production UUID edit with a SHA-pinned publisher, protected main/environment, one shared production writer group, exact-run owner lease, authenticated provider reads, signed append-only intent and receipt branches, and reviewed bootstrap/reconciliation manifests. Build and test without production credentials; publish the exact hashed output with trusted configuration. The site and data API share the legacy credential, so both move together. Never retry an ambiguous promotion or roll back automatically. See `tools/release/README.md` and ADR 0010.
+
+Improve reader quality without rewriting reviewed sports data: percentage-sorted conference standings with explicit ties; readable and separately labeled record/check dates; statistics cutoff parsing and 80 later finals disclosed; historical ratings and composite methodology; final-game broadcast archive navigation; a correction draft composer with honest delivery language; narrow-screen table containment.
+
 ## 2026-12-11 Heisman and Army–Navy coverage
 
 Show the Heisman Trust’s released vote placements alongside the alphabetical finalist list. Link from the Duke football hub. Put College GameDay on the existing Army–Navy matchup page alongside the CBS kickoff reference. The FBS board remains a game schedule.

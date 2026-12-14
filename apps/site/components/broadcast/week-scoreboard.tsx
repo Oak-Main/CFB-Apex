@@ -236,7 +236,7 @@ export function WeekScoreboard({
       </section>
       <p className="apex-data-note">
         Week of {dateLabel(weekStart(referenceDate))} · All times Eastern · FBS
-        vs FBS · Rankings reflect the latest published AP poll. Scheduled games
+        vs FBS · Rankings reflect the AP edition dated above. Scheduled games
         are a verified snapshot.
       </p>
     </section>

@@ -274,7 +274,7 @@ export function PreseasonLane({
       </div>
       <p className="apex-data-note">
         Retained SP+ and FPI snapshot · {rows[0]?.rating.as_of ?? "Not published"}
-        {" "}· Week 6 ratings refresh not verified.
+        {" "}· Newer ratings have not been verified here.
       </p>
     </section>
   );

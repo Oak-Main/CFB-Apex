@@ -1,0 +1,26 @@
+name: Release validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  release-validation:
+    name: release-validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22'
+      - name: Exercise deterministic release policy and actual adapters
+        run: node --test tools/release/tests/*.test.mjs
+      - name: Validate changed transition manifests without publishing
+        env:
+          CFB_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node tools/release/validate-transitions.mjs

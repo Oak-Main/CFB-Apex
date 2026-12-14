@@ -1,0 +1,16 @@
+{
+  "name": "cfb-apex-release-controller",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "libsodium-wrappers": "0.7.15",
+    "wrangler": "4.173.1",
+    "parse5": "8.0.1"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

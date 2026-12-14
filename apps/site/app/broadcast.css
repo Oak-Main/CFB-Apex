@@ -573,10 +573,11 @@ body { overscroll-behavior-y: none; }
 
 /* ---- Conference races (rankings page) ---- */
 .conf-race-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 14px; margin-top: 14px;
 }
 .conf-race-card {
+  min-width: 0;
   border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px;
   background: rgba(255, 255, 255, 0.02); padding: 12px 14px 8px;
 }
@@ -586,7 +587,11 @@ body { overscroll-behavior-y: none; }
 }
 .conf-race-card h3 a { color: inherit; text-decoration: none; }
 .conf-race-card h3 a:hover { color: var(--accent); }
-.conf-race-table { font-size: 0.85rem; }
+.conf-race-scroll { max-width: 100%; overflow-x: auto; }
+.conf-race-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.conf-race-table { min-width: 0; width: 100%; font-size: 0.85rem; }
+.conf-race-table th, .conf-race-table td:not(:first-child) { white-space: nowrap; }
+#dates, #polls, #composite, #standings, #ratings { scroll-margin-top: 200px; }
 .conf-race-table th { font-size: 0.62rem; }
 .conf-race-table td, .conf-race-table th { padding: 5px 6px; }
 .conf-race-table tbody tr:hover { background: rgba(255, 255, 255, 0.04); }

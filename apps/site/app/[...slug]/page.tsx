@@ -207,7 +207,7 @@ export async function generateMetadata({
     return {
       title: "College Football Rankings — AP Top 25, Coaches Poll & Composite",
       description:
-        "The current AP Top 25 and Coaches Poll, plus the CFB Apex composite board — every row cited to its release, updated as the polls publish.",
+        "Dated AP Top 25 and Coaches Poll editions, plus the CFB Apex composite and CFP boards. Each board retains its release date and cited source.",
     };
   }
   const fallbackTitle = staticRootTitle(root);
