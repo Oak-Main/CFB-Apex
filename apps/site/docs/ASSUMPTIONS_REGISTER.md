@@ -236,3 +236,7 @@ The ceremony time, other awards and fan vote do not establish a Heisman winner. 
 - Retained broadcast editions include early-season weeks absent from the reviewed GameDay board. An explicit Watch selection is valid only when present in `tvWeeks()`; invalid or unavailable values retain the default selection.
 - A game's historical week number can differ from its broadcast edition. Archive links use the retained broadcast row matching the Eastern game date and both teams. Without a matching available edition, the archive is labeled unavailable.
 - This correction changes navigation only. Broadcast facts, reviewed GameDay selection, source dates and data revisions remain unchanged.
+
+## 2026-12-14 — Week 15 Associated Press ballot
+
+The AP ballot released December 6 covers games through December 5. The November 29 ballot determines previous Top 25 membership. New Mexico received votes but was unranked. NCAA lists its vote position as 27 while ESPN uses zero, so the change column marks it new. Tied receiving-vote totals have no ordering significance.

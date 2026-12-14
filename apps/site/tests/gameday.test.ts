@@ -220,7 +220,7 @@ test("Week 15 records the neutral-site final and retains the championship archiv
   assert.equal(verifiedRefresh?.week, 15);
   assert.equal(verifiedRefresh?.reference_date, "2026-12-07");
   assert.equal(parseWeekParam("15", current.weeks), 15);
-  assert.equal(teamWithWeekRank({ slug: "georgia", rank: 1 }, 15).rank, undefined);
+  assert.equal(teamWithWeekRank({ slug: "georgia", rank: 2 }, 15).rank, 1);
   assert.equal(current.games.length, 1);
   const [game] = current.games;
   assert.deepEqual(
@@ -230,6 +230,12 @@ test("Week 15 records the neutral-site final and retains the championship archiv
   const previous = gameDaySnapshot(cutoff, "14");
   assert.equal(previous.games.length, 10);
   assert.deepEqual(current.previousFinals, previous.games);
-  assert.deepEqual(current.polls.map(poll => [poll.poll, poll.release_date]), [["ap", "2026-11-29"], ["coaches", "2026-12-06"]]);
+  assert.deepEqual(current.polls.map(poll => [poll.poll, poll.release_date]), [["ap", "2026-12-06"], ["coaches", "2026-12-06"]]);
+  assert.equal(teamWithWeekRank({ slug: "wake-forest", rank: 99 }, 15).rank, 4);
+  assert.equal(teamWithWeekRank({ slug: "wake-forest", rank: 99 }, 14).rank, 7);
+  assert.equal(teamWithWeekRank({ slug: "liberty", rank: 22 }, 15).rank, undefined);
+  assert.equal(teamWithWeekRank({ slug: "liberty", rank: 99 }, 14).rank, 22);
+  assert.equal(current.polls[0].rankings.at(-1)?.team_slug, "new-mexico");
+  assert.equal(current.polls[0].others.length, 11);
   assert.deepEqual(previous.polls.map(poll => poll.release_date), ["2026-11-29", "2026-11-29"]);
 });
