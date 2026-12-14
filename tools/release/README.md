@@ -28,6 +28,12 @@ The environment holds `CLOUDFLARE_API_TOKEN`. The old repository secret must be 
 
 Both ledger branches use active `cfb-apex-release-ledgers` rules with `non_fast_forward` and `deletion`, exact branch names, no exclusions and no bypass actors. A root commit contains only a reviewed `cfb-apex-ledger-root/v1` record with repository/target/account/worker identity. Later commits contain `record.json` and its retained Sigstore `bundle.json`, one parent each. The signed record binds branch, root and actual parent. Receipt checks additionally verify the parent intent's bytes and operation fields.
 
+## Release requests
+
+PRs and relevant main pushes run credential-free verification. Production publication is requested explicitly with `workflow_dispatch` on current `main`, using `deploy-site.yml` or `deploy-data-api.yml`. Initial releases name their reviewed bootstrap manifest; ordinary releases leave `transition` blank. Each dispatch builds and tests its own artifact, then waits for the protected environment approval. Main pushes cannot publish. Only dispatches retain a one-day build artifact; main builds still validate the package.
+
+Both callers pin controller commit `c10550c73407c712712e8d34a302f23ae80d923d`. Updating the publisher requires a separately reviewed controller anchor and caller update. Never substitute a moving branch reference.
+
 ## Owner lease
 
 After read-only provider/main/queue checks, set the environment variable to:

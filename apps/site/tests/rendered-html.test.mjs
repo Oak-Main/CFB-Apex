@@ -875,6 +875,39 @@ test("final actions retain game week and separate record and check dates", async
   assert.match(text, /Archived broadcast and venue information/);
   assert.doesNotMatch(text, /win probabilities resume once|R3_CITED_FACTS/);
 });
+test("broadcast archives honor early-season weeks and reject unavailable overrides", async () => {
+  const selectedWeek = html => {
+    const rail = withoutComments(html).match(/<fieldset class="watch-week-rail">[\s\S]*?<\/fieldset>/)?.[0];
+    assert.ok(rail, "broadcast week controls are present");
+    const selected = [...rail.matchAll(/aria-pressed="true">Week (\d+)<\/button>/g)];
+    assert.equal(selected.length, 1, "exactly one broadcast week is selected");
+    return Number(selected[0][1]);
+  };
+  for (const week of [0, 1, 5, 6, 14, 15]) {
+    const response = await fetchRoute(`/watch?week=${week}`);
+    assert.equal(response.status, 200);
+    assert.equal(selectedWeek(await response.text()), week);
+  }
+  const defaultWeek = selectedWeek(await (await fetchRoute("/watch")).text());
+  for (const value of ["99", "-1", "1x", "1.0"]) {
+    assert.equal(selectedWeek(await (await fetchRoute(`/watch?week=${value}`)).text()), defaultWeek);
+  }
+  assert.equal(selectedWeek(await (await fetchRoute("/watch?week=0&week=15")).text()), 0);
+  const game = withoutComments(await (await fetchRoute("/games/2026-08-29-hawaii-at-stanford")).text());
+  const archive = game.match(/href="(\/watch\?week=\d+#tv-board)">Broadcast archive<\/a>/);
+  assert.ok(archive, "early-season final links to its retained broadcast archive");
+  const expected = Number(new URL(archive[1], "https://cfbapex.com").searchParams.get("week"));
+  assert.equal(expected, 0, "the actual broadcast edition differs from this game's historical week number");
+  const archiveHtml = await (await fetchRoute(archive[1])).text();
+  assert.equal(selectedWeek(archiveHtml), expected);
+  const elements = node => [node, ...(node.childNodes ?? []).flatMap(elements)];
+  const attribute = (node, name) => node.attrs?.find(attr => attr.name === name)?.value;
+  const board = elements(parse(archiveHtml)).find(node => attribute(node, "id") === "tv-board");
+  assert.ok(board, "archive destination has a TV-board region");
+  const pairs = elements(board).filter(node => attribute(node, "class") === "watch-matchup")
+    .map(node => elements(node).filter(child => child.tagName === "a").map(child => attribute(child, "href")));
+  assert.ok(pairs.some(pair => pair.length === 2 && pair[0] === "/teams/hawaii" && pair[1] === "/teams/stanford"), "archive contains the exact broadcast matchup");
+});
 test("conference tables render the published percentage order", async () => {
   const html = withoutComments(await (await fetchRoute("/rankings")).text());
   const acc = html.match(/aria-label="Atlantic Coast Conference conference standings"[\s\S]*?<\/table>/)?.[0];

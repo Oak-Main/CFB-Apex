@@ -11,7 +11,7 @@ export interface CutoverWeek {
 
 export function parseWeekParam(
   value: string | string[] | null | undefined,
-  weeks: readonly CutoverWeek[],
+  weeks: readonly Pick<CutoverWeek, "week">[],
 ): number | null {
   const raw = Array.isArray(value) ? value[0] : value;
   if (raw == null || !/^\d{1,2}$/.test(raw)) return null;
