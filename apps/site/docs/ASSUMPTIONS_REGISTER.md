@@ -230,3 +230,9 @@ The ceremony time, other awards and fan vote do not establish a Heisman winner. 
 - A reviewed source-content digest covers all tracked regular-file bytes and modes except `.release/transitions/**`. It is not a claim of a hermetic or network-free build. Final source SHA, full payload hashes and reviewed code bind the actual artifact.
 - Retained metrics stop at November 21, 2026. Later finals are outside those totals; no statistics refresh is invented. Existing checked-in final scores, poll records and provenance remain authoritative.
 - Preparing/copying a correction draft performs no delivery. The visitor sends it in their own email application.
+
+## 2026-12-14 broadcast archive assumptions
+
+- Retained broadcast editions include early-season weeks absent from the reviewed GameDay board. An explicit Watch selection is valid only when present in `tvWeeks()`; invalid or unavailable values retain the default selection.
+- A game's historical week number can differ from its broadcast edition. Archive links use the retained broadcast row matching the Eastern game date and both teams. Without a matching available edition, the archive is labeled unavailable.
+- This correction changes navigation only. Broadcast facts, reviewed GameDay selection, source dates and data revisions remain unchanged.

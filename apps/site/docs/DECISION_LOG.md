@@ -369,3 +369,7 @@ Use the existing Army–Navy URL and two explicitly listed FCS guide IDs. Keep F
 - 2026-12-13. Published the Heisman victory and voting, the Army–Navy FBS final, the Celebration Bowl and FCS guide results, and the first-round campus slate. The South Dakota–Tarleton State result appears as context in the existing South Dakota State guide.
 
 - 2026-12-13. List team transfer ledgers with at least one recorded move. Omit a modification date because per-ledger update timestamps are unavailable.
+
+## 2026-12-14 — Independent Watch broadcast archives
+
+Validate explicit Watch weeks against the retained broadcast editions independently of the reviewed GameDay weeks. Pass the valid Watch selection separately so early-season archives remain reachable. Final-game links derive their edition from the matching broadcast row rather than the game's historical week number; a missing archive stays unavailable. The rendered regression covers early and current editions, invalid and repeated query values, and the Hawaii–Stanford final's exact matchup in the Week 0 destination. This navigation correction preserves data and source dates; production acceptance remains a separate release check.

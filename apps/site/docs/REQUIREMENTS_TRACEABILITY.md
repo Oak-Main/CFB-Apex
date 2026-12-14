@@ -275,3 +275,10 @@ The Heisman page pairs the four unranked finalists with the Trust’s December 7
 | Conference order/ties and honest source dates | `standings.ts`, `source-display.ts`, `SourceMeta.tsx` | Reader utility tests and rendered conference/source-date checks |
 | Honest statistics freshness and correction reporting | `current-metrics.tsx`, `correction-composer.tsx` | Actual 775-game fixture produces 80 later finals; draft encoding/error tests; no delivery claim |
 | Mobile and keyboard usability | `broadcast.css`, bounded conference regions, accessible draft focus | Rendered semantics and post-release cold browser checks |
+
+## 2026-12-14 broadcast archive selection
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Honor retained Watch editions independently of GameDay weeks | `app/[...slug]/page.tsx` validates the Watch query against `tvWeeks()`; `HubApp.tsx` passes the explicit selection to Watch | `tests/rendered-html.test.mjs`: weeks 0, 1, 5, 6, 14 and 15; invalid/unavailable values; repeated query selects its first value; exactly one selected week |
+| Final-game archive links reach the matching broadcast | `HubApp.tsx` derives the edition from `broadcastFor()` using the Eastern game date and team identities; missing archives are labeled unavailable | Rendered Hawaii–Stanford final links to Week 0 and its destination contains the exact matchup; Army–Navy retains its Week 15 archive |

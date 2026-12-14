@@ -6,7 +6,7 @@
   "target": "data-api",
   "worker": "cfb-apex-data",
   "ledgerHead": "cde96f48946edb7f2632a52f5a889ebe70464545",
-  "candidateInputSha256": "968fc9450023927d7dba44eb4b3701e4e60f51c53b7d2b3bf8277a46abb524b5",
+  "candidateInputSha256": "d9b87a2ca1881439e31746b4585c98d65cfd70fd1eb196865e9d414fc0d8f1ae",
   "expected": {
     "deploymentId": "754c8b47-610b-4e49-9d0d-9da1242d358f",
     "versionId": "6bfc4e83-cb1b-4a00-9004-7ff4df25748d"
