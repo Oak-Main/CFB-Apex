@@ -1,5 +1,11 @@
 # Requirements traceability
 
+## 2026-12-16 — Maryland bike-share map
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Offer the official bike-share map on the Maryland stadium guide | The transit card in `components/stadium-pages.tsx` links to the map after the WMATA and Shuttle-UM guidance | `tests/rendered-html.test.mjs` checks the Maryland guide and a second stadium |
+
 The December 10 Heisman voting release has a section separate from the four confirmed finalists. The Duke team hub links to the released placements, and the Army–Navy matchup lists the ESPN College GameDay window separately from CBS kickoff. Rendered Worker tests cover the ties, Duke history and the two broadcast windows.
 
 Week 13 supports partial results with scored finals and unscored fixtures on one reviewed slate. The source gate checks the two final scores against ESPN and NCAA, checks the four teams' overall records against ESPN, rejects future-dated captures, and requires captures and HTTP responses less than two hours old. GameDay shows the full review date and the separate four-team recheck date. The Week 13 and rendered Worker tests cover both Iowa and Ole Miss finals and the Michigan at Ohio State schedule control.
@@ -293,3 +299,7 @@ The Heisman page pairs the four unranked finalists with the Trust’s December 7
 | Native `cfb-apex` Worker AX serving `/llms.txt`, `/*.md`, `/aeo/*.md`, `Accept: text/markdown`, `Link` alternates on mirrored routes, and query-stripped AI telemetry | `worker/aeo.ts`, `worker/index.ts`, `wrangler.jsonc`, `wrangler.deploy.jsonc` (`AEO_MD_KV` + `AEO_DB`) | `tests/aeo-worker.test.ts`, `tests/aeo-integration.test.mjs`, `npm run cf:types`, `npm run deploy:dry-run` |
 | Safe non-PII WebMCP instrumentation on public directory lookup forms only (zero `toolautosubmit`, zero PII forms) | `components/site-search-page.tsx`, `components/stadium-pages.tsx`, `types/webmcp.d.ts` | `scripts/aeo_build_linter.py --mode master`, `tests/aeo-integration.test.mjs` |
 | Automated AEO CI gate producing `kv_upload.json` for central KV bulk upload | `.github/workflows/aeo-gate.yml`, `aeo.config.json`, `apps/site/scripts/render-aeo-html.mjs`, vendored `scripts/*.py` | GitHub Actions `Oak & Main AEO Gate` uploading `aeo-kv-upload` artifact (`llms.txt < 4096` bytes, zero UTM params) |
+
+## 2026-12-16 — Markdown index routing
+
+The Worker serves the Markdown index with text/markdown and noindex. The compiled Worker regression checks the fallback, KV priority, and the absence of a competing public asset.

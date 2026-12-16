@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-16 — Maryland bike-share map
+
+Add the operator's station map as a standard outbound link in the Maryland transit card after the rail and shuttle guidance. The map handles station search, bikes, and open docks. [Operator station map](https://capitalbikeshare.com/map)
+
 ## 2026-12-14 — Patched release tooling
 
 The complete dependency audit found high-severity development-tool advisories despite clean production-only dependency audits. Pin Wrangler 4.173.1, Cloudflare Vite plugin 1.72.2, Miniflare 5.20261208.1 and Vite 8.2.4; raise the Node minimum to 22.19.0. Use compatible patched transitive versions for sharp, fflate, browserslist, fast-uri and terser; preserve Vinext 1.2.0 rather than accept an unrelated framework downgrade. Full dependency audits now gate both build and publisher jobs. Replace regex comment removal and an imprecise URL assertion with parsed HTML checks after CodeQL flagged them.
@@ -381,3 +385,7 @@ Use the December 6 AP Top 25 for Week 15, including matchup ranks. Keep champion
 ## 2026-12-14 — Wave 3B4 Master AEO CITABLE DOM, WebMCP & Native `cfb-apex` Worker AX
 
 Adopt the Oak & Main Master AEO Contract (`.agent/rules/aeo-contract.md`, referenced via `AGENTS.md` addendum and `CLAUDE.md`) while keeping existing `AGENTS.md` / `apps/site/AGENTS.md` code-review, search-traffic, and release-safety rules strictly authoritative. Keep `apps/site` (`cfb-apex`) and `apps/data-api` (`cfb-apex-data`) strictly separated. Bind `AEO_MD_KV` and `AEO_DB` in `wrangler.jsonc` and `wrangler.deploy.jsonc`; serve Markdown mirrors and `/llms.txt` with `X-Robots-Tag: noindex`, `X-Content-Type-Options: nosniff`, and `Vary: Accept`; emit `Link: rel="alternate"; type="text/markdown"` strictly on the six compiled mirror routes (`/`, `/playoff-bracket`, `/methodology`, `/data-sources`, `/conferences`, `/about`) so no advertised alternate links 404. Annotate only strictly non-PII public lookup forms (`/search`, `/stadiums`) with WebMCP (`SubmitEvent.agentInvoked` + deterministic `respondWith()` matching visible DOM filters, zero `toolautosubmit`), leaving `/newsletter` and `/corrections` unannotated. Compile static SSR snapshots via Miniflare in `.github/workflows/aeo-gate.yml` and publish `kv_upload.json` via the central Oak & Main KV bulk-put workflow rather than mutating the sealed `production-publisher.yml` release flow.
+
+## 2026-12-16 — Markdown index routing
+
+Serve the former public index through the Worker so Cloudflare's static asset routing cannot take precedence over the generated Markdown response. Use the generated index when present and retain the original content as the Worker fallback.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import {
   Accessibility as AccessibilityIcon,
   BadgeCheck,
@@ -33,7 +33,7 @@ interface StadiumDetailProps {
 
 interface VenueGuideItem {
   title: string;
-  copy: string;
+  copy: ReactNode;
   icon: LucideIcon;
 }
 
@@ -254,7 +254,24 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const entry = firstRoundEntry(stadium.slug);
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
-    { title: "Transit & shuttle", copy: stadium.transit, icon: Bus },
+    {
+      title: "Transit & shuttle",
+      icon: Bus,
+      copy: (
+        <>
+          {stadium.transit}
+          {stadium.slug === "maryland" && (
+            <>
+              {" Search for College Park on the "}
+              <a className="underline" href="https://capitalbikeshare.com/map">
+                official bike-share map
+              </a>
+              {" to check bikes and open docks."}
+            </>
+          )}
+        </>
+      ),
+    },
     { title: "Bag policy", copy: entry?.bags ?? stadium.clearBag, icon: ShieldAlert },
     { title: "Tailgating", copy: stadium.tailgating, icon: Tent },
     { title: "Visitor section", copy: stadium.visitorSection, icon: Users },

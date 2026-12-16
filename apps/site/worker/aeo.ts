@@ -307,6 +307,20 @@ function scheduleTelemetry(promise: Promise<void>, ctx?: AeoExecutionContext) {
   }
 }
 
+const LLMS_FALLBACK = `# CFB Apex
+
+> Independent college football scores, verified broadcast schedules, and dated postseason guides.
+
+## Football schedule and results
+
+- [Bowl and College Football Playoff TV schedule](https://cfbapex.com/watch#postseason): Dated bowl and CFP rows, kickoff times, and networks.
+- [December 15 bowls](https://cfbapex.com/watch#december-15-bowls): Bowl pairings, Eastern and Pacific kickoff times, and school sources.
+- [College football scores](https://cfbapex.com/scores): Current and archived FBS results.
+- [Army–Navy 2026 result](https://cfbapex.com/games/2026-12-12-navy-at-army): Game result and sources.
+- [2026 Heisman Trophy](https://cfbapex.com/heisman): Official result and dated coverage.
+- [Data sources](https://cfbapex.com/data-sources): Source dates and verification.
+`;
+
 async function lookupMarkdownMirror(
   env: AeoEnv,
   host: string,
@@ -350,7 +364,7 @@ async function lookupMarkdownMirror(
     }
   }
 
-  return null;
+  return lookupPath === "/llms.txt" ? LLMS_FALLBACK : null;
 }
 
 async function handleAttributionPoll(

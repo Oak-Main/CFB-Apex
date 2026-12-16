@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -71,6 +71,12 @@ async function fetchWorker(path, init = {}) {
 }
 
 test("compiled cfb-apex Worker serves /llms.txt, /*.md, /aeo/*.md, Accept: text/markdown, and ASSETS fallback", async () => {
+  assert.equal(existsSync(new URL("../dist/client/llms.txt", import.meta.url)), false);
+  const fallback = await fetchWorker("/llms.txt");
+  assert.equal(fallback.status, 200);
+  assert.equal(fallback.headers.get("content-type"), "text/markdown; charset=utf-8");
+  assert.match(await fallback.text(), /Independent college football scores/);
+
   await seedKv();
 
   const llms = await fetchWorker("/llms.txt");
@@ -79,7 +85,7 @@ test("compiled cfb-apex Worker serves /llms.txt, /*.md, /aeo/*.md, Accept: text/
   assert.equal(llms.headers.get("x-robots-tag"), "noindex");
   assert.equal(llms.headers.get("x-content-type-options"), "nosniff");
   assert.equal(llms.headers.get("vary"), "Accept");
-  assert.match(await llms.text(), /# CFB Apex/);
+  assert.match(await llms.text(), /Independent 2026 FBS college football workspace/);
 
   const headMd = await fetchWorker("/index.md", { method: "HEAD" });
   assert.equal(headMd.status, 200);

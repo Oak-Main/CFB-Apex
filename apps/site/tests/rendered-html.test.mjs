@@ -47,6 +47,22 @@ async function fetchRoute(path, init) {
   );
 }
 
+test("Maryland's transit card links to the official bike-share map", async () => {
+  const map = 'href="https://capitalbikeshare.com/map"';
+  const maryland = await fetchRoute("/stadiums/maryland");
+  assert.equal(maryland.status, 200);
+  const marylandHtml = await maryland.text();
+  assert.ok(marylandHtml.includes(map));
+  assert.match(
+    visibleText(marylandHtml),
+    /Transit & shuttle WMATA Green Line to College Park and campus Shuttle-UM are the primary transit options\. Search for College Park on the official bike-share map to check bikes and open docks\./,
+  );
+
+  const alabama = await fetchRoute("/stadiums/alabama");
+  assert.equal(alabama.status, 200);
+  assert.ok(!(await alabama.text()).includes(map));
+});
+
 test("championship watch and GameDay use the reviewed campuses and neutral sites", async () => {
   const watch = visibleText(await (await fetchRoute("/watch?week=14")).text());
   assert.match(watch, /6:00 PM PT Mountain West Football Championship North Dakota State AT New Mexico University Stadium · Albuquerque, NM/);
