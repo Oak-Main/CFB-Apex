@@ -34,7 +34,7 @@ GitHub redacts `bypass_actors` from callers without ruleset write access. The is
 
 PRs and relevant main pushes run credential-free verification. Production publication is requested explicitly with `workflow_dispatch` on current `main`, using `deploy-site.yml` or `deploy-data-api.yml`. Initial releases name their reviewed bootstrap manifest; ordinary releases leave `transition` blank. Each dispatch builds and tests its own artifact, then waits for the protected environment approval. Main pushes cannot publish. Only dispatches retain a one-day build artifact; main builds still validate the package.
 
-Both callers pin controller commit `eeca4942b4e2846c105f092b3e368741b10afa9f`. Updating the publisher requires a separately reviewed controller anchor and caller update. Never substitute a moving branch reference.
+Both callers pin controller commit `a38e5b608cc38b65dc4036b43af4a8710a31066b`. This controller carries the reviewed AEO KV and D1 bindings from PR #121. The previous controller `eeca4942b4e2846c105f092b3e368741b10afa9f` remains in `CFB_PREDECESSOR_CONTROLLERS` so existing signed receipts can verify. Updating the publisher requires a separately reviewed controller anchor and caller update. Never substitute a moving branch reference.
 
 ## Owner lease
 
