@@ -3,6 +3,7 @@ import test from "node:test";
 import { games, teams } from "../lib/cfb-dataset.ts";
 import { nextWindow, postseason, firstRound, playoff, resolveSchedule } from "../lib/watch-postseason.ts";
 import { type Candidate, replay, playBracket, selectField } from "../lib/playoff-model.ts";
+import { firstRoundVenues } from "../lib/playoff-venues.ts";
 import { selected2026, simulateLockedField } from "../lib/simulation.ts";
 
 test("coverage is complete, chronological and linked to real members", () => {
@@ -31,6 +32,15 @@ test("coverage is complete, chronological and linked to real members", () => {
 	);
 	assert.throws(() => resolveSchedule({ "cfp-byu": result }));
 	assert.throws(() => resolveSchedule({ "rose-bowl": result }));
+});
+
+test("host directory and guide labels include the visible date and both kickoff times", () => {
+	assert.deepEqual(firstRoundVenues.map((game) => game.kickoff), [
+		"Fri, Dec 18 · 8:00 PM ET / 5:00 PM PT",
+		"Sat, Dec 19 · 12:00 PM ET / 9:00 AM PT",
+		"Sat, Dec 19 · 3:30 PM ET / 12:30 PM PT",
+		"Sat, Dec 19 · 7:30 PM ET / 4:30 PM PT",
+	]);
 });
 
 test("qualification requires four champions and the highest eligible G6 program, with at-large order preserved", () => {

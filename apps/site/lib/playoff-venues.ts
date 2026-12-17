@@ -1,11 +1,11 @@
-import { firstRound, eventTime } from "./watch-postseason.ts";
+import { eventDay, eventTime, firstRound } from "./watch-postseason.ts";
 
 export const firstRoundVenues = firstRound.map((game) => ({
 	slug: game.guide,
 	matchup: game.players,
 	venue: game.venue,
 	dateTime: game.start,
-	kickoff: eventTime(game.start),
+	kickoff: `${eventDay(game.start)} · ${eventTime(game.start)}`,
 	id: game.id,
 	network: game.network,
 	next: game.next,
