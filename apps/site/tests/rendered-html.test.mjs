@@ -176,13 +176,14 @@ test("sitemap serves unique canonical stadium and portal URLs as XML", async () 
   const xml = await response.text();
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.match(xml, /<\/urlset>\s*$/);
-  const links = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(links.length, new Set(links).size);
-  assert.ok(links.every((link) => new URL(link).origin === "https://cfbapex.com"));
+  const links = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]));
+  assert.equal(links.length, new Set(links.map((link) => link.href)).size);
+  assert.ok(links.every((link) => link.origin === "https://cfbapex.com"));
+  const paths = new Set(links.map((link) => link.pathname));
   for (const path of ["/stadiums/cincinnati", "/stadiums/northwestern", "/stadiums/kentucky", "/transfer-portal/auburn"]) {
-    assert.ok(links.includes(`https://cfbapex.com${path}`), path);
+    assert.ok(paths.has(path), path);
   }
-  assert.ok(!links.includes("https://cfbapex.com/search"));
+  assert.equal(paths.has("/search"), false);
   assert.doesNotMatch(xml, /<lastmod>/);
 });
 
