@@ -783,7 +783,7 @@ function TeamHero({ team, score }: { team: Team; score?: number }) {
 }
 
 function PlayoffPage() {
-  return <><PageHeading eyebrow="PLAYOFF MODEL · UNAVAILABLE" title="Current playoff projections are withheld." description={playoffUnavailable} /><section className="content-section"><a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder">Official 2026 CFP qualification and seeding rules</a></section></>;
+  return <><PageHeading eyebrow="PLAYOFF MODEL · UNAVAILABLE" title="Current playoff projections are withheld." description={playoffUnavailable} /><section className="content-section"><a href="/playoff-bracket">View the confirmed bracket and paths</a> · <a href="/watch#postseason">TV schedule</a> · <a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder">Official 2026 CFP qualification and seeding rules</a></section></>;
 }
 
 function TeamsPage({ teamSlug }: { teamSlug?: string }) {
@@ -1192,7 +1192,7 @@ function MethodologyPage() {
   const cards = [
     ["Matchup concept", "A future production model would combine play value, pace, continuity, context, and uncertainty; no such trained model or validation artifact ships here."],
     ["Portal concept", "The 2026 portal ledger lists verified FBS-to-FBS transfers with dates, positions, and source confidence. Destinations are never inferred, impact scores are not modeled, and NIL estimates are excluded."],
-    ["Playoff simulation", "Current public projections are withheld. The retained demonstration does not implement the full 2026 qualification rules or a calibrated season model; sampling precision cannot establish predictive accuracy."],
+    ["Playoff simulation", "Current public projections are withheld. Internal tests start with the confirmed field. More simulations reduce sampling error, but the model still needs validation against unseen results."],
     ["Coaching concept", "Contract terms come from the 2026 head-coach contract compilation (dual-sourced where possible; private-school gaps stay null). Hot-seat context is not published and is never treated as a firing probability; buyout math runs only on user-supplied guarantee inputs."],
     ["DFS concept", "Floor, median, ceiling, volume, and availability projections would power the gated interface; none ship in this release. No trained projection model or backtest ships in this preview."],
   ];
