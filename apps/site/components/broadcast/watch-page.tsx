@@ -19,10 +19,9 @@ import { boardWeeks, timeEtLabel, type RadioStation, type TvRow } from "@/lib/cf
 import type { Stadium, Team } from "@/lib/types";
 import {
 	championshipWeek,
-
 	watchUpdatedOn,
 } from "@/lib/watch-postseason";
-import { PostseasonBoard } from "../postseason";
+import { NextKickoff, PostseasonBoard } from "../postseason";
 import { TeamMark } from "./primitives";
 import { DecemberLinks } from "../december-guides";
 import { withPacific } from "@/lib/kickoff-zones";
@@ -305,18 +304,22 @@ export function WatchPage({
 							Find a matchup, check the channel or listen to your school’s radio feed.
 						</p>
 					</div>
-					<div className="watch-hero__stamp">
-						<CalendarDays size={22} aria-hidden="true" />
-						<div>
-							<span>BROADCAST BOARD</span>
-							<strong className="font-display">
-								GUIDE COMPILED <time dateTime={watchUpdatedOn}>{formatDate(watchUpdatedOn).toUpperCase()}</time>
-							</strong>
-							<small>
-								{tvRows.length} designations across {weeks.length} weeks
-							</small>
+					{archive ? (
+						<div className="watch-hero__stamp">
+							<CalendarDays size={22} aria-hidden="true" />
+							<div>
+								<span>BROADCAST BOARD</span>
+								<strong className="font-display">
+									GUIDE COMPILED <time dateTime={watchUpdatedOn}>{formatDate(watchUpdatedOn).toUpperCase()}</time>
+								</strong>
+								<small>
+									{tvRows.length} designations across {weeks.length} weeks
+								</small>
+							</div>
 						</div>
-					</div>
+					) : (
+						<NextKickoff now={serverNow} />
+					)}
 				</div>
 			</header>
 

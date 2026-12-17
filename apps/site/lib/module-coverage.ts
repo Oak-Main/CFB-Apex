@@ -11,8 +11,8 @@ export const moduleCoverage: Record<string, string> = {
   coaches: "Dated coaching and contract coverage: a complete Week 13 coaching audit is unavailable. Calculations using supplied contract inputs are estimates.",
   "coaching-carousel": "Dated coaching and contract coverage: a complete Week 13 coaching audit is unavailable. No new hiring, firing or portal claim is inferred.",
   dfs: "Historical fantasy notes: Week 1, September 7. Current contests, scoring rules, salaries, usage and lock times are unavailable; operator actions remain disabled.",
-  stadiums: "Venue guides retain their original verification dates. Current bag, parking and travel rules have not received a complete Week 13 audit; follow the venue's official guidance.",
-  watch: "Week 13 TV assignments use the dated reviewed schedule. Later weeks and radio entries retain separate source dates; current radio rights and travel rules are not inferred from television listings.",
+  stadiums: "Check the event notice for your game. General stadium policies and special playoff entry rules can differ.",
+  watch: "Bowl and playoff times are Eastern and Pacific. Radio and archived TV listings have separate source dates.",
 };
 
-export const playoffUnavailable = "Current playoff probabilities are withheld: the retained demonstration does not implement the full 2026 qualification rules or a calibrated season model. No official CFP rankings have been released as of October 28; the first release is November 3. The 12-team field includes the four Power Four champions, the highest-ranked team from the other six conferences and seven at-large teams. Notre Dame qualifies if ranked in the final CFP top 12. The four highest-ranked teams receive byes.";
+export const playoffUnavailable = "The 12-team field was announced December 6, 2026. Georgia, Utah, Notre Dame and Wake Forest have first-round byes. We use the confirmed bracket for internal testing. We will keep probabilities private until we can verify their accuracy on games outside the test sample.";

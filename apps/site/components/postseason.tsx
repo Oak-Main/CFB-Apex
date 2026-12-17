@@ -133,7 +133,6 @@ export function PostseasonBoard({ now, scores = false }: { now: number; scores?:
 				</nav>
 			</header>
 			{scores && <Results />}
-			{!scores && <NextKickoff now={now} />}
 			<div className="ps-tools">
 				<label>
 					Search schedule

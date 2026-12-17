@@ -1020,3 +1020,30 @@
 		border: 1px solid CanvasText;
 	}
 }
+
+/* Keep the next game and its channel together above the schedule controls. */
+.watch-hero__inner > .ps-lead {
+	width: 100%;
+	max-width: 470px;
+	margin: 0;
+}
+.watch-hero .ps-lead > div {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+@media (max-width: 1059px) {
+	.watch-hero__inner {
+		padding-block: 22px;
+		gap: 18px;
+	}
+	.watch-hero h1 {
+		max-width: 17ch;
+		font-size: clamp(1.85rem, 8.5vw, 3.6rem);
+		margin-top: 10px;
+		line-height: 1.03;
+		letter-spacing: -0.04em;
+	}
+	.watch-hero__copy > p {
+		display: none;
+	}
+}

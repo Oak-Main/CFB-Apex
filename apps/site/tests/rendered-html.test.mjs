@@ -128,6 +128,20 @@ test("postseason leads the TV and score pages and retains weekly archives", asyn
   assert.doesNotMatch(explicit,/class="ps-row"/);
 });
 
+test("the default TV header leads with the next game and the predictor recognizes the confirmed field", async () => {
+  const guide=withoutComments(await (await fetchRoute("/watch")).text());
+  const header=guide.match(/<header class="watch-hero">([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header?.includes('aria-label="Postseason television"'));
+  assert.equal(guide.match(/aria-label="Postseason television"/g)?.length,1);
+  assert.doesNotMatch(header,/designations across/);
+  const archive=withoutComments(await (await fetchRoute("/watch?week=15")).text());
+  assert.match(archive, /designations across/);
+  const predictor=withoutComments(await (await fetchRoute("/playoff-predictor")).text());
+  assert.match(predictor,/field was announced December 6, 2026/);
+  assert.match(predictor,/href="\/playoff-bracket">View the confirmed bracket/);
+  assert.doesNotMatch(predictor,/No official CFP rankings have been released/);
+});
+
 test("official host, availability and venue links cover this postseason",async()=>{
   for(const [slug,expected] of [["texas","ShopBack Gate"],["miami-fl","HRS Express"],["byu","no-bag policy"],["tennessee","9 a.m. ET"],["san-diego-state","Poinsettia Bowl"]]){
     const html=await (await fetchRoute("/stadiums/"+slug)).text();
