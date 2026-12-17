@@ -12,6 +12,7 @@ import type { BoardWeekSelection } from "@/lib/week-cutover";
 import { WeekSwitch, clockWeek, useBoardWeekCutover } from "./week-switch";
 import { WeekHeaderStrip } from "./primitives";
 import { MarqueeGame } from "./marquee-game";
+import { NextKickoff } from "../postseason";
 import { WeekScoreboard } from "./week-scoreboard";
 import { SaturdayBoard } from "./saturday-board";
 import { LaneHeading } from "./primitives";
@@ -112,6 +113,7 @@ export function BroadcastHomepage({
           <span className="apex-season-word"> SEASON</span>
         </div>
       </div>
+      {!selection?.explicit && <NextKickoff now={selection?.serverNow ?? 0} />}
       <WeekHeaderStrip eyebrow={weekEyebrow} chips={weekChips(board, isLatest, boardPolls.find((poll) => poll.poll === "ap")?.release_date)} />
       <WeekSwitch weeks={weeks} selected={board?.week ?? null} current={current} />
       {board?.note ? <p className="apex-data-note apex-week-note">{board.note}</p> : null}

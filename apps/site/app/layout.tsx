@@ -6,6 +6,7 @@ import { brand, environment } from "@/lib/config";
 import "./globals.css";
 import "./broadcast.css";
 import "./watch.css";
+import "./postseason.css";
 import "./data-boards.css";
 import "./long-tail.css";
 import "./gameday.css";

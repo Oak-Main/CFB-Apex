@@ -1,5 +1,6 @@
 "use client";
 
+import { Availability } from "./postseason";
 import { reportingWeekLabel } from "@/lib/editorial-week-copy";
 
 import { useEffect, useMemo, useState } from "react";
@@ -190,10 +191,11 @@ export function InjuryReportPage({ teams }: { teams: readonly BroadcastTeam[] })
   return (
     <div className="db-page inj-page">
       <DataBoardHero
-        eyebrow="Injury desk · Verified weekly"
+        eyebrow="Injury desk · Dated reports"
         title="The injury report, on the record."
         description={`Dated ${reportingWeekLabel(injuryResearch.week)} reporting, quarterback context and long-term injury updates, alongside clearly separate official game history. Missing players and teams are unknown; this is not a complete college-football injury list.`}
       />
+      <Availability />
       <DataBoardSummary
         label="Injury desk summary"
         caption={`${INJURY_METHOD.schedule} ESPN build snapshot date: ${espnInjuriesAsOf ?? "unknown"}. Supplemental IR source date: ${liveAsOf ?? "unknown"}.`}

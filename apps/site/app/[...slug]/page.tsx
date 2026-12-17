@@ -9,7 +9,7 @@ import { STATIC_ROOTS } from "@/lib/static-roots";
 import { parseWeekParam, selectBoardWeek } from "@/lib/week-cutover";
 import { brand, environment } from "@/lib/config";
 import { decemberGuide, heismanFeature } from "@/lib/december-guides";
-import { december15Bowls, watchDescription, watchTitle, watchUpdatedOn } from "@/lib/watch-postseason";
+import { scheduleSources, watchDescription, watchTitle, watchUpdatedOn } from "@/lib/watch-postseason";
 
 // The scoreboard and ticker follow the request's server clock; never cache.
 export const dynamic = "force-dynamic";
@@ -245,6 +245,10 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
             name: guide.series + ": " + guide.teams.join(" vs "),
             sport: "American football",
             startDate: guide.dateTime,
+            endDate: guide.endDate,
+            eventStatus: "https://schema.org/EventScheduled",
+            performer: guide.teams.map(name => ({ "@type": "SportsTeam", name })),
+            organizer: guide.organizers.map(({name,url}) => ({ "@type":"Organization", name, url })),
             description: guide.description,
             url: new URL("/games/" + guide.id, environment.siteUrl).href,
             image: new URL("/images/" + guide.image + "-2098.webp", environment.siteUrl).href,
@@ -266,7 +270,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
             name: watchTitle,
             description: watchDescription,
             dateModified: watchUpdatedOn,
-            citation: december15Bowls.map(({ source }) => source),
+            citation: [scheduleSources.ncaa, scheduleSources.bowl, scheduleSources.bracket, scheduleSources.abc],
           }).replace(/</g, "\\u003c")}
         </script>
       )}

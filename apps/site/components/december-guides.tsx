@@ -70,6 +70,7 @@ export function DecemberGame({ guide }: { guide: DecemberGuide }) {
         <section>
           <h2>Broadcast and sources</h2>
           <p>{guide.coverage}</p>
+          <p>Game ended at <time dateTime={guide.endDate}>{guide.endLocal}</time> on Dec 12. Organized by {guide.organizers.map((org,i)=><span key={org.url}>{i>0?" and ":""}<a href={org.url}>{org.name}</a></span>)}.</p>
           <ul>
             {guide.sources.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}
           </ul>

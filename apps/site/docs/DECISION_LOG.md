@@ -389,3 +389,6 @@ Adopt the Oak & Main Master AEO Contract (`.agent/rules/aeo-contract.md`, refere
 ## 2026-12-16 — Markdown index routing
 
 Serve the former public index through the Worker so Cloudflare's static asset routing cannot take precedence over the generated Markdown response. Use the generated index when present and retain the original content as the Worker fallback.
+
+### 2026-12-16 · Separate confirmed results from projections
+Use the same event IDs on TV, results, bracket, teams and venue guides. Preserve explicit week routes, verified GameDay data, broadcaster archives and affiliate placements. Use the December CFP bracket and ABC grid for TBS. Keep eligibility and Elo diagnostics offline until new, unseen results validate them. Record the 2027 format separately. The protected site publisher remains the only release path.

@@ -1,5 +1,6 @@
 "use client";
 
+import { FutureFormat, KnockoutTimes, PostseasonBoard, TeamPostseason } from "./postseason";
 import { displayStandings } from "@/lib/standings";
 import { sourceHref } from "@/lib/source-display";
 import { CorrectionComposer } from "./correction-composer";
@@ -423,11 +424,14 @@ function ScoresPage({ mode, favorites, onFavorite, selection }: HomeProps & { se
   return (
     <>
       <PageHeading
-        eyebrow="PRIORITY 01 · SCOREBOARD"
-        title="The slate, without the scavenger hunt."
-        description={`Scores and assigned TV networks from reviewed source snapshots. ${sourceLabel.detail}`}
+        eyebrow="2026–27 · SCOREBOARD"
+        title="College football scores"
+        description={selection?.explicit ? `Scores and assigned TV networks from reviewed source snapshots. ${sourceLabel.detail}` : "Postseason results and upcoming games from reviewed sources. The weekly scoreboard follows below."}
         actions={<span className="freshness">{sourceLabel.badge}</span>}
       />
+      {!selection?.explicit && <PostseasonBoard scores now={selection?.serverNow ?? 0} />}
+      <h2 className="font-display" id="regular-scores">Regular season · Weekly archive</h2>
+      {!selection?.explicit && <p className="panel-note">{sourceLabel.detail}</p>}
       {selection ? (
         <WeekSwitch weeks={boardWeeks} selected={week} current={clockWeek(boardWeeks, selection)} basePath="/scores" />
       ) : null}
@@ -807,7 +811,7 @@ function TeamsPage({ teamSlug }: { teamSlug?: string }) {
 }
 
 function TeamDetail({ team }: { team: Team }) {
-  return <TeamHub {...getTeamHubData(team)} />;
+  return <><TeamPostseason slug={team.slug}/><TeamHub {...getTeamHubData(team)} /></>;
 }
 
 function RankingsPage() {
@@ -1535,7 +1539,9 @@ function CFPBracketPage() {
           2027. The semifinal winners play January 25, 2027 at Allegiant Stadium in
           Las Vegas.
         </p>
+        <KnockoutTimes />
         <p className="apex-citable__links">
+          <a href="/watch#postseason">TV and kickoff times</a> · <a href="/stadiums">First-round visitors</a> · <a href="/injuries#cfp-availability">Availability</a> ·{" "}
           <a href="https://x.com/CFBPlayoff/status/2129630574021399025">
             Official CFP bracket
           </a>
@@ -1547,6 +1553,7 @@ function CFPBracketPage() {
           <a href="/rankings">CFB Apex rankings</a>
         </p>
       </section>
+      <FutureFormat />
       <section
         id="when-to-use-cfb-apex-bracket"
         className="apex-citable__section"
@@ -1877,6 +1884,8 @@ export function HubApp({ path = "/", boardWeek, watchWeek }: { path?: string; bo
     content = (
       <WatchPage
         defaultWeek={watchWeek ?? boardWeek?.week ?? null}
+        serverNow={boardWeek?.serverNow ?? 0}
+        archive={watchWeek != null}
         tvRows={tvRows}
         tvWeeks={tvWeeks}
         broadcastAsOf={broadcastAsOf}

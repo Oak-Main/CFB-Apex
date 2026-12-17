@@ -11,7 +11,6 @@ import {
   portalEvents,
   preseasonRatings,
   providerHealth,
-  scenarioGames,
   stadiums,
   teams,
 } from "../lib/cfb-dataset.ts";
@@ -183,53 +182,23 @@ test("different seeds vary and probabilities stay bounded", () => {
   assert.ok(Math.abs(titleTotal - 1) < 0.001);
 });
 
-test("forced outcomes improve the selected team's path", () => {
-  const baseline = runPlayoffSimulation("force-test", {}, 20_000);
-  // Pick a participant with room to improve; changing weekly data changes ordering.
-  const eligible = (id: string) => {
-    const chance = baseline.results.find((result) => result.teamId === id)?.playoff ?? 0;
-    return chance > 0.01 && chance < 0.99;
-  };
-  let scenario = scenarioGames.find((game) => eligible(game.homeTeamId) || eligible(game.awayTeamId));
-  // Between the last regular-season Saturday and the next board week the only
-  // remaining fixtures (Army-Navy after Week 13) involve no contender, so a
-  // forced result there cannot move a playoff chance. Exercise the same
-  // mechanism on a temporary scenario game between two real contenders.
-  let temporary: (typeof scenarioGames)[number] | undefined;
-  if (!scenario) {
-    const contenders = baseline.results.filter((result) => eligible(result.teamId)).map((result) => result.teamId);
-    assert.ok(contenders.length >= 2, "expected two teams with a nontrivial baseline chance");
-    temporary = { id: "test-forced-outcome", awayTeamId: contenders[0], homeTeamId: contenders[1], week: 14 };
-    scenarioGames.push(temporary);
-    scenario = temporary;
+test("locked field respects scenario winners without changing a confirmed berth", () => {
+  const a=runPlayoffSimulation("force-test",{},10000);
+  const b=runPlayoffSimulation("force-test",{"cfp-texas":"boise-state"},10000);
+  for(const r of [a,b]){
+    assert.equal(r.results.filter(t=>t.playoff===1).length,12);
+    assert.equal(r.results.filter(t=>t.bye===1).length,4);
+    assert.equal(r.results.filter(t=>!t.playoff && t.title).length,0);
+    assert.equal(r.results.find(t=>t.teamId==="usc")?.playoff,0);
+    assert.equal(r.results.find(t=>t.teamId==="boise-state")?.averageSeed,12);
   }
-  try {
-    const winnerId = eligible(scenario.homeTeamId) ? scenario.homeTeamId : scenario.awayTeamId;
-    const team = teams.find((candidate) => candidate.id === winnerId)!;
-    const opponent = teams.find((candidate) => candidate.id === (winnerId === scenario.homeTeamId ? scenario.awayTeamId : scenario.homeTeamId))!;
-    const forced = runPlayoffSimulation("force-test", { [scenario.id]: team.id }, 20_000);
-    const before = baseline.results.find((result) => result.teamId === team.id)!;
-    const after = forced.results.find((result) => result.teamId === team.id)!;
-    const opponentBefore = baseline.results.find((result) => result.teamId === opponent.id)!;
-    const opponentAfter = forced.results.find((result) => result.teamId === opponent.id)!;
-    assert.ok(after.playoff > before.playoff);
-    // With 138 teams the opponent's expected drop is small; allow sampling
-    // noise but never a systematic increase.
-    assert.ok(opponentAfter.playoff <= opponentBefore.playoff + 0.02);
-  } finally {
-    if (temporary) scenarioGames.splice(scenarioGames.indexOf(temporary), 1);
-  }
+  assert.equal(b.results.find(t=>t.teamId==="texas")?.title,0);
+  assert.ok(b.results.find(t=>t.teamId==="boise-state")!.title>a.results.find(t=>t.teamId==="boise-state")!.title);
 });
 
 test("forced outcomes reject nonparticipants and iterations are whole", () => {
-  const [away, home, nonparticipant] = teams;
-  const fixture = { id: "test-nonparticipant", awayTeamId: away.id, homeTeamId: home.id, week: 15 };
-  scenarioGames.push(fixture);
-  try {
-    assert.deepEqual(normalizeForcedOutcomes({ [fixture.id]: nonparticipant.id }), {});
-  } finally {
-    scenarioGames.pop();
-  }
+  assert.deepEqual(normalizeForcedOutcomes({"cfp-texas":"usc","imaginary":"texas"}),{});
+  assert.deepEqual(normalizeForcedOutcomes({"cfp-texas":"texas"}),{"cfp-texas":"texas"});
   const result = runPlayoffSimulation("fractional", {}, 1_000.5);
   assert.equal(result.iterations, 1_000);
   assert.ok(Math.abs(result.results.reduce((sum, item) => sum + item.title, 0) - 1) < 0.001);

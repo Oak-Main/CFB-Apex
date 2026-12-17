@@ -1,0 +1,126 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { games, teams } from "../lib/cfb-dataset.ts";
+import { nextWindow, postseason, firstRound, playoff, resolveSchedule } from "../lib/watch-postseason.ts";
+import { type Candidate, replay, playBracket, selectField } from "../lib/playoff-model.ts";
+import { firstRoundVenues } from "../lib/playoff-venues.ts";
+import { selected2026, simulateLockedField } from "../lib/simulation.ts";
+
+test("coverage is complete, chronological and linked to real members", () => {
+	assert.equal(postseason.length, 44);
+	assert.equal(new Set(postseason.map((g) => g.id)).size, 44);
+	assert.equal(playoff.length, 11);
+	assert.equal(firstRound.length, 4);
+	assert.equal(postseason.filter((g) => g.network.includes("TBS")).length, 5);
+	const ids = new Set(teams.map((t) => t.slug));
+	for (const [i, g] of postseason.entries()) {
+		assert.ok(Date.parse(g.start) > (i ? Date.parse(postseason[i - 1].start) : 0));
+		assert.ok(g.slugs.every((t) => ids.has(t)));
+		assert.ok(g.network && g.players && g.venue);
+	}
+	assert.equal(nextWindow(Date.parse("2026-12-18T16:00Z"))?.id, "gasparilla-bowl");
+	assert.equal(nextWindow(Date.parse("2027-01-26T02:00Z")), undefined);
+	const result = {
+		winner: "Texas",
+		slug: "texas",
+		score: "Texas 17, Boise State 10",
+		source: "https://example.org/fixture",
+	};
+	assert.equal(
+		resolveSchedule({ "cfp-texas": result }).find((g) => g.id === "rose-bowl")?.players,
+		"Wake Forest vs Texas",
+	);
+	assert.throws(() => resolveSchedule({ "cfp-byu": result }));
+	assert.throws(() => resolveSchedule({ "rose-bowl": result }));
+});
+
+test("host directory and guide labels include the visible date and both kickoff times", () => {
+	assert.deepEqual(firstRoundVenues.map((game) => game.kickoff), [
+		"Fri, Dec 18 · 8:00 PM ET / 5:00 PM PT",
+		"Sat, Dec 19 · 12:00 PM ET / 9:00 AM PT",
+		"Sat, Dec 19 · 3:30 PM ET / 12:30 PM PT",
+		"Sat, Dec 19 · 7:30 PM ET / 4:30 PM PT",
+	]);
+});
+
+test("qualification requires four champions and the highest eligible G6 program, with at-large order preserved", () => {
+	const ballot: Candidate[] = Array.from({ length: 30 }, (_, i) => ({
+		id: "t" + i,
+		rank: i + 1,
+		conference: ["ACC", "Big Ten", "Big 12", "SEC"][i] ?? "Independent",
+		eligible: true,
+		qualifyingGames: 10,
+		champion: i < 4,
+	}));
+	ballot[27].conference = "MAC";
+	ballot[28].conference = "Sun Belt";
+	ballot[4].eligible = false;
+	for (const year of [2026, 2027] as const) {
+		const field = selectField(year, ballot);
+		assert.equal(field.length, year === 2026 ? 12 : 24);
+		assert.equal(field.at(-1), "t27");
+		assert.ok(!field.includes("t4"));
+	}
+	assert.throws(() => selectField(2026, ballot.slice(1)));
+	ballot[0].qualifyingGames = 9;
+	assert.throws(() => selectField(2027, ballot));
+	ballot[0].waiver = true;
+	assert.equal(selectField(2027, ballot).length, 24);
+});
+
+test("all 65,536 campus outcomes produce eight distinct quarterfinalists in the published positions", () => {
+	const field = Array.from({ length: 24 }, (_, i) => String(i + 1));
+	const hosts = [1, 8, 5, 4, 6, 3, 7, 2];
+	for (let mask = 0; mask < 65536; mask++) {
+		const q = new Set<string>();
+		playBracket(field, (a, b, campus, i) => {
+			if (i < 8 && (+a !== 17 - hosts[i] || +b !== 16 + hosts[i])) throw Error("round one");
+			if (i >= 8 && i < 16 && (+a !== hosts[i - 8] || ![17 - Number(a), 16 + Number(a)].includes(+b)))
+				throw Error("round two");
+			if (campus !== i < 16) throw Error("venue");
+			if (i >= 16 && i < 20) {
+				q.add(a);
+				q.add(b);
+			}
+			return mask & (1 << i) ? b : a;
+		});
+		assert.equal(q.size, 8);
+	}
+	const forecast = simulateLockedField(
+		"fixture",
+		field,
+		new Map(field.map((id) => [id, 1500])),
+		new Map([[0, "17"]]),
+		1000,
+	);
+	assert.equal(forecast.results.filter((r) => r.bye).length, 8);
+	assert.equal(forecast.results.find((r) => r.teamId === "16")?.title, 0);
+});
+
+test("the confirmed field follows the official first round and next opponent", () => {
+	const gamesPlayed: string[][] = [];
+	playBracket(selected2026, (a, b) => {
+		gamesPlayed.push([a, b]);
+		return a;
+	});
+	assert.equal(gamesPlayed.length, 11);
+	for (const [i, [host, visitor]] of gamesPlayed.slice(0, 4).entries()) {
+		const event = firstRound.find((g) => g.slugs[1] === host)!;
+		assert.equal(event.slugs[0], visitor);
+		assert.equal(playoff.find((g) => g.id === event.next)?.slugs[0], gamesPlayed[i + 4][0]);
+	}
+});
+test("a time cutoff excludes future outcomes and no unranked schedule proxy is used", () => {
+	const ids = teams.map((t) => t.id);
+	const cutoff = Date.parse("2026-11-01");
+	const r = replay(ids, games, cutoff);
+	assert.ok(r.samples.length > 100 && r.samples.every((row) => row.day < "2026-11-01"));
+	assert.deepEqual(
+		replay(
+			ids,
+			games.filter((g) => Date.parse(g.date) < cutoff),
+			cutoff,
+		),
+		r,
+	);
+});

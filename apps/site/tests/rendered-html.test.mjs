@@ -107,27 +107,49 @@ test("championship watch and GameDay use the reviewed campuses and neutral sites
   assert.doesNotMatch(command, /Texas at Georgia/);
 });
 
-test("Tuesday bowl matchups and TV windows stay in the ESPN Events table", async () => {
-  const response = await fetchRoute("/watch");
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  const bowls = html.match(/<caption[^>]*>Bowls run by ESPN Events<\/caption>[\s\S]*?<\/table>/)?.[0];
-  const playoff = html.match(/<caption[^>]*>College Football Playoff<\/caption>[\s\S]*?<\/table>/)?.[0];
-  assert.ok(bowls);
-  assert.ok(playoff);
-  const rows = [...bowls.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([, row]) =>
-    [...row.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(([, cell]) => visibleText(cell)),
-  );
-  assert.deepEqual(rows.find(([bowl]) => bowl?.includes("Kennesaw State")), [
-    "Salute to Veterans Bowl · Kennesaw State vs. Tulsa · Montgomery, Ala.", "Tue, Dec. 15", "5:30 PM", "ESPN",
-  ]);
-  assert.deepEqual(rows.find(([bowl]) => bowl?.includes("North Texas")), [
-    "Frisco Football Classic · Buffalo vs. North Texas · Frisco, Texas", "Tue, Dec. 15", "9:00 PM", "ESPN",
-  ]);
-  assert.doesNotMatch(visibleText(playoff), /Kennesaw State|North Texas/);
-  assert.match(html, /<title>2026–27 College Football Bowl &amp; CFP TV Schedule/);
-  assert.match(html.replaceAll("<!-- -->", ""), /<time dateTime="2026-12-15T22:30:00Z">2:30 PM PT/);
-  assert.match(html.replaceAll("<!-- -->", ""), /<time dateTime="2026-12-16T02:00:00Z">6:00 PM PT/);
+test("postseason leads the TV and score pages and retains weekly archives", async () => {
+  for (const route of ["/watch", "/scores"]) {
+    const response=await fetchRoute(route);
+    assert.equal(response.status,200);
+    const html=withoutComments(await response.text());
+    assert.ok(html.indexOf('id="postseason"') < html.indexOf(route==="/watch"?'id="tv-board"':'id="regular-scores"'));
+    assert.equal((html.match(/class="ps-row"/g)??[]).length,44);
+    const text=visibleText(html);
+    for (const value of ["UConn vs Florida Atlantic","Cincinnati vs Alabama","Tulsa 29, Kennesaw State 23",
+      "North Texas 44, Buffalo 35","Dec 15","5:30 PM ET / 2:30 PM PT","9:00 PM ET / 6:00 PM PT",
+      "Utah vs Texas Tech/Miami winner","Georgia vs Indiana/BYU winner","Notre Dame vs Iowa/Tennessee winner",
+      "Wake Forest vs Boise State/Texas winner","Poinsettia Bowl","Holiday Bowl","TNT, TBS, truTV, HBO Max"]) assert.ok(text.includes(value),value);
+    assert.doesNotMatch(text,/Cotton, Peach or Rose|Other bowls are not on it yet/);
+    if(route==="/watch")assert.match(html, /<title>2026–27 College Football Bowl &amp; CFP TV Schedule/);
+  }
+  const tv=withoutComments(await (await fetchRoute("/watch?week=15")).text());
+  assert.ok(tv.indexOf('id="tv-board"') < tv.indexOf('id="postseason"'));
+  const explicit=await (await fetchRoute("/scores?week=15")).text();
+  assert.doesNotMatch(explicit,/class="ps-row"/);
+});
+
+test("official host, availability and venue links cover this postseason",async()=>{
+  for(const [slug,expected] of [["texas","ShopBack Gate"],["miami-fl","HRS Express"],["byu","no-bag policy"],["tennessee","9 a.m. ET"],["san-diego-state","Poinsettia Bowl"]]){
+    const html=await (await fetchRoute("/stadiums/"+slug)).text();
+    assert.ok(html.includes('id="cfp-host-entry"') && visibleText(html).includes(expected),slug);
+  }
+  const injuries=visibleText(await(await fetchRoute("/injuries")).text());
+  assert.match(injuries,/90 minutes/);
+  assert.match(injuries,/6:30 PM ET \/ 3:30 PM PT/);
+  const bracket=visibleText(await(await fetchRoute("/playoff-bracket")).text());
+  assert.match(bracket,/16 campus games/);
+  assert.match(bracket,/Fiesta Bowl · Utah vs Texas Tech\/Miami winner/);
+});
+
+test("past guide schema carries sourced end times and no expired offers",async()=>{
+  for (const [id,expected] of [["2026-12-12-celebration-bowl","15:58:00-05:00"],["2026-12-12-navy-at-army","18:20:00-05:00"]]){
+    const html=await(await fetchRoute("/games/"+id)).text();
+    const row=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(x=>JSON.parse(x[1])).find(x=>x["@type"]==="SportsEvent");
+    assert.ok(row.endDate.endsWith(expected) && Date.parse(row.endDate)>Date.parse(row.startDate));
+    assert.deepEqual(row.performer,row.competitor);
+    assert.ok(row.organizer.length && row.eventStatus);
+    assert.equal(row.offers,undefined);
+  }
 });
 
 test("server-renders the finished home utility", async () => {
@@ -244,7 +266,7 @@ test("www canonicalizes to the apex domain without losing the request target", a
 
 test("critical product routes render dataset-backed content", async () => {
   const routes = [
-    ["/scores", /The slate, without the scavenger hunt/],
+    ["/scores", /College football scores/],
     ["/scores", /Select scoreboard week/],
     ["/rankings", /AP and Coaches, straight from the release/],
     ["/transfer-portal", /Cole Adams/],

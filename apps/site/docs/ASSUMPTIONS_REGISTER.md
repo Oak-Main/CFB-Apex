@@ -254,3 +254,6 @@ The AP ballot released December 6 covers games through December 5. The November 
 ## 2026-12-16 — Markdown index routing
 
 The AEO KV namespace holds the generated Markdown index. The Worker can return the bundled editorial index when the KV entry is unavailable.
+
+### 2026-12-16 · Bowl window
+The 44 events from December 18 through January 25 are reviewed schedules. Date rollover changes the next game, never a result. The San Juan game links to the organizer until verified. Official availability reports take precedence over October research. Stadium parking restrictions, ticket gate times and kickoff times are distinct. The 2027 early-round dates remain open. No ticket offers are inferred for completed events.
