@@ -307,6 +307,11 @@ test("every targeted search page has a unique title and a bounded description", 
   }
 });
 
+test("a final with different provider times identifies the listed kickoff", () => {
+  const metadata = searchMetadataFor("games", "2026-10-31-wisconsin-at-iowa");
+  assert.match(metadata?.description ?? "", /Listed kickoff: 12:00 PM ET on Fox\./);
+});
+
 test("injury desk: ESPN base maps to dataset teams, long-term rule holds, cadence works", async () => {
   const injury = await import("../lib/injury-report.ts");
   // ESPN's college feed populates through the season — early season may be thin;

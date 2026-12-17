@@ -140,7 +140,8 @@ function gameMetadata(game: Game | undefined, guide: DecemberGuide | undefined) 
   const key = [tag, date].filter(Boolean).join(" · ");
   const namedEvent = guide && !/\b(?:at|vs)\b/.test(guide.short);
   const lead = final ? `${namedEvent ? `${guide.short} final` : "Final"} on ${date}: ${final}.` : `${matchup} on ${date}.`;
-  const timing = schedule ? `${guide ? "Scheduled kickoff" : kickoff ? "Kickoff" : "TV"}: ${schedule}. ` : "";
+  const kickoffLabel = guide ? "Scheduled kickoff" : game?.status === "final" ? "Listed kickoff" : "Kickoff";
+  const timing = schedule ? `${kickoff ? kickoffLabel : "TV"}: ${schedule}. ` : "";
   const gameTitle = guide
     ? title(`${guide.short}: ${guide.final}`, namedEvent ? `${guide.short}: ${score} Final` : `${guide.final} Final`)
     : title(`${matchup}: ${key}`, `${shortMatchup}: ${key}`, `${matchup} · ${date}`, `${shortMatchup} · ${date}`);
