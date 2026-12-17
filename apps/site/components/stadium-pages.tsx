@@ -19,6 +19,7 @@ import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
+import { eventDay, eventTime, postseason, scheduleLink } from "@/lib/watch-postseason";
 import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
 
 interface StadiumDirectoryProps {
@@ -347,6 +348,15 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
         </div>
       </header>
 
+      {stadium.slug === "san-diego-state" && (
+        <aside className="lt-venue-note" id="cfp-host-entry">
+          <h2>December bowls at Snapdragon Stadium</h2>
+          {postseason.filter(g=>g.guide===stadium.slug).map(g=><p key={g.id}>
+            <a href={scheduleLink(g.id)}>{g.name} · {g.players}</a> · {eventDay(g.start)} · {eventTime(g.start)} · {g.network} ·{" "}
+            <a href={g.id==="holiday-bowl"?"https://holidaybowl.com/game-day/holiday-bowl-faqs/":"https://poinsettiabowl.com/stadium-parking/"}>Event parking and entry</a>
+          </p>)}
+        </aside>
+      )}
       {entry && firstRound && (
         <section className="lt-section" aria-labelledby="cfp-host-entry">
           <div className="lt-section-heading">
@@ -354,6 +364,8 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
           </div>
           <div className="lt-venue-note">
             <p><time dateTime={firstRound.dateTime}>{firstRound.kickoff}</time> · <a href={entry.event}>Official host event notice</a></p>
+            <p>Checked Dec 16, 2026 · <a href={scheduleLink(firstRound.id)}>{firstRound.network}</a> · <a href="/playoff-bracket">Quarterfinal path</a></p>
+            {"parking" in entry && <p>{entry.parking} <a href={entry.parkingUrl}>Parking and access</a></p>}
             <p>{entry.gates} <a href={entry.gatesUrl}>Gate information</a></p>
             <p>{entry.bags} <a href={entry.bagsUrl}>Official bag policy</a></p>
           </div>

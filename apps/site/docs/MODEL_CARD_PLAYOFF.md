@@ -1,9 +1,11 @@
-# Model card — playoff simulator
+# Internal playoff model
 
-Version: `playoff-2026.3.0-demo`
+Version `locked-bracket-elo-v1-private`. The public API and predictor withhold estimates. The confirmed 2026 field is an input. Matching that field does not measure predictive skill.
 
-Purpose: demonstrate version-labeled fictional membership, valid scenario assumptions, seeded Monte Carlo, playoff/bye/title probabilities, and a reproducible URL.
+Selection before a field is final requires a complete reviewed ranking with unique ranks, eligibility and conference designations. The four A4 champions and highest eligible G6 team qualify. Fill the other seven (2026) or nineteen (2027) places in ranking order. For 2027 review any qualifying schedule below ten games and require a documented waiver. Conference and committee eligibility decisions, including the one-FCS-win limit, belong to the reviewer. Do not project an ordered ballot from missing evidence.
 
-Random draws derive from `seed|iteration|entity|drawType`; array ordering does not share mutable RNG state. Runs are bounded to 1,000–100,000. The UI reports iteration count, maximum Wilson half-width, and whether the configured 0.5 percentage-point precision target converged.
+After selection the model locks all seeds. Rating starts at 1500. Each reviewed FBS final updates both sides in chronological order with Elo K=24 and a 45-point home advantage on campus. Neutral sites have no bonus. Both parameters are experimental. Unscored games and unknown members are excluded. Results used for the Dec 18 opening freeze precede 2026-12-18T00:00Z. Missing opponents supply no synthetic evidence. Draws are keyed by seed, iteration, game and participants. An official result overrides any first-round scenario. An invalid later winner fails closed.
 
-The fixture approximation ranks fictional teams from strength, a two-sided winner/loser adjustment for selected fixture games, and seeded volatility. Scenario selections are validated against each game's participants. It is not a committee forecast and implements only field size, bye count, fixture membership, and version labels—not real eligibility, conference paths, championship rules, tiebreakers, or schedule resolution. Live activation requires official season rules, historical backtests, calibration, immutable snapshots, and compute/rate limits.
+The 2026 field has four byes. The 2027 field has eight byes with two campus rounds. The bracket carries one winner per game and one champion. Confirm each season against the [CFP format](https://collegefootballplayoff.com/sports/2026/11/9/24-team-format) and the [2026 official bracket](https://collegefootballplayoff.com/documents/download/2026/12/7/2027_CFP_Bracket_Horizontal.pdf).
+
+Run `node --experimental-strip-types scripts/postseason-evaluate.mjs` inside apps/site for rolling game Brier error, observed frequencies and the locked-field diagnostic. This replay does not validate future CFP selection. Before releasing probabilities, freeze dated, independent preseason and pre-kickoff forecasts, evaluate unseen postseason games and selections separately, compare against base rates and seed picks, and review calibration by probability range. No new public probabilities are authorized by a successful mechanical test.

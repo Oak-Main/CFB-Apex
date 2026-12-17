@@ -1,4 +1,4 @@
-export const watchUpdatedOn = "2026-12-14";
+export const watchUpdatedOn = "2026-12-16";
 export const watchTitle = "2026–27 College Football Bowl & CFP TV Schedule";
 export const watchDescription = "See 2026–27 college football bowl and College Football Playoff dates, kickoff times, TV channels, and sources. Find official team radio and ticket links.";
 
@@ -8,44 +8,119 @@ export const december15Bowls = [
 ] as const;
 export const championshipWeek = 14;
 
-export const postseasonTables = [
-	{
-		caption: "College Football Playoff",
-		columns: ["Round", "Game", "Date", "Time (ET)", "Network"],
-		rows: [
-			["First Round", "Indiana at BYU, LaVell Edwards Stadium", "Fri, Dec. 18", "8:00 PM", "ESPN"],
-			["First Round", "Iowa at Tennessee, Neyland Stadium", "Sat, Dec. 19", "Noon", "ABC and ESPN"],
-			["First Round", "Boise State at Texas, DKR–Texas Memorial Stadium", "Sat, Dec. 19", "3:30 PM", "TNT, truTV and HBO Max"],
-			["First Round", "Texas Tech at Miami, Hard Rock Stadium", "Sat, Dec. 19", "7:30 PM", "TNT, truTV and HBO Max"],
-			["Quarterfinal", "Fiesta Bowl, Glendale, Ariz.", "Wed, Dec. 30", "7:30 PM", "TNT, truTV and HBO Max"],
-			["Quarterfinal", "Cotton, Peach or Rose", "Fri, Jan. 1", "Noon", "TNT, truTV and HBO Max"],
-			["Quarterfinal", "Cotton, Peach or Rose", "Fri, Jan. 1", "4:00 PM", "ABC and ESPN"],
-			["Quarterfinal", "Cotton, Peach or Rose", "Fri, Jan. 1", "8:00 PM", "ESPN"],
-			["Semifinal", "Orange Bowl, Miami Gardens, Fla.", "Thu, Jan. 14", "7:30 PM", "TNT, truTV and HBO Max"],
-			["Semifinal", "Sugar Bowl, New Orleans", "Fri, Jan. 15", "7:30 PM", "ABC and ESPN"],
-			["National Championship", "Allegiant Stadium, Las Vegas", "Mon, Jan. 25", "7:30 PM", "ABC and ESPN"],
-		],
-	},
-	{
-		caption: "Bowls run by ESPN Events",
-		columns: ["Bowl", "Date", "Time (ET)", "Network"],
-		rows: [
-			["Celebration Bowl · Final: Prairie View A&M 51, South Carolina State 34", "Sat, Dec. 12", "Noon", "ABC"],
-			...december15Bowls.map(({ bowl, teams, city, timeEt }) => [`${bowl} · ${teams} · ${city}`, "Tue, Dec. 15", timeEt, "ESPN"]),
-			["Boca Raton Bowl", "Fri, Dec. 18", "11:00 AM", "ESPN"],
-			["Gasparilla Bowl, Tampa", "Fri, Dec. 18", "2:30 PM", "ESPN"],
-			["Myrtle Beach Bowl, Conway, S.C.", "Mon, Dec. 21", "11:00 AM", "ESPN"],
-			["Famous Idaho Potato Bowl, Boise", "Mon, Dec. 21", "2:30 PM", "ESPN"],
-			["Cure Bowl, Orlando", "Tue, Dec. 22", "5:00 PM", "ESPN"],
-			["Armed Forces Bowl, Fort Worth", "Wed, Dec. 23", "5:30 PM", "ESPN"],
-			["Frisco Bowl, Frisco, Texas", "Wed, Dec. 23", "9:00 PM", "ESPN"],
-			["New Mexico Bowl, Albuquerque", "Thu, Dec. 24", "2:30 PM", "ESPN"],
-			["Hawai'i Bowl, Honolulu", "Thu, Dec. 24", "7:00 PM", "ESPN"],
-			["Fenway Bowl, Boston", "Sat, Dec. 26", "2:00 PM", "ESPN"],
-			["Birmingham Bowl", "Tue, Dec. 29", "2:00 PM", "ESPN"],
-			["Las Vegas Bowl", "Thu, Dec. 31", "3:45 PM", "ESPN"],
-			["Texas Bowl, Houston", "Thu, Dec. 31", "7:30 PM", "ESPN"],
-			["First Responder Bowl, Dallas", "Sat, Jan. 2", "3:30 PM", "ABC"],
-		],
-	},
+
+export const scheduleSources = {
+  abc: "https://abc.com/news/1955a242-157c-4a73-8942-eaa7ac4f8244/category/1138628",
+  bracket: "https://collegefootballplayoff.com/documents/download/2026/12/7/2027_CFP_Bracket_Horizontal.pdf",
+  ncaa: "https://www.ncaa.com/news/football/article/2026-12-15/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times",
+  bowl: "https://bowlseason.com/sports/bowl/schedule/2026-27",
+  change: "https://collegefootballplayoff.com/news/2026/11/9/24-team-expansion",
+  format: "https://collegefootballplayoff.com/sports/2026/11/9/24-team-format",
+  future: "https://collegefootballplayoff.com/sports/2018/8/31/cfp-games-schedule",
+  texasb: "https://www.kinderstexasbowl.com/?newsID=20",
+  reports: "https://collegefootballplayoff.com/sports/2026/12/8/reports",
+} as const;
+
+// Kickoffs are Eastern with explicit UTC offsets. IDs survive changes to dates,
+// participants and sponsors. No winner enters the bracket before review.
+type Round = "bowl" | "R" | "Q" | "S" | "F";
+type Slot = [id: string, start: string, round: Round, name: string, teams: string, venue: string, network: string, slugs: string[]];
+const slots: Slot[] = [
+  ["boca-raton-bowl", "2026-12-18T11:00:00-05:00", "bowl", "Boca Raton Bowl", "UConn vs Florida Atlantic", "Flagler Credit Union Stadium", "ESPN", ["uconn", "florida-atlantic"]],
+  ["gasparilla-bowl", "2026-12-18T14:30:00-05:00", "bowl", "Gasparilla Bowl", "Cincinnati vs Alabama", "Raymond James Stadium", "ESPN", ["cincinnati", "alabama"]],
+  ["cfp-byu", "2026-12-18T20:00:00-05:00", "R", "CFP first round", "Indiana at BYU", "LaVell Edwards Stadium", "ESPN", ["indiana", "byu"]],
+  ["cfp-tennessee", "2026-12-19T12:00:00-05:00", "R", "CFP first round", "Iowa at Tennessee", "Neyland Stadium", "ABC, ESPN", ["iowa", "tennessee"]],
+  ["cfp-texas", "2026-12-19T15:30:00-05:00", "R", "CFP first round", "Boise State at Texas", "DKR–Texas Memorial Stadium", "TNT, TBS, truTV, HBO Max", ["boise-state", "texas"]],
+  ["cfp-miami-fl", "2026-12-19T19:30:00-05:00", "R", "CFP first round", "Texas Tech at Miami", "Hard Rock Stadium", "TNT, TBS, truTV, HBO Max", ["texas-tech", "miami-fl"]],
+  ["myrtle-beach-bowl", "2026-12-21T11:00:00-05:00", "bowl", "Myrtle Beach Bowl", "App State vs Middle Tennessee", "Brooks Stadium", "ESPN", ["appalachian-state", "middle-tennessee"]],
+  ["famous-idaho-potato-bowl", "2026-12-21T14:30:00-05:00", "bowl", "Famous Idaho Potato Bowl", "Western Michigan vs Texas State", "Albertsons Stadium", "ESPN", ["western-michigan", "texas-state"]],
+  ["puerto-rico-bowl", "2026-12-22T13:30:00-05:00", "bowl", "Puerto Rico Bowl", "Delaware vs Miami (Ohio)", "Juan Ramón Loubriel Stadium", "ESPN", ["delaware", "miami-oh"]],
+  ["cure-bowl", "2026-12-22T17:00:00-05:00", "bowl", "Cure Bowl", "Toledo vs Georgia Southern", "Acrisure Bounce House", "ESPN", ["toledo", "georgia-southern"]],
+  ["independence-bowl", "2026-12-22T20:30:00-05:00", "bowl", "Independence Bowl", "Arizona State vs Washington", "Independence Stadium", "ESPN", ["arizona-state", "washington"]],
+  ["new-orleans-bowl", "2026-12-23T14:00:00-05:00", "bowl", "New Orleans Bowl", "Louisiana vs Jacksonville State", "Caesars Superdome", "ESPN", ["louisiana", "jacksonville-state"]],
+  ["armed-forces-bowl", "2026-12-23T17:30:00-05:00", "bowl", "Armed Forces Bowl", "UTSA vs Air Force", "Amon G. Carter Stadium", "ESPN", ["utsa", "air-force"]],
+  ["poinsettia-bowl", "2026-12-23T19:30:00-05:00", "bowl", "Poinsettia Bowl", "Stanford vs Oregon State", "Snapdragon Stadium", "The CW", ["stanford", "oregon-state"]],
+  ["frisco-bowl", "2026-12-23T21:00:00-05:00", "bowl", "Frisco Bowl", "Liberty vs New Mexico", "Ford Center at The Star", "ESPN", ["liberty", "new-mexico"]],
+  ["new-mexico-bowl", "2026-12-24T14:30:00-05:00", "bowl", "New Mexico Bowl", "Wyoming vs Tulane", "University Stadium", "ESPN", ["wyoming", "tulane"]],
+  ["hawaii-bowl", "2026-12-24T19:00:00-05:00", "bowl", "Hawaiʻi Bowl", "San Diego State vs UNLV", "Clarence T.C. Ching Athletics Complex", "ESPN", ["san-diego-state", "unlv"]],
+  ["pinstripe-bowl", "2026-12-26T12:00:00-05:00", "bowl", "Pinstripe Bowl", "Virginia vs Northwestern", "Yankee Stadium", "ABC", ["virginia", "northwestern"]],
+  ["fenway-bowl", "2026-12-26T14:00:00-05:00", "bowl", "Fenway Bowl", "James Madison vs Pittsburgh", "Fenway Park", "ESPN", ["james-madison", "pittsburgh"]],
+  ["dukes-mayo-bowl", "2026-12-26T15:30:00-05:00", "bowl", "Duke’s Mayo Bowl", "Illinois vs North Carolina", "Bank of America Stadium", "ABC", ["illinois", "north-carolina"]],
+  ["68-ventures-bowl", "2026-12-26T17:30:00-05:00", "bowl", "68 Ventures Bowl", "Marshall vs Central Michigan", "Hancock Whitney Stadium", "ESPN", ["marshall", "central-michigan"]],
+  ["cactus-bowl", "2026-12-26T19:30:00-05:00", "bowl", "Cactus Bowl", "Minnesota vs UCF", "Mountain America Stadium", "ABC", ["minnesota", "ucf"]],
+  ["military-bowl", "2026-12-28T14:00:00-05:00", "bowl", "Military Bowl", "Army vs Virginia Tech", "Navy–Marine Corps Memorial Stadium", "ESPN", ["army", "virginia-tech"]],
+  ["holiday-bowl", "2026-12-28T17:00:00-05:00", "bowl", "Holiday Bowl", "Duke vs Arizona", "Snapdragon Stadium", "The CW", ["duke", "arizona"]],
+  ["birmingham-bowl", "2026-12-29T14:00:00-05:00", "bowl", "Birmingham Bowl", "East Carolina vs South Carolina", "Protective Stadium", "ESPN", ["east-carolina", "south-carolina"]],
+  ["pop-tarts-bowl", "2026-12-29T17:30:00-05:00", "bowl", "Pop-Tarts Bowl", "Oklahoma State vs Clemson", "Camping World Stadium", "ESPN", ["oklahoma-state", "clemson"]],
+  ["alamo-bowl", "2026-12-29T21:00:00-05:00", "bowl", "Alamo Bowl", "Houston vs Oregon", "Alamodome", "ESPN", ["houston", "oregon"]],
+  ["gator-bowl", "2026-12-30T11:30:00-05:00", "bowl", "Gator Bowl", "Louisville vs Auburn", "EverBank Stadium", "ESPN", ["louisville", "auburn"]],
+  ["music-city-bowl", "2026-12-30T15:00:00-05:00", "bowl", "Music City Bowl", "Penn State vs Kentucky", "Nissan Stadium", "ESPN", ["penn-state", "kentucky"]],
+  ["fiesta-bowl", "2026-12-30T19:30:00-05:00", "Q", "Fiesta Bowl", "Utah", "State Farm Stadium", "TNT, TBS, truTV, HBO Max", ["utah"]],
+  ["reliaquest-bowl", "2026-12-31T12:00:00-05:00", "bowl", "ReliaQuest Bowl", "Florida vs Nebraska", "Raymond James Stadium", "ESPN", ["florida", "nebraska"]],
+  ["sun-bowl", "2026-12-31T14:00:00-05:00", "bowl", "Sun Bowl", "SMU vs UCLA", "Sun Bowl Stadium", "CBS", ["smu", "ucla"]],
+  ["las-vegas-bowl", "2026-12-31T15:45:00-05:00", "bowl", "Las Vegas Bowl", "USC vs Ole Miss", "Allegiant Stadium", "ESPN", ["usc", "ole-miss"]],
+  ["texas-bowl", "2026-12-31T19:30:00-05:00", "bowl", "Texas Bowl", "Baylor vs Missouri", "Reliant Stadium (NRG Stadium), Houston", "ESPN", ["baylor", "missouri"]],
+  ["cotton-bowl", "2027-01-01T12:00:00-05:00", "Q", "Cotton Bowl", "Notre Dame", "AT&T Stadium", "TNT, TBS, truTV, HBO Max", ["notre-dame"]],
+  ["peach-bowl", "2027-01-01T16:00:00-05:00", "Q", "Peach Bowl", "Georgia", "Mercedes-Benz Stadium", "ABC, ESPN", ["georgia"]],
+  ["rose-bowl", "2027-01-01T20:00:00-05:00", "Q", "Rose Bowl", "Wake Forest", "Rose Bowl Stadium", "ESPN", ["wake-forest"]],
+  ["citrus-bowl", "2027-01-02T12:00:00-05:00", "bowl", "Citrus Bowl", "Oklahoma vs Wisconsin", "Camping World Stadium", "ABC", ["oklahoma", "wisconsin"]],
+  ["first-responder-bowl", "2027-01-02T15:30:00-05:00", "bowl", "First Responder Bowl", "Memphis vs Louisiana Tech", "Gerald J. Ford Stadium", "ABC", ["memphis", "louisiana-tech"]],
+  ["arizona-bowl", "2027-01-02T16:30:00-05:00", "bowl", "Arizona Bowl", "Ohio vs North Dakota State", "Casino del Sol Stadium", "The CW", ["ohio", "north-dakota-state"]],
+  ["liberty-bowl", "2027-01-02T19:30:00-05:00", "bowl", "Liberty Bowl", "Iowa State vs LSU", "Simmons Bank Liberty Stadium", "ABC", ["iowa-state", "lsu"]],
+  ["orange-bowl", "2027-01-14T19:30:00-05:00", "S", "Orange Bowl", "", "Hard Rock Stadium", "TNT, TBS, truTV, HBO Max", []],
+  ["sugar-bowl", "2027-01-15T19:30:00-05:00", "S", "Sugar Bowl", "", "Caesars Superdome", "ABC, ESPN", []],
+  ["cfp-championship", "2027-01-25T19:30:00-05:00", "F", "CFP championship", "", "Allegiant Stadium", "ABC, ESPN", []],
 ];
+
+const paths: Record<string, string[]> = {
+  "fiesta-bowl": ["cfp-miami-fl"], "cotton-bowl": ["cfp-tennessee"],
+  "peach-bowl": ["cfp-byu"], "rose-bowl": ["cfp-texas"],
+  "orange-bowl": ["rose-bowl","peach-bowl"], "sugar-bowl": ["cotton-bowl","fiesta-bowl"],
+  "cfp-championship": ["orange-bowl","sugar-bowl"],
+};
+export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
+const finals: Record<string, ReviewedFinal> = {};
+export function resolveSchedule(results: Record<string, ReviewedFinal>) {
+  const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
+  const schedule = slots.map(([id,start,round,name,teams,venue,network,participants]) => {
+    const slugs = [...participants];
+    const labels = teams ? [teams] : [];
+    for (const from of paths[id] ?? []) {
+      const game = complete.get(from);
+      if (!game) throw new Error("Missing playoff predecessor " + from);
+      const result = results[from];
+      if (result) {
+        labels.push(result.winner);
+        slugs.push(result.slug);
+      } else {
+        labels.push((from.startsWith("cfp-") ? game.players.replace(" at ", "/") : game.name) + " winner");
+      }
+    }
+    const players = labels.join(" vs ");
+    const result = results[id];
+    if (result && (slugs.length !== 2 || !slugs.includes(result.slug) || !players.includes(result.winner)
+      || !result.score || !result.source.startsWith("https://"))) throw new Error("Invalid result for " + id);
+    complete.set(id, { players, name, slugs });
+    const next = slots.find(([dest]) => paths[dest]?.includes(id))?.[0];
+    const guide = round === "R" ? participants[1] : ["poinsettia-bowl","holiday-bowl"].includes(id) ? "san-diego-state" : undefined;
+    return {id, start, round, name, players, venue, network, slugs, result, next, guide};
+  });
+  for (const id of Object.keys(results)) if (!complete.has(id)) throw new Error("Unknown event " + id);
+  return schedule;
+}
+export const postseason = resolveSchedule(finals);
+export type EventRow = (typeof postseason)[number];
+export const playoff = postseason.filter(row => row.round !== "bowl");
+export const firstRound = playoff.filter(row => row.round === "R");
+export const recentBowls = [
+  { name: "Salute to Veterans Bowl", result: "Tulsa 29, Kennesaw State 23", ...december15Bowls[0] },
+  { name: "Frisco Football Classic", result: "North Texas 44, Buffalo 35", ...december15Bowls[1] },
+];
+export const sanJuan = {name:"San Juan Bowl", teams:"Fresno State vs South Alabama", start:"2026-12-16T19:30:00-05:00", network:"CBS Sports Network"};
+const dateFormat = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",weekday:"short", timeZone:"America/New_York"});
+const et = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
+const pt = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles"});
+export const eventDay = (start:string) => dateFormat.format(new Date(start));
+export const eventTime = (start:string) => et.format(new Date(start))+" ET / "+pt.format(new Date(start))+" PT";
+export const nextWindow = (now:number) => postseason.find(row=> !row.result && Date.parse(row.start)>now);
+export const scheduleLink = (id:string) => "/watch#"+id;

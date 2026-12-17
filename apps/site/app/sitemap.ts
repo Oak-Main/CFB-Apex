@@ -53,6 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "daily",
     priority: 0.8,
   }));
-  const guides = decemberGuides.map(({ id }) => ({ url: `${origin}/games/${id}`, lastModified: "2026-12-12" }));
+  const guides = decemberGuides.map(({ id }) => ({ url: `${origin}/games/${id}`, lastModified: "2026-12-16" }));
   return [...homeRoute, ...rootRoutes, ...guides, ...teamRoutes, ...portalRoutes, ...coachRoutes, ...conferenceRoutes];
 }

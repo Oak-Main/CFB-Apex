@@ -303,3 +303,6 @@ The Heisman page pairs the four unranked finalists with the Trust’s December 7
 ## 2026-12-16 — Markdown index routing
 
 The Worker serves the Markdown index with text/markdown and noindex. The compiled Worker regression checks the fallback, KV priority, and the absence of a competing public asset.
+
+### 2026-12-16 · Postseason
+The calendar, playoff paths, site and team entry points, first-round reports, event markup and archive behavior are exercised in tests/rendered-html.test.mjs. tests/postseason.test.ts checks the reviewed 44-game slate, paths, cutoff order and 24-team reference. tests/domain.test.ts checks the locked field and forced winners. See docs/MODEL_CARD_PLAYOFF.md for private evaluation.

@@ -19,10 +19,10 @@ import { boardWeeks, timeEtLabel, type RadioStation, type TvRow } from "@/lib/cf
 import type { Stadium, Team } from "@/lib/types";
 import {
 	championshipWeek,
-	december15Bowls,
-	postseasonTables,
+
 	watchUpdatedOn,
 } from "@/lib/watch-postseason";
+import { PostseasonBoard } from "../postseason";
 import { TeamMark } from "./primitives";
 import { DecemberLinks } from "../december-guides";
 import { withPacific } from "@/lib/kickoff-zones";
@@ -30,6 +30,8 @@ import { withPacific } from "@/lib/kickoff-zones";
 export interface WatchPageProps {
 	/** Server-clock board week to open on, when it has TV rows. */
 	defaultWeek?: number | null;
+	serverNow: number;
+	archive: boolean;
 	tvRows: readonly TvRow[];
 	tvWeeks: () => number[];
 	broadcastAsOf: string | null;
@@ -229,6 +231,7 @@ function NetworkCard({
 
 export function WatchPage({
 	defaultWeek = null,
+	serverNow, archive,
 	tvRows,
 	tvWeeks,
 	broadcastAsOf,
@@ -296,11 +299,10 @@ export function WatchPage({
 							<span aria-hidden="true" /> CFB APEX BROADCAST DESK
 						</span>
 						<h1 className="font-display text-balance">
-							Where the game <span>lives.</span>
+							Bowl games and <span>playoff TV.</span>
 						</h1>
 						<p className="text-pretty">
-							TV windows, trusted radio flagships, and the school-owned path to
-							the gate—compiled into one verified game-day handoff.
+							Find a matchup, check the channel or listen to your school’s radio feed.
 						</p>
 					</div>
 					<div className="watch-hero__stamp">
@@ -320,11 +322,11 @@ export function WatchPage({
 
 			<nav className="watch-jump-nav" aria-label="Ways to follow the game">
 				<div className="apex-container">
-					<a href="#tv-board">
+					<a href={archive ? "#tv-board" : "#postseason"}>
 						<Tv size={20} aria-hidden="true" />
 						<span>
 							<strong className="font-display">TV</strong>
-							<small>Weekly network board</small>
+							<small>{archive ? "Weekly network board" : "Bowl schedule"}</small>
 						</span>
 					</a>
 					<a href="#radio">
@@ -345,6 +347,7 @@ export function WatchPage({
 			</nav>
 
 			<div className="apex-container">
+				{!archive && <PostseasonBoard now={serverNow} />}
 				{week === 15 && <DecemberLinks />}
 				<section
 					className="watch-section"
@@ -353,9 +356,9 @@ export function WatchPage({
 				>
 					<header className="watch-section-heading">
 						<div>
-							<span className="watch-kicker">01 / WEEKLY TV BOARD</span>
+							<span className="watch-kicker">01 / REGULAR SEASON ARCHIVE</span>
 							<h2 id="tv-title" className="font-display text-balance">
-								Find the window. Own the weekend.
+								Weekly TV archive
 							</h2>
 							<p>
 								Every published national designation, sorted into the network
@@ -661,62 +664,14 @@ export function WatchPage({
 					</div>
 				</section>
 
-				<section
-					className="watch-section"
-					id="postseason"
-					aria-labelledby="postseason-title"
-				>
-					<header className="watch-section-heading">
-						<div>
-							<span className="watch-kicker">03 / POSTSEASON BOARD</span>
-							<h2 id="postseason-title" className="font-display text-balance">
-								Bowls and the Playoff, every window on one board.
-							</h2>
-							<p>Prairie View A&amp;M opened the postseason with a 51–34 win over South Carolina State in the Celebration Bowl. The national championship is Monday, Jan. 25, at Allegiant Stadium in Las Vegas. All times Eastern.</p>
-							<p>Seeds 1 to 4 get first-round byes. Seeds 5 to 12 play the First Round at the higher seed's home stadium. See the <a href="/stadiums">first-round stadium cards</a> for host information.</p>
-						</div>
-					</header>
-					<aside className="watch-board-note" aria-label="Championship weekend in Las Vegas">
+				{archive && <PostseasonBoard now={serverNow} />}
+				<aside className="watch-board-note" aria-label="Championship weekend in Las Vegas">
 						<strong>Free music before the championship.</strong>{" "}
 						Grand Prix Plaza hosts <a href="https://mainstagebpm.com/events/cfp-playoff-playlist-live-2027">AT&amp;T Playoff Playlist Live on Jan. 23–24</a>.
 						Gates open at 3 p.m. Pacific both days. The all-ages festival has limited space, and the CFP encourages free registration through its app.
 						Game tickets for Jan. 25 are separate.
 					</aside>
-					{postseasonTables.map(({ caption, columns, rows }) => (
-						<div className="data-table-wrap" key={caption}>
-							<table className="data-table">
-								<caption className="table-caption">{caption}</caption>
-								<thead>
-									<tr>
-										{columns.map((column) => <th scope="col" key={column}>{column}</th>)}
-									</tr>
-								</thead>
-								<tbody>
-									{rows.map((row) => (
-										<tr key={row.join("|")}>
-											{columns.map((column, i) => <td key={column}>{row[i]}</td>)}
-										</tr>
-									))}
-								</tbody>
-							</table>
-						</div>
-					))}
-					<p className="watch-board-note">This board lists the Playoff and the 17 bowls ESPN Events runs. Other bowls are not on it yet. Kickoff times can move, so check the network's listing on game day.</p>
-					<p className="watch-board-note">
-						Sources: <a href="https://collegefootballplayoff.com/news/2026/6/1/26-27-broadcast-sked">College Football Playoff 2026-27 broadcast schedule</a> (June 1, 2026);{" "}
-						<a href="https://espnpressroom.com/press-release/espn-events-announces-17-game-college-football-bowl-schedule-for-2026-27-season/">ESPN Press Room 2026-27 bowl schedule</a> (June 3, 2026). Checked Nov. 18, 2026.
-					</p>
-					<section className="watch-board-note" id="december-15-bowls" aria-labelledby="december-15-bowls-title">
-						<h3 id="december-15-bowls-title">December 15 bowl kickoff times on ESPN</h3>
-						<ul>
-							{december15Bowls.map(({ bowl, teams, city, timePt, timeEt, utc, source }) => (
-								<li key={bowl}>
-									<a href={source}>{teams}</a> in {city} · <time dateTime={utc}>{timePt} PT / {timeEt} ET</time>
-								</li>
-							))}
-						</ul>
-					</section>
-				</section>
+
 			</div>
 		</div>
 	);
