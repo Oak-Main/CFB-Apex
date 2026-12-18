@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { coaches, conferenceHubSlugs, portalCountsFor, stadiums, teams } from "@/lib/cfb-dataset";
 import { environment } from "@/lib/config";
 import { decemberGuides } from "@/lib/december-guides";
+import { reviewedPlayerSlugs } from "@/lib/player-records";
 import { SITEMAP_EXCLUDED_ROOTS, STATIC_ROOTS } from "@/lib/static-roots";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...teams.map(({ slug }) => `/teams/${encodeURIComponent(slug)}`),
     ...portalRoutes,
     ...coaches.map(({ slug }) => `/coaches/${encodeURIComponent(slug)}`),
+    ...Array.from(reviewedPlayerSlugs(), (slug) => `/players/${encodeURIComponent(slug)}`),
     ...conferenceHubSlugs().map((slug) => `/conferences/${encodeURIComponent(slug)}`),
     ...stadiums.map(({ slug }) => `/stadiums/${encodeURIComponent(slug)}`),
   ];

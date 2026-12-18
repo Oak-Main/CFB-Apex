@@ -306,3 +306,11 @@ The Worker serves the Markdown index with text/markdown and noindex. The compile
 
 ### 2026-12-16 · Postseason
 The calendar, playoff paths, site and team entry points, first-round reports, event markup and archive behavior are exercised in tests/rendered-html.test.mjs. tests/postseason.test.ts checks the reviewed 44-game slate, paths, cutoff order and 24-team reference. tests/domain.test.ts checks the locked field and forced winners. See docs/MODEL_CARD_PLAYOFF.md for private evaluation.
+
+## 2026-12-18 · IMP-07 search follow-up
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Search snippets reflect published coaching and stadium data | `lib/search-metadata.ts`, `lib/stadium-entry.ts` | `tests/domain.test.ts` checks coach salary claims and title uniqueness and lengths. `tests/rendered-html.test.mjs` checks the stadium snippet and first-column entry block. |
+| The sitemap lists the canonical reviewed player profile | `app/sitemap.ts`, `lib/player-records.ts` | `tests/rendered-html.test.mjs` checks `/players/javonnie-gibson` in the rendered sitemap. |
+| Site identity markup represents the publisher and website | `lib/aeo-content.ts` | `tests/rendered-html.test.mjs` checks the publisher reference and the graph's types on home, predictor and game pages. |
