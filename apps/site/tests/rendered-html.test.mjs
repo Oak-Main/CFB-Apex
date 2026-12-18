@@ -180,7 +180,9 @@ test("sitemap serves unique canonical stadium and portal URLs as XML", async () 
   assert.equal(links.length, new Set(links.map((link) => link.href)).size);
   assert.ok(links.every((link) => link.origin === "https://cfbapex.com"));
   const paths = new Set(links.map((link) => link.pathname));
-  for (const path of ["/stadiums/cincinnati", "/stadiums/northwestern", "/stadiums/kentucky", "/transfer-portal/auburn"]) {
+  for (const path of [
+    "/stadiums/cincinnati", "/stadiums/northwestern", "/stadiums/kentucky", "/transfer-portal/auburn", "/players/javonnie-gibson",
+  ]) {
     assert.ok(paths.has(path), path);
   }
   assert.equal(paths.has("/search"), false);
@@ -204,6 +206,25 @@ test("stadium answers precede the hero and omit fields without a reviewed entry"
 
   const cincinnati = await (await fetchRoute("/stadiums/cincinnati")).text();
   assert.doesNotMatch(cincinnati, /<aside[^>]+aria-label="Stadium entry"/);
+  assert.match(cincinnati, /<meta name="description" content="Nippert Stadium in Cincinnati, OH\. Find stadium capacity, parking and transit/);
+
+  const miami = await (await fetchRoute("/stadiums/miami-fl")).text();
+  assert.doesNotMatch(miami, /<aside[^>]+aria-label="Stadium entry"/);
+});
+
+test("site identity describes the publisher and website with supported structured data", async () => {
+  for (const path of ["/", "/playoff-predictor", "/games/2026-12-12-celebration-bowl"]) {
+    const response = await fetchRoute(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]));
+    const identity = data.find((record) => record["@graph"]);
+    assert.equal(identity?.["@context"], "https://schema.org", path);
+    assert.deepEqual(identity["@graph"].map((record) => record["@type"]), ["Organization", "WebSite"], path);
+    const [publisher, webSite] = identity["@graph"];
+    assert.equal(webSite.publisher["@id"], publisher["@id"], path);
+  }
 });
 
 test("team, stadium, coach and program ledger pages link to one another", async () => {

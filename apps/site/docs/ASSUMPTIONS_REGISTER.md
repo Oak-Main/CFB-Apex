@@ -257,3 +257,7 @@ The AEO KV namespace holds the generated Markdown index. The Worker can return t
 
 ### 2026-12-16 · Bowl window
 The 44 events from December 18 through January 25 are reviewed schedules. Date rollover changes the next game, never a result. The San Juan game links to the organizer until verified. Official availability reports take precedence over October research. Stadium parking restrictions, ticket gate times and kickoff times are distinct. The 2027 early-round dates remain open. No ticket offers are inferred for completed events.
+
+## 2026-12-18 · IMP-07 search follow-up
+
+The coaching ledger uses a positive published salary for salary titles. The stadium entry block uses direct policy sources for rule summaries. Google requires a price and a verified rating or review for software app rich results. App rating or review evidence is UNKNOWN. [Google's software app requirements](https://developers.google.com/search/docs/appearance/structured-data/software-app)

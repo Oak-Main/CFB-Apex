@@ -392,3 +392,7 @@ Serve the former public index through the Worker so Cloudflare's static asset ro
 
 ### 2026-12-16 · Separate confirmed results from projections
 Use the same event IDs on TV, results, bracket, teams and venue guides. Preserve explicit week routes, verified GameDay data, broadcaster archives and affiliate placements. Use the December CFP bracket and ABC grid for TBS. Keep eligibility and Elo diagnostics offline until new, unseen results validate them. Record the 2027 format separately. The protected site publisher remains the only release path.
+
+## 2026-12-18 · IMP-07 search follow-up
+
+Use direct policy sources for stadium answers and the reviewed player registry for player sitemap entries. Use Organization and WebSite for shared publisher and site identity. The software app rich result requires pricing and rating or review evidence. [Google's software app requirements](https://developers.google.com/search/docs/appearance/structured-data/software-app)

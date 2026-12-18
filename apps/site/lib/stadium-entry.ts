@@ -27,9 +27,11 @@ const prohibitedItemPages = new Map([
 
 export function stadiumEntry(stadium: Stadium) {
   const host = firstRoundEntry(stadium.slug);
-  const policyUrl = [host?.bagsUrl, ...(stadium.sources ?? [])].find((url) => url && policyPages.has(url));
-  const publishedPolicy = policyUrl && !stadium.clearBag.startsWith("A clear-bag policy is published") ? stadium.clearBag : undefined;
-  const policy = host?.bags ?? publishedPolicy;
+  const hostPolicyUrl = host && policyPages.has(host.bagsUrl) ? host.bagsUrl : undefined;
+  const venuePolicyUrl = stadium.sources?.find((url) => policyPages.has(url));
+  const policyUrl = hostPolicyUrl ?? venuePolicyUrl;
+  const publishedPolicy = venuePolicyUrl && !stadium.clearBag.startsWith("A clear-bag policy is published") ? stadium.clearBag : undefined;
+  const policy = hostPolicyUrl ? host?.bags : publishedPolicy;
   const prohibitedAnchor = policyUrl && prohibitedItemPages.get(policyUrl);
   const size = policy && !policy.includes("no-bag policy")
     ? policy.match(/\b\d+\s*[×x]\s*\d+\s*[×x]\s*\d+ inches\b/)?.[0].replaceAll(" x ", " × ")
