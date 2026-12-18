@@ -175,6 +175,7 @@ function TeamPortalLedger({
           Full portal board
         </a>
         <div>
+          <a className="underline" href={`/teams/${team.slug}`}>{team.shortName} team page</a>
           <span><b>{counts.incoming}</b> incoming</span>
           <span><b>{counts.outgoing}</b> outgoing</span>
           <span><b>{signed(counts.net)}</b> net</span>

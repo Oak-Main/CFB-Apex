@@ -162,7 +162,75 @@ test("past guide schema carries sourced end times and no expired offers",async()
     assert.ok(row.endDate.endsWith(expected) && Date.parse(row.endDate)>Date.parse(row.startDate));
     assert.deepEqual(row.performer,row.competitor);
     assert.ok(row.organizer.length && row.eventStatus);
+    assert.equal(row.eventAttendanceMode, "https://schema.org/OfflineEventAttendanceMode");
+    assert.match(row.location.address.postalCode, /^\d{5}$/);
+    assert.ok(visibleText(html).includes(row.location.address.streetAddress));
     assert.equal(row.offers,undefined);
+  }
+});
+
+test("sitemap serves unique canonical stadium and portal URLs as XML", async () => {
+  const response = await fetchRoute("/sitemap.xml");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /xml/);
+  const xml = await response.text();
+  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.match(xml, /<\/urlset>\s*$/);
+  const links = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]));
+  assert.equal(links.length, new Set(links.map((link) => link.href)).size);
+  assert.ok(links.every((link) => link.origin === "https://cfbapex.com"));
+  const paths = new Set(links.map((link) => link.pathname));
+  for (const path of ["/stadiums/cincinnati", "/stadiums/northwestern", "/stadiums/kentucky", "/transfer-portal/auburn"]) {
+    assert.ok(paths.has(path), path);
+  }
+  assert.equal(paths.has("/search"), false);
+  assert.doesNotMatch(xml, /<lastmod>/);
+});
+
+test("stadium answers precede the hero and omit fields without a reviewed entry", async () => {
+  const northwestern = await (await fetchRoute("/stadiums/northwestern")).text();
+  const answer = northwestern.match(/<aside[^>]+aria-label="Stadium entry"[\s\S]+?<\/aside>/)?.[0];
+  assert.ok(answer && northwestern.indexOf(answer) < northwestern.indexOf('class="lt-stadium-hero"'));
+  assert.match(visibleText(answer), /It can be opaque\. Bag size limit · 12 × 12 × 6 inches/);
+  assert.match(answer, /\/getting-in#prohibited-items/);
+  assert.doesNotMatch(answer, /Gates open/);
+
+  const byu = await (await fetchRoute("/stadiums/byu")).text();
+  const byuAnswer = byu.match(/<aside[^>]+aria-label="Stadium entry"[\s\S]+?<\/aside>/)?.[0];
+  assert.ok(byuAnswer);
+  assert.match(visibleText(byuAnswer), /no-bag policy/);
+  assert.match(visibleText(byuAnswer), /gates open two hours before/i);
+  assert.doesNotMatch(byuAnswer, /Bag size limit/);
+
+  const cincinnati = await (await fetchRoute("/stadiums/cincinnati")).text();
+  assert.doesNotMatch(cincinnati, /<aside[^>]+aria-label="Stadium entry"/);
+});
+
+test("team, stadium, coach and program ledger pages link to one another", async () => {
+  const teamPath = "/teams/indiana";
+  const detailPaths = ["/stadiums/indiana", "/coaches/curt-cignetti", "/transfer-portal/indiana"];
+  const team = await (await fetchRoute(teamPath)).text();
+  const directory = await (await fetchRoute("/stadiums")).text();
+  assert.ok(directory.includes(`href="${detailPaths[0]}"`));
+  for (const path of detailPaths) {
+    assert.ok(team.includes(`href="${path}"`), path);
+    const response = await fetchRoute(path);
+    assert.equal(response.status, 200);
+    assert.ok((await response.text()).includes(`href="${teamPath}"`), path);
+  }
+});
+
+test("details emit a valid breadcrumb trail ending in the canonical URL", async () => {
+  for (const [path, parent] of [["/teams/indiana", "/teams"], ["/stadiums/kentucky", "/stadiums"],
+    ["/coaches/scott-abell", "/coaches"], ["/players/javonnie-gibson", "/search"],
+    ["/transfer-portal/auburn", "/transfer-portal"], ["/games/2026-12-12-celebration-bowl", "/watch"]]) {
+    const html = await (await fetchRoute(path)).text();
+    const breadcrumb = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1])).find((node) => node["@type"] === "BreadcrumbList");
+    assert.equal(breadcrumb?.["@context"], "https://schema.org", path);
+    assert.deepEqual(breadcrumb.itemListElement.map((item) => item.position), [1, 2, 3]);
+    assert.deepEqual(breadcrumb.itemListElement.map((item) => item.item), [`https://cfbapex.com/`, `https://cfbapex.com${parent}`, `https://cfbapex.com${path}`]);
+    assert.ok(breadcrumb.itemListElement.every((item) => item["@type"] === "ListItem" && item.name.trim()));
   }
 });
 
@@ -669,7 +737,7 @@ test("scores metadata and hero disclose the current verified snapshot without re
 
 test("injury search metadata states limited tracked-player coverage", async () => {
   const html = await (await fetchRoute("/injuries")).text();
-  assert.match(html, /name="description" content="Dated official game-availability snapshots for tracked players on selected teams, plus sourced historical injury context\. Coverage is limited\."/);
+  assert.match(html, /name="description" content="Check dated college football injury and game availability reports for covered teams\. See the official snapshots and sourced historical context\."/);
   assert.doesNotMatch(html, /availability watch across every FBS team/);
 });
 

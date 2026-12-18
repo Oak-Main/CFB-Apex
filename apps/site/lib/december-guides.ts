@@ -13,7 +13,8 @@ export const decemberGuides = [
     title: "2026 Celebration Bowl: Prairie View A&M 51, South Carolina State 34",
     description: "Prairie View A&M beat South Carolina State 51–34 in the 2026 Celebration Bowl at Mercedes-Benz Stadium in Atlanta.",
     dateTime: "2026-12-12T12:00:00-05:00", kickoff: "Noon ET / 9 a.m. PT", network: "ABC",
-    venue: "Mercedes-Benz Stadium", city: "Atlanta", region: "GA",
+    venue: "Mercedes-Benz Stadium", streetAddress: "1 AMB Dr NW", city: "Atlanta", region: "GA", postalCode: "30313",
+    addressSource: "https://discoveratlanta.com/partner/mercedes-benz-stadium/",
     final: "Prairie View A&M 51, South Carolina State 34",
     heading: "Prairie View A&M wins the Celebration Bowl",
     story: [
@@ -37,7 +38,8 @@ export const decemberGuides = [
     title: "South Dakota State 33, Youngstown State 23 | FCS quarterfinal",
     description: "South Dakota State defeated Youngstown State 33–23 in the FCS quarterfinal at Dana J. Dykhouse Stadium in Brookings.",
     dateTime: "2026-12-12T11:00:00-06:00", kickoff: "Noon ET / 9 a.m. PT", network: "ESPN",
-    venue: "Dana J. Dykhouse Stadium", city: "Brookings", region: "SD",
+    venue: "Dana J. Dykhouse Stadium", streetAddress: "1396 Stadium Road", city: "Brookings", region: "SD", postalCode: "57007",
+    addressSource: "https://growthalliance.org/business/dana-j-dykhouse-stadium/",
     final: "South Dakota State 33, Youngstown State 23",
     heading: "South Dakota State advances to the semifinals",
     story: [
@@ -63,7 +65,8 @@ export const decemberGuides = [
     title: "Army beats Navy 27–24 in the 2026 Army–Navy Game",
     description: "Army beat Navy 27–24 in the 127th Army–Navy Game at MetLife Stadium. See the final score and official box scores.",
     dateTime: "2026-12-12T15:00:00-05:00", kickoff: "3 p.m. ET / noon PT", network: "CBS",
-    venue: "MetLife Stadium", city: "East Rutherford", region: "NJ",
+    venue: "MetLife Stadium", streetAddress: "One MetLife Stadium Drive", city: "East Rutherford", region: "NJ", postalCode: "07073",
+    addressSource: "https://www.metlifestadium.com/connect/contact-us",
     final: "Army 27, Navy 24",
     heading: "Army comes back in the fourth quarter",
     story: [

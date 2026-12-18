@@ -313,7 +313,7 @@ export function CoachingLedger({
             <CoachAvatar name={selectedCoach.name} large />
             <div>
               <span className="db-eyebrow">
-                {team?.shortName ?? selectedCoach.teamId} · {selectedCoach.title}
+                {team ? <a className="underline" href={`/teams/${team.slug}`}>{team.shortName}</a> : selectedCoach.teamId} · {selectedCoach.title}
               </span>
               <h2 className="font-display">{selectedCoach.name}</h2>
               <p>

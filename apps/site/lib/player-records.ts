@@ -1,4 +1,4 @@
-import { getRoster, teams } from "./cfb-dataset";
+import { getRoster, teams } from "./cfb-dataset.ts";
 
 export interface RosterPlayerRecord {
   name: string;
@@ -23,9 +23,6 @@ const javonnieGibsonProfile = {
   previousSchool: "Oklahoma",
   checkedOn: "2026-11-22",
   sourceUrl: "https://gobearcats.com/sports/football/roster/player/jv-gibson",
-  title: "Javonnie (JV) Gibson: Cincinnati WR Profile",
-  description:
-    "Javonnie (JV) Gibson is listed as a Cincinnati wide receiver on the 2026 official roster. See dated roster facts and his January transfer record.",
 } as const;
 
 export function reviewedPlayerProfile(slug: string) {
@@ -70,4 +67,8 @@ function getRosterPlayerIndex() {
 
 export function getRosterPlayerBySlug(slug: string) {
   return getRosterPlayerIndex().get(slug);
+}
+
+export function rosterPlayerSlugs() {
+  return getRosterPlayerIndex().keys();
 }

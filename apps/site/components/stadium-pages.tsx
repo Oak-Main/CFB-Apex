@@ -21,6 +21,7 @@ import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-af
 import { TeamMark } from "./broadcast/primitives";
 import { eventDay, eventTime, postseason, scheduleLink } from "@/lib/watch-postseason";
 import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
+import { stadiumEntry } from "@/lib/stadium-entry";
 
 interface StadiumDirectoryProps {
   stadiums: readonly Stadium[];
@@ -253,6 +254,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
 export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const firstRound = firstRoundVenues.find((game) => game.slug === stadium.slug);
   const entry = firstRoundEntry(stadium.slug);
+  const answer = stadiumEntry(stadium);
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
     {
@@ -281,6 +283,16 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
 
   return (
     <div className="lt-page" style={teamColorStyle(team.color)}>
+      {(answer.bagLine || answer.gates || answer.policyUrl) && (
+        <aside className="lt-venue-note" aria-label="Stadium entry">
+          {answer.bagLine && <p><strong>Bag policy</strong>{" · "}{answer.bagLine}</p>}
+          {answer.size && <p><strong>Bag size limit</strong>{" · "}{answer.size}</p>}
+          {answer.gates && <p><a href={answer.gatesUrl}>Gates open</a>{" · "}{firstRound ? `${firstRound.matchup} · ` : ""}{answer.gates}</p>}
+          {answer.prohibitedUrl && <p><a href={answer.prohibitedUrl}>Prohibited items</a></p>}
+          {answer.policyUrl && <p><a href={answer.policyUrl}>Official bag policy</a></p>}
+          {answer.checkedOn && <p>Policy checked <time dateTime={answer.checkedOn}>{formatVerifiedDate(answer.checkedOn)}</time></p>}
+        </aside>
+      )}
       <header className="lt-stadium-hero">
         <span className="lt-stadium-hero__stripe" aria-hidden="true" />
         <div className="lt-stadium-hero__mark">

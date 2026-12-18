@@ -40,7 +40,7 @@ export function DecemberGame({ guide }: { guide: DecemberGuide }) {
         <div className="feature-airtime">
           <p><b>Final</b> · {guide.final}</p>
           <p>Scheduled kickoff <time dateTime={guide.dateTime}>Dec. 12, 2026 · {guide.kickoff}</time> · <b>{guide.network}</b></p>
-          <p>{guide.venue} · {guide.city}, {guide.region}</p>
+          <p>{guide.venue} · <a href={guide.addressSource}>{guide.streetAddress}, {guide.city}, {guide.region} {guide.postalCode}</a></p>
         </div>
       </header>
       <figure className="feature-visual">

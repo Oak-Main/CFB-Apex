@@ -237,6 +237,9 @@ test("dataset records are provenance-tagged and never claim live status", () => 
   );
 });
 import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "../lib/seo-titles.ts";
+import { decemberGuides } from "../lib/december-guides.ts";
+import { playerSlugForName, rosterPlayerSlugs } from "../lib/player-records.ts";
+import { searchMetadataFor } from "../lib/search-metadata.ts";
 
 test("seo titles are unique, intent-bearing, and <=60 chars with the brand suffix", () => {
   const suffix = " | CFB Apex";
@@ -268,6 +271,54 @@ test("seo titles are unique, intent-bearing, and <=60 chars with the brand suffi
   for (const root of ["scores", "schedule", "rankings", "heisman", "nil", "teams", "conferences"]) {
     assert.ok(staticRootTitle(root), `static root /${root} lost its title`);
   }
+});
+
+test("every targeted search page has a unique title and a bounded description", () => {
+  const players = new Set([
+    ...rosterPlayerSlugs(),
+    ...portalEvents.map((event) => event.playerSlug),
+    ...fantasyNotes.map((note) => playerSlugForName(note.player)),
+  ]);
+  const routesByRoot = {
+    stadiums: stadiums.map((stadium) => stadium.slug),
+    coaches: coaches.map((coach) => coach.slug),
+    players: [...players],
+    games: [...games.map((game) => game.id), ...decemberGuides.map((guide) => guide.id)],
+    teams: teams.map((team) => team.slug),
+    "transfer-portal": [undefined, ...teams.map((team) => team.slug)],
+    scores: [undefined],
+    rankings: [undefined],
+    injuries: [undefined],
+  };
+  const titles = new Map<string, string>();
+  for (const [root, routes] of Object.entries(routesByRoot)) {
+    for (const slug of new Set(routes)) {
+      const route = slug ? `/${root}/${slug}` : `/${root}`;
+      const metadata = searchMetadataFor(root, slug);
+      assert.ok(metadata, `${route} must have search metadata`);
+      assert.ok(metadata.title.trim(), `${route} must have a title`);
+      assert.ok(metadata.title.length <= 60, `${route}: ${metadata.title}`);
+      assert.ok(metadata.description.length >= 120 && metadata.description.length <= 155,
+        `${route}: ${metadata.description.length} characters: ${metadata.description}`);
+      const normalized = metadata.title.toLowerCase();
+      assert.equal(titles.get(normalized), undefined, `${route} repeats the title of ${titles.get(normalized)}`);
+      titles.set(normalized, route);
+    }
+  }
+});
+
+test("coach search titles promise salary only when the ledger publishes a figure", () => {
+  for (const coach of coaches) {
+    const metadata = searchMetadataFor("coaches", coach.slug);
+    assert.ok(metadata, coach.slug);
+    if (coach.annualSalary <= 0) assert.doesNotMatch(metadata.title, /Salary & Contract/, coach.slug);
+  }
+  assert.match(searchMetadataFor("coaches", "fran-brown")?.title ?? "", /Contract Status/);
+});
+
+test("a final with different provider times identifies the listed kickoff", () => {
+  const metadata = searchMetadataFor("games", "2026-10-31-wisconsin-at-iowa");
+  assert.match(metadata?.description ?? "", /Listed kickoff: 12:00 PM ET on Fox\./);
 });
 
 test("injury desk: ESPN base maps to dataset teams, long-term rule holds, cadence works", async () => {
