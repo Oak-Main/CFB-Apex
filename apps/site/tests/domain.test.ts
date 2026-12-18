@@ -307,6 +307,15 @@ test("every targeted search page has a unique title and a bounded description", 
   }
 });
 
+test("coach search titles promise salary only when the ledger publishes a figure", () => {
+  for (const coach of coaches) {
+    const metadata = searchMetadataFor("coaches", coach.slug);
+    assert.ok(metadata, coach.slug);
+    if (coach.annualSalary <= 0) assert.doesNotMatch(metadata.title, /Salary & Contract/, coach.slug);
+  }
+  assert.match(searchMetadataFor("coaches", "fran-brown")?.title ?? "", /Contract Status/);
+});
+
 test("a final with different provider times identifies the listed kickoff", () => {
   const metadata = searchMetadataFor("games", "2026-10-31-wisconsin-at-iowa");
   assert.match(metadata?.description ?? "", /Listed kickoff: 12:00 PM ET on Fox\./);

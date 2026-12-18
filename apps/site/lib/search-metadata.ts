@@ -69,22 +69,22 @@ function stadiumMetadata(stadium: Stadium) {
 function coachMetadata(coach: Coach) {
   const team = getTeamBySlug(coach.teamId);
   const program = team ? `${team.shortName} football` : "college football";
-  const hasTerms = Boolean(coach.contractEnd || coach.annualSalary || coach.buyoutSummary);
+  const hasSalary = coach.annualSalary > 0;
+  const hasTerms = hasSalary || Boolean(coach.contractEnd) || (coach.totalValue ?? 0) > 0 || coach.guaranteedRemaining > 0;
+  const contractTopic = hasTerms ? "Contract Details" : "Contract Status";
   return {
     name: coach.name,
-    // Searchers ask for the salary and contract (Google related searches, Dec 18), which is what the ledger holds.
-    title: hasTerms
+    title: hasSalary
       ? title(`${coach.name} Salary & Contract`, `${coach.name} Contract`)
-      : title(`${coach.name}: ${team ? `${team.shortName} ` : ""}Coach, Contract Status`, `${coach.name}: Contract Status`),
+      : title(`${coach.name}: ${team ? `${team.shortName} ` : ""}Coach, ${contractTopic}`, `${coach.name}: ${contractTopic}`),
     description: hasTerms
       ? description(`${coach.name} coaches ${program}.`,
         "Find published contract terms, the team record, cited sources, and how the coaching ledger estimates buyouts.",
         "See published contract terms, the team record, source links, and how buyouts are estimated.")
       : description(`${coach.name} coaches ${program}.`,
-        "No salary or contract terms are on record in this ledger yet. See the team record and the sources checked.",
-        "No salary or contract terms are on record here yet. See the team record and sources.",
-        "See the team record and coaching contract ledger, including source links and any published contract terms.",
-        "See the team record and coaching ledger, with contract terms and sources shown where available."),
+        "See the team record and the coaching ledger's contract status, with source links and notes where available.",
+        "Review the team record, published contract status, and the source notes available in the coaching ledger.",
+        "See the coaching ledger for contract status, the team record, and any available sources."),
   };
 }
 
