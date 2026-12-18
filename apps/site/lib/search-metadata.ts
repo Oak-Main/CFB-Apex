@@ -40,15 +40,26 @@ function description(lead: string, ...details: [string, ...string[]]) {
     ?? shorten(choices[0], DESCRIPTION_LIMIT);
 }
 
+function fitted(lead: string, ...details: string[]) {
+  return [...details.map((detail) => `${lead} ${detail}`), lead]
+    .find((value) => value.length >= DESCRIPTION_MIN && value.length <= DESCRIPTION_LIMIT);
+}
+
 function stadiumMetadata(stadium: Stadium) {
   const city = stadium.city.split(",", 1)[0];
-  const answers = stadiumEntry(stadium).bagLine ? "Bag Policy & Parking" : "Capacity & Parking";
+  const { bagLine } = stadiumEntry(stadium);
+  const answers = bagLine ? "Bag Policy & Parking" : "Capacity & Parking";
   const subject = `${stadium.name}, ${city}`;
   return {
     name: stadium.name,
     title: title(`${subject}: ${answers}`, `${subject}: Parking`, `${stadium.name}: ${answers}`,
       answers === "Bag Policy & Parking" ? stadiumPageTitle(stadium.name, getTeamBySlug(stadium.teamId)?.shortName) : `${subject} Gameday Guide`),
-    description: description(`${stadium.name} in ${stadium.city}.`,
+    // A bag-policy search wants the rule itself, so it leads the snippet when the guide has it.
+    description: (bagLine && fitted(bagLine,
+      `Parking, transit, visitor seating and accessibility for ${city} are in the guide.`,
+      "Parking, transit and accessibility are in the guide.",
+      "Parking and transit are in the guide."))
+      ?? description(`${stadium.name} in ${stadium.city}.`,
       "Find bag policy guidance, capacity, parking and transit information, visitor seating, and accessibility details.",
       "Find bag policy guidance, capacity, parking, transit options, and accessibility details.",
       "See bag policy guidance, capacity, and parking information."),
@@ -61,12 +72,17 @@ function coachMetadata(coach: Coach) {
   const hasTerms = Boolean(coach.contractEnd || coach.annualSalary || coach.buyoutSummary);
   return {
     name: coach.name,
-    title: title(`${coach.name}: ${team ? `${team.shortName} ` : "College "}Football Coach`, `${coach.name} Football Coach`),
+    // Searchers ask for the salary and contract (Google related searches, Dec 18), which is what the ledger holds.
+    title: hasTerms
+      ? title(`${coach.name} Salary & Contract`, `${coach.name} Contract`)
+      : title(`${coach.name}: ${team ? `${team.shortName} ` : ""}Coach, Contract Status`, `${coach.name}: Contract Status`),
     description: hasTerms
       ? description(`${coach.name} coaches ${program}.`,
         "Find published contract terms, the team record, cited sources, and how the coaching ledger estimates buyouts.",
         "See published contract terms, the team record, source links, and how buyouts are estimated.")
       : description(`${coach.name} coaches ${program}.`,
+        "No salary or contract terms are on record in this ledger yet. See the team record and the sources checked.",
+        "No salary or contract terms are on record here yet. See the team record and sources.",
         "See the team record and coaching contract ledger, including source links and any published contract terms.",
         "See the team record and coaching ledger, with contract terms and sources shown where available."),
   };
@@ -142,8 +158,14 @@ function gameMetadata(game: Game | undefined, guide: DecemberGuide | undefined) 
   const lead = final ? `${namedEvent ? `${guide.short} final` : "Final"} on ${date}: ${final}.` : `${matchup} on ${date}.`;
   const kickoffLabel = guide ? "Scheduled kickoff" : game?.status === "final" ? "Listed kickoff" : "Kickoff";
   const timing = schedule ? `${kickoff ? kickoffLabel : "TV"}: ${schedule}. ` : "";
+  // Score searches name the year and want the winner: keep both in the title when the short form is needed.
+  const year = (guide?.dateTime ?? "").slice(0, 4);
+  const sides = guide?.final.match(/^(.+) (\d+), (.+) (\d+)$/);
+  const winner = sides && (Number(sides[2]) >= Number(sides[4]) ? `${sides[1]} ${sides[2]}–${sides[4]}` : `${sides[3]} ${sides[4]}–${sides[2]}`);
   const gameTitle = guide
-    ? title(`${guide.short}: ${guide.final}`, namedEvent ? `${guide.short}: ${score} Final` : `${guide.final} Final`)
+    ? title(namedEvent ? `${year} ${guide.short}: ${guide.final}` : `${guide.short}: ${guide.final}`,
+      ...(namedEvent && winner ? [`${year} ${guide.short} Final: ${winner}`] : []),
+      namedEvent ? `${guide.short}: ${score} Final` : `${guide.final} Final`)
     : title(`${matchup}: ${key}`, `${shortMatchup}: ${key}`, `${matchup} · ${date}`, `${shortMatchup} · ${date}`);
   return {
     name: matchup,

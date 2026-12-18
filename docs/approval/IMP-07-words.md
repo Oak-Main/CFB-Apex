@@ -189,3 +189,16 @@ Policy data reused across additional stadiums was reviewed on 2026-12-17. This r
 | `apps/site/components/transfer-portal-board.tsx` | /transfer-portal/ohio-state | — | Ohio State team page | Program name on its athletics site. Opened 2026-12-17. [Ohio State Athletics roster](https://ohiostatebuckeyes.com/sports/football/roster/2026) |
 | `apps/site/components/transfer-portal-board.tsx` | /transfer-portal/texas | — | Texas team page | Program name on its athletics site. Opened 2026-12-17. [Texas Athletics football program](https://texaslonghorns.com/sports/football/schedule/2026) |
 | `apps/site/components/transfer-portal-board.tsx` | /transfer-portal/cincinnati | — | Cincinnati team page | Program name on its athletics site. Opened 2026-12-17. [Cincinnati Athletics roster](https://gobearcats.com/sports/football/roster) |
+
+## Wording changes by Claude after IMP-01 (2026-12-18)
+
+Kevyn delegated wording to Claude. These follow the IMP-01 note and a live Google read on Dec 18.
+
+| Route | Before (this PR) | After |
+| --- | --- | --- |
+| /games/2026-12-12-celebration-bowl · title | Celebration Bowl: 51–34 Final | 2026 Celebration Bowl Final: Prairie View A&M 51–34 (named events keep the year and the winner; the query is "celebration bowl 2026 score") |
+| /stadiums/northwestern · description | Ryan Field in Evanston, IL. Find bag policy guidance, capacity, … | Ryan Field allows one bag per person, up to 12 x 12 x 6 inches. It can be opaque. Parking, transit and accessibility are in the guide. |
+| /stadiums/kentucky · description | Kroger Field in Lexington, KY. Find bag policy guidance, … | At Kroger Field, each fan may bring one clear bag up to 12 x 6 x 12 inches or a clear one-gallon freezer bag, plus a clutch up to 4.5 x 6.5 inches. |
+| /coaches/scott-abell · title and description | Scott Abell: Rice Football Coach · "…including source links and any published contract terms." | Scott Abell: Rice Coach, Contract Status · "Scott Abell coaches Rice football. No salary or contract terms are on record in this ledger yet. See the team record and the sources checked." Coaches with published terms get "<Name> Salary & Contract". Google's related searches for the name are "salary" and "contract". |
+
+Rule: any stadium whose guide has a bag line now leads its description with that line when it fits 120–155 characters; otherwise the template above is unchanged.
