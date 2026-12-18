@@ -238,7 +238,7 @@ test("dataset records are provenance-tagged and never claim live status", () => 
 });
 import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "../lib/seo-titles.ts";
 import { decemberGuides } from "../lib/december-guides.ts";
-import { playerSlugForName, rosterPlayerSlugs } from "../lib/player-records.ts";
+import { playerSlugForName, reviewedPlayerSlugs, rosterPlayerSlugs } from "../lib/player-records.ts";
 import { searchMetadataFor } from "../lib/search-metadata.ts";
 
 test("seo titles are unique, intent-bearing, and <=60 chars with the brand suffix", () => {
@@ -275,6 +275,7 @@ test("seo titles are unique, intent-bearing, and <=60 chars with the brand suffi
 
 test("every targeted search page has a unique title and a bounded description", () => {
   const players = new Set([
+    ...reviewedPlayerSlugs(),
     ...rosterPlayerSlugs(),
     ...portalEvents.map((event) => event.playerSlug),
     ...fantasyNotes.map((note) => playerSlugForName(note.player)),

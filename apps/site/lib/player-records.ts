@@ -25,8 +25,14 @@ const javonnieGibsonProfile = {
   sourceUrl: "https://gobearcats.com/sports/football/roster/player/jv-gibson",
 } as const;
 
+const reviewedProfiles = new Map([["javonnie-gibson", javonnieGibsonProfile]]);
+
 export function reviewedPlayerProfile(slug: string) {
-  return slug === "javonnie-gibson" ? javonnieGibsonProfile : undefined;
+  return reviewedProfiles.get(slug);
+}
+
+export function reviewedPlayerSlugs() {
+  return reviewedProfiles.keys();
 }
 
 export function playerSlugForName(name: string) {

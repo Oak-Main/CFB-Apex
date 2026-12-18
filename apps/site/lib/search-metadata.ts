@@ -50,6 +50,16 @@ function stadiumMetadata(stadium: Stadium) {
   const { bagLine } = stadiumEntry(stadium);
   const answers = bagLine ? "Bag Policy & Parking" : "Capacity & Parking";
   const subject = `${stadium.name}, ${city}`;
+  const guideLead = `${stadium.name} in ${stadium.city}.`;
+  const guideDescription = bagLine
+    ? description(guideLead,
+      "Find bag policy guidance, capacity, parking and transit information, visitor seating, and accessibility details.",
+      "Find bag policy guidance, capacity, parking, transit options, and accessibility details.",
+      "See bag policy guidance, capacity, and parking information.")
+    : description(guideLead,
+      "Find stadium capacity, parking and transit information, visitor seating, and accessibility details.",
+      "Find stadium capacity, parking and transit options, and accessibility details.",
+      "See stadium capacity and parking information.");
   return {
     name: stadium.name,
     title: title(`${subject}: ${answers}`, `${subject}: Parking`, `${stadium.name}: ${answers}`,
@@ -59,10 +69,7 @@ function stadiumMetadata(stadium: Stadium) {
       `Parking, transit, visitor seating and accessibility for ${city} are in the guide.`,
       "Parking, transit and accessibility are in the guide.",
       "Parking and transit are in the guide."))
-      ?? description(`${stadium.name} in ${stadium.city}.`,
-      "Find bag policy guidance, capacity, parking and transit information, visitor seating, and accessibility details.",
-      "Find bag policy guidance, capacity, parking, transit options, and accessibility details.",
-      "See bag policy guidance, capacity, and parking information."),
+      ?? guideDescription,
   };
 }
 

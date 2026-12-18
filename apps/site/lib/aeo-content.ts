@@ -547,18 +547,6 @@ export function buildGlobalStructuredData(origin: string) {
           "query-input": "required name=search_term_string",
         },
       },
-      {
-        "@type": "WebApplication",
-        "@id": `${cleanOrigin}/#webapp`,
-        name: brand.name,
-        url: cleanOrigin,
-        description: HOME_AEO_GUIDE.bluf,
-        applicationCategory: "SportsApplication",
-        operatingSystem: "Any",
-        isAccessibleForFree: true,
-        dateModified: AEO_LAST_UPDATED,
-        publisher: { "@id": `${cleanOrigin}/#organization` },
-      },
     ],
   };
 }

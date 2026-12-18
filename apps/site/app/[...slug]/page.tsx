@@ -34,7 +34,7 @@ function isKnownPath(parts: string[]) {
     return (
       portalEvents.some((event) => event.playerSlug === id) ||
       fantasyNotes.some((note) => playerSlugForName(note.player) === id) ||
-      Boolean(getRosterPlayerBySlug(id))
+      Boolean(reviewedPlayerProfile(id) ?? getRosterPlayerBySlug(id))
     );
   }
   return false;

@@ -1,6 +1,6 @@
 # IMP-07 stadium entry gaps
 
-This inventory covers the published stadium slugs in the existing dataset as reviewed on 2026-12-17. UNKNOWN fields are omitted from the entry block. A school or venue home page alone leaves the direct policy address UNKNOWN. The BYU no-bag policy makes a clear-bag size inapplicable.
+This inventory covers the published stadium slugs in the existing dataset as reviewed on 2026-12-17. UNKNOWN fields are omitted from the entry block. A school or venue home page alone leaves the direct policy address UNKNOWN. The BYU no-bag policy makes a clear-bag size inapplicable. Hard Rock Stadium's entry record links to the venue home page, opened again on 2026-12-18. [Hard Rock Stadium](https://www.hardrockstadium.com/)
 
 | Stadium | Route | Missing or inapplicable fields |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ This inventory covers the published stadium slugs in the existing dataset as rev
 | Joan C. Edwards Stadium | `/stadiums/marshall` | UNKNOWN · bag policy, bag size limit, prohibited-items link, gates-open time, official policy address, policy check date |
 | SECU Stadium | `/stadiums/maryland` | UNKNOWN · bag policy, bag size limit, prohibited-items link, gates-open time, official policy address, policy check date |
 | Simmons Bank Liberty Stadium | `/stadiums/memphis` | UNKNOWN · bag policy, bag size limit, prohibited-items link, gates-open time, official policy address, policy check date |
-| Hard Rock Stadium | `/stadiums/miami-fl` | UNKNOWN · bag size limit, prohibited-items link, gates-open time, official policy address |
+| Hard Rock Stadium | `/stadiums/miami-fl` | UNKNOWN · bag policy details, bag size limit, prohibited-items link, gates-open time, official policy address, policy check date |
 | Yager Stadium | `/stadiums/miami-oh` | UNKNOWN · bag policy, bag size limit, prohibited-items link, gates-open time, official policy address, policy check date |
 | Michigan Stadium | `/stadiums/michigan` | UNKNOWN · bag policy, bag size limit, prohibited-items link, gates-open time, official policy address, policy check date |
 | Spartan Stadium | `/stadiums/michigan-state` | UNKNOWN · bag policy, bag size limit, prohibited-items link, gates-open time, official policy address, policy check date |
