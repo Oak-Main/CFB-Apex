@@ -6,6 +6,13 @@ import { type Candidate, replay, playBracket, selectField } from "../lib/playoff
 import { firstRoundVenues } from "../lib/playoff-venues.ts";
 import { selected2026, simulateLockedField } from "../lib/simulation.ts";
 
+// Use the verified Friday edition as the fixed baseline for simulated
+// Saturday transitions. Published Saturday starts and finals evolve.
+const fridayIds = new Set(["boca-raton-bowl", "gasparilla-bowl", "cfp-byu"]);
+const fridayResults = Object.fromEntries(postseason.flatMap((game) =>
+	fridayIds.has(game.id) && game.result ? [[game.id, game.result]] : [],
+));
+
 test("coverage is complete, chronological and linked to real members", () => {
 	assert.equal(postseason.length, 44);
 	assert.equal(new Set(postseason.map((g) => g.id)).size, 44);
@@ -18,9 +25,10 @@ test("coverage is complete, chronological and linked to real members", () => {
 		assert.ok(g.slugs.every((t) => ids.has(t)));
 		assert.ok(g.network && g.players && g.venue);
 	}
-	assert.equal(nextWindow(Date.parse("2026-12-19T08:00Z"))?.id, "cfp-tennessee");
-	assert.equal(nextWindow(Date.parse("2026-12-19T17:01Z"))?.id, "cfp-tennessee");
-	assert.equal(nextWindow(Date.parse("2026-12-19T20:31Z"))?.id, "cfp-tennessee");
+	const scheduled = resolveSchedule(fridayResults);
+	assert.equal(nextWindow(Date.parse("2026-12-19T08:00Z"), scheduled)?.id, "cfp-tennessee");
+	assert.equal(nextWindow(Date.parse("2026-12-19T17:01Z"), scheduled)?.id, "cfp-tennessee");
+	assert.equal(nextWindow(Date.parse("2026-12-19T20:31Z"), scheduled)?.id, "cfp-tennessee");
 	for (const [id, score] of [["boca-raton-bowl", "UConn 42, Florida Atlantic 17"], ["gasparilla-bowl", "Alabama 37, Cincinnati 27"], ["cfp-byu", "BYU 31, Indiana 21"]]) {
 		assert.equal(postseason.find((game) => game.id === id)?.result?.score, score);
 	}
@@ -42,7 +50,7 @@ test("coverage is complete, chronological and linked to real members", () => {
 });
 
 test("the first-round feature advances only after a fixture-specific reviewed kickoff or final", () => {
-	const results = Object.fromEntries(postseason.flatMap((game) => game.result ? [[game.id, game.result]] : []));
+	const results = fridayResults;
 	const sources = firstRound.map((game) => game.gameCenter);
 	assert.deepEqual(sources, [51, 52, 53, 54].map((id) => "https://collegefootballplayoff.com/game-center/" + id));
 	const iowaReviewed = { checkedAt: "2026-12-19T17:05:00Z", source: sources[1]! };
@@ -59,14 +67,19 @@ test("the first-round feature advances only after a fixture-specific reviewed ki
 	assert.equal(nextWindow(Date.parse("2026-12-19T20:35Z"), schedule)?.id, "cfp-miami-fl");
 	assert.equal(nextWindow(Date.parse("2026-12-20T00:34Z"), schedule)?.id, "cfp-miami-fl");
 	assert.equal(nextWindow(Date.parse("2026-12-20T00:35Z"), schedule)?.id, "myrtle-beach-bowl");
-	assert.equal(nextWindow(Date.parse("2026-12-20T07:59Z"))?.id, "cfp-tennessee");
-	assert.equal(nextWindow(Date.parse("2026-12-20T08:00Z"))?.id, "myrtle-beach-bowl");
+	const scheduled = resolveSchedule(results);
+	assert.equal(nextWindow(Date.parse("2026-12-20T07:59Z"), scheduled)?.id, "cfp-tennessee");
+	assert.equal(nextWindow(Date.parse("2026-12-20T08:00Z"), scheduled)?.id, "myrtle-beach-bowl");
 	const reviewedFinal = resolveSchedule({
 		...results,
 		"cfp-tennessee": { winner: "Iowa", slug: "iowa", score: "Iowa 24, Tennessee 17", source: sources[1]! },
 	});
 	assert.equal(nextWindow(Date.parse("2026-12-19T20:00Z"), reviewedFinal)?.id, "cfp-texas");
 	assert.throws(() => resolveSchedule(results, { "cfp-tennessee": texasReviewed }));
+	const officialHost = { checkedAt: "2026-12-19T17:13:00.844Z", source: "https://utsports.com/game-center/30512" };
+	assert.equal(nextWindow(Date.parse(officialHost.checkedAt), resolveSchedule(results, { "cfp-tennessee": officialHost }))?.id, "cfp-texas");
+	assert.throws(() => resolveSchedule(results, { "cfp-texas": officialHost }));
+	assert.deepEqual(postseason.find((game) => game.id === "cfp-tennessee")?.kickoffReview, officialHost);
 });
 
 test("host directory and guide labels include the visible date and both kickoff times", () => {
