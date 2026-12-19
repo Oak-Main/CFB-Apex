@@ -29,11 +29,13 @@ test("coverage is complete, chronological and linked to real members", () => {
 	assert.equal(nextWindow(Date.parse("2026-12-19T08:00Z"), scheduled)?.id, "cfp-tennessee");
 	assert.equal(nextWindow(Date.parse("2026-12-19T17:01Z"), scheduled)?.id, "cfp-tennessee");
 	assert.equal(nextWindow(Date.parse("2026-12-19T20:31Z"), scheduled)?.id, "cfp-tennessee");
-	for (const [id, score] of [["boca-raton-bowl", "UConn 42, Florida Atlantic 17"], ["gasparilla-bowl", "Alabama 37, Cincinnati 27"], ["cfp-byu", "BYU 31, Indiana 21"]]) {
+	for (const [id, score] of [["boca-raton-bowl", "UConn 42, Florida Atlantic 17"], ["gasparilla-bowl", "Alabama 37, Cincinnati 27"], ["cfp-byu", "BYU 31, Indiana 21"], ["cfp-tennessee", "Iowa 25, Tennessee 24"]]) {
 		assert.equal(postseason.find((game) => game.id === id)?.result?.score, score);
 	}
 	assert.deepEqual(postseason.find((game) => game.id === "peach-bowl")?.slugs, ["georgia", "byu"]);
 	assert.equal(postseason.find((game) => game.id === "peach-bowl")?.players, "Georgia vs BYU");
+	assert.deepEqual(postseason.find((game) => game.id === "cotton-bowl")?.slugs, ["notre-dame", "iowa"]);
+	assert.equal(postseason.find((game) => game.id === "cotton-bowl")?.players, "Notre Dame vs Iowa");
 	assert.equal(nextWindow(Date.parse("2027-01-26T02:00Z")), undefined);
 	const result = {
 		winner: "Texas",
@@ -80,6 +82,10 @@ test("the first-round feature advances only after a fixture-specific reviewed ki
 	assert.equal(nextWindow(Date.parse(officialHost.checkedAt), resolveSchedule(results, { "cfp-tennessee": officialHost }))?.id, "cfp-texas");
 	assert.throws(() => resolveSchedule(results, { "cfp-texas": officialHost }));
 	assert.deepEqual(postseason.find((game) => game.id === "cfp-tennessee")?.kickoffReview, officialHost);
+	const texasHost = { checkedAt: "2026-12-19T20:41:33.768Z", source: "https://texaslonghorns.com/game-center/24055" };
+	assert.equal(nextWindow(Date.parse(texasHost.checkedAt), resolveSchedule(results, { "cfp-tennessee": officialHost, "cfp-texas": texasHost }))?.id, "cfp-miami-fl");
+	assert.throws(() => resolveSchedule(results, { "cfp-miami-fl": texasHost }));
+	assert.deepEqual(postseason.find((game) => game.id === "cfp-texas")?.kickoffReview, texasHost);
 });
 
 test("host directory and guide labels include the visible date and both kickoff times", () => {

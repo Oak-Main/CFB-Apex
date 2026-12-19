@@ -91,6 +91,7 @@ const cfpGameCenters: Record<string, number> = {
 // alternate is the official host game center for the exact first-round fixture.
 const hostKickoffSources: Record<string, string> = {
   "cfp-tennessee": "https://utsports.com/game-center/30512",
+  "cfp-texas": "https://texaslonghorns.com/game-center/24055",
 };
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
 export type ReviewedKickoff = { checkedAt: string; source: string };
@@ -100,6 +101,8 @@ const finals: Record<string, ReviewedFinal> = {
   "boca-raton-bowl": { winner: "UConn", slug: "uconn", score: "UConn 42, Florida Atlantic 17", source: "https://uconnhuskies.com/news/2026/12/18/football-huskies-cage-owls-for-boca-raton-bowl-title" },
   "gasparilla-bowl": { winner: "Alabama", slug: "alabama", score: "Alabama 37, Cincinnati 27", source: "https://rolltide.com/news/2026/12/18/football-no-13-13-13-alabama-wins-union-home-mortgage-gasparilla-bowl-defeats-cincinnati-37-27" },
   "cfp-byu": { winner: "BYU", slug: "byu", score: "BYU 31, Indiana 21", source: "https://collegefootballplayoff.com/news/2026/12/18/iu-byu-recap" },
+  // December 19: Tennessee's official final and ESPN fixture 401874296 agree.
+  "cfp-tennessee": { winner: "Iowa", slug: "iowa", score: "Iowa 25, Tennessee 24", source: "https://utsports.com/game-center/30512" },
 };
 // Record a first-round start only after checking the official game status.
 // A scheduled time alone does not establish that a game has begun.
@@ -107,6 +110,8 @@ const kickoffReviews: Record<string, ReviewedKickoff> = {
   // Tennessee's official center reported LIVE and ESPN event 401874296
   // independently reported first-quarter play before the CFP center updated.
   "cfp-tennessee": { checkedAt: "2026-12-19T17:13:00.844Z", source: "https://utsports.com/game-center/30512" },
+  // Texas's official center and ESPN fixture 401874297 reported the actual start.
+  "cfp-texas": { checkedAt: "2026-12-19T20:41:33.768Z", source: "https://texaslonghorns.com/game-center/24055" },
 };
 export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: Record<string, ReviewedKickoff> = {}) {
   const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
