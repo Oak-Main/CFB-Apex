@@ -150,7 +150,7 @@ test("official host, availability and venue links cover this postseason",async()
   const neyland=visibleText(await(await fetchRoute("/stadiums/tennessee")).text());
   for(const value of ["Route 11", "5 a.m. PT", "6 a.m. PT", "$10 round trip", "$30 cashless park-and-ride"]) assert.ok(neyland.includes(value),value);
   assert.doesNotMatch(neyland,/Knoxville Trolley/);
-  const portal=visibleText(await(await fetchRoute("/portal")).text());
+  const portal=visibleText(await(await fetchRoute("/transfer-portal")).text());
   assert.match(portal,/January 4–13, 2027/);
   assert.match(portal,/December 18 UTEP football decision/);
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
