@@ -19,7 +19,7 @@ import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
-import { eventDay, eventTime, postseason, scheduleLink } from "@/lib/watch-postseason";
+import { completedVenueGuides, eventDay, eventTime, postseason, recentBowls, scheduleLink } from "@/lib/watch-postseason";
 import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
 import { stadiumEntry } from "@/lib/stadium-entry";
 
@@ -267,6 +267,9 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const hostedGames = postseason.filter(
     (game) => game.guide === stadium.slug && game.id !== firstRound?.id,
   );
+  const completedHosted = recentBowls.filter(
+    (game) => completedVenueGuides[game.name] === stadium.slug,
+  );
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
     {
@@ -381,7 +384,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
         </div>
       </header>
 
-      {hostedGames.length > 0 && (
+      {(hostedGames.length > 0 || completedHosted.length > 0) && (
         <aside className="lt-venue-note" id={firstRound ? undefined : "cfp-host-entry"} aria-label="Postseason games at this venue">
           <h2>2026–27 postseason at {stadium.name}</h2>
           {hostedGames.map((game) => (
@@ -393,6 +396,12 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
                   {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
                 </>
               ) : null}
+            </p>
+          ))}
+          {completedHosted.map((game) => (
+            <p key={game.name}>
+              <a href="/watch#december-15-bowls">{game.name}{game.teams ? ` · ${game.teams}` : ""}</a>
+              {" · "}{eventDay(game.utc)}{" · Final · "}{game.result}
             </p>
           ))}
         </aside>

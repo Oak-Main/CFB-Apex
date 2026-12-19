@@ -185,8 +185,42 @@ test("official host, availability and venue links cover this postseason",async()
   assert.ok(allegiant.includes("Gates open · Doors open 3 hours before kickoff"),"allegiant gates");
   assert.ok(allegiantHtml.includes('id="cfp-host-entry"'),"allegiant host anchor");
   assert.ok(allegiantHtml.includes('href="/watch#cfp-championship"'),"allegiant championship watch link");
+
+  const everbankHtml=await (await fetchRoute("/stadiums/everbank-stadium")).text();
+  const everbank=visibleText(everbankHtml);
+  assert.ok(everbank.includes("Gator Bowl") && everbank.includes("Wed, Dec 30"),"everbank lists the Gator Bowl");
+  assert.ok(everbank.includes("Official capacity · 42,465"),"everbank reduced capacity");
+  assert.ok(everbank.includes("Gates open · 2 hours before kickoff"),"everbank gates");
+  assert.ok(everbank.includes("Small bag limit · 4.5 × 6.5 inches"),"everbank clutch");
+
+  const rjHtml=await (await fetchRoute("/stadiums/south-florida")).text();
+  const rj=visibleText(rjHtml);
+  assert.ok(rj.includes("Gasparilla Bowl") && rj.includes("ReliaQuest Bowl"),"raymond james lists both bowls");
+  assert.ok(rj.includes("Small bag limit · 4.5 × 6.5 inches"),"raymond james clutch");
+  assert.ok(!rj.includes("Clear bag limit"),"raymond james has no clear-bag size (no-bag venue)");
+
+  const cramtonHtml=await (await fetchRoute("/stadiums/cramton-bowl")).text();
+  const cramton=visibleText(cramtonHtml);
+  assert.ok(cramton.includes("Salute to Veterans Bowl") && cramton.includes("Final"),"cramton lists the completed bowl");
+  assert.ok(cramton.includes("Tulsa 29, Kennesaw State 23"),"cramton lists the result");
+
+  const fordHtml=await (await fetchRoute("/stadiums/ford-center")).text();
+  const ford=visibleText(fordHtml);
+  assert.ok(ford.includes("Frisco Bowl") && ford.includes("Wed, Dec 23"),"ford center lists the Frisco Bowl");
+  assert.ok(ford.includes("Frisco Football Classic") && ford.includes("Final"),"ford center lists the completed classic");
+  assert.ok(ford.includes("Official capacity · 12,000"),"ford center capacity");
+
+  const yankeeHtml=await (await fetchRoute("/stadiums/yankee-stadium")).text();
+  const yankee=visibleText(yankeeHtml);
+  assert.ok(yankee.includes("Pinstripe Bowl") && yankee.includes("Sat, Dec 26"),"yankee lists the pinstripe bowl");
+  assert.ok(!yankee.includes("Clear bag limit"),"yankee has no clear-bag size");
+
+  const loubrielHtml=await (await fetchRoute("/stadiums/juan-ramon-loubriel")).text();
+  const loubriel=visibleText(loubrielHtml);
+  assert.ok(loubriel.includes("Puerto Rico Bowl") && loubriel.includes("Tue, Dec 22"),"loubriel lists the bowl");
+  assert.ok(!loubriel.includes("Bag policy ·"),"loubriel publishes no bag policy");
   const watchHtml=await (await fetchRoute("/watch")).text();
-  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"],["las-vegas-bowl","allegiant-stadium"],["cfp-championship","allegiant-stadium"]]){
+  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"],["las-vegas-bowl","allegiant-stadium"],["cfp-championship","allegiant-stadium"],["gasparilla-bowl","south-florida"],["reliaquest-bowl","south-florida"],["armed-forces-bowl","tcu"],["music-city-bowl","nissan-stadium"],["texas-bowl","reliant-stadium"],["gator-bowl","everbank-stadium"],["dukes-mayo-bowl","bank-of-america-stadium"],["famous-idaho-potato-bowl","boise-state"],["myrtle-beach-bowl","coastal-carolina"],["new-mexico-bowl","new-mexico"],["68-ventures-bowl","south-alabama"],["military-bowl","navy"],["first-responder-bowl","smu"],["arizona-bowl","arizona"],["alamo-bowl","utsa"],["pop-tarts-bowl","camping-world-stadium"],["citrus-bowl","camping-world-stadium"],["boca-raton-bowl","florida-atlantic"],["cure-bowl","ucf"],["independence-bowl","independence-stadium"],["frisco-bowl","ford-center"],["hawaii-bowl","hawaii"],["pinstripe-bowl","yankee-stadium"],["fenway-bowl","fenway-park"],["cactus-bowl","arizona-state"],["birmingham-bowl","uab"],["sun-bowl","utep"],["liberty-bowl","memphis"],["puerto-rico-bowl","juan-ramon-loubriel"]]){
     assert.ok(watchHtml.includes(`/stadiums/${slug}#cfp-host-entry`),`watch ${id} venue link`);
   }
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
@@ -403,7 +437,7 @@ test("critical product routes render dataset-backed content", async () => {
     ["/coaches/kalen-deboer", /\$12,500,000/],
     ["/coaches/kalen-deboer", /Buyout:/],
     ["/stadiums", /Bryant-Denny Stadium/],
-    ["/stadiums", /143/],
+    ["/stadiums", /154/],
     ["/stadiums", /First Round/],
     ["/stadiums", /href="\/stadiums\/byu">Indiana at BYU(?:<!-- -->)? · (?:<!-- -->)?LaVell Edwards Stadium/],
     ["/stadiums", /href="\/stadiums\/tennessee">Iowa at Tennessee(?:<!-- -->)? · (?:<!-- -->)?Neyland Stadium/],

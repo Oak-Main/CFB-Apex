@@ -271,3 +271,10 @@ The 44 events from December 18 through January 25 are reviewed schedules. Date r
 - AT&T Stadium and Mercedes-Benz Stadium do not state a fixed seating capacity on their reviewed bag, parking, or A-Z pages, so those capacities remain empty. Caesars Superdome publishes only "in excess of 73,000," recorded as stated.
 - Mercedes-Benz Stadium states that gate opening times vary by event without giving a relative rule, and neither the Cotton Bowl fan guide nor the Peach Bowl pages publish a gate-opening time, so those fields remain empty.
 - The Orange Bowl game-day page restates the same clear-bag policy as Hard Rock Stadium's standing policy, so no event-specific override is recorded for that venue.
+
+## 2026-12-19 · IMP-11 bowl venue assumptions
+
+- Venues whose official pages publish no bag policy (Juan Ramón Loubriel) or use non-clear-bag rules (Yankee Stadium soft-sided 16 × 16 × 8, Fenway Park single-compartment 12 × 12 × 6, Raymond James no-bag) leave the clear-bag and clutch fields empty rather than transposing a football-standard policy.
+- Gate times published for a venue's primary tenant (EverBank Jaguars guidance, UTEP home games, Navy home games) are recorded with their qualifier because no bowl-specific gate time is published; where the venue restricts the timing to other events (Reliant's Texans-only rule), the field is left empty.
+- Capacities that official pages do not state (Nissan, Reliant, AT&T, Mercedes-Benz, among others) remain empty even though unofficial figures are widely known; venue-published reduced or event capacities (EverBank 42,465, Ford Center 12,000) are recorded as stated.
+- The Puerto Rico Bowl's official site (puertoricobowl.net) publishes no entry policies, so every entry field for Juan Ramón Loubriel Stadium is empty; the row exists so the game links resolve.
