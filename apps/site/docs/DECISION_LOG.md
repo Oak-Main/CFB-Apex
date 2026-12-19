@@ -410,3 +410,7 @@ Neutral postseason venues join the existing stadium guide dataset as rows with a
 - Bowl-org pages are used as the entry-policy source where they state one (Boca Raton, Frisco, Independence, Sun, Salute to Veterans), per the task rule that a neutral-site or bowl event may differ from the venue's usual policy; the source URL beside each value records exactly which page was used.
 - Completed December bowls (Salute to Veterans at Cramton Bowl, Frisco Football Classic at Ford Center) are attached to venue pages through `completedVenueGuides` and render with final results, since they do not appear in the upcoming schedule slots.
 - The Frisco Bowl's own domain (friscobowl.com) is parked; the operating organization publishes at thefriscobowl.com, which is used instead. The Hawaii Bowl's hawaiibowl.com is likewise parked and the Sheraton Hawai'i Bowl page at espnevents.com publishes no entry policies, so Hawaii's school venue page is the policy source.
+
+## 2026-12-19 · First-round handoff
+
+Link the organizer's official game-center IDs 51–54 for the first round and 56 for the Peach Bowl. On a first-round game day, the homepage and Watch retain the earliest kickoff pending official editorial confirmation. Record a checked kickoff in `kickoffReviews` with the exact game center and UTC review time. A reviewed final also advances the lead and establishes the bracket result. See the [official CFP schedule](https://collegefootballplayoff.com/sports/football/schedule/) for fixture identities.

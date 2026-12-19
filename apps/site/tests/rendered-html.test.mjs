@@ -115,9 +115,10 @@ test("postseason leads the TV and score pages and retains weekly archives", asyn
     assert.ok(html.indexOf('id="postseason"') < html.indexOf(route==="/watch"?'id="tv-board"':'id="regular-scores"'));
     assert.equal((html.match(/class="ps-row"/g)??[]).length,44);
     const text=visibleText(html);
-    for (const value of ["UConn vs Florida Atlantic","Cincinnati vs Alabama","Tulsa 29, Kennesaw State 23",
+    for (const id of [51, 52, 53, 54, 56]) assert.ok(html.includes('href="https://collegefootballplayoff.com/game-center/'+id+'"'));
+    for (const value of ["Final · UConn 42, Florida Atlantic 17","Final · Alabama 37, Cincinnati 27","Tulsa 29, Kennesaw State 23",
       "North Texas 44, Buffalo 35","Dec 15","5:30 PM ET / 2:30 PM PT","9:00 PM ET / 6:00 PM PT",
-      "Utah vs Texas Tech/Miami winner","Georgia vs Indiana/BYU winner","Notre Dame vs Iowa/Tennessee winner",
+      "Utah vs Texas Tech/Miami winner","Georgia vs BYU","Final · BYU 31, Indiana 21","Notre Dame vs Iowa/Tennessee winner",
       "Wake Forest vs Boise State/Texas winner","Poinsettia Bowl","Holiday Bowl","TNT, TBS, truTV, HBO Max"]) assert.ok(text.includes(value),value);
     assert.doesNotMatch(text,/Cotton, Peach or Rose|Other bowls are not on it yet/);
     if(route==="/watch")assert.match(html, /<title>2026–27 College Football Bowl &amp; CFP TV Schedule/);
@@ -223,11 +224,19 @@ test("official host, availability and venue links cover this postseason",async()
   for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"],["las-vegas-bowl","allegiant-stadium"],["cfp-championship","allegiant-stadium"],["gasparilla-bowl","south-florida"],["reliaquest-bowl","south-florida"],["armed-forces-bowl","tcu"],["music-city-bowl","nissan-stadium"],["texas-bowl","reliant-stadium"],["gator-bowl","everbank-stadium"],["dukes-mayo-bowl","bank-of-america-stadium"],["famous-idaho-potato-bowl","boise-state"],["myrtle-beach-bowl","coastal-carolina"],["new-mexico-bowl","new-mexico"],["68-ventures-bowl","south-alabama"],["military-bowl","navy"],["first-responder-bowl","smu"],["arizona-bowl","arizona"],["alamo-bowl","utsa"],["pop-tarts-bowl","camping-world-stadium"],["citrus-bowl","camping-world-stadium"],["boca-raton-bowl","florida-atlantic"],["cure-bowl","ucf"],["independence-bowl","independence-stadium"],["frisco-bowl","ford-center"],["hawaii-bowl","hawaii"],["pinstripe-bowl","yankee-stadium"],["fenway-bowl","fenway-park"],["cactus-bowl","arizona-state"],["birmingham-bowl","uab"],["sun-bowl","utep"],["liberty-bowl","memphis"],["puerto-rico-bowl","juan-ramon-loubriel"]]){
     assert.ok(watchHtml.includes(`/stadiums/${slug}#cfp-host-entry`),`watch ${id} venue link`);
   }
+  const neyland=visibleText(await(await fetchRoute("/stadiums/tennessee")).text());
+  for(const value of ["Route 11", "5 a.m. PT", "6 a.m. PT", "$10 round trip", "$30 cashless park-and-ride"]) assert.ok(neyland.includes(value),value);
+  assert.doesNotMatch(neyland,/Knoxville Trolley/);
+  const portal=visibleText(await(await fetchRoute("/transfer-portal")).text());
+  assert.match(portal,/January 4–13, 2027/);
+  assert.match(portal,/December 18 UTEP football decision/);
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
   assert.match(injuries,/90 minutes/);
   assert.match(injuries,/6:30 PM ET \/ 3:30 PM PT/);
   const bracket=visibleText(await(await fetchRoute("/playoff-bracket")).text());
   assert.match(bracket,/16 campus games/);
+  assert.match(bracket,/Peach Bowl · Georgia vs BYU/);
+  assert.match(bracket,/Final · BYU 31, Indiana 21/);
   assert.match(bracket,/Fiesta Bowl · Utah vs Texas Tech\/Miami winner/);
 });
 
@@ -293,6 +302,21 @@ test("stadium answers precede the hero and omit fields without a reviewed entry"
   assert.match(miamiAnswer, /https:\/\/www\.hardrockstadium\.com\/stadium-policy\//);
   assert.match(visibleText(miamiAnswer), /12 × 6 × 12 inches/);
   assert.match(visibleText(miamiAnswer), /90 minutes prior to kickoff for University of Miami games/);
+});
+
+test("playoff venue guides use current transit instructions and a day-neutral heading", async () => {
+  const byu = await (await fetchRoute("/stadiums/byu")).text();
+  assert.match(visibleText(byu), /Orem Central for BYU and north Provo/);
+  assert.match(visibleText(byu), /Provo Central remains served/);
+  assert.match(byu, /rideuta\.com\/Current-Projects\/Detours-and-Disruptions\/Provo-Central-Station-Area-Bus-Disruptions/);
+  assert.match(visibleText(byu), /PLAN YOUR GAMEDAY/);
+  assert.doesNotMatch(visibleText(byu), /PLAN YOUR SATURDAY/);
+
+  const tennessee = await (await fetchRoute("/stadiums/tennessee")).text();
+  assert.match(visibleText(tennessee), /Route 11/);
+  assert.match(visibleText(tennessee), /separate cashless football shuttles/);
+  assert.match(tennessee, /katbus\.com\/knoxville-area-transit-kat-announces-service-options/);
+  assert.doesNotMatch(visibleText(tennessee), /Knoxville Trolley/);
 });
 
 test("site identity describes the publisher and website with supported structured data", async () => {

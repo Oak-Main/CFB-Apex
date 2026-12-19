@@ -6,6 +6,7 @@ import {
 	eventDay,
 	eventTime,
 	firstRound,
+	kickoffConfirmed,
 	nextWindow,
 	playoff,
 	postseason,
@@ -18,11 +19,15 @@ import {
 
 export function NextKickoff({ now }: { now: number }) {
 	const game = nextWindow(now);
+	const pending = game && Date.parse(game.start) <= now;
+	const href = pending && game.gameCenter
+		? game.gameCenter
+		: game ? scheduleLink(game.id) : "/watch#postseason";
 	return (
 		<aside className="ps-lead" aria-label="Postseason television">
 			<div>
 				<span className="ps-label">
-					{game ? "Next kickoff · " + eventDay(game.start) : "2026–27 postseason"}
+					{game ? (pending ? "Kickoff status pending · " : "Next kickoff · ") + eventDay(game.start) : "2026–27 postseason"}
 				</span>
 				<strong>{game?.players ?? "Bowl and playoff results"}</strong>
 				{game && (
@@ -31,7 +36,9 @@ export function NextKickoff({ now }: { now: number }) {
 					</span>
 				)}
 			</div>
-			<a href={game ? scheduleLink(game.id) : "/watch#postseason"}>TV schedule →</a>
+			<a href={href}>
+				{pending ? "Check game status →" : "TV schedule →"}
+			</a>
 		</aside>
 	);
 }
@@ -53,13 +60,17 @@ function Match({ game, now }: { game: EventRow; now: number }) {
 				) : (
 					<span>{game.venue}</span>
 				)}
-				{next && <a href={"#" + next.id}>Winner advances to the {next.name} →</a>}
+				{next && <a href={"#" + next.id}>{game.result?.winner ?? "Winner"} advances to the {next.name} →</a>}
+				{game.gameCenter && <a href={game.gameCenter}>CFP game center ↗</a>}
 			</div>
 			<div className="ps-kick">
 				<b>{game.network}</b>
 				<time dateTime={game.start}>{eventTime(game.start)}</time>
-				{!game.result && Date.parse(game.start) <= now && (
-					<a href={sources.ncaa}>Kickoff passed · Check result</a>
+				{!game.result && kickoffConfirmed(game, now) && (
+					<a href={game.kickoffReview.source}>Kickoff confirmed · Check result</a>
+				)}
+				{!game.result && !kickoffConfirmed(game, now) && Date.parse(game.start) <= now && (
+					<a href={game.gameCenter ?? sources.ncaa}>{game.gameCenter ? "Scheduled kickoff time passed · Check status" : "Kickoff passed · Check result"}</a>
 				)}
 			</div>
 		</li>
@@ -118,7 +129,7 @@ export function PostseasonBoard({ now, scores = false }: { now: number; scores?:
 					{scores ? "Bowl scores and playoff schedule" : "Bowl games and College Football Playoff"}
 				</h2>
 				<p className="aeo-bluf">
-					The December 18 slate opens with UConn and Florida Atlantic in Boca Raton. Follow all 33 bowl games
+					Follow all 33 bowl games
 					and 11 playoff games from December 18 through January 25. Kickoffs show Eastern and Pacific time.
 					Final scores appear after verification.
 				</p>
@@ -279,17 +290,27 @@ export function FutureFormat() {
 
 export function KnockoutTimes() {
 	return (
-		<ul className="ps-paths">
-			{playoff
-				.filter((g) => g.round !== "R")
-				.map((g) => (
-					<li key={g.id}>
-						<a href={scheduleLink(g.id)}>
-							<b>{g.name}</b> · {g.players}
-						</a>{" "}
-						· {eventDay(g.start)} · {eventTime(g.start)} · {g.network}
-					</li>
-				))}
-		</ul>
+		<>
+			{firstRound.map((game) => game.result && (
+				<p key={game.id}>
+					<a href={game.result.source}>Final · {game.result.score}</a>
+					{game.next && (
+						<>{" · "}<a href={scheduleLink(game.next)}>{game.result.winner} advances</a></>
+					)}
+				</p>
+			))}
+			<ul className="ps-paths">
+				{playoff
+					.filter((g) => g.round !== "R")
+					.map((g) => (
+						<li key={g.id}>
+							<a href={scheduleLink(g.id)}>
+								<b>{g.name}</b> · {g.players}
+							</a>{" "}
+							· {eventDay(g.start)} · {eventTime(g.start)} · {g.network}
+						</li>
+					))}
+			</ul>
+		</>
 	);
 }

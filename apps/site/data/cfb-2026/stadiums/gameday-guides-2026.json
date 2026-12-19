@@ -394,7 +394,7 @@
     "capacity": 62073,
     "clear_bag": "LaVell Edwards Stadium has a no-bag policy. Small clutch bags no larger than 5 × 8 × 1 inches, with or without a handle or strap, are permitted. Medically necessary items, including diaper bags, are permitted after inspection; one bag per person.",
     "parking": "Campus lots around the stadium are permit-controlled.",
-    "transit": "UTA FrontRunner to Provo plus UVX/bus connections serve campus.",
+    "transit": "During the University Avenue overpass construction, UTA recommends transferring from FrontRunner to UVX or connecting buses at Orem Central for BYU and north Provo. Provo Central remains served; allow extra time if traveling through the work zone. Transit checked December 19, 2026.",
     "tailgating": "Tailgating is allowed in designated lots. Alcohol rules follow university policy.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
@@ -403,7 +403,7 @@
     "sources": [
       "https://byucougars.com/athletic-facilities",
       "https://byucougars.com/lavell-edwards-stadium-policies",
-      "https://map.byu.edu/?layer=parking"
+      "https://www.rideuta.com/Current-Projects/Detours-and-Disruptions/Provo-Central-Station-Area-Bus-Disruptions"
     ],
     "entry": {
       "bag_policy": {
@@ -2461,18 +2461,18 @@
     "city": "Knoxville, TN",
     "address": "1235 Phillip Fulmer Way SW, Knoxville, TN 37996",
     "capacity": 101915,
-    "clear_bag": "Neyland Stadium limits fans to one clear plastic bag no larger than 12 × 6 × 12 inches or one one-gallon clear resealable plastic storage bag per person. A small clutch purse no larger than 4.5 × 6.5 inches is also permitted.",
-    "parking": "Campus and Neyland Drive lots are assigned by UT Athletics. Volunteer Navy docking rules are separate and published by the university.",
-    "transit": "Knoxville Trolley and game-day shuttles serve downtown and remote lots on published routes.",
+    "clear_bag": "Neyland Stadium limits fans to one clear plastic bag no larger than 12 × 6 × 12 inches or one one-gallon clear resealable plastic storage bag per person. A small clutch purse no larger than 4.5 × 6.5 inches is also permitted. Medically necessary bags are excepted after inspection at a designated gate.",
+    "parking": "Campus and Neyland Drive lots are assigned by UT Athletics. For Iowa at Tennessee on Dec. 19, Civic Auditorium and Coliseum garages B and C open at 8 a.m. ET / 5 a.m. PT. The $30 cashless park-and-ride fee per vehicle covers parking and round-trip shuttle rides for its occupants. Shuttles leave from Garage B starting at 9 a.m. ET / 6 a.m. PT. Volunteer Navy docking rules are published separately by the university.",
+    "transit": "For the Dec. 19 playoff game, regular KAT bus riders can transfer at Knoxville Station to Route 11, get off at Cumberland Avenue and James Agee Street, and walk to Neyland Stadium. A regular $2 day pass is available in the Transit app. The separate cashless football shuttles begin at 9 a.m. ET / 6 a.m. PT, with downtown pickups at Market Square (Krutch Park) and Old City (Willow Avenue). The fare is $10 round trip per passenger through the Transit app. The Civic Coliseum vehicle park-and-ride uses a separate fare and boarding location (see Parking). Dec. 19 travel details checked against KAT and Civic Coliseum notices.",
     "tailgating": "Tailgating is allowed in designated lots and along the Volunteer Navy when space is assigned.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
     "notes": "NCAA.com lists 101,915 for 2026. Ongoing stadium modernization can change concourse flow.",
     "last_verified": "2026-09-07",
     "sources": [
-      "https://utsports.com/facilities/neyland-stadium/54",
-      "https://utsports.com/sports/2019/7/29/football-gameday",
-      "https://utsports.com/sports/2026/7/29/2026-football-parking"
+      "https://www.secsports.com/clearbag",
+      "https://katbus.com/knoxville-area-transit-kat-announces-service-options-to-neyland-stadium-for-college-football-playoff/",
+      "https://www.knoxvillecoliseum.com/events/2026/ut-football-park-n-ride-cfp-vs-iowa"
     ],
     "entry": {
       "bag_policy": {

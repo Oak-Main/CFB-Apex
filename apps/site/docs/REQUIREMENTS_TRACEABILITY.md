@@ -344,3 +344,9 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 | Fill every 2026–27 bowl venue's fields from official pages only | 18 school-home rows updated and 11 neutral venue rows added (Nissan, Reliant, EverBank, Bank of America, Camping World, Independence, Cramton, Ford Center, Yankee, Fenway, Juan Ramón Loubriel), each field carrying its source URL and 2026-12-19 read date | Rendered assertions in `tests/rendered-html.test.mjs` for venue-hosted game listings, capacities, bag sizes, gate lines, completed-game results, and deliberately empty fields; domain test requires every neutral slug |
 | Link each bowl game to its venue page and list hosted games with dates | `venueGuides` in `lib/watch-postseason.ts` maps all 33 non-playoff bowl ids and the completed December bowls to venue slugs; `/watch` rows link to `/stadiums/[slug]#cfp-host-entry` and venue pages list every hosted game with date, time, network, or final result | Rendered assertions iterate all bowl id → venue slug pairs and check `href="/watch#...` backlinks |
 | Use the bowl's own page where it states an event-specific policy | Boca Raton Bowl (bocaratonbowl.com game-day guide), Frisco Bowl (thefriscobowl.com stadium-policies), Independence Bowl (independencebowl.org stadium-rules), Sun Bowl (sunbowl.org stadium-policies), Salute to Veterans Bowl (salutetoveteransbowl.com stadium-info) | Per-field `source_url` values in the data rows name the exact page used |
+
+## 2026-12-19 · CFP kickoff handoff
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Feature the Saturday first-round kickoff in reviewed order and link official fixture IDs | `lib/watch-postseason.ts`, `components/postseason.tsx` | `tests/postseason.test.ts` covers pending, confirmed and final states, Pacific date rollover and mismatched game centers. `tests/rendered-html.test.mjs` verifies official fixture links on Watch and Scores. |

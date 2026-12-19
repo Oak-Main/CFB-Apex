@@ -424,7 +424,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
       <section className="lt-section" aria-labelledby="venue-guide-title">
         <div className="lt-section-heading">
           <div>
-            <span className="lt-eyebrow">PLAN YOUR SATURDAY</span>
+            <span className="lt-eyebrow">PLAN YOUR GAMEDAY</span>
             <h2 id="venue-guide-title" className="font-display">
               Gameday guide
             </h2>
