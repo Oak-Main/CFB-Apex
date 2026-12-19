@@ -176,7 +176,7 @@ test("official host, availability and venue links cover this postseason",async()
   }
   const fiestaGates=visibleText(await (await fetchRoute("/stadiums/state-farm-stadium")).text());
   assert.ok(fiestaGates.includes("Gates open · Main gates open 2 hours before kickoff"),"fiesta gates");
-  const allegiantHtml=await (await fetchRoute("/stadiums/allegiant-stadium")).text();
+  const allegiantHtml=await (await fetchRoute("/stadiums/unlv")).text();
   const allegiant=visibleText(allegiantHtml);
   assert.ok(allegiant.includes("CFP championship") && allegiant.includes("Mon, Jan 25"),"allegiant lists the championship");
   assert.ok(allegiant.includes("Las Vegas Bowl") && allegiant.includes("Thu, Dec 31"),"allegiant lists the Las Vegas Bowl");
@@ -220,7 +220,7 @@ test("official host, availability and venue links cover this postseason",async()
   assert.ok(loubriel.includes("Puerto Rico Bowl") && loubriel.includes("Tue, Dec 22"),"loubriel lists the bowl");
   assert.ok(!loubriel.includes("Bag policy ·"),"loubriel publishes no bag policy");
   const watchHtml=await (await fetchRoute("/watch")).text();
-  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"],["las-vegas-bowl","allegiant-stadium"],["cfp-championship","allegiant-stadium"],["gasparilla-bowl","south-florida"],["reliaquest-bowl","south-florida"],["armed-forces-bowl","tcu"],["music-city-bowl","nissan-stadium"],["texas-bowl","reliant-stadium"],["gator-bowl","everbank-stadium"],["dukes-mayo-bowl","bank-of-america-stadium"],["famous-idaho-potato-bowl","boise-state"],["myrtle-beach-bowl","coastal-carolina"],["new-mexico-bowl","new-mexico"],["68-ventures-bowl","south-alabama"],["military-bowl","navy"],["first-responder-bowl","smu"],["arizona-bowl","arizona"],["alamo-bowl","utsa"],["pop-tarts-bowl","camping-world-stadium"],["citrus-bowl","camping-world-stadium"],["boca-raton-bowl","florida-atlantic"],["cure-bowl","ucf"],["independence-bowl","independence-stadium"],["frisco-bowl","ford-center"],["hawaii-bowl","hawaii"],["pinstripe-bowl","yankee-stadium"],["fenway-bowl","fenway-park"],["cactus-bowl","arizona-state"],["birmingham-bowl","uab"],["sun-bowl","utep"],["liberty-bowl","memphis"],["puerto-rico-bowl","juan-ramon-loubriel"]]){
+  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"],["las-vegas-bowl","unlv"],["cfp-championship","unlv"],["gasparilla-bowl","south-florida"],["reliaquest-bowl","south-florida"],["armed-forces-bowl","tcu"],["music-city-bowl","nissan-stadium"],["texas-bowl","reliant-stadium"],["gator-bowl","everbank-stadium"],["dukes-mayo-bowl","bank-of-america-stadium"],["famous-idaho-potato-bowl","boise-state"],["myrtle-beach-bowl","coastal-carolina"],["new-mexico-bowl","new-mexico"],["68-ventures-bowl","south-alabama"],["military-bowl","navy"],["first-responder-bowl","smu"],["arizona-bowl","arizona"],["alamo-bowl","utsa"],["pop-tarts-bowl","camping-world-stadium"],["citrus-bowl","camping-world-stadium"],["boca-raton-bowl","florida-atlantic"],["cure-bowl","ucf"],["independence-bowl","independence-stadium"],["frisco-bowl","ford-center"],["hawaii-bowl","hawaii"],["pinstripe-bowl","yankee-stadium"],["fenway-bowl","fenway-park"],["cactus-bowl","arizona-state"],["birmingham-bowl","uab"],["sun-bowl","utep"],["liberty-bowl","memphis"],["puerto-rico-bowl","juan-ramon-loubriel"]]){
     assert.ok(watchHtml.includes(`/stadiums/${slug}#cfp-host-entry`),`watch ${id} venue link`);
   }
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
@@ -437,7 +437,7 @@ test("critical product routes render dataset-backed content", async () => {
     ["/coaches/kalen-deboer", /\$12,500,000/],
     ["/coaches/kalen-deboer", /Buyout:/],
     ["/stadiums", /Bryant-Denny Stadium/],
-    ["/stadiums", /154/],
+    ["/stadiums", /153/],
     ["/stadiums", /First Round/],
     ["/stadiums", /href="\/stadiums\/byu">Indiana at BYU(?:<!-- -->)? · (?:<!-- -->)?LaVell Edwards Stadium/],
     ["/stadiums", /href="\/stadiums\/tennessee">Iowa at Tennessee(?:<!-- -->)? · (?:<!-- -->)?Neyland Stadium/],

@@ -3661,45 +3661,58 @@
     "city": "Paradise, NV",
     "address": "3333 Al Davis Way, Paradise, NV 89118",
     "capacity": 65000,
-    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
+    "clear_bag": "Allegiant Stadium requires clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches. Small clutch bags, purses, or wallets up to 4.5 × 6.5 × 2 inches are also permitted.",
     "parking": "Allegiant Stadium lots and nearby hired lots are sold through the venue. Prices are published per event.",
     "transit": "RTC buses and official shuttles from the Strip are posted per event. No rail station at the stadium.",
     "tailgating": "Tailgating is limited at this NFL stadium. Follow Allegiant Stadium published rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
-    "last_verified": "2026-12-19",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text. The stadium hosts the Las Vegas Bowl on December 31 and the CFP National Championship on January 25; doors open 3 hours before kickoff for the championship. Bag and entry values are the venue operator’s publications, which apply to all events.",
+    "last_verified": "2026-09-07",
     "sources": [
       "https://unlvrebels.com/",
       "https://en.wikipedia.org/wiki/Allegiant_Stadium",
-      "https://www.unlvtickets.com/rebel-football/fan-guide/"
+      "https://www.unlvtickets.com/rebel-football/fan-guide/",
+      "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
+      "https://www.allegiantstadium.com/plan-your-visit/a-z-guide",
+      "https://www.allegiantstadium.com/plan-your-visit/directions-parking"
     ],
     "entry": {
       "bag_policy": {
-        "url": "https://www.unlvtickets.com/rebel-football/fan-guide/",
+        "url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
         "read_on": "2026-12-19"
       },
       "clear_bag_size": {
         "value": "12 × 6 × 12 inches",
-        "source_url": "https://www.unlvtickets.com/rebel-football/fan-guide/",
+        "source_url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
         "read_on": "2026-12-19"
       },
       "small_clutch_size": {
-        "value": "4.5 × 6.5 inches",
-        "source_url": "https://www.unlvtickets.com/rebel-football/fan-guide/",
+        "value": "4.5 × 6.5 × 2 inches",
+        "source_url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
         "read_on": "2026-12-19"
       },
       "prohibited_items": {
-        "url": "https://www.unlvtickets.com/rebel-football/fan-guide/",
+        "url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
         "read_on": "2026-12-19"
       },
       "gates_open": {
-        "value": "Gates will open 90 minutes prior to kickoff",
-        "source_url": "https://www.unlvtickets.com/rebel-football/fan-guide/",
+        "value": "Doors open 3 hours before kickoff for the CFP National Championship (1:30 p.m. for the 4:30 p.m. PT kickoff)",
+        "source_url": "https://www.allegiantstadium.com/events/detail/2027-college-football-playoff-national-championship",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "65,000",
+        "source_url": "https://www.allegiantstadium.com/stadium/about-allegiant-stadium",
         "read_on": "2026-12-19"
       },
       "parking": {
-        "url": "https://www.unlvtickets.com/rebel-football/fan-guide/",
+        "url": "https://www.allegiantstadium.com/plan-your-visit/directions-parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "3333 Al Davis Way, Las Vegas, NV 89118",
+        "source_url": "https://www.allegiantstadium.com/plan-your-visit/a-z-guide",
         "read_on": "2026-12-19"
       }
     }
@@ -4429,66 +4442,6 @@
       "address": {
         "value": "1500 Sugar Bowl Dr., New Orleans, LA 70112",
         "source_url": "https://www.caesarssuperdome.com/plan-your-visit/a-to-z-guide",
-        "read_on": "2026-12-19"
-      }
-    }
-  },
-  {
-    "team_slug": null,
-    "slug": "allegiant-stadium",
-    "stadium": "Allegiant Stadium",
-    "city": "Las Vegas, NV",
-    "address": "3333 Al Davis Way, Las Vegas, NV 89118",
-    "capacity": 65000,
-    "clear_bag": "Allegiant Stadium requires clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches. Small clutch bags, purses, or wallets up to 4.5 × 6.5 × 2 inches are also permitted.",
-    "parking": "Allegiant Stadium parking gates open four hours before kickoff for Raiders and UNLV games; other events publish hours per event. Parking lots do not allow re-entry.",
-    "transit": "The stadium is within walking distance of the Las Vegas Strip and publishes game-day express shuttle routes, rideshare, and walking guidance on its directions and parking page.",
-    "tailgating": "Tailgating must end when the event begins, and lots are cleared one hour after the event. Portable amplified sound systems cannot be used at excessive volume under posted lot rules.",
-    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
-    "accessibility": "The stadium publishes ADA seating, services, and guest contacts in its A-Z guide.",
-    "notes": "Home of the NFL's Las Vegas Raiders and UNLV football. The stadium hosts both the Las Vegas Bowl and the 2027 CFP National Championship in the 2026–27 postseason.",
-    "last_verified": "2026-12-19",
-    "sources": [
-      "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
-      "https://www.allegiantstadium.com/plan-your-visit/a-z-guide",
-      "https://www.allegiantstadium.com/plan-your-visit/directions-parking"
-    ],
-    "entry": {
-      "bag_policy": {
-        "url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
-        "read_on": "2026-12-19"
-      },
-      "clear_bag_size": {
-        "value": "12 × 6 × 12 inches",
-        "source_url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
-        "read_on": "2026-12-19"
-      },
-      "small_clutch_size": {
-        "value": "4.5 × 6.5 × 2 inches",
-        "source_url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
-        "read_on": "2026-12-19"
-      },
-      "prohibited_items": {
-        "url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
-        "read_on": "2026-12-19"
-      },
-      "gates_open": {
-        "value": "Doors open 3 hours before kickoff for the CFP National Championship (1:30 p.m. for the 4:30 p.m. PT kickoff)",
-        "source_url": "https://www.allegiantstadium.com/events/detail/2027-college-football-playoff-national-championship",
-        "read_on": "2026-12-19"
-      },
-      "capacity": {
-        "value": "65,000",
-        "source_url": "https://www.allegiantstadium.com/stadium/about-allegiant-stadium",
-        "read_on": "2026-12-19"
-      },
-      "parking": {
-        "url": "https://www.allegiantstadium.com/plan-your-visit/directions-parking",
-        "read_on": "2026-12-19"
-      },
-      "address": {
-        "value": "3333 Al Davis Way, Las Vegas, NV 89118",
-        "source_url": "https://www.allegiantstadium.com/plan-your-visit/a-z-guide",
         "read_on": "2026-12-19"
       }
     }
