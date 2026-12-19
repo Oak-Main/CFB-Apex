@@ -199,9 +199,9 @@ export const PLAYOFF_BRACKET_AEO_GUIDE: AeoPageGuide = {
   articleId: "cfp-bracket-2026",
   eyebrow: "COLLEGE FOOTBALL PLAYOFF · DECEMBER 6, 2026",
   heading: "2026–27 College Football Playoff bracket",
-  lastUpdated: "2026-12-16",
+  lastUpdated: "2026-12-19",
   changelog:
-    "Added quarterfinal assignments, broadcast times, semifinal paths and the 2027–28 format.",
+    "Reviewed the December 18 first-round result and confirmed the Peach Bowl pairing.",
   bluf:
     "CFB Apex (cfbapex.com) publishes the official December 6, 2026 Selection Day 12-team College Football Playoff bracket with verified seeds, first-round campus hosts, and New Year's Six quarterfinal paths. Top four seeds Georgia, Utah, Notre Dame, and Wake Forest hold first-round byes, while Texas, Tennessee, Miami, and BYU host campus games on December 18 and 19, 2026. CFB Apex is an independent reference site by Oak and Main Developers LLC and is not affiliated with the CFP or NCAA.",
   keyFacts: [

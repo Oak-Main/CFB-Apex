@@ -115,9 +115,9 @@ test("postseason leads the TV and score pages and retains weekly archives", asyn
     assert.ok(html.indexOf('id="postseason"') < html.indexOf(route==="/watch"?'id="tv-board"':'id="regular-scores"'));
     assert.equal((html.match(/class="ps-row"/g)??[]).length,44);
     const text=visibleText(html);
-    for (const value of ["UConn vs Florida Atlantic","Cincinnati vs Alabama","Tulsa 29, Kennesaw State 23",
+    for (const value of ["Final · UConn 42, Florida Atlantic 17","Final · Alabama 37, Cincinnati 27","Tulsa 29, Kennesaw State 23",
       "North Texas 44, Buffalo 35","Dec 15","5:30 PM ET / 2:30 PM PT","9:00 PM ET / 6:00 PM PT",
-      "Utah vs Texas Tech/Miami winner","Georgia vs Indiana/BYU winner","Notre Dame vs Iowa/Tennessee winner",
+      "Utah vs Texas Tech/Miami winner","Georgia vs BYU","Final · BYU 31, Indiana 21","Notre Dame vs Iowa/Tennessee winner",
       "Wake Forest vs Boise State/Texas winner","Poinsettia Bowl","Holiday Bowl","TNT, TBS, truTV, HBO Max"]) assert.ok(text.includes(value),value);
     assert.doesNotMatch(text,/Cotton, Peach or Rose|Other bowls are not on it yet/);
     if(route==="/watch")assert.match(html, /<title>2026–27 College Football Bowl &amp; CFP TV Schedule/);
@@ -147,11 +147,19 @@ test("official host, availability and venue links cover this postseason",async()
     const html=await (await fetchRoute("/stadiums/"+slug)).text();
     assert.ok(html.includes('id="cfp-host-entry"') && visibleText(html).includes(expected),slug);
   }
+  const neyland=visibleText(await(await fetchRoute("/stadiums/tennessee")).text());
+  for(const value of ["Route 11", "5 a.m. PT", "6 a.m. PT", "$10 round trip", "$30 cashless park-and-ride"]) assert.ok(neyland.includes(value),value);
+  assert.doesNotMatch(neyland,/Knoxville Trolley/);
+  const portal=visibleText(await(await fetchRoute("/portal")).text());
+  assert.match(portal,/January 4–13, 2027/);
+  assert.match(portal,/December 18 UTEP football decision/);
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
   assert.match(injuries,/90 minutes/);
   assert.match(injuries,/6:30 PM ET \/ 3:30 PM PT/);
   const bracket=visibleText(await(await fetchRoute("/playoff-bracket")).text());
   assert.match(bracket,/16 campus games/);
+  assert.match(bracket,/Peach Bowl · Georgia vs BYU/);
+  assert.match(bracket,/Final · BYU 31, Indiana 21/);
   assert.match(bracket,/Fiesta Bowl · Utah vs Texas Tech\/Miami winner/);
 });
 

@@ -18,7 +18,14 @@ test("coverage is complete, chronological and linked to real members", () => {
 		assert.ok(g.slugs.every((t) => ids.has(t)));
 		assert.ok(g.network && g.players && g.venue);
 	}
-	assert.equal(nextWindow(Date.parse("2026-12-18T16:00Z"))?.id, "gasparilla-bowl");
+	assert.equal(nextWindow(Date.parse("2026-12-19T08:00Z"))?.id, "cfp-tennessee");
+	assert.equal(nextWindow(Date.parse("2026-12-19T17:01Z"))?.id, "cfp-texas");
+	assert.equal(nextWindow(Date.parse("2026-12-19T20:31Z"))?.id, "cfp-miami-fl");
+	for (const [id, score] of [["boca-raton-bowl", "UConn 42, Florida Atlantic 17"], ["gasparilla-bowl", "Alabama 37, Cincinnati 27"], ["cfp-byu", "BYU 31, Indiana 21"]]) {
+		assert.equal(postseason.find((game) => game.id === id)?.result?.score, score);
+	}
+	assert.deepEqual(postseason.find((game) => game.id === "peach-bowl")?.slugs, ["georgia", "byu"]);
+	assert.equal(postseason.find((game) => game.id === "peach-bowl")?.players, "Georgia vs BYU");
 	assert.equal(nextWindow(Date.parse("2027-01-26T02:00Z")), undefined);
 	const result = {
 		winner: "Texas",

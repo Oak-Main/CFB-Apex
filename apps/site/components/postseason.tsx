@@ -53,7 +53,7 @@ function Match({ game, now }: { game: EventRow; now: number }) {
 				) : (
 					<span>{game.venue}</span>
 				)}
-				{next && <a href={"#" + next.id}>Winner advances to the {next.name} →</a>}
+				{next && <a href={"#" + next.id}>{game.result?.winner ?? "Winner"} advances to the {next.name} →</a>}
 			</div>
 			<div className="ps-kick">
 				<b>{game.network}</b>
@@ -118,7 +118,7 @@ export function PostseasonBoard({ now, scores = false }: { now: number; scores?:
 					{scores ? "Bowl scores and playoff schedule" : "Bowl games and College Football Playoff"}
 				</h2>
 				<p className="aeo-bluf">
-					The December 18 slate opens with UConn and Florida Atlantic in Boca Raton. Follow all 33 bowl games
+					Follow all 33 bowl games
 					and 11 playoff games from December 18 through January 25. Kickoffs show Eastern and Pacific time.
 					Final scores appear after verification.
 				</p>
@@ -279,17 +279,27 @@ export function FutureFormat() {
 
 export function KnockoutTimes() {
 	return (
-		<ul className="ps-paths">
-			{playoff
-				.filter((g) => g.round !== "R")
-				.map((g) => (
-					<li key={g.id}>
-						<a href={scheduleLink(g.id)}>
-							<b>{g.name}</b> · {g.players}
-						</a>{" "}
-						· {eventDay(g.start)} · {eventTime(g.start)} · {g.network}
-					</li>
-				))}
-		</ul>
+		<>
+			{firstRound.map((game) => game.result && (
+				<p key={game.id}>
+					<a href={game.result.source}>Final · {game.result.score}</a>
+					{game.next && (
+						<>{" · "}<a href={scheduleLink(game.next)}>{game.result.winner} advances</a></>
+					)}
+				</p>
+			))}
+			<ul className="ps-paths">
+				{playoff
+					.filter((g) => g.round !== "R")
+					.map((g) => (
+						<li key={g.id}>
+							<a href={scheduleLink(g.id)}>
+								<b>{g.name}</b> · {g.players}
+							</a>{" "}
+							· {eventDay(g.start)} · {eventTime(g.start)} · {g.network}
+						</li>
+					))}
+			</ul>
+		</>
 	);
 }

@@ -1,4 +1,4 @@
-export const watchUpdatedOn = "2026-12-16";
+export const watchUpdatedOn = "2026-12-19";
 export const watchTitle = "2026–27 College Football Bowl & CFP TV Schedule";
 export const watchDescription = "See 2026–27 college football bowl and College Football Playoff dates, kickoff times, TV channels, and sources. Find official team radio and ticket links.";
 
@@ -79,7 +79,12 @@ const paths: Record<string, string[]> = {
   "cfp-championship": ["orange-bowl","sugar-bowl"],
 };
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
-const finals: Record<string, ReviewedFinal> = {};
+// Reviewed December 18 finals: official team/CFP recaps, cross-checked against CBS Sports bowl results.
+const finals: Record<string, ReviewedFinal> = {
+  "boca-raton-bowl": { winner: "UConn", slug: "uconn", score: "UConn 42, Florida Atlantic 17", source: "https://uconnhuskies.com/news/2026/12/18/football-huskies-cage-owls-for-boca-raton-bowl-title" },
+  "gasparilla-bowl": { winner: "Alabama", slug: "alabama", score: "Alabama 37, Cincinnati 27", source: "https://rolltide.com/news/2026/12/18/football-no-13-13-13-alabama-wins-union-home-mortgage-gasparilla-bowl-defeats-cincinnati-37-27" },
+  "cfp-byu": { winner: "BYU", slug: "byu", score: "BYU 31, Indiana 21", source: "https://collegefootballplayoff.com/news/2026/12/18/iu-byu-recap" },
+};
 export function resolveSchedule(results: Record<string, ReviewedFinal>) {
   const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
   const schedule = slots.map(([id,start,round,name,teams,venue,network,participants]) => {
