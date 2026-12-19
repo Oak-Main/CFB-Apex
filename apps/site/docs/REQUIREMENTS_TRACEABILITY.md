@@ -314,3 +314,9 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 | Search snippets reflect published coaching and stadium data | `lib/search-metadata.ts`, `lib/stadium-entry.ts` | `tests/domain.test.ts` checks coach salary claims and title uniqueness and lengths. `tests/rendered-html.test.mjs` checks the stadium snippet and first-column entry block. |
 | The sitemap lists the canonical reviewed player profile | `app/sitemap.ts`, `lib/player-records.ts` | `tests/rendered-html.test.mjs` checks `/players/javonnie-gibson` in the rendered sitemap. |
 | Site identity markup represents the publisher and website | `lib/aeo-content.ts` | `tests/rendered-html.test.mjs` checks the publisher reference and the graph's types on home, predictor and game pages. |
+
+## 2026-12-19 · CFP kickoff handoff
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Feature the Saturday first-round kickoff in reviewed order and link official fixture IDs | `lib/watch-postseason.ts`, `components/postseason.tsx` | `tests/postseason.test.ts` covers pending, confirmed and final states, Pacific date rollover and mismatched game centers. `tests/rendered-html.test.mjs` verifies official fixture links on Watch and Scores. |

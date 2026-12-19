@@ -115,6 +115,7 @@ test("postseason leads the TV and score pages and retains weekly archives", asyn
     assert.ok(html.indexOf('id="postseason"') < html.indexOf(route==="/watch"?'id="tv-board"':'id="regular-scores"'));
     assert.equal((html.match(/class="ps-row"/g)??[]).length,44);
     const text=visibleText(html);
+    for (const id of [51, 52, 53, 54, 56]) assert.ok(html.includes('href="https://collegefootballplayoff.com/game-center/'+id+'"'));
     for (const value of ["Final · UConn 42, Florida Atlantic 17","Final · Alabama 37, Cincinnati 27","Tulsa 29, Kennesaw State 23",
       "North Texas 44, Buffalo 35","Dec 15","5:30 PM ET / 2:30 PM PT","9:00 PM ET / 6:00 PM PT",
       "Utah vs Texas Tech/Miami winner","Georgia vs BYU","Final · BYU 31, Indiana 21","Notre Dame vs Iowa/Tennessee winner",
