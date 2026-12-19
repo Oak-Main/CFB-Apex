@@ -1,0 +1,21 @@
+{
+  "schema": "cfb-apex-transition/v1",
+  "mode": "reconcile",
+  "repositoryId": 1318732659,
+  "accountId": "820e7cee61fccc60d14c8e20bc686942",
+  "target": "site",
+  "worker": "cfb-apex",
+  "ledgerHead": "3a5abbf6c3396261520d6a4a9edb69e74a243dcf",
+  "predecessorSha256": "50e8a14862441a9eb974ca85b1850d0b90de832a872ee44bece43b854ea5b756",
+  "previousProducerDrained": true,
+  "resolution": "verified-but-unsuccessful-run",
+  "candidateInputSha256": "c6ce5ac407f2135c65e6ae0933f6174fc51d62da0963db9ff89786829cb764f5",
+  "expected": {
+    "deploymentId": "1b4cb8a8-9a2f-443f-8aad-07252aaf9bdc",
+    "versionId": "701b9ce2-a371-4814-9245-5bed75cdf6cc"
+  },
+  "predecessorSourceSha": "14af163af31ad2cf37a6e5169d73bdd576acc2b2",
+  "expiresAt": "2026-12-20T17:30:00Z",
+  "operationId": "reconcile-site-20261219-50516527224",
+  "reason": "Owner-authorized reconciliation of terminal run 50516527224 attempt 1. The producer failed its immediate ledger readback with HOLD_LEDGER_PERSISTENCE after the signed verified receipt persisted. The receipt is the current ledger head, its attestation verified for the exact run and source, the public release and content checks match, and the named Worker deployment is at full traffic."
+}
