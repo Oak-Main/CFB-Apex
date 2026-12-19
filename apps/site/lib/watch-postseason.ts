@@ -84,6 +84,8 @@ const venueGuides: Record<string, string> = {
   "rose-bowl": "ucla",
   "orange-bowl": "miami-fl",
   "sugar-bowl": "caesars-superdome",
+  "las-vegas-bowl": "allegiant-stadium",
+  "cfp-championship": "allegiant-stadium",
 };
 
 const paths: Record<string, string[]> = {

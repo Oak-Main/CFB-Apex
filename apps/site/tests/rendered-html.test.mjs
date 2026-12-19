@@ -176,8 +176,17 @@ test("official host, availability and venue links cover this postseason",async()
   }
   const fiestaGates=visibleText(await (await fetchRoute("/stadiums/state-farm-stadium")).text());
   assert.ok(fiestaGates.includes("Gates open · Main gates open 2 hours before kickoff"),"fiesta gates");
+  const allegiantHtml=await (await fetchRoute("/stadiums/allegiant-stadium")).text();
+  const allegiant=visibleText(allegiantHtml);
+  assert.ok(allegiant.includes("CFP championship") && allegiant.includes("Mon, Jan 25"),"allegiant lists the championship");
+  assert.ok(allegiant.includes("Las Vegas Bowl") && allegiant.includes("Thu, Dec 31"),"allegiant lists the Las Vegas Bowl");
+  assert.ok(allegiant.includes("Official capacity · 65,000"),"allegiant capacity");
+  assert.ok(allegiant.includes("Small bag limit · 4.5 × 6.5 × 2 inches"),"allegiant clutch");
+  assert.ok(allegiant.includes("Gates open · Doors open 3 hours before kickoff"),"allegiant gates");
+  assert.ok(allegiantHtml.includes('id="cfp-host-entry"'),"allegiant host anchor");
+  assert.ok(allegiantHtml.includes('href="/watch#cfp-championship"'),"allegiant championship watch link");
   const watchHtml=await (await fetchRoute("/watch")).text();
-  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"]]){
+  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"],["las-vegas-bowl","allegiant-stadium"],["cfp-championship","allegiant-stadium"]]){
     assert.ok(watchHtml.includes(`/stadiums/${slug}#cfp-host-entry`),`watch ${id} venue link`);
   }
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
@@ -394,7 +403,7 @@ test("critical product routes render dataset-backed content", async () => {
     ["/coaches/kalen-deboer", /\$12,500,000/],
     ["/coaches/kalen-deboer", /Buyout:/],
     ["/stadiums", /Bryant-Denny Stadium/],
-    ["/stadiums", /142/],
+    ["/stadiums", /143/],
     ["/stadiums", /First Round/],
     ["/stadiums", /href="\/stadiums\/byu">Indiana at BYU(?:<!-- -->)? · (?:<!-- -->)?LaVell Edwards Stadium/],
     ["/stadiums", /href="\/stadiums\/tennessee">Iowa at Tennessee(?:<!-- -->)? · (?:<!-- -->)?Neyland Stadium/],

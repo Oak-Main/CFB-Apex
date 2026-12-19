@@ -322,3 +322,9 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 | Add neutral venues through the existing stadium data and template | Null-team rows with explicit slugs for State Farm, AT&T, Mercedes-Benz, and Caesars Superdome in `data/cfb-2026/stadiums/gameday-guides-2026.json` | `npm run typecheck`; neutral-slug assertions in `tests/domain.test.ts`; rendered pages in `tests/rendered-html.test.mjs` |
 | Link each playoff game to its venue page and list hosted games with dates on venue pages | `venueGuides` map in `lib/watch-postseason.ts`; generic hosted-games section in `components/stadium-pages.tsx` | Rendered HTML regression checks venue links on /watch and game names with dates on each venue page |
 | Fill quarterfinal and semifinal venue fields only when official pages state them | Entry records read on 2026-12-19 for the four neutral venues, the Rose Bowl (ucla), and Hard Rock Stadium's Orange Bowl review; empty fields for unpublished capacity and gate facts | Rendered assertions cover present and absent fields per venue |
+
+## 2026-12-19 · IMP-11 championship venue-entry data
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Fill championship venue fields from official pages only | Allegiant Stadium neutral row read on 2026-12-19: bag policy, both bag sizes, prohibited items, championship-specific door time (3 hours before kickoff), capacity 65,000, parking page, and address | Rendered assertions in `tests/rendered-html.test.mjs` cover the championship and Las Vegas Bowl listings, capacity, clutch size, gate line, and watch links |
