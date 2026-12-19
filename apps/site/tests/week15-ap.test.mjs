@@ -53,7 +53,10 @@ for (const [label, corrupt] of Object.entries({
   "wrong NCAA rank": f => f.ncaa.ranked[1][0] = "4",
   "wrong NCAA points": f => f.ncaa.ranked[3][2] = "1,420",
   "wrong NCAA previous": f => f.ncaa.ranked[24][4] = "22",
+  "wrong NCAA record": f => f.ncaa.ranked[1][3] = "12-0",
   "wrong CBS record": f => f.cbs.ranked[0][2] = "11-1",
+  "impossible CBS record": f => f.cbs.ranked[0][2] = "17-1",
+  "wrong CBS points": f => f.cbs.ranked[0][3] = "1600",
   "wrong CBS recipient": f => f.cbs.others = f.cbs.others.slice(1),
   "wrong NCAA recipient": f => f.ncaa.others = [],
 })) {
@@ -63,6 +66,15 @@ for (const [label, corrupt] of Object.entries({
     assert.throws(() => compare(input));
   });
 }
+
+test("CBS may display subsequent games while the dated archive remains exact", () => {
+  const input = structuredClone(fixture);
+  input.cbs.ranked[7][2] = "11-3";
+  input.cbs.ranked[9][2] = "11-2";
+  input.cbs.ranked[12][2] = "10-3";
+  compare(input);
+  assert.equal(input.poll.rankings[9].record, "10-2");
+});
 
 test("dated NCAA and CBS tables retain vote recipients with equal points", () => {
   const table = "<table><tr><th>Rank</th></tr><tr><td>1</td><td>Georgia (57)</td><td>-</td><td>12-1</td><td>1641</td></tr></table>";

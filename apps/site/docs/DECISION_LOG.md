@@ -396,3 +396,7 @@ Use the same event IDs on TV, results, bracket, teams and venue guides. Preserve
 ## 2026-12-18 · IMP-07 search follow-up
 
 Use direct policy sources for stadium answers and the reviewed player registry for player sitemap entries. Use Organization and WebSite for shared publisher and site identity. The software app rich result requires pricing and rating or review evidence. [Google's software app requirements](https://developers.google.com/search/docs/appearance/structured-data/software-app)
+
+## 2026-12-19 · First-round handoff
+
+Link the organizer's official game-center IDs 51–54 for the first round and 56 for the Peach Bowl. On a first-round game day, the homepage and Watch retain the earliest kickoff pending official editorial confirmation. Record a checked kickoff in `kickoffReviews` with the exact game center and UTC review time. A reviewed final also advances the lead and establishes the bracket result. See the [official CFP schedule](https://collegefootballplayoff.com/sports/football/schedule/) for fixture identities.

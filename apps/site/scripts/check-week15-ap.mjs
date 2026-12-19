@@ -70,10 +70,21 @@ export function checkBallot(poll, espn, ncaa, cbs) {
     const cbsName = ({ Miami: "Miami (Fla.)", "Boise State": "Boise St." })[row.team] ?? row.team;
     // NCAA lists New Mexico's prior vote position (27). It was outside the Top 25.
     ncaaRows.push([String(row.rank), ncaaName + votes, row.points.toLocaleString("en-US"), row.record, String(prior ?? 27)]);
-    cbsRows.push([String(row.rank), cbsName + votes, row.record, String(row.points)]);
+    cbsRows.push([String(row.rank), cbsName + votes, String(row.points)]);
   }
   assert.deepEqual(ncaa.ranked, ncaaRows);
-  assert.deepEqual(cbs.ranked, cbsRows);
+  // CBS continues to update season win/loss totals after the dated poll.
+  // ESPN and the NCAA archive must still agree exactly on the poll-date record.
+  // Use CBS to corroborate the dated ranks, teams and votes, and reject records
+  // that cannot be a cumulative postseason extension of the archived record.
+  assert.deepEqual(cbs.ranked.map(([rank, team, , points]) => [rank, team, points]), cbsRows);
+  for (const [index, cells] of cbs.ranked.entries()) {
+    assert.match(cells[2], /^\d+-\d+$/);
+    const [wins, losses] = cells[2].split('-').map(Number);
+    const [archivedWins, archivedLosses] = poll.rankings[index].record.split('-').map(Number);
+    assert.ok(wins >= archivedWins && losses >= archivedLosses &&
+      wins + losses - archivedWins - archivedLosses <= 4, `Invalid CBS season record for ${cells[1]}`);
+  }
   const others = byTeam(poll.others.map(({ team, points }) => ({ team, points })));
   assert.deepEqual(byTeam(espn.others.map(row => ({ team: row.team.location, points: row.points }))), others);
   assert.deepEqual(byTeam(ncaa.others), others);

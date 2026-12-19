@@ -71,8 +71,26 @@ export function TransferPortalGuide() {
           </table>
         </section>
         <p>
-          These are the dates for the current CFB Apex dataset, not a claim about a future cycle. The repository does
-          not supply 2027 portal-window dates, so this page does not guess or extrapolate them.
+          These dates describe the CFB Apex ledger compiled in September 2026. The NCAA publishes a separate entry window for the 2026–27 season.
+        </p>
+      </section>
+
+      <section className="apex-container db-section" aria-labelledby="portal-2027-title">
+        <div className="db-section-heading">
+          <div>
+            <span className="db-eyebrow">Official NCAA guidance · Checked Dec 19, 2026</span>
+            <h2 id="portal-2027-title" className="font-display">2027 FBS transfer window and recruiting contact</h2>
+          </div>
+        </div>
+        <p>
+          The NCAA lists the standard FBS transfer notification window as <time dateTime="2027-01-04">January 4</time>–<time dateTime="2027-01-13">13, 2027</time>.
+          Limited exceptions may apply. Players should confirm individual eligibility and timing with their school compliance office.
+          {" "}<a href="https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/">Official NCAA transfer window</a>.
+        </p>
+        <p>
+          In its December 18 UTEP football decision, the NCAA found impermissible recruiting conversations with a prospective transfer and the player’s agent before the player entered the portal.
+          Portal entry and permissible recruiting contact are distinct requirements. The decision concerns prior contact and does not change the published FBS entry dates.
+          {" "}<a href="https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/">NCAA infractions decision</a>.
         </p>
       </section>
 
@@ -157,7 +175,7 @@ export function TransferPortalGuide() {
         </details>
         <details>
           <summary><strong>Are 2027 transfer portal dates published here?</strong></summary>
-          <p>No. The current repository supplies 2026-cycle dates only, so no 2027 dates are asserted.</p>
+          <p>The NCAA lists January 4–13, 2027 as the standard FBS entry window. Limited exceptions may apply. <a href="https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/">Official dates</a>.</p>
         </details>
       </section>
     </>
