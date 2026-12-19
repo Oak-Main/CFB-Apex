@@ -140,6 +140,7 @@ const cfpGameCenters: Record<string, number> = {
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
 export type ReviewedKickoff = { checkedAt: string; source: string };
 // Reviewed December 18 finals: official team/CFP recaps, cross-checked against CBS Sports bowl results.
+// cfp-byu: CFP calendar "Indiana 21, to, BYU 31" and ESPN's postseason schedule, read Dec 19 (SA-10).
 const finals: Record<string, ReviewedFinal> = {
   "boca-raton-bowl": { winner: "UConn", slug: "uconn", score: "UConn 42, Florida Atlantic 17", source: "https://uconnhuskies.com/news/2026/12/18/football-huskies-cage-owls-for-boca-raton-bowl-title" },
   "gasparilla-bowl": { winner: "Alabama", slug: "alabama", score: "Alabama 37, Cincinnati 27", source: "https://rolltide.com/news/2026/12/18/football-no-13-13-13-alabama-wins-union-home-mortgage-gasparilla-bowl-defeats-cincinnati-37-27" },
