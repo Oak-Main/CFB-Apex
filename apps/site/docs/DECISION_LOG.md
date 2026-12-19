@@ -400,3 +400,5 @@ Use direct policy sources for stadium answers and the reviewed player registry f
 ## 2026-12-19 · First-round handoff
 
 Link the organizer's official game-center IDs 51–54 for the first round and 56 for the Peach Bowl. On a first-round game day, the homepage and Watch retain the earliest kickoff pending official editorial confirmation. Record a checked kickoff in `kickoffReviews` with the exact game center and UTC review time. A reviewed final also advances the lead and establishes the bracket result. See the [official CFP schedule](https://collegefootballplayoff.com/sports/football/schedule/) for fixture identities.
+
+Tennessee's official host game center 30512 reported LIVE at 17:13 UTC on December 19. ESPN fixture 401874296 independently reported first-quarter play while the organizer's center 52 still reported pregame. Retain the CFP fixture ID and cite the specific host center for the reviewed start. [Tennessee game center](https://utsports.com/game-center/30512) · [ESPN game summary](https://www.espn.com/college-football/game/_/gameId/401874296)

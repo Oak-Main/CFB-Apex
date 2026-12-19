@@ -87,6 +87,11 @@ const cfpGameCenters: Record<string, number> = {
   "cfp-miami-fl": 54,
   "peach-bowl": 56,
 };
+// The organizer's center may lag the host's live game state. Each accepted
+// alternate is the official host game center for the exact first-round fixture.
+const hostKickoffSources: Record<string, string> = {
+  "cfp-tennessee": "https://utsports.com/game-center/30512",
+};
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
 export type ReviewedKickoff = { checkedAt: string; source: string };
 // Reviewed December 18 finals: official team/CFP recaps, cross-checked against CBS Sports bowl results.
@@ -97,7 +102,11 @@ const finals: Record<string, ReviewedFinal> = {
 };
 // Record a first-round start only after checking the official game status.
 // A scheduled time alone does not establish that a game has begun.
-const kickoffReviews: Record<string, ReviewedKickoff> = {};
+const kickoffReviews: Record<string, ReviewedKickoff> = {
+  // Tennessee's official center reported LIVE and ESPN event 401874296
+  // independently reported first-quarter play before the CFP center updated.
+  "cfp-tennessee": { checkedAt: "2026-12-19T17:13:00.844Z", source: "https://utsports.com/game-center/30512" },
+};
 export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: Record<string, ReviewedKickoff> = {}) {
   const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
   const schedule = slots.map(([id,start,round,name,teams,venue,network,participants]) => {
@@ -120,7 +129,8 @@ export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: 
       || !result.score || !result.source.startsWith("https://"))) throw new Error("Invalid result for " + id);
     const kickoffReview = starts[id];
     const gameCenter = cfpGameCenters[id] ? "https://collegefootballplayoff.com/game-center/" + cfpGameCenters[id] : undefined;
-    if (kickoffReview && (round !== "R" || !gameCenter || kickoffReview.source !== gameCenter
+    if (kickoffReview && (round !== "R" || !gameCenter
+      || (kickoffReview.source !== gameCenter && kickoffReview.source !== hostKickoffSources[id])
       || !Number.isFinite(Date.parse(kickoffReview.checkedAt)))) throw new Error("Invalid kickoff review for " + id);
     complete.set(id, { players, name, slugs });
     const next = slots.find(([dest]) => paths[dest]?.includes(id))?.[0];
