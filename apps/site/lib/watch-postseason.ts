@@ -76,6 +76,16 @@ const slots: Slot[] = [
 // Keys are event ids; values are slugs in the stadium guide dataset.
 const venueGuides: Record<string, string> = {
   "poinsettia-bowl": "san-diego-state",
+  "famous-idaho-potato-bowl": "boise-state",
+  "myrtle-beach-bowl": "coastal-carolina",
+  "new-mexico-bowl": "new-mexico",
+  "68-ventures-bowl": "south-alabama",
+  "military-bowl": "navy",
+  "first-responder-bowl": "smu",
+  "arizona-bowl": "arizona",
+  "alamo-bowl": "utsa",
+  "pop-tarts-bowl": "camping-world-stadium",
+  "citrus-bowl": "camping-world-stadium",
   "gasparilla-bowl": "south-florida",
   "reliaquest-bowl": "south-florida",
   "armed-forces-bowl": "tcu",
