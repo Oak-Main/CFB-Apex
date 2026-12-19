@@ -261,3 +261,7 @@ The 44 events from December 18 through January 25 are reviewed schedules. Date r
 ## 2026-12-18 · IMP-07 search follow-up
 
 The coaching ledger uses a positive published salary for salary titles. The stadium entry block uses direct policy sources for rule summaries. Google requires a price and a verified rating or review for software app rich results. App rating or review evidence is UNKNOWN. [Google's software app requirements](https://developers.google.com/search/docs/appearance/structured-data/software-app)
+
+## 2026-12-19 · CFP kickoff handoff
+
+For first-round games on the current Pacific calendar date, scheduled kickoff time alone does not confirm a start. The feature retains the earliest unconfirmed kickoff and links to the official game center. A reviewed start or final advances the feature. Other dates continue to use the scheduled calendar. Kickoff reviews are dated editorial checks. The source policy for publicly verified data and the provider rights regime continue to apply.

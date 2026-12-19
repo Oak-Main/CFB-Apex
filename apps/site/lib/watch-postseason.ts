@@ -78,14 +78,27 @@ const paths: Record<string, string[]> = {
   "orange-bowl": ["rose-bowl","peach-bowl"], "sugar-bowl": ["cotton-bowl","fiesta-bowl"],
   "cfp-championship": ["orange-bowl","sugar-bowl"],
 };
+// Game Center IDs from the official CFP schedule. Keep the local row IDs for
+// links and bracket paths, and use the organizer's fixture IDs for status checks.
+const cfpGameCenters: Record<string, number> = {
+  "cfp-byu": 51,
+  "cfp-tennessee": 52,
+  "cfp-texas": 53,
+  "cfp-miami-fl": 54,
+  "peach-bowl": 56,
+};
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
+export type ReviewedKickoff = { checkedAt: string; source: string };
 // Reviewed December 18 finals: official team/CFP recaps, cross-checked against CBS Sports bowl results.
 const finals: Record<string, ReviewedFinal> = {
   "boca-raton-bowl": { winner: "UConn", slug: "uconn", score: "UConn 42, Florida Atlantic 17", source: "https://uconnhuskies.com/news/2026/12/18/football-huskies-cage-owls-for-boca-raton-bowl-title" },
   "gasparilla-bowl": { winner: "Alabama", slug: "alabama", score: "Alabama 37, Cincinnati 27", source: "https://rolltide.com/news/2026/12/18/football-no-13-13-13-alabama-wins-union-home-mortgage-gasparilla-bowl-defeats-cincinnati-37-27" },
   "cfp-byu": { winner: "BYU", slug: "byu", score: "BYU 31, Indiana 21", source: "https://collegefootballplayoff.com/news/2026/12/18/iu-byu-recap" },
 };
-export function resolveSchedule(results: Record<string, ReviewedFinal>) {
+// Record a first-round start only after checking the official game status.
+// A scheduled time alone does not establish that a game has begun.
+const kickoffReviews: Record<string, ReviewedKickoff> = {};
+export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: Record<string, ReviewedKickoff> = {}) {
   const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
   const schedule = slots.map(([id,start,round,name,teams,venue,network,participants]) => {
     const slugs = [...participants];
@@ -105,15 +118,20 @@ export function resolveSchedule(results: Record<string, ReviewedFinal>) {
     const result = results[id];
     if (result && (slugs.length !== 2 || !slugs.includes(result.slug) || !players.includes(result.winner)
       || !result.score || !result.source.startsWith("https://"))) throw new Error("Invalid result for " + id);
+    const kickoffReview = starts[id];
+    const gameCenter = cfpGameCenters[id] ? "https://collegefootballplayoff.com/game-center/" + cfpGameCenters[id] : undefined;
+    if (kickoffReview && (round !== "R" || !gameCenter || kickoffReview.source !== gameCenter
+      || !Number.isFinite(Date.parse(kickoffReview.checkedAt)))) throw new Error("Invalid kickoff review for " + id);
     complete.set(id, { players, name, slugs });
     const next = slots.find(([dest]) => paths[dest]?.includes(id))?.[0];
     const guide = round === "R" ? participants[1] : ["poinsettia-bowl","holiday-bowl"].includes(id) ? "san-diego-state" : undefined;
-    return {id, start, round, name, players, venue, network, slugs, result, next, guide};
+    return {id, start, round, name, players, venue, network, slugs, result, next, guide, gameCenter, kickoffReview};
   });
   for (const id of Object.keys(results)) if (!complete.has(id)) throw new Error("Unknown event " + id);
+  for (const id of Object.keys(starts)) if (!complete.has(id)) throw new Error("Unknown event " + id);
   return schedule;
 }
-export const postseason = resolveSchedule(finals);
+export const postseason = resolveSchedule(finals, kickoffReviews);
 export type EventRow = (typeof postseason)[number];
 export const playoff = postseason.filter(row => row.round !== "bowl");
 export const firstRound = playoff.filter(row => row.round === "R");
@@ -125,7 +143,16 @@ export const sanJuan = {name:"San Juan Bowl", teams:"Fresno State vs South Alaba
 const dateFormat = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",weekday:"short", timeZone:"America/New_York"});
 const et = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
 const pt = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles"});
+const pacificDate = new Intl.DateTimeFormat("en-US",{year:"numeric",month:"numeric",day:"numeric",timeZone:"America/Los_Angeles"});
 export const eventDay = (start:string) => dateFormat.format(new Date(start));
 export const eventTime = (start:string) => et.format(new Date(start))+" ET / "+pt.format(new Date(start))+" PT";
-export const nextWindow = (now:number) => postseason.find(row=> !row.result && Date.parse(row.start)>now);
+export const kickoffConfirmed = (game: EventRow, now: number) => Boolean(game.kickoffReview && Date.parse(game.kickoffReview.checkedAt) <= now);
+// On a first-round game day, retain the earliest unconfirmed kickoff even if
+// its scheduled time has elapsed. Editorial confirmation or a reviewed final
+// advances the lead. Other dates use the normal upcoming schedule.
+export function nextWindow(now: number, schedule = postseason) {
+  const day = pacificDate.format(now);
+  return schedule.find((row) => !row.result && !kickoffConfirmed(row, now)
+    && (Date.parse(row.start) > now || (row.round === "R" && pacificDate.format(new Date(row.start)) === day)));
+}
 export const scheduleLink = (id:string) => "/watch#"+id;

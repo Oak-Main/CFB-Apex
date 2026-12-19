@@ -19,8 +19,8 @@ test("coverage is complete, chronological and linked to real members", () => {
 		assert.ok(g.network && g.players && g.venue);
 	}
 	assert.equal(nextWindow(Date.parse("2026-12-19T08:00Z"))?.id, "cfp-tennessee");
-	assert.equal(nextWindow(Date.parse("2026-12-19T17:01Z"))?.id, "cfp-texas");
-	assert.equal(nextWindow(Date.parse("2026-12-19T20:31Z"))?.id, "cfp-miami-fl");
+	assert.equal(nextWindow(Date.parse("2026-12-19T17:01Z"))?.id, "cfp-tennessee");
+	assert.equal(nextWindow(Date.parse("2026-12-19T20:31Z"))?.id, "cfp-tennessee");
 	for (const [id, score] of [["boca-raton-bowl", "UConn 42, Florida Atlantic 17"], ["gasparilla-bowl", "Alabama 37, Cincinnati 27"], ["cfp-byu", "BYU 31, Indiana 21"]]) {
 		assert.equal(postseason.find((game) => game.id === id)?.result?.score, score);
 	}
@@ -39,6 +39,34 @@ test("coverage is complete, chronological and linked to real members", () => {
 	);
 	assert.throws(() => resolveSchedule({ "cfp-byu": result }));
 	assert.throws(() => resolveSchedule({ "rose-bowl": result }));
+});
+
+test("the first-round feature advances only after a fixture-specific reviewed kickoff or final", () => {
+	const results = Object.fromEntries(postseason.flatMap((game) => game.result ? [[game.id, game.result]] : []));
+	const sources = firstRound.map((game) => game.gameCenter);
+	assert.deepEqual(sources, [51, 52, 53, 54].map((id) => "https://collegefootballplayoff.com/game-center/" + id));
+	const iowaReviewed = { checkedAt: "2026-12-19T17:05:00Z", source: sources[1]! };
+	const texasReviewed = { checkedAt: "2026-12-19T20:35:00Z", source: sources[2]! };
+	const miamiReviewed = { checkedAt: "2026-12-20T00:35:00Z", source: sources[3]! };
+	const schedule = resolveSchedule(results, {
+		"cfp-tennessee": iowaReviewed,
+		"cfp-texas": texasReviewed,
+		"cfp-miami-fl": miamiReviewed,
+	});
+	assert.equal(nextWindow(Date.parse("2026-12-19T17:04Z"), schedule)?.id, "cfp-tennessee");
+	assert.equal(nextWindow(Date.parse("2026-12-19T17:05Z"), schedule)?.id, "cfp-texas");
+	assert.equal(nextWindow(Date.parse("2026-12-19T20:34Z"), schedule)?.id, "cfp-texas");
+	assert.equal(nextWindow(Date.parse("2026-12-19T20:35Z"), schedule)?.id, "cfp-miami-fl");
+	assert.equal(nextWindow(Date.parse("2026-12-20T00:34Z"), schedule)?.id, "cfp-miami-fl");
+	assert.equal(nextWindow(Date.parse("2026-12-20T00:35Z"), schedule)?.id, "myrtle-beach-bowl");
+	assert.equal(nextWindow(Date.parse("2026-12-20T07:59Z"))?.id, "cfp-tennessee");
+	assert.equal(nextWindow(Date.parse("2026-12-20T08:00Z"))?.id, "myrtle-beach-bowl");
+	const reviewedFinal = resolveSchedule({
+		...results,
+		"cfp-tennessee": { winner: "Iowa", slug: "iowa", score: "Iowa 24, Tennessee 17", source: sources[1]! },
+	});
+	assert.equal(nextWindow(Date.parse("2026-12-19T20:00Z"), reviewedFinal)?.id, "cfp-texas");
+	assert.throws(() => resolveSchedule(results, { "cfp-tennessee": texasReviewed }));
 });
 
 test("host directory and guide labels include the visible date and both kickoff times", () => {
