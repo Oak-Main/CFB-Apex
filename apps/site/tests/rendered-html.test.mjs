@@ -153,6 +153,33 @@ test("official host, availability and venue links cover this postseason",async()
   }
   const miami=visibleText(await (await fetchRoute("/stadiums/miami-fl")).text());
   assert.ok(miami.includes("Not published") && !miami.includes("Official capacity ·"));
+  assert.ok(miami.includes("Orange Bowl") && miami.includes("Thu, Jan 14"),"miami-fl lists the Orange Bowl semifinal");
+  for(const [slug,game,day] of [["state-farm-stadium","Fiesta Bowl","Wed, Dec 30"],["att-stadium","Cotton Bowl","Fri, Jan 1"],["mercedes-benz-stadium","Peach Bowl","Fri, Jan 1"],["ucla","Rose Bowl","Fri, Jan 1"]]){
+    const html=await (await fetchRoute("/stadiums/"+slug)).text();
+    const text=visibleText(html);
+    assert.ok(html.includes('id="cfp-host-entry"'),`${slug}: host anchor`);
+    assert.ok(text.includes(game) && text.includes(day),`${slug}: ${game} on ${day}`);
+    assert.ok(html.includes('href="/watch#'),`${slug}: watch link`);
+  }
+  const superdome=visibleText(await (await fetchRoute("/stadiums/caesars-superdome")).text());
+  assert.ok(superdome.includes("Sugar Bowl") && superdome.includes("Fri, Jan 15"),"superdome lists the Sugar Bowl semifinal");
+  assert.ok(superdome.includes("New Orleans Bowl") && superdome.includes("Wed, Dec 23"),"superdome lists the New Orleans Bowl");
+  assert.ok(superdome.includes("Official capacity · In excess of 73,000"),"superdome capacity");
+  for(const [slug,expected] of [["state-farm-stadium","Official capacity · 63,400 fixed, expandable to over 73,000"],["state-farm-stadium","Bag size limit · 12 × 6 × 12 inches"],["state-farm-stadium","Small bag limit · 4.5 × 6.5 inches"],["att-stadium","Bag size limit · 12 × 6 × 12 inches"],["mercedes-benz-stadium","Small bag limit · 4.5 × 6.5 inches"],["ucla","Official capacity · 90,888"],["caesars-superdome","Small bag limit · 4.5 × 6.5 inches"]]){
+    const text=visibleText(await (await fetchRoute("/stadiums/"+slug)).text());
+    assert.ok(text.includes(expected),`${slug}: ${expected}`);
+  }
+  for(const slug of ["att-stadium","mercedes-benz-stadium"]){
+    const text=visibleText(await (await fetchRoute("/stadiums/"+slug)).text());
+    assert.ok(!text.includes("Official capacity ·"),`${slug}: capacity unpublished`);
+    assert.ok(!text.includes("Gates open ·"),`${slug}: gates unpublished`);
+  }
+  const fiestaGates=visibleText(await (await fetchRoute("/stadiums/state-farm-stadium")).text());
+  assert.ok(fiestaGates.includes("Gates open · Main gates open 2 hours before kickoff"),"fiesta gates");
+  const watchHtml=await (await fetchRoute("/watch")).text();
+  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"]]){
+    assert.ok(watchHtml.includes(`/stadiums/${slug}#cfp-host-entry`),`watch ${id} venue link`);
+  }
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
   assert.match(injuries,/90 minutes/);
   assert.match(injuries,/6:30 PM ET \/ 3:30 PM PT/);
@@ -367,7 +394,7 @@ test("critical product routes render dataset-backed content", async () => {
     ["/coaches/kalen-deboer", /\$12,500,000/],
     ["/coaches/kalen-deboer", /Buyout:/],
     ["/stadiums", /Bryant-Denny Stadium/],
-    ["/stadiums", /138/],
+    ["/stadiums", /142/],
     ["/stadiums", /First Round/],
     ["/stadiums", /href="\/stadiums\/byu">Indiana at BYU(?:<!-- -->)? · (?:<!-- -->)?LaVell Edwards Stadium/],
     ["/stadiums", /href="\/stadiums\/tennessee">Iowa at Tennessee(?:<!-- -->)? · (?:<!-- -->)?Neyland Stadium/],

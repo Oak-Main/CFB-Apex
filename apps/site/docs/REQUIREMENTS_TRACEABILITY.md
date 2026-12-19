@@ -314,3 +314,11 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 | Keep each official entry fact beside its source address and read date | Nullable `Stadium.entry` data in `data/cfb-2026/stadiums/gameday-guides-2026.json`, preserved by `scripts/build-dataset.mjs` and mapped in `lib/cfb-dataset.ts` | `npm run typecheck`; `node --test --experimental-strip-types tests/domain.test.ts tests/postseason.test.ts`; rendered BYU assertions in `tests/rendered-html.test.mjs` |
 | Fill first-round host fields only when official pages state them | BYU, Tennessee, Texas, and Miami/Hard Rock Stadium entry records read on 2026-12-19; Hard Rock capacity remains empty; official street addresses are recorded with their sources | Rendered stadium-entry test checks no unsupported clear-bag size for BYU and the official BYU clutch, capacity, gate, prohibited-items, policy, and parking links |
 | Show new entry facts without inventing missing values | `lib/stadium-entry.ts` and `components/stadium-pages.tsx` render small bag, official capacity, and official parking labels only when populated | `docs/approval/IMP-07-words.md` row for the new labels; rendered HTML regression |
+
+## 2026-12-19 · IMP-11 quarterfinal and semifinal venue-entry data
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Add neutral venues through the existing stadium data and template | Null-team rows with explicit slugs for State Farm, AT&T, Mercedes-Benz, and Caesars Superdome in `data/cfb-2026/stadiums/gameday-guides-2026.json` | `npm run typecheck`; neutral-slug assertions in `tests/domain.test.ts`; rendered pages in `tests/rendered-html.test.mjs` |
+| Link each playoff game to its venue page and list hosted games with dates on venue pages | `venueGuides` map in `lib/watch-postseason.ts`; generic hosted-games section in `components/stadium-pages.tsx` | Rendered HTML regression checks venue links on /watch and game names with dates on each venue page |
+| Fill quarterfinal and semifinal venue fields only when official pages state them | Entry records read on 2026-12-19 for the four neutral venues, the Rose Bowl (ucla), and Hard Rock Stadium's Orange Bowl review; empty fields for unpublished capacity and gate facts | Rendered assertions cover present and absent fields per venue |

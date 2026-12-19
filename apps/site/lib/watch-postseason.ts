@@ -72,6 +72,20 @@ const slots: Slot[] = [
   ["cfp-championship", "2027-01-25T19:30:00-05:00", "F", "CFP championship", "", "Allegiant Stadium", "ABC, ESPN", []],
 ];
 
+// Stadium guide slug for each neutral-site or school-hosted postseason venue.
+// Keys are event ids; values are slugs in the stadium guide dataset.
+const venueGuides: Record<string, string> = {
+  "poinsettia-bowl": "san-diego-state",
+  "holiday-bowl": "san-diego-state",
+  "new-orleans-bowl": "caesars-superdome",
+  "fiesta-bowl": "state-farm-stadium",
+  "cotton-bowl": "att-stadium",
+  "peach-bowl": "mercedes-benz-stadium",
+  "rose-bowl": "ucla",
+  "orange-bowl": "miami-fl",
+  "sugar-bowl": "caesars-superdome",
+};
+
 const paths: Record<string, string[]> = {
   "fiesta-bowl": ["cfp-miami-fl"], "cotton-bowl": ["cfp-tennessee"],
   "peach-bowl": ["cfp-byu"], "rose-bowl": ["cfp-texas"],
@@ -102,7 +116,7 @@ export function resolveSchedule(results: Record<string, ReviewedFinal>) {
       || !result.score || !result.source.startsWith("https://"))) throw new Error("Invalid result for " + id);
     complete.set(id, { players, name, slugs });
     const next = slots.find(([dest]) => paths[dest]?.includes(id))?.[0];
-    const guide = round === "R" ? participants[1] : ["poinsettia-bowl","holiday-bowl"].includes(id) ? "san-diego-state" : undefined;
+    const guide = round === "R" ? participants[1] : venueGuides[id];
     return {id, start, round, name, players, venue, network, slugs, result, next, guide};
   });
   for (const id of Object.keys(results)) if (!complete.has(id)) throw new Error("Unknown event " + id);

@@ -113,7 +113,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
           <span className="lt-eyebrow">GAMEDAY FIELD NOTES</span>
           <h1 className="font-display text-balance">Know the venue before kickoff.</h1>
           <p className="text-pretty">
-            Parking, transit, bag policy, tailgating, visitor seating, and accessibility guidance for every FBS home field.
+            Parking, transit, bag policy, tailgating, visitor seating, and accessibility guidance for every FBS home field and 2026–27 playoff and bowl venue.
           </p>
         </div>
         <div className="lt-hero__count" role="status" aria-label={`${stadiums.length} verified venue guides`}>
@@ -150,7 +150,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
           <div>
             <span className="lt-eyebrow">STADIUM DIRECTORY</span>
             <h2 id="stadium-directory-title" className="font-display">
-              Every home field
+              Every venue
             </h2>
           </div>
           <span className="lt-result-count" aria-live="polite">
@@ -255,10 +255,18 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
   );
 }
 
+const bowlEventLinks: Record<string, { label: string; url: string }> = {
+  "poinsettia-bowl": { label: "Event parking and entry", url: "https://poinsettiabowl.com/stadium-parking/" },
+  "holiday-bowl": { label: "Event parking and entry", url: "https://holidaybowl.com/game-day/holiday-bowl-faqs/" },
+};
+
 export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const firstRound = firstRoundVenues.find((game) => game.slug === stadium.slug);
   const entry = firstRoundEntry(stadium.slug);
   const answer = stadiumEntry(stadium);
+  const hostedGames = postseason.filter(
+    (game) => game.guide === stadium.slug && game.id !== firstRound?.id,
+  );
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
     {
@@ -373,13 +381,20 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
         </div>
       </header>
 
-      {stadium.slug === "san-diego-state" && (
-        <aside className="lt-venue-note" id="cfp-host-entry">
-          <h2>December bowls at Snapdragon Stadium</h2>
-          {postseason.filter(g=>g.guide===stadium.slug).map(g=><p key={g.id}>
-            <a href={scheduleLink(g.id)}>{g.name} · {g.players}</a> · {eventDay(g.start)} · {eventTime(g.start)} · {g.network} ·{" "}
-            <a href={g.id==="holiday-bowl"?"https://holidaybowl.com/game-day/holiday-bowl-faqs/":"https://poinsettiabowl.com/stadium-parking/"}>Event parking and entry</a>
-          </p>)}
+      {hostedGames.length > 0 && (
+        <aside className="lt-venue-note" id={firstRound ? undefined : "cfp-host-entry"} aria-label="Postseason games at this venue">
+          <h2>2026–27 postseason at {stadium.name}</h2>
+          {hostedGames.map((game) => (
+            <p key={game.id}>
+              <a href={scheduleLink(game.id)}>{game.name}{game.players ? ` · ${game.players}` : ""}</a>
+              {" · "}{eventDay(game.start)}{" · "}{eventTime(game.start)}{" · "}{game.network}
+              {bowlEventLinks[game.id] ? (
+                <>
+                  {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
+                </>
+              ) : null}
+            </p>
+          ))}
         </aside>
       )}
       {entry && firstRound && (

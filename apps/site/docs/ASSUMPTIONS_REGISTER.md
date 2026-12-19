@@ -264,3 +264,10 @@ The 44 events from December 18 through January 25 are reviewed schedules. Date r
 - An omitted structured field means the reviewed official pages did not publish that fact. In particular, neither the reviewed Hard Rock Stadium pages nor the reviewed Miami athletics pages state a Hard Rock Stadium capacity, so that capacity is empty rather than copied from a non-official source.
 - A no-bag venue has no clear-bag size to publish; its small clutch or small bag allowance is still a separate fact when the official page states one.
 - Exact event gate times and relative gate-opening rules are different facts. An organizer's event-specific rule is labeled with that event instead of being generalized to the venue.
+
+## 2026-12-19 — IMP-11 quarterfinal and semifinal venue assumptions
+
+- The Rose Bowl Stadium official history page publishes capacity 90,888 while the imported legacy figure was 89,702. The venue's own published number is used and sourced; the discrepancy is recorded here.
+- AT&T Stadium and Mercedes-Benz Stadium do not state a fixed seating capacity on their reviewed bag, parking, or A-Z pages, so those capacities remain empty. Caesars Superdome publishes only "in excess of 73,000," recorded as stated.
+- Mercedes-Benz Stadium states that gate opening times vary by event without giving a relative rule, and neither the Cotton Bowl fan guide nor the Peach Bowl pages publish a gate-opening time, so those fields remain empty.
+- The Orange Bowl game-day page restates the same clear-bag policy as Hard Rock Stadium's standing policy, so no event-specific override is recorded for that venue.

@@ -2394,8 +2394,8 @@
     "stadium": "Rose Bowl",
     "city": "Pasadena, CA",
     "address": "1001 Rose Bowl Drive, Pasadena, CA 91103",
-    "capacity": 89702,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "capacity": 90888,
+    "clear_bag": "The Rose Bowl permits clear plastic bags up to 12 × 6 × 12 inches, one-gallon plastic freezer bags, and clutches up to 4.5 × 6.5 inches. Diaper bags are permitted when accompanied by a child.",
     "parking": "Rose Bowl parking lots on the Brookside Golf Course and surrounding city lots are sold through the Rose Bowl and UCLA Athletics.",
     "transit": "Metro J Line and Pasadena Transit plus official shuttles from Old Pasadena are the published transit options.",
     "tailgating": "Tailgating is allowed in designated Rose Bowl lots under stadium and city rules. Lot opening times are published per event.",
@@ -2404,9 +2404,44 @@
     "notes": "UCLA plays home football at the off-campus Rose Bowl in Pasadena, not on the Westwood campus.",
     "last_verified": "2026-09-07",
     "sources": [
-      "https://uclabruins.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+      "https://www.rosebowlstadium.com/clear-bag-policy",
+      "https://rosebowlgame.com/sports/2021/10/6/game-day-guide",
+      "https://www.rosebowlstadium.com/parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://rosebowlgame.com/sports/2021/10/4/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://rosebowlgame.com/sports/2021/10/4/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://rosebowlgame.com/sports/2021/10/4/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://rosebowlgame.com/sports/2021/10/6/game-day-guide",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "90,888",
+        "source_url": "https://www.rosebowlstadium.com/history",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.rosebowlstadium.com/parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1001 Rose Bowl Drive, Pasadena, California 91103",
+        "source_url": "https://www.rosebowlstadium.com/history",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "uconn",
@@ -2788,5 +2823,220 @@
       "https://gowyo.com/",
       "https://en.wikipedia.org/wiki/War_Memorial_Stadium_(Wyoming)"
     ]
+  },
+  {
+    "team_slug": null,
+    "slug": "state-farm-stadium",
+    "stadium": "State Farm Stadium",
+    "city": "Glendale, AZ",
+    "address": "1 Cardinals Drive, Glendale, Arizona 85305",
+    "capacity": 63400,
+    "clear_bag": "State Farm Stadium permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, including clear backpacks and fanny packs, plus small non-clear bags up to 4.5 × 6.5 inches. One-gallon clear freezer bags are permitted.",
+    "parking": "State Farm Stadium recommends buying parking in advance through SeatGeek. Fans without pre-paid parking pay by credit or debit card at the carpark; cash is not accepted.",
+    "transit": "The stadium publishes freeway directions, lot maps, and rideshare guidance on its official directions and parking page.",
+    "tailgating": "Tailgating is allowed in stadium carparks under posted rules. For the Fiesta Bowl, the stadium lists a tailgate on the Great Lawn before kickoff.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "Accessible parking, seating, entry, and guest services are published in the stadium A-Z guide.",
+    "notes": "Home of the NFL's Arizona Cardinals and the annual Fiesta Bowl.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.statefarmstadium.com/clear-bag-policy",
+      "https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2",
+      "https://www.statefarmstadium.com/plan-your-visit/directions-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.statefarmstadium.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.statefarmstadium.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.statefarmstadium.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Main gates open 2 hours before kickoff; the Fiesta Bowl timeline lists gates opening at 3:30 p.m. for the 5:30 p.m. kickoff",
+        "source_url": "https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "63,400 fixed, expandable to over 73,000",
+        "source_url": "https://www.statefarmstadium.com/about",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.statefarmstadium.com/plan-your-visit/directions-parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1 Cardinals Drive, Glendale, Arizona 85305",
+        "source_url": "https://www.statefarmstadium.com/about",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "att-stadium",
+    "stadium": "AT&T Stadium",
+    "city": "Arlington, TX",
+    "address": "One AT&T Way, Arlington, TX 76011",
+    "capacity": null,
+    "clear_bag": "AT&T Stadium permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon resealable clear plastic bags, and small clutch purses up to 4.5 × 6.5 inches.",
+    "parking": "AT&T Stadium parking areas generally open five hours before Cowboys games; event-specific opening times are published per event. About 12,000 spaces sit in numbered lots, with additional lettered lots near the Rangers ballpark.",
+    "transit": "The stadium publishes driving directions, parking lot maps, and event-day guidance on its official parking page.",
+    "tailgating": "Tailgating is permitted in grass areas on the perimeter of the parking lots, confined to the space behind each vehicle. Deep fryers and open-flame fires are prohibited.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "The stadium publishes accessibility services, including accessible parking, seating, and guest services, in its A-Z guide.",
+    "notes": "Home of the NFL's Dallas Cowboys and the annual Cotton Bowl Classic.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://attstadium.com/stadium-info/bags/",
+      "https://attstadium.com/stadium-info/a-to-z-guide/",
+      "https://attstadium.com/stadium-info/parking/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://attstadium.com/stadium-info/bags/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://attstadium.com/stadium-info/bags/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://attstadium.com/stadium-info/bags/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://attstadium.com/stadium-info/a-to-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://attstadium.com/stadium-info/parking/",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "One AT&T Way, Arlington, TX 76011",
+        "source_url": "https://attstadium.com/stadium-info/a-to-z-guide/",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "mercedes-benz-stadium",
+    "stadium": "Mercedes-Benz Stadium",
+    "city": "Atlanta, GA",
+    "address": "1 AMB Drive, Atlanta, GA 30313",
+    "capacity": null,
+    "clear_bag": "Mercedes-Benz Stadium permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small non-clear bags up to 4.5 × 6.5 inches.",
+    "parking": "Mercedes-Benz Stadium sells event parking through its official parking portal. Peach Bowl tailgating activities must end 30 minutes after kickoff.",
+    "transit": "MARTA rail serves the stadium downtown. The venue publishes transit, rideshare zone, and shuttle guidance on its parking and transportation page.",
+    "tailgating": "Tailgating rules are published in the venue's parking and tailgating guidelines. Peach Bowl tailgating must end 30 minutes after kickoff.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "The stadium publishes accessibility and sensory services, including accessible gates and guest service centers, in its A-Z guide.",
+    "notes": "Home of the NFL's Atlanta Falcons and the annual Peach Bowl.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.mercedesbenzstadium.com/visit/guidelines",
+      "https://www.mercedesbenzstadium.com/visit/a-to-z-guide",
+      "https://www.mercedesbenzstadium.com/visit/parking-and-transportation"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.mercedesbenzstadium.com/visit/guidelines",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.mercedesbenzstadium.com/visit/guidelines",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.mercedesbenzstadium.com/visit/guidelines",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.mercedesbenzstadium.com/visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.mercedesbenzstadium.com/visit/parking-and-transportation",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1 AMB Drive, Atlanta, GA 30313",
+        "source_url": "https://www.mercedesbenzstadium.com/visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "caesars-superdome",
+    "stadium": "Caesars Superdome",
+    "city": "New Orleans, LA",
+    "address": "1500 Sugar Bowl Drive, New Orleans, LA 70112",
+    "capacity": null,
+    "clear_bag": "Caesars Superdome permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic bags, and small clutch bags up to 4.5 × 6.5 inches. Non-clear diaper bags are prohibited.",
+    "parking": "Event parking is sold in advance through the stadium's official parking portal. Rates, lot locations, and opening times vary by event.",
+    "transit": "The venue publishes driving directions and parking guidance on its official directions and parking page.",
+    "tailgating": "The venue does not publish bowl-specific tailgating rules on its reviewed pages.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "The venue publishes accessibility services, including designated entry gates and sensory bags, in its A-Z guide.",
+    "notes": "Home of the NFL's New Orleans Saints. The stadium hosts both the New Orleans Bowl and the CFP Semifinal at the Sugar Bowl in the 2026–27 postseason.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+      "https://www.caesarssuperdome.com/plan-your-visit/a-to-z-guide",
+      "https://www.caesarssuperdome.com/parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "In excess of 73,000",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.caesarssuperdome.com/parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1500 Sugar Bowl Dr., New Orleans, LA 70112",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      }
+    }
   }
 ]
