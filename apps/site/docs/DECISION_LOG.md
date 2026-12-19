@@ -396,3 +396,17 @@ Use the same event IDs on TV, results, bracket, teams and venue guides. Preserve
 ## 2026-12-18 · IMP-07 search follow-up
 
 Use direct policy sources for stadium answers and the reviewed player registry for player sitemap entries. Use Organization and WebSite for shared publisher and site identity. The software app rich result requires pricing and rating or review evidence. [Google's software app requirements](https://developers.google.com/search/docs/appearance/structured-data/software-app)
+
+## 2026-12-19 — IMP-11 structured stadium-entry facts
+
+Store postseason venue entry facts as per-field values with their official source address and read date. An absent member means the reviewed venue, host-school, bowl, or CFP page did not state that field; it is not a zero or a negative answer. Stadium capacity is nullable because some venues do not publish an official capacity. Event-specific host information may override a venue's usual gate or parking rule when the organizer publishes a different playoff or bowl rule. Existing legacy prose remains only as descriptive guide copy and does not supply a missing structured fact.
+
+## 2026-12-19 — IMP-11 neutral venues and hosted-game cross-links
+
+Neutral postseason venues join the existing stadium guide dataset as rows with a null team and an explicit slug, rendered through the existing stadium template rather than a new page type. One venue page serves every game at that venue: a postseason row names the stadium guide slug for its venue, game listings on /watch link to that venue page, and the venue page lists each hosted playoff or bowl game with its date, time, and network. The venue's own published capacity supersedes the legacy imported figure when they conflict (Rose Bowl: venue-published 90,888 replaces the imported 89,702, with the venue source recorded). Capacities and gate-opening rules stay empty where reviewed official pages do not state them (AT&T Stadium and Mercedes-Benz Stadium capacity; Rose Bowl, Cotton Bowl, Peach Bowl, and Sugar Bowl gate times).
+
+## 2026-12-19 · IMP-11 bowl venue sourcing decisions
+
+- Bowl-org pages are used as the entry-policy source where they state one (Boca Raton, Frisco, Independence, Sun, Salute to Veterans), per the task rule that a neutral-site or bowl event may differ from the venue's usual policy; the source URL beside each value records exactly which page was used.
+- Completed December bowls (Salute to Veterans at Cramton Bowl, Frisco Football Classic at Ford Center) are attached to venue pages through `completedVenueGuides` and render with final results, since they do not appear in the upcoming schedule slots.
+- The Frisco Bowl's own domain (friscobowl.com) is parked; the operating organization publishes at thefriscobowl.com, which is used instead. The Hawaii Bowl's hawaiibowl.com is likewise parked and the Sheraton Hawai'i Bowl page at espnevents.com publishes no entry policies, so Hawaii's school venue page is the policy source.

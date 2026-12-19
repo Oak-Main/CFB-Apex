@@ -26,6 +26,7 @@ import type {
   ScenarioGame,
   SeasonRules,
   Stadium,
+  StadiumEntryDetails,
   Team,
 } from "./types";
 
@@ -863,12 +864,35 @@ coaches.sort((a, b) => a.name.localeCompare(b.name));
 
 /* -------------------------------------------------- stadiums & broadcasts */
 
+interface StadiumEntryLinkRow {
+  url: string;
+  read_on: string;
+}
+
+interface StadiumEntryValueRow {
+  value: string;
+  source_url: string;
+  read_on: string;
+}
+
+interface StadiumEntryRow {
+  address?: StadiumEntryValueRow;
+  bag_policy?: StadiumEntryLinkRow;
+  clear_bag_size?: StadiumEntryValueRow;
+  small_clutch_size?: StadiumEntryValueRow;
+  prohibited_items?: StadiumEntryLinkRow;
+  gates_open?: StadiumEntryValueRow;
+  capacity?: StadiumEntryValueRow;
+  parking?: StadiumEntryLinkRow;
+}
+
 interface StadiumGuideRow {
-  team_slug: string;
+  team_slug: string | null;
+  slug?: string | null;
   stadium: string;
   city: string;
   address: string;
-  capacity: number;
+  capacity: number | null;
   clear_bag: string;
   parking: string;
   transit: string;
@@ -878,28 +902,50 @@ interface StadiumGuideRow {
   notes: string | null;
   last_verified: string;
   sources: string[];
+  entry?: StadiumEntryRow | null;
+}
+
+function stadiumEntryDetails(row?: StadiumEntryRow | null): StadiumEntryDetails | undefined {
+  if (!row) return undefined;
+  const link = (entry?: StadiumEntryLinkRow) => entry ? { url: entry.url, readOn: entry.read_on } : undefined;
+  const value = (entry?: StadiumEntryValueRow) => entry ? { value: entry.value, sourceUrl: entry.source_url, readOn: entry.read_on } : undefined;
+  return {
+    address: value(row.address),
+    bagPolicy: link(row.bag_policy),
+    clearBagSize: value(row.clear_bag_size),
+    smallClutchSize: value(row.small_clutch_size),
+    prohibitedItems: link(row.prohibited_items),
+    gatesOpen: value(row.gates_open),
+    capacity: value(row.capacity),
+    parking: link(row.parking),
+  };
 }
 
 export const stadiums: Stadium[] = ((bundle.stadiumGuides ?? []) as StadiumGuideRow[])
-  .filter((row) => teamSlugs.has(row.team_slug))
-  .map((row) => ({
-    slug: row.team_slug,
-    name: row.stadium,
-    teamId: row.team_slug,
-    city: row.city,
-    address: row.address,
-    capacity: row.capacity,
-    parking: row.parking,
-    transit: row.transit,
-    clearBag: row.clear_bag,
-    tailgating: row.tailgating,
-    visitorSection: row.visitor_section,
-    accessibility: row.accessibility,
-    notes: row.notes,
-    sources: row.sources,
-    lastVerified: row.last_verified,
-    provenance: derivedProvenance(`stadium-${row.team_slug}`),
-  }));
+  .filter((row) => row.team_slug == null || teamSlugs.has(row.team_slug))
+  .map((row) => {
+    const slug = row.slug ?? row.team_slug;
+    if (!slug) throw new Error(`stadium guide row without a slug: ${row.stadium}`);
+    return {
+      slug,
+      name: row.stadium,
+      teamId: row.team_slug ?? undefined,
+      city: row.city,
+      address: row.address,
+      capacity: row.capacity,
+      parking: row.parking,
+      transit: row.transit,
+      clearBag: row.clear_bag,
+      tailgating: row.tailgating,
+      visitorSection: row.visitor_section,
+      accessibility: row.accessibility,
+      notes: row.notes,
+      sources: row.sources,
+      entry: stadiumEntryDetails(row.entry),
+      lastVerified: row.last_verified,
+      provenance: derivedProvenance(`stadium-${slug}`),
+    };
+  });
 
 export const dfsPlayers: DfsPlayer[] = [];
 

@@ -1875,7 +1875,7 @@ export function HubApp({ path = "/", boardWeek, watchWeek }: { path?: string; bo
   else if (root === "stadiums") {
     const stadium = parts[1] ? getStadiumBySlug(parts[1]) : undefined;
     content = stadium ? (
-      <StadiumDetail stadium={stadium} team={teamFor(stadium.teamId)} />
+      <StadiumDetail stadium={stadium} team={stadium.teamId ? teamFor(stadium.teamId) : undefined} />
     ) : (
       <StadiumDirectory stadiums={stadiums} teams={teams} />
     );

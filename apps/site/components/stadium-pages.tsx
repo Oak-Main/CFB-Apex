@@ -19,7 +19,7 @@ import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
-import { eventDay, eventTime, postseason, scheduleLink } from "@/lib/watch-postseason";
+import { completedVenueGuides, eventDay, eventTime, postseason, recentBowls, scheduleLink } from "@/lib/watch-postseason";
 import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
 import { stadiumEntry } from "@/lib/stadium-entry";
 
@@ -30,7 +30,7 @@ interface StadiumDirectoryProps {
 
 interface StadiumDetailProps {
   stadium: Stadium;
-  team: Team;
+  team?: Team;
 }
 
 interface VenueGuideItem {
@@ -62,6 +62,10 @@ function teamColorStyle(color?: string) {
   return { "--team-color": color ?? "var(--primary)" } as CSSProperties;
 }
 
+function capacityLabel(capacity: number | null) {
+  return capacity == null ? "Not published" : capacity.toLocaleString("en-US");
+}
+
 function VenueMark({ team, label }: { team?: Team; label: string }) {
   if (team) return <TeamMark team={team} size="lg" />;
   return (
@@ -82,7 +86,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
     const normalized = raw.trim().toLowerCase();
     if (!normalized) return stadiums;
     return stadiums.filter((stadium) => {
-      const team = teamsById.get(stadium.teamId);
+      const team = (stadium.teamId ? teamsById.get(stadium.teamId) : undefined);
       return `${stadium.name} ${stadium.city} ${team?.name ?? ""}`
         .toLowerCase()
         .includes(normalized);
@@ -91,7 +95,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
   const visibleStadiums = useMemo(() => {
     if (!normalizedQuery) return stadiums;
     return stadiums.filter((stadium) => {
-      const team = teamsById.get(stadium.teamId);
+      const team = (stadium.teamId ? teamsById.get(stadium.teamId) : undefined);
       return `${stadium.name} ${stadium.city} ${team?.name ?? ""}`
         .toLowerCase()
         .includes(normalizedQuery);
@@ -109,7 +113,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
           <span className="lt-eyebrow">GAMEDAY FIELD NOTES</span>
           <h1 className="font-display text-balance">Know the venue before kickoff.</h1>
           <p className="text-pretty">
-            Parking, transit, bag policy, tailgating, visitor seating, and accessibility guidance for every FBS home field.
+            Parking, transit, bag policy, tailgating, visitor seating, and accessibility guidance for every FBS home field and 2026–27 playoff and bowl venue.
           </p>
         </div>
         <div className="lt-hero__count" role="status" aria-label={`${stadiums.length} verified venue guides`}>
@@ -146,7 +150,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
           <div>
             <span className="lt-eyebrow">STADIUM DIRECTORY</span>
             <h2 id="stadium-directory-title" className="font-display">
-              Every home field
+              Every venue
             </h2>
           </div>
           <span className="lt-result-count" aria-live="polite">
@@ -172,7 +176,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
                 name: stadium.name,
                 city: stadium.city,
                 capacity: stadium.capacity,
-                team: teamsById.get(stadium.teamId)?.name ?? stadium.teamId,
+                team: (stadium.teamId ? teamsById.get(stadium.teamId) : undefined)?.name ?? stadium.teamId,
                 lastVerified: stadium.lastVerified,
                 href: `/stadiums/${stadium.slug}`,
               }));
@@ -209,7 +213,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
         {visibleStadiums.length ? (
           <div className="lt-stadium-grid">
             {visibleStadiums.map((stadium) => {
-              const team = teamsById.get(stadium.teamId);
+              const team = (stadium.teamId ? teamsById.get(stadium.teamId) : undefined);
               return (
                 <a
                   className="lt-stadium-card"
@@ -228,7 +232,7 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
                     </span>
                     <h3 className="font-display text-balance">{stadium.name}</h3>
                     <div className="lt-stadium-card__meta">
-                      <span>{stadium.capacity.toLocaleString("en-US")} capacity</span>
+                      <span>{capacityLabel(stadium.capacity)} capacity</span>
                       <span className="lt-verified-badge">
                         <BadgeCheck aria-hidden="true" />
                         Verified {formatVerifiedDate(stadium.lastVerified)}
@@ -251,10 +255,21 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
   );
 }
 
+const bowlEventLinks: Record<string, { label: string; url: string }> = {
+  "poinsettia-bowl": { label: "Event parking and entry", url: "https://poinsettiabowl.com/stadium-parking/" },
+  "holiday-bowl": { label: "Event parking and entry", url: "https://holidaybowl.com/game-day/holiday-bowl-faqs/" },
+};
+
 export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const firstRound = firstRoundVenues.find((game) => game.slug === stadium.slug);
   const entry = firstRoundEntry(stadium.slug);
   const answer = stadiumEntry(stadium);
+  const hostedGames = postseason.filter(
+    (game) => game.guide === stadium.slug && game.id !== firstRound?.id,
+  );
+  const completedHosted = recentBowls.filter(
+    (game) => completedVenueGuides[game.name] === stadium.slug,
+  );
   const guideItems: VenueGuideItem[] = [
     { title: "Parking", copy: stadium.parking, icon: Car },
     {
@@ -282,26 +297,33 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   ];
 
   return (
-    <div className="lt-page" style={teamColorStyle(team.color)}>
+    <div className="lt-page" style={teamColorStyle(team?.color)}>
       {(answer.bagLine || answer.gates || answer.policyUrl) && (
         <aside className="lt-venue-note" aria-label="Stadium entry">
           {answer.bagLine && <p><strong>Bag policy</strong>{" · "}{answer.bagLine}</p>}
           {answer.size && <p><strong>Bag size limit</strong>{" · "}{answer.size}</p>}
+          {answer.clutchSize && <p><strong>Small bag limit</strong>{" · "}{answer.clutchSize}</p>}
+          {answer.capacity && <p><a href={answer.capacityUrl}>Official capacity</a>{" · "}{answer.capacity}</p>}
           {answer.gates && <p><a href={answer.gatesUrl}>Gates open</a>{" · "}{firstRound ? `${firstRound.matchup} · ` : ""}{answer.gates}</p>}
           {answer.prohibitedUrl && <p><a href={answer.prohibitedUrl}>Prohibited items</a></p>}
           {answer.policyUrl && <p><a href={answer.policyUrl}>Official bag policy</a></p>}
+          {answer.parkingUrl && <p><a href={answer.parkingUrl}>Official parking page</a></p>}
           {answer.checkedOn && <p>Policy checked <time dateTime={answer.checkedOn}>{formatVerifiedDate(answer.checkedOn)}</time></p>}
         </aside>
       )}
       <header className="lt-stadium-hero">
         <span className="lt-stadium-hero__stripe" aria-hidden="true" />
         <div className="lt-stadium-hero__mark">
-          <TeamMark team={team} size="hero" priority />
+          <VenueMark team={team} label={stadium.name} />
         </div>
         <div className="lt-stadium-hero__copy">
-          <a className="lt-eyebrow" href={`/teams/${team.slug}`}>
-            {team.shortName} · VENUE GUIDE
-          </a>
+          {team ? (
+            <a className="lt-eyebrow" href={`/teams/${team.slug}`}>
+              {team.shortName} · VENUE GUIDE
+            </a>
+          ) : (
+            <span className="lt-eyebrow">VENUE GUIDE</span>
+          )}
           <h1 className="font-display text-balance">{stadium.name}</h1>
           <div className="lt-stadium-hero__meta">
             <address>
@@ -309,7 +331,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
               {stadium.address}
             </address>
             <span className="lt-capacity-chip">
-              <strong>{stadium.capacity.toLocaleString("en-US")}</strong>
+              <strong>{capacityLabel(stadium.capacity)}</strong>
               capacity
             </span>
           </div>
@@ -339,6 +361,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
             )}
           </aside>
         ) : null}
+        {team ? (
         <aside className="lt-tickets" aria-label="Ticket partner links">
           <span className="lt-eyebrow">TICKETS</span>
           <p>
@@ -357,16 +380,30 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
             </a>
           ))}
         </aside>
+        ) : null}
         </div>
       </header>
 
-      {stadium.slug === "san-diego-state" && (
-        <aside className="lt-venue-note" id="cfp-host-entry">
-          <h2>December bowls at Snapdragon Stadium</h2>
-          {postseason.filter(g=>g.guide===stadium.slug).map(g=><p key={g.id}>
-            <a href={scheduleLink(g.id)}>{g.name} · {g.players}</a> · {eventDay(g.start)} · {eventTime(g.start)} · {g.network} ·{" "}
-            <a href={g.id==="holiday-bowl"?"https://holidaybowl.com/game-day/holiday-bowl-faqs/":"https://poinsettiabowl.com/stadium-parking/"}>Event parking and entry</a>
-          </p>)}
+      {(hostedGames.length > 0 || completedHosted.length > 0) && (
+        <aside className="lt-venue-note" id={firstRound ? undefined : "cfp-host-entry"} aria-label="Postseason games at this venue">
+          <h2>2026–27 postseason at {stadium.name}</h2>
+          {hostedGames.map((game) => (
+            <p key={game.id}>
+              <a href={scheduleLink(game.id)}>{game.name}{game.players ? ` · ${game.players}` : ""}</a>
+              {" · "}{eventDay(game.start)}{" · "}{eventTime(game.start)}{" · "}{game.network}
+              {bowlEventLinks[game.id] ? (
+                <>
+                  {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
+                </>
+              ) : null}
+            </p>
+          ))}
+          {completedHosted.map((game) => (
+            <p key={game.name}>
+              <a href="/watch#december-15-bowls">{game.name}{game.teams ? ` · ${game.teams}` : ""}</a>
+              {" · "}{eventDay(game.utc)}{" · Final · "}{game.result}
+            </p>
+          ))}
         </aside>
       )}
       {entry && firstRound && (
@@ -376,7 +413,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
           </div>
           <div className="lt-venue-note">
             <p><time dateTime={firstRound.dateTime}>{firstRound.kickoff}</time> · <a href={entry.event}>Official host event notice</a></p>
-            <p>Checked Dec 16, 2026 · <a href={scheduleLink(firstRound.id)}>{firstRound.network}</a> · <a href="/playoff-bracket">Quarterfinal path</a></p>
+            <p>Checked {formatVerifiedDate(entry.checked)} · <a href={scheduleLink(firstRound.id)}>{firstRound.network}</a> · <a href="/playoff-bracket">Quarterfinal path</a></p>
             {"parking" in entry && <p>{entry.parking} <a href={entry.parkingUrl}>Parking and access</a></p>}
             <p>{entry.gates} <a href={entry.gatesUrl}>Gate information</a></p>
             <p>{entry.bags} <a href={entry.bagsUrl}>Official bag policy</a></p>

@@ -27,24 +27,36 @@ const prohibitedItemPages = new Map([
 
 export function stadiumEntry(stadium: Stadium) {
   const host = firstRoundEntry(stadium.slug);
+  const official = stadium.entry;
+  // A first-round host's bag text is shown only when its own source is a direct policy page.
   const hostPolicyUrl = host && policyPages.has(host.bagsUrl) ? host.bagsUrl : undefined;
   const venuePolicyUrl = stadium.sources?.find((url) => policyPages.has(url));
-  const policyUrl = hostPolicyUrl ?? venuePolicyUrl;
-  const publishedPolicy = venuePolicyUrl && !stadium.clearBag.startsWith("A clear-bag policy is published") ? stadium.clearBag : undefined;
+  const legacyPolicyUrl = hostPolicyUrl ?? venuePolicyUrl;
+  const policyUrl = official?.bagPolicy?.url ?? legacyPolicyUrl;
+  const venuePolicySource = official?.bagPolicy?.url ?? venuePolicyUrl;
+  const publishedPolicy = venuePolicySource && !stadium.clearBag.startsWith("A clear-bag policy is published") ? stadium.clearBag : undefined;
   const policy = hostPolicyUrl ? host?.bags : publishedPolicy;
-  const prohibitedAnchor = policyUrl && prohibitedItemPages.get(policyUrl);
-  const size = policy && !policy.includes("no-bag policy")
+  const legacyAnchor = legacyPolicyUrl && prohibitedItemPages.get(legacyPolicyUrl);
+  const legacySize = policy && !policy.includes("no-bag policy")
     ? policy.match(/\b\d+\s*[×x]\s*\d+\s*[×x]\s*\d+ inches\b/)?.[0].replaceAll(" x ", " × ")
     : undefined;
-  const gates = host && /\b(?:gates open|opens general gates|gate opening)\b/.test(host.gates) ? host.gates : undefined;
+  const hostGates = host && /\b(?:gates open|opens general gates|gate opening)\b/.test(host.gates) ? host.gates : undefined;
+  const gates = hostGates ?? official?.gatesOpen?.value;
+  const gatesUrl = hostGates ? host?.gatesUrl : official?.gatesOpen?.sourceUrl;
   const bagLine = policy?.split(/(?<=\.)\s+(?=[A-Z])/, 1)[0];
   return {
     bagLine: bagLine && policy?.includes("It can be opaque.") ? `${bagLine} It can be opaque.` : bagLine,
-    size,
-    prohibitedUrl: prohibitedAnchor != null ? `${policyUrl}${prohibitedAnchor}` : undefined,
+    size: official?.clearBagSize?.value ?? legacySize,
+    clutchSize: official?.smallClutchSize?.value,
+    prohibitedUrl: official?.prohibitedItems?.url ?? (legacyAnchor != null ? `${legacyPolicyUrl}${legacyAnchor}` : undefined),
     gates,
-    gatesUrl: gates ? host?.gatesUrl : undefined,
+    gatesUrl: gates ? gatesUrl : undefined,
     policyUrl,
-    checkedOn: policy ? checkedOn : undefined,
+    address: official?.address?.value,
+    addressUrl: official?.address?.sourceUrl,
+    capacity: official?.capacity?.value,
+    capacityUrl: official?.capacity?.sourceUrl,
+    parkingUrl: official?.parking?.url,
+    checkedOn: official?.bagPolicy?.readOn ?? (policy ? checkedOn : undefined),
   };
 }
