@@ -117,7 +117,7 @@ test("postseason leads the TV and score pages and retains weekly archives", asyn
     const text=visibleText(html);
     for (const value of ["UConn vs Florida Atlantic","Cincinnati vs Alabama","Tulsa 29, Kennesaw State 23",
       "North Texas 44, Buffalo 35","Dec 15","5:30 PM ET / 2:30 PM PT","9:00 PM ET / 6:00 PM PT",
-      "Utah vs Texas Tech/Miami winner","Georgia vs Indiana/BYU winner","Notre Dame vs Iowa/Tennessee winner",
+      "Utah vs Texas Tech/Miami winner","Georgia vs BYU","Final · BYU 31, Indiana 21","Notre Dame vs Iowa/Tennessee winner",
       "Wake Forest vs Boise State/Texas winner","Poinsettia Bowl","Holiday Bowl","TNT, TBS, truTV, HBO Max"]) assert.ok(text.includes(value),value);
     assert.doesNotMatch(text,/Cotton, Peach or Rose|Other bowls are not on it yet/);
     if(route==="/watch")assert.match(html, /<title>2026–27 College Football Bowl &amp; CFP TV Schedule/);

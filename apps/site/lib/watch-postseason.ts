@@ -1,4 +1,4 @@
-export const watchUpdatedOn = "2026-12-16";
+export const watchUpdatedOn = "2026-12-19";
 export const watchTitle = "2026–27 College Football Bowl & CFP TV Schedule";
 export const watchDescription = "See 2026–27 college football bowl and College Football Playoff dates, kickoff times, TV channels, and sources. Find official team radio and ticket links.";
 
@@ -79,7 +79,11 @@ const paths: Record<string, string[]> = {
   "cfp-championship": ["orange-bowl","sugar-bowl"],
 };
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
-const finals: Record<string, ReviewedFinal> = {};
+// Reviewed finals only: each one is entered after two independent sources agree.
+// cfp-byu: CFP calendar "Indiana 21, to, BYU 31" and ESPN's postseason schedule, read Dec 19 (SA-10).
+const finals: Record<string, ReviewedFinal> = {
+  "cfp-byu": { winner: "BYU", slug: "byu", score: "BYU 31, Indiana 21", source: "https://collegefootballplayoff.com/calendar" },
+};
 export function resolveSchedule(results: Record<string, ReviewedFinal>) {
   const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
   const schedule = slots.map(([id,start,round,name,teams,venue,network,participants]) => {
