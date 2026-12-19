@@ -212,6 +212,21 @@ test("stadium answers precede the hero and omit fields without a reviewed entry"
   assert.doesNotMatch(miami, /<aside[^>]+aria-label="Stadium entry"/);
 });
 
+test("playoff venue guides use current transit instructions and a day-neutral heading", async () => {
+  const byu = await (await fetchRoute("/stadiums/byu")).text();
+  assert.match(visibleText(byu), /Orem Central for BYU and north Provo/);
+  assert.match(visibleText(byu), /Provo Central remains served/);
+  assert.match(byu, /rideuta\.com\/Current-Projects\/Detours-and-Disruptions\/Provo-Central-Station-Area-Bus-Disruptions/);
+  assert.match(visibleText(byu), /PLAN YOUR GAMEDAY/);
+  assert.doesNotMatch(visibleText(byu), /PLAN YOUR SATURDAY/);
+
+  const tennessee = await (await fetchRoute("/stadiums/tennessee")).text();
+  assert.match(visibleText(tennessee), /Route 11/);
+  assert.match(visibleText(tennessee), /separate cashless football shuttles/);
+  assert.match(tennessee, /katbus\.com\/knoxville-area-transit-kat-announces-service-options/);
+  assert.doesNotMatch(visibleText(tennessee), /Knoxville Trolley/);
+});
+
 test("site identity describes the publisher and website with supported structured data", async () => {
   for (const path of ["/", "/playoff-predictor", "/games/2026-12-12-celebration-bowl"]) {
     const response = await fetchRoute(path);

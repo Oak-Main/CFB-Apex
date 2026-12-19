@@ -315,7 +315,7 @@
     "capacity": 62073,
     "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
     "parking": "Campus lots around the stadium are permit-controlled.",
-    "transit": "UTA FrontRunner to Provo plus UVX/bus connections serve campus.",
+    "transit": "During the University Avenue overpass construction, UTA recommends transferring from FrontRunner to UVX or connecting buses at Orem Central for BYU and north Provo. Provo Central remains served; allow extra time if traveling through the work zone. Transit checked December 19, 2026.",
     "tailgating": "Tailgating is allowed in designated lots. Alcohol rules follow university policy.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
@@ -323,7 +323,8 @@
     "last_verified": "2026-09-07",
     "sources": [
       "https://byucougars.com/",
-      "https://en.wikipedia.org/wiki/LaVell_Edwards_Stadium"
+      "https://en.wikipedia.org/wiki/LaVell_Edwards_Stadium",
+      "https://www.rideuta.com/Current-Projects/Detours-and-Disruptions/Provo-Central-Station-Area-Bus-Disruptions"
     ]
   },
   {
@@ -2037,7 +2038,7 @@
     "capacity": 101915,
     "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
     "parking": "Campus and Neyland Drive lots are assigned by UT Athletics. Volunteer Navy docking rules are separate and published by the university.",
-    "transit": "Knoxville Trolley and game-day shuttles serve downtown and remote lots on published routes.",
+    "transit": "For the December 19, 2026 playoff game, KAT directs fixed-route riders through Knoxville Station to Route 11, exiting at Cumberland Avenue and James Agee Street. The separate cashless football shuttles from Market Square and the Old City, and the Civic Auditorium and Coliseum park-and-ride, start at 9 a.m. ET. The downtown shuttle costs $10 round trip per rider via the Transit app. Check KAT's event notice for return stops, fares and current service.",
     "tailgating": "Tailgating is allowed in designated lots and along the Volunteer Navy when space is assigned.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
@@ -2045,6 +2046,7 @@
     "last_verified": "2026-09-07",
     "sources": [
       "https://utsports.com/",
+      "https://katbus.com/knoxville-area-transit-kat-announces-service-options-to-neyland-stadium-for-college-football-playoff/",
       "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
       "https://www.secsports.com/clearbag"
     ]
