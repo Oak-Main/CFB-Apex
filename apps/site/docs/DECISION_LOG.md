@@ -392,3 +392,7 @@ Serve the former public index through the Worker so Cloudflare's static asset ro
 
 ### 2026-12-16 · Separate confirmed results from projections
 Use the same event IDs on TV, results, bracket, teams and venue guides. Preserve explicit week routes, verified GameDay data, broadcaster archives and affiliate placements. Use the December CFP bracket and ABC grid for TBS. Keep eligibility and Elo diagnostics offline until new, unseen results validate them. Record the 2027 format separately. The protected site publisher remains the only release path.
+
+## 2026-12-19 — IMP-11 structured stadium-entry facts
+
+Store postseason venue entry facts as per-field values with their official source address and read date. An absent member means the reviewed venue, host-school, bowl, or CFP page did not state that field; it is not a zero or a negative answer. Stadium capacity is nullable because some venues do not publish an official capacity. Event-specific host information may override a venue's usual gate or parking rule when the organizer publishes a different playoff or bowl rule. Existing legacy prose remains only as descriptive guide copy and does not supply a missing structured fact.

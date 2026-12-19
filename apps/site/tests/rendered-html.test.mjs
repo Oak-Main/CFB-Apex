@@ -147,6 +147,12 @@ test("official host, availability and venue links cover this postseason",async()
     const html=await (await fetchRoute("/stadiums/"+slug)).text();
     assert.ok(html.includes('id="cfp-host-entry"') && visibleText(html).includes(expected),slug);
   }
+  for(const [slug,expected] of [["texas","Official capacity · 100,119"],["tennessee","Official capacity · 101,915"],["miami-fl","small bags or fanny packs up to 4.5 × 6.5 inches"]]){
+    const text=visibleText(await (await fetchRoute("/stadiums/"+slug)).text());
+    assert.ok(text.includes(expected),`${slug}: ${expected}`);
+  }
+  const miami=visibleText(await (await fetchRoute("/stadiums/miami-fl")).text());
+  assert.ok(miami.includes("Not published") && !miami.includes("Official capacity ·"));
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
   assert.match(injuries,/90 minutes/);
   assert.match(injuries,/6:30 PM ET \/ 3:30 PM PT/);
@@ -199,7 +205,9 @@ test("stadium answers precede the hero and omit fields without a reviewed entry"
   const byuAnswer = byu.match(/<aside[^>]+aria-label="Stadium entry"[\s\S]+?<\/aside>/)?.[0];
   assert.ok(byuAnswer);
   assert.match(visibleText(byuAnswer), /no-bag policy/);
-  assert.match(visibleText(byuAnswer), /gates open two hours before/i);
+  assert.match(visibleText(byuAnswer), /gates open 120 minutes before the published start time/i);
+  assert.match(visibleText(byuAnswer), /Small bag limit · 5 × 8 × 1 inches/);
+  assert.match(visibleText(byuAnswer), /Official capacity · 62,073/);
   assert.doesNotMatch(byuAnswer, /Bag size limit/);
 
   const cincinnati = await (await fetchRoute("/stadiums/cincinnati")).text();

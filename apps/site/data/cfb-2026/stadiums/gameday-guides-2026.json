@@ -311,9 +311,9 @@
     "team_slug": "byu",
     "stadium": "LaVell Edwards Stadium",
     "city": "Provo, UT",
-    "address": "1700 N Canyon Road, Provo, UT 84604",
+    "address": "1700 N Canyon Road, Provo, UT",
     "capacity": 62073,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "LaVell Edwards Stadium has a no-bag policy. Small clutch bags no larger than 5 × 8 × 1 inches, with or without a handle or strap, are permitted. Medically necessary items, including diaper bags, are permitted after inspection; one bag per person.",
     "parking": "Campus lots around the stadium are permit-controlled.",
     "transit": "UTA FrontRunner to Provo plus UVX/bus connections serve campus.",
     "tailgating": "Tailgating is allowed in designated lots. Alcohol rules follow university policy.",
@@ -322,9 +322,44 @@
     "notes": null,
     "last_verified": "2026-09-07",
     "sources": [
-      "https://byucougars.com/",
-      "https://en.wikipedia.org/wiki/LaVell_Edwards_Stadium"
-    ]
+      "https://byucougars.com/athletic-facilities",
+      "https://byucougars.com/lavell-edwards-stadium-policies",
+      "https://map.byu.edu/?layer=parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://byucougars.com/lavell-edwards-stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "5 × 8 × 1 inches",
+        "source_url": "https://byucougars.com/lavell-edwards-stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://byucougars.com/lavell-edwards-stadium-policies#prohibited",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "120 minutes prior to the published start time",
+        "source_url": "https://byucougars.com/lavell-edwards-stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "62,073",
+        "source_url": "https://byucougars.com/athletic-facilities",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://map.byu.edu/?layer=parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1700 N Canyon Road, Provo, UT",
+        "source_url": "https://map.byu.edu/",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "california",
@@ -1133,9 +1168,9 @@
     "team_slug": "miami-fl",
     "stadium": "Hard Rock Stadium",
     "city": "Miami Gardens, FL",
-    "address": "347 Don Shula Drive, Miami Gardens, FL 33056",
-    "capacity": 64767,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "address": "347 Don Shula Dr, Miami Gardens, FL 33056",
+    "capacity": null,
+    "clear_bag": "Hard Rock Stadium permits clear plastic bags up to 12 × 6 × 12 inches and small bags or fanny packs up to 4.5 × 6.5 inches. Diaper bags are permitted and subject to search.",
     "parking": "Hard Rock Stadium lots are sold through the stadium and Miami Athletics. Lot prices are published per event by the venue.",
     "transit": "Official stadium shuttles from park-and-ride sites are posted per game. No direct Metrorail station at the stadium.",
     "tailgating": "Tailgating is allowed in designated stadium lots under Hard Rock Stadium rules.",
@@ -1144,9 +1179,44 @@
     "notes": "Miami plays at the off-campus NFL stadium in Miami Gardens, not on the Coral Gables campus.",
     "last_verified": "2026-09-07",
     "sources": [
-      "https://miamihurricanes.com/",
-      "https://en.wikipedia.org/wiki/Hard_Rock_Stadium"
-    ]
+      "https://www.hardrockstadium.com/stadium-policy/",
+      "https://www.hardrockstadium.com/a-z-guide/",
+      "https://www.hardrockstadium.com/parking/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.hardrockstadium.com/stadium-policy/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.hardrockstadium.com/stadium-policy/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.hardrockstadium.com/stadium-policy/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.hardrockstadium.com/a-z-guide/#faq_1-12773",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "90 minutes prior to kickoff for University of Miami games",
+        "source_url": "https://www.hardrockstadium.com/a-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.hardrockstadium.com/parking/",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "347 Don Shula Dr, Miami Gardens, FL 33056",
+        "source_url": "https://www.hardrockstadium.com/parking/",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "miami-oh",
@@ -2033,9 +2103,9 @@
     "team_slug": "tennessee",
     "stadium": "Neyland Stadium",
     "city": "Knoxville, TN",
-    "address": "1233 Pat Head Summitt Street, Knoxville, TN 37996",
+    "address": "1235 Phillip Fulmer Way SW, Knoxville, TN 37996",
     "capacity": 101915,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "Neyland Stadium limits fans to one clear plastic bag no larger than 12 × 6 × 12 inches or one one-gallon clear resealable plastic storage bag per person. A small clutch purse no larger than 4.5 × 6.5 inches is also permitted.",
     "parking": "Campus and Neyland Drive lots are assigned by UT Athletics. Volunteer Navy docking rules are separate and published by the university.",
     "transit": "Knoxville Trolley and game-day shuttles serve downtown and remote lots on published routes.",
     "tailgating": "Tailgating is allowed in designated lots and along the Volunteer Navy when space is assigned.",
@@ -2044,18 +2114,57 @@
     "notes": "NCAA.com lists 101,915 for 2026. Ongoing stadium modernization can change concourse flow.",
     "last_verified": "2026-09-07",
     "sources": [
-      "https://utsports.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
-      "https://www.secsports.com/clearbag"
-    ]
+      "https://utsports.com/facilities/neyland-stadium/54",
+      "https://utsports.com/sports/2019/7/29/football-gameday",
+      "https://utsports.com/sports/2026/7/29/2026-football-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://utsports.com/sports/2019/7/29/football-gameday#clearbag",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://utsports.com/sports/2019/7/29/football-gameday#clearbag",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://utsports.com/sports/2019/7/29/football-gameday#clearbag",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://utsports.com/sports/2019/7/23/gameday-central#prohibited-items",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "3 hours before kickoff",
+        "source_url": "https://utsports.com/sports/2019/7/29/football-gameday",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "101,915",
+        "source_url": "https://utsports.com/facilities/neyland-stadium/54",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://utsports.com/sports/2026/7/29/2026-football-parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1235 Phillip Fulmer Way SW, Knoxville, TN 37996",
+        "source_url": "https://utsports.com/facilities/neyland-stadium/54",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "texas",
     "stadium": "Darrell K Royal-Texas Memorial Stadium",
     "city": "Austin, TX",
-    "address": "2139 San Jacinto Boulevard, Austin, TX 78712",
+    "address": "2139 San Jacinto Blvd., Austin, TX 78712",
     "capacity": 100119,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "Texas permits clear plastic bags not exceeding 12 × 6 × 12 inches and one-gallon clear resealable plastic storage bags. Clutch bags, purses, and wallets smaller than 4.5 × 6.5 inches are permitted.",
     "parking": "Campus garages and surface lots are permit or prepaid through Texas Athletics. Downtown garages are an option via city parking systems.",
     "transit": "CapMetro rail and buses serve campus. Game-day shuttle details are on the official gameday page.",
     "tailgating": "Designated campus lots allow tailgating under UT time, tent, and alcohol rules.",
@@ -2064,10 +2173,49 @@
     "notes": null,
     "last_verified": "2026-09-07",
     "sources": [
-      "https://texassports.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
-      "https://www.secsports.com/clearbag"
-    ]
+      "https://texaslonghorns.com/sports/2013/7/24/facilities_0724133148",
+      "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide",
+      "https://texaslonghorns.com/sports/2026/1/27/parking-information"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-6",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-6",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-6",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-7",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "2 hours before kickoff; eligible Big Ticket football students 3 hours before kickoff at ShopBack Gate",
+        "source_url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "100,119",
+        "source_url": "https://texaslonghorns.com/sports/2013/7/24/facilities_0724133148",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://texaslonghorns.com/sports/2026/1/27/parking-information",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "2139 San Jacinto Blvd., Austin, TX 78712",
+        "source_url": "https://texaslonghorns.com/sports/2013/7/24/facilities_0724133148",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "texas-am",

@@ -176,13 +176,37 @@ export interface DfsPlayer {
   provenance: Provenance;
 }
 
+export interface StadiumEntryLink {
+  url: string;
+  readOn: string;
+}
+
+export interface StadiumEntryValue {
+  value: string;
+  sourceUrl: string;
+  readOn: string;
+}
+
+/** Officially published entry facts. Missing members mean the venue, host
+    school, or event organizer did not publish that fact on the reviewed page. */
+export interface StadiumEntryDetails {
+  address?: StadiumEntryValue;
+  bagPolicy?: StadiumEntryLink;
+  clearBagSize?: StadiumEntryValue;
+  smallClutchSize?: StadiumEntryValue;
+  prohibitedItems?: StadiumEntryLink;
+  gatesOpen?: StadiumEntryValue;
+  capacity?: StadiumEntryValue;
+  parking?: StadiumEntryLink;
+}
+
 export interface Stadium {
   slug: string;
   name: string;
-  teamId: string;
+  teamId?: string;
   city: string;
   address: string;
-  capacity: number;
+  capacity: number | null;
   parking: string;
   transit: string;
   clearBag: string;
@@ -191,6 +215,7 @@ export interface Stadium {
   accessibility: string;
   notes?: string | null;
   sources?: string[];
+  entry?: StadiumEntryDetails;
   lastVerified: string;
   provenance: Provenance;
 }

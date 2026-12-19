@@ -306,3 +306,11 @@ The Worker serves the Markdown index with text/markdown and noindex. The compile
 
 ### 2026-12-16 · Postseason
 The calendar, playoff paths, site and team entry points, first-round reports, event markup and archive behavior are exercised in tests/rendered-html.test.mjs. tests/postseason.test.ts checks the reviewed 44-game slate, paths, cutoff order and 24-team reference. tests/domain.test.ts checks the locked field and forced winners. See docs/MODEL_CARD_PLAYOFF.md for private evaluation.
+
+## 2026-12-19 · IMP-11 first-round venue-entry data
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Keep each official entry fact beside its source address and read date | Nullable `Stadium.entry` data in `data/cfb-2026/stadiums/gameday-guides-2026.json`, preserved by `scripts/build-dataset.mjs` and mapped in `lib/cfb-dataset.ts` | `npm run typecheck`; `node --test --experimental-strip-types tests/domain.test.ts tests/postseason.test.ts`; rendered BYU assertions in `tests/rendered-html.test.mjs` |
+| Fill first-round host fields only when official pages state them | BYU, Tennessee, Texas, and Miami/Hard Rock Stadium entry records read on 2026-12-19; Hard Rock capacity remains empty; official street addresses are recorded with their sources | Rendered stadium-entry test checks no unsupported clear-bag size for BYU and the official BYU clutch, capacity, gate, prohibited-items, policy, and parking links |
+| Show new entry facts without inventing missing values | `lib/stadium-entry.ts` and `components/stadium-pages.tsx` render small bag, official capacity, and official parking labels only when populated | `docs/approval/IMP-07-words.md` row for the new labels; rendered HTML regression |

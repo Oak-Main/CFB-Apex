@@ -136,7 +136,7 @@ test("every program has a gameday guide and broadcasts attach to real games", ()
     assert.ok(guideTeams.has(team.id), `${team.slug}: missing gameday guide`);
   }
   for (const stadium of stadiums) {
-    assert.ok(stadium.capacity > 0, `${stadium.slug}: capacity missing`);
+    assert.ok(stadium.capacity == null || stadium.capacity > 0, `${stadium.slug}: invalid capacity`);
     assert.ok(stadium.clearBag.length > 10, `${stadium.slug}: clear-bag note missing`);
     assert.match(stadium.lastVerified, /^\d{4}-\d{2}-\d{2}$/, stadium.slug);
   }

@@ -257,3 +257,10 @@ The AEO KV namespace holds the generated Markdown index. The Worker can return t
 
 ### 2026-12-16 · Bowl window
 The 44 events from December 18 through January 25 are reviewed schedules. Date rollover changes the next game, never a result. The San Juan game links to the organizer until verified. Official availability reports take precedence over October research. Stadium parking restrictions, ticket gate times and kickoff times are distinct. The 2027 early-round dates remain open. No ticket offers are inferred for completed events.
+
+## 2026-12-19 — IMP-11 venue-entry assumptions
+
+- A structured venue-entry `read_on` date is the date the linked official page was opened for IMP-11; it does not reverify unrelated legacy parking, transit, tailgating, seating, or accessibility prose.
+- An omitted structured field means the reviewed official pages did not publish that fact. In particular, neither the reviewed Hard Rock Stadium pages nor the reviewed Miami athletics pages state a Hard Rock Stadium capacity, so that capacity is empty rather than copied from a non-official source.
+- A no-bag venue has no clear-bag size to publish; its small clutch or small bag allowance is still a separate fact when the official page states one.
+- Exact event gate times and relative gate-opening rules are different facts. An organizer's event-specific rule is labeled with that event instead of being generalized to the venue.
