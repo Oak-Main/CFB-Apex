@@ -15,6 +15,7 @@ import {
   teams,
 } from "../lib/cfb-dataset.ts";
 import { normalizeForcedOutcomes, runPlayoffSimulation } from "../lib/simulation.ts";
+import { firstRound } from "../lib/watch-postseason.ts";
 
 test("transfer portal ledger is complete, sourced, and slug-clean", () => {
   assert.ok(portalEvents.length >= 600, `expected a full portal ledger, got ${portalEvents.length}`);
@@ -196,13 +197,21 @@ test("locked field respects scenario winners without changing a confirmed berth"
     assert.equal(r.results.find(t=>t.teamId==="usc")?.playoff,0);
     assert.equal(r.results.find(t=>t.teamId==="boise-state")?.averageSeed,12);
   }
-  assert.equal(b.results.find(t=>t.teamId==="texas")?.title,0);
-  assert.ok(b.results.find(t=>t.teamId==="boise-state")!.title>a.results.find(t=>t.teamId==="boise-state")!.title);
+  const reviewed=firstRound.find(game=>game.id==="cfp-texas")?.result;
+  if(reviewed){
+    assert.deepEqual(b.results,a.results,"a scenario cannot override an official final");
+    const eliminated=reviewed.slug==="texas"?"boise-state":"texas";
+    assert.equal(b.results.find(t=>t.teamId===eliminated)?.title,0);
+  }else{
+    assert.equal(b.results.find(t=>t.teamId==="texas")?.title,0);
+    assert.ok(b.results.find(t=>t.teamId==="boise-state")!.title>a.results.find(t=>t.teamId==="boise-state")!.title);
+  }
 });
 
 test("forced outcomes reject nonparticipants and iterations are whole", () => {
   assert.deepEqual(normalizeForcedOutcomes({"cfp-texas":"usc","imaginary":"texas"}),{});
-  assert.deepEqual(normalizeForcedOutcomes({"cfp-texas":"texas"}),{"cfp-texas":"texas"});
+  const reviewed=firstRound.find(game=>game.id==="cfp-texas")?.result;
+  assert.deepEqual(normalizeForcedOutcomes({"cfp-texas":"texas"}),reviewed?{}:{"cfp-texas":"texas"});
   const result = runPlayoffSimulation("fractional", {}, 1_000.5);
   assert.equal(result.iterations, 1_000);
   assert.ok(Math.abs(result.results.reduce((sum, item) => sum + item.title, 0) - 1) < 0.001);

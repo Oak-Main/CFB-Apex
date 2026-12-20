@@ -137,6 +137,13 @@ const cfpGameCenters: Record<string, number> = {
   "cfp-miami-fl": 54,
   "peach-bowl": 56,
 };
+// The organizer's center may lag a participating school's live game state.
+// Each accepted alternate is an official game center for that exact fixture.
+const teamKickoffSources: Record<string, string> = {
+  "cfp-tennessee": "https://utsports.com/game-center/30512",
+  "cfp-texas": "https://texaslonghorns.com/game-center/24055",
+  "cfp-miami-fl": "https://texastech.com/game-center/22124?path=football",
+};
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
 export type ReviewedKickoff = { checkedAt: string; source: string };
 // Reviewed December 18 finals: official team/CFP recaps, cross-checked against CBS Sports bowl results.
@@ -145,10 +152,23 @@ const finals: Record<string, ReviewedFinal> = {
   "boca-raton-bowl": { winner: "UConn", slug: "uconn", score: "UConn 42, Florida Atlantic 17", source: "https://uconnhuskies.com/news/2026/12/18/football-huskies-cage-owls-for-boca-raton-bowl-title" },
   "gasparilla-bowl": { winner: "Alabama", slug: "alabama", score: "Alabama 37, Cincinnati 27", source: "https://rolltide.com/news/2026/12/18/football-no-13-13-13-alabama-wins-union-home-mortgage-gasparilla-bowl-defeats-cincinnati-37-27" },
   "cfp-byu": { winner: "BYU", slug: "byu", score: "BYU 31, Indiana 21", source: "https://collegefootballplayoff.com/news/2026/12/18/iu-byu-recap" },
+  // December 19: Tennessee's official final and ESPN fixture 401874296 agree.
+  "cfp-tennessee": { winner: "Iowa", slug: "iowa", score: "Iowa 25, Tennessee 24", source: "https://utsports.com/game-center/30512" },
+  // December 19 Pacific: Texas's official full-time score and ESPN fixture 401874297 agree.
+  "cfp-texas": { winner: "Texas", slug: "texas", score: "Texas 44, Boise State 18", source: "https://texaslonghorns.com/game-center/24055" },
 };
 // Record a first-round start only after checking the official game status.
 // A scheduled time alone does not establish that a game has begun.
-const kickoffReviews: Record<string, ReviewedKickoff> = {};
+const kickoffReviews: Record<string, ReviewedKickoff> = {
+  // Tennessee's official center reported LIVE and ESPN event 401874296
+  // independently reported first-quarter play before the CFP center updated.
+  "cfp-tennessee": { checkedAt: "2026-12-19T17:13:00.844Z", source: "https://utsports.com/game-center/30512" },
+  // Texas's official center and ESPN fixture 401874297 reported the actual start.
+  "cfp-texas": { checkedAt: "2026-12-19T20:41:33.768Z", source: "https://texaslonghorns.com/game-center/24055" },
+  // December 19 Pacific: Texas Tech's exact game center reported LIVE; ESPN
+  // fixture 401874298 agreed while CFP fixture 54 was still pregame.
+  "cfp-miami-fl": { checkedAt: "2026-12-20T00:42:29.458Z", source: "https://texastech.com/game-center/22124?path=football" },
+};
 export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: Record<string, ReviewedKickoff> = {}) {
   const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
   const schedule = slots.map(([id,start,round,name,teams,venue,network,participants]) => {
@@ -171,7 +191,8 @@ export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: 
       || !result.score || !result.source.startsWith("https://"))) throw new Error("Invalid result for " + id);
     const kickoffReview = starts[id];
     const gameCenter = cfpGameCenters[id] ? "https://collegefootballplayoff.com/game-center/" + cfpGameCenters[id] : undefined;
-    if (kickoffReview && (round !== "R" || !gameCenter || kickoffReview.source !== gameCenter
+    if (kickoffReview && (round !== "R" || !gameCenter
+      || (kickoffReview.source !== gameCenter && kickoffReview.source !== teamKickoffSources[id])
       || !Number.isFinite(Date.parse(kickoffReview.checkedAt)))) throw new Error("Invalid kickoff review for " + id);
     complete.set(id, { players, name, slugs });
     const next = slots.find(([dest]) => paths[dest]?.includes(id))?.[0];
