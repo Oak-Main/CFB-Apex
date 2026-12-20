@@ -87,11 +87,12 @@ const cfpGameCenters: Record<string, number> = {
   "cfp-miami-fl": 54,
   "peach-bowl": 56,
 };
-// The organizer's center may lag the host's live game state. Each accepted
-// alternate is the official host game center for the exact first-round fixture.
-const hostKickoffSources: Record<string, string> = {
+// The organizer's center may lag a participating school's live game state.
+// Each accepted alternate is an official game center for that exact fixture.
+const teamKickoffSources: Record<string, string> = {
   "cfp-tennessee": "https://utsports.com/game-center/30512",
   "cfp-texas": "https://texaslonghorns.com/game-center/24055",
+  "cfp-miami-fl": "https://texastech.com/game-center/22124?path=football",
 };
 export type ReviewedFinal = { winner: string; slug: string; score: string; source: string };
 export type ReviewedKickoff = { checkedAt: string; source: string };
@@ -114,6 +115,9 @@ const kickoffReviews: Record<string, ReviewedKickoff> = {
   "cfp-tennessee": { checkedAt: "2026-12-19T17:13:00.844Z", source: "https://utsports.com/game-center/30512" },
   // Texas's official center and ESPN fixture 401874297 reported the actual start.
   "cfp-texas": { checkedAt: "2026-12-19T20:41:33.768Z", source: "https://texaslonghorns.com/game-center/24055" },
+  // December 19 Pacific: Texas Tech's exact game center reported LIVE; ESPN
+  // fixture 401874298 agreed while CFP fixture 54 was still pregame.
+  "cfp-miami-fl": { checkedAt: "2026-12-20T00:42:29.458Z", source: "https://texastech.com/game-center/22124?path=football" },
 };
 export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: Record<string, ReviewedKickoff> = {}) {
   const complete = new Map<string, { players: string; name: string; slugs: string[] }>();
@@ -138,7 +142,7 @@ export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: 
     const kickoffReview = starts[id];
     const gameCenter = cfpGameCenters[id] ? "https://collegefootballplayoff.com/game-center/" + cfpGameCenters[id] : undefined;
     if (kickoffReview && (round !== "R" || !gameCenter
-      || (kickoffReview.source !== gameCenter && kickoffReview.source !== hostKickoffSources[id])
+      || (kickoffReview.source !== gameCenter && kickoffReview.source !== teamKickoffSources[id])
       || !Number.isFinite(Date.parse(kickoffReview.checkedAt)))) throw new Error("Invalid kickoff review for " + id);
     complete.set(id, { players, name, slugs });
     const next = slots.find(([dest]) => paths[dest]?.includes(id))?.[0];
