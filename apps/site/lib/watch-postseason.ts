@@ -103,6 +103,8 @@ const finals: Record<string, ReviewedFinal> = {
   "cfp-byu": { winner: "BYU", slug: "byu", score: "BYU 31, Indiana 21", source: "https://collegefootballplayoff.com/news/2026/12/18/iu-byu-recap" },
   // December 19: Tennessee's official final and ESPN fixture 401874296 agree.
   "cfp-tennessee": { winner: "Iowa", slug: "iowa", score: "Iowa 25, Tennessee 24", source: "https://utsports.com/game-center/30512" },
+  // December 19 Pacific: Texas's official full-time score and ESPN fixture 401874297 agree.
+  "cfp-texas": { winner: "Texas", slug: "texas", score: "Texas 44, Boise State 18", source: "https://texaslonghorns.com/game-center/24055" },
 };
 // Record a first-round start only after checking the official game status.
 // A scheduled time alone does not establish that a game has begun.
