@@ -29,7 +29,7 @@ test("coverage is complete, chronological and linked to real members", () => {
 	assert.equal(nextWindow(Date.parse("2026-12-19T08:00Z"), scheduled)?.id, "cfp-tennessee");
 	assert.equal(nextWindow(Date.parse("2026-12-19T17:01Z"), scheduled)?.id, "cfp-tennessee");
 	assert.equal(nextWindow(Date.parse("2026-12-19T20:31Z"), scheduled)?.id, "cfp-tennessee");
-	for (const [id, score] of [["boca-raton-bowl", "UConn 42, Florida Atlantic 17"], ["gasparilla-bowl", "Alabama 37, Cincinnati 27"], ["cfp-byu", "BYU 31, Indiana 21"], ["cfp-tennessee", "Iowa 25, Tennessee 24"], ["cfp-texas", "Texas 44, Boise State 18"]]) {
+	for (const [id, score] of [["boca-raton-bowl", "UConn 42, Florida Atlantic 17"], ["gasparilla-bowl", "Alabama 37, Cincinnati 27"], ["cfp-byu", "BYU 31, Indiana 21"], ["cfp-tennessee", "Iowa 25, Tennessee 24"], ["cfp-texas", "Texas 44, Boise State 18"], ["cfp-miami-fl", "Miami 35, Texas Tech 33 (2OT)"]]) {
 		assert.equal(postseason.find((game) => game.id === id)?.result?.score, score);
 	}
 	assert.deepEqual(postseason.find((game) => game.id === "peach-bowl")?.slugs, ["georgia", "byu"]);
@@ -38,6 +38,9 @@ test("coverage is complete, chronological and linked to real members", () => {
 	assert.equal(postseason.find((game) => game.id === "cotton-bowl")?.players, "Notre Dame vs Iowa");
 	assert.deepEqual(postseason.find((game) => game.id === "rose-bowl")?.slugs, ["wake-forest", "texas"]);
 	assert.equal(postseason.find((game) => game.id === "rose-bowl")?.players, "Wake Forest vs Texas");
+	assert.deepEqual(postseason.find((game) => game.id === "fiesta-bowl")?.slugs, ["utah", "miami-fl"]);
+	assert.equal(postseason.find((game) => game.id === "fiesta-bowl")?.players, "Utah vs Miami");
+	assert.equal(nextWindow(Date.parse("2026-12-20T05:10Z"))?.id, "myrtle-beach-bowl");
 	assert.equal(nextWindow(Date.parse("2027-01-26T02:00Z")), undefined);
 	const result = {
 		winner: "Texas",

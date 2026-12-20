@@ -118,7 +118,7 @@ test("postseason leads the TV and score pages and retains weekly archives", asyn
     for (const id of [51, 52, 53, 54, 56]) assert.ok(html.includes('href="https://collegefootballplayoff.com/game-center/'+id+'"'));
     for (const value of ["Final · UConn 42, Florida Atlantic 17","Final · Alabama 37, Cincinnati 27","Tulsa 29, Kennesaw State 23",
       "North Texas 44, Buffalo 35","Dec 15","5:30 PM ET / 2:30 PM PT","9:00 PM ET / 6:00 PM PT",
-      "Utah vs Texas Tech/Miami winner","Georgia vs BYU","Final · BYU 31, Indiana 21","Final · Iowa 25, Tennessee 24","Notre Dame vs Iowa",
+      "Utah vs Miami","Final · Miami 35, Texas Tech 33 (2OT)","Georgia vs BYU","Final · BYU 31, Indiana 21","Final · Iowa 25, Tennessee 24","Notre Dame vs Iowa",
       "Final · Texas 44, Boise State 18","Wake Forest vs Texas","Poinsettia Bowl","Holiday Bowl","TNT, TBS, truTV, HBO Max"]) assert.ok(text.includes(value),value);
     assert.doesNotMatch(text,/Cotton, Peach or Rose|Other bowls are not on it yet/);
     if(route==="/watch")assert.match(html, /<title>2026–27 College Football Bowl &amp; CFP TV Schedule/);
@@ -165,7 +165,8 @@ test("official host, availability and venue links cover this postseason",async()
   assert.match(bracket,/Cotton Bowl · Notre Dame vs Iowa/);
   assert.match(bracket,/Final · Texas 44, Boise State 18/);
   assert.match(bracket,/Rose Bowl · Wake Forest vs Texas/);
-  assert.match(bracket,/Fiesta Bowl · Utah vs Texas Tech\/Miami winner/);
+  assert.match(bracket,/Final · Miami 35, Texas Tech 33 \(2OT\)/);
+  assert.match(bracket,/Fiesta Bowl · Utah vs Miami/);
 });
 
 test("past guide schema carries sourced end times and no expired offers",async()=>{
