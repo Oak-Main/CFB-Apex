@@ -88,6 +88,12 @@ test("the first-round feature advances only after a fixture-specific reviewed ki
 	assert.equal(nextWindow(Date.parse(texasHost.checkedAt), resolveSchedule(results, { "cfp-tennessee": officialHost, "cfp-texas": texasHost }))?.id, "cfp-miami-fl");
 	assert.throws(() => resolveSchedule(results, { "cfp-miami-fl": texasHost }));
 	assert.deepEqual(postseason.find((game) => game.id === "cfp-texas")?.kickoffReview, texasHost);
+	const miamiTeam = { checkedAt: "2026-12-20T00:42:29.458Z", source: "https://texastech.com/game-center/22124?path=football" };
+	const reviewedStarts = resolveSchedule(results, { "cfp-tennessee": officialHost, "cfp-texas": texasHost, "cfp-miami-fl": miamiTeam });
+	assert.equal(nextWindow(Date.parse(miamiTeam.checkedAt) - 1, reviewedStarts)?.id, "cfp-miami-fl");
+	assert.equal(nextWindow(Date.parse(miamiTeam.checkedAt), reviewedStarts)?.id, "myrtle-beach-bowl");
+	assert.throws(() => resolveSchedule(results, { "cfp-texas": miamiTeam }));
+	assert.deepEqual(postseason.find((game) => game.id === "cfp-miami-fl")?.kickoffReview, miamiTeam);
 });
 
 test("host directory and guide labels include the visible date and both kickoff times", () => {
