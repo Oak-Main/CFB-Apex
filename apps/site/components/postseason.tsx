@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
 	type EventRow,
+	celebrationBowl,
 	eventDay,
 	eventTime,
 	firstRound,
@@ -82,17 +83,17 @@ function Results() {
 		<div id="december-15-bowls" className="ps-results">
 			<h3>December bowl results</h3>
 			<p>
-				<b>Dec 12 · Celebration Bowl</b> · Final · Prairie View A&amp;M 51, South Carolina State 34
+				<b>Dec 12 · Celebration Bowl</b> · Final · {celebrationBowl.final}
 			</p>
 			{recentBowls.map((row) => (
-				<p key={row.name}>
+				<p key={row.id} id={row.id}>
 					<b>Dec 15 · {row.name}</b> · Final · {row.result}
 				</p>
 			))}
-			<p>
-				<b>Dec 16 · {sanJuan.name}</b> · {sanJuan.teams} ·{" "}
+			<p id={sanJuan.id}>
+				<b>Dec 16 · {sanJuan.name}</b> · <a href={sanJuan.source}>Final · {sanJuan.result}</a> ·{" "}
 				<time dateTime={sanJuan.start}>{eventTime(sanJuan.start)}</time> · {sanJuan.network} ·{" "}
-				<a href={sources.bowl}>Check result</a>
+				<a href={sanJuan.secondarySource}>NCAA scoreboard</a>
 			</p>
 			<a href={sources.ncaa}>NCAA results and game updates ↗</a>
 		</div>

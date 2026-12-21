@@ -12,7 +12,8 @@ import {
   teams,
   verifiedRefresh,
 } from "./cfb-dataset.ts";
-import { weekGames, type HomepageData } from "./homepage.ts";
+import { weekGames, type HomepageData, type TickerGame } from "./homepage.ts";
+import { celebrationBowl, postseason, recentBowls, sanJuan } from "./watch-postseason.ts";
 
 const legacyAsOf =
   [broadcastAsOf, portalAsOf, fantasyNotesAsOf, "2026-09-05"]
@@ -59,15 +60,82 @@ export const homepageData: HomepageData = {
   verifiedAt: verifiedRefresh?.retrieved_at ?? null,
 };
 
-/** Latest verified finals through the board week, then that week's games to come. */
-export function tickerGamesFor(week: number | null | undefined) {
+type ReviewedTickerRow = {
+  id: string;
+  start: string;
+  slugs: readonly string[];
+  winnerSlug: string;
+  result: string;
+  broadcast: string;
+  venue: string;
+  href: string;
+  neutralSite: boolean;
+};
+
+// The editorial score is winner-first. Convert that single trusted value
+// into away/home scores without adding a second score ledger or FBS fixtures.
+function tickerFinal(row: ReviewedTickerRow): TickerGame | undefined {
+  const match = /^(.+?) (\d+), (.+?) (\d+)(?: \(([^()]+)\))?$/.exec(row.result);
+  if (!match || row.slugs.length !== 2 || new Set(row.slugs).size !== 2 ||
+      !row.slugs.includes(row.winnerSlug) || Number(match[2]) <= Number(match[4])) return;
+  const winnerIsAway = row.slugs[0] === row.winnerSlug;
+  return {
+    id: row.id,
+    date: new Date(row.start).toISOString(),
+    status: "final",
+    statusDetail: match[5] ? "final · " + match[5] : "final",
+    kickoffLabel: "",
+    awayTeamId: row.slugs[0],
+    homeTeamId: row.slugs[1],
+    awayScore: Number(winnerIsAway ? match[2] : match[4]),
+    homeScore: Number(winnerIsAway ? match[4] : match[2]),
+    teamLabels: winnerIsAway ? [match[1], match[3]] : [match[3], match[1]],
+    neutralSite: row.neutralSite,
+    broadcast: row.broadcast,
+    venue: row.venue,
+    href: row.href,
+  };
+}
+
+const reviewedTickerRows: ReviewedTickerRow[] = [
+  {
+    id: celebrationBowl.id, start: celebrationBowl.dateTime,
+    slugs: ["prairie-view-am", "south-carolina-state"],
+    winnerSlug: "prairie-view-am", result: celebrationBowl.final,
+    broadcast: celebrationBowl.network, venue: celebrationBowl.venue,
+    href: "/games/" + celebrationBowl.id, neutralSite: true,
+  },
+  ...recentBowls.map(row => ({
+    ...row, start: row.utc, broadcast: "ESPN", venue: "",
+    href: "/watch#" + row.id, neutralSite: true,
+  })),
+  { ...sanJuan, broadcast: sanJuan.network, venue: "Hiram Bithorn Stadium",
+    href: "/watch#" + sanJuan.id, neutralSite: true },
+  ...postseason.flatMap(row => row.result ? [{
+    id: row.id, start: row.start, slugs: row.slugs,
+    winnerSlug: row.result.slug, result: row.result.score,
+    broadcast: row.network, venue: row.venue, href: "/watch#" + row.id,
+    neutralSite: row.round !== "R",
+  }] : []),
+];
+
+const postseasonTickerFinals = reviewedTickerRows.flatMap(row => {
+  const game = tickerFinal(row);
+  return game ? [game] : [];
+}).sort((a, b) => b.date.localeCompare(a.date));
+
+/** Lead the current board with every reviewed postseason final; retain archived week tickers. */
+export function tickerGamesFor(week: number | null | undefined): TickerGame[] {
   const selected = week ?? verifiedRefresh?.week ?? Number.POSITIVE_INFINITY;
   const slate = weekGames(games, boardWeekStart(week));
+  const reviewed = selected >= (verifiedRefresh?.week ?? Number.POSITIVE_INFINITY)
+    ? postseasonTickerFinals : [];
   return [
+    ...reviewed,
     ...games
       .filter((game) => game.status === "final" && game.week <= selected)
       .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 8),
+      .slice(0, Math.max(0, 8 - reviewed.length)),
     ...slate.filter((game) => game.status !== "final").slice(0, 8),
   ];
 }
