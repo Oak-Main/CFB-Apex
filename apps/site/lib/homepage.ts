@@ -38,6 +38,11 @@ export type BroadcastGame = Pick<
   status: Game["status"] | "live";
   week?: number;
 };
+// Editorial postseason results link to their existing Watch listing or game guide.
+export type TickerGame = BroadcastGame & {
+  href?: string;
+  teamLabels?: readonly [string, string];
+};
 export type StadiumPreview = Pick<
   Stadium,
   "slug" | "name" | "teamId" | "city" | "capacity"

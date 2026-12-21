@@ -351,3 +351,10 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 |---|---|---|
 | Feature the Saturday first-round kickoff in reviewed order and link official fixture IDs | `lib/watch-postseason.ts`, `components/postseason.tsx` | `tests/postseason.test.ts` covers pending, confirmed and final states, Pacific date rollover and mismatched game centers. `tests/rendered-html.test.mjs` verifies official fixture links on Watch and Scores. |
 | Accept an independently corroborated start from an exact official participating school's game center if the organizer's state is stale | `lib/watch-postseason.ts` records the approved fixture-specific source and dated kickoff review | `tests/postseason.test.ts` accepts Tennessee game center 30512, Texas game center 24055 and visiting Texas Tech game center 22124 for their respective fixtures, advances the lead, and rejects cross-fixture sources. |
+
+
+## 2026-12-21 · December finals and ticker
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Record the dual-verified San Juan Bowl final and lead the current ticker with the existing reviewed December bowl and CFP finals, newest first | `lib/watch-postseason.ts`, `lib/homepage-data.ts`, `components/postseason.tsx`, `components/broadcast/score-ticker.tsx` | `tests/postseason.test.ts` checks score orientation, order, sources and archive isolation; `tests/rendered-html.test.mjs` checks ticker cards and working Watch anchors. |
