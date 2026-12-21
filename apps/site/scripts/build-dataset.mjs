@@ -433,11 +433,12 @@ for (const row of contractsDoc) {
 /* Gameday/stadium guides (research upload) and the broadcast index produced
    by scripts/parse-broadcast-pdf.py from the broadcast-schedule PDF. */
 const stadiumGuides = read("stadiums/gameday-guides-2026.json").map((row) => ({
-  team_slug: SLUG_ALIASES[row.team_slug] ?? row.team_slug,
+  team_slug: row.team_slug ? SLUG_ALIASES[row.team_slug] ?? row.team_slug : null,
+  slug: row.slug ?? null,
   stadium: row.stadium,
   city: row.city,
   address: row.address,
-  capacity: row.capacity,
+  capacity: row.capacity ?? null,
   clear_bag: row.clear_bag,
   parking: row.parking,
   transit: row.transit,
@@ -447,6 +448,7 @@ const stadiumGuides = read("stadiums/gameday-guides-2026.json").map((row) => ({
   notes: row.notes ?? null,
   last_verified: row.last_verified,
   sources: (row.sources ?? []).slice(0, 3),
+  entry: row.entry ?? null,
 }));
 
 /* Full-season TV designations (research upload, supersedes the PDF-derived

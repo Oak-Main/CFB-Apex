@@ -131,13 +131,17 @@ test("affiliate and radio seams stay fail-closed until configured", async () => 
 });
 
 test("every program has a gameday guide and broadcasts attach to real games", () => {
-  assert.equal(stadiums.length, teams.length);
+  assert.ok(stadiums.length >= teams.length);
   const guideTeams = new Set(stadiums.map((stadium) => stadium.teamId));
   for (const team of teams) {
     assert.ok(guideTeams.has(team.id), `${team.slug}: missing gameday guide`);
   }
+  const neutralSlugs = new Set(stadiums.filter((stadium) => !stadium.teamId).map((stadium) => stadium.slug));
+  for (const slug of ["state-farm-stadium", "att-stadium", "mercedes-benz-stadium", "caesars-superdome", "allegiant-stadium", "nissan-stadium", "reliant-stadium", "everbank-stadium", "bank-of-america-stadium", "camping-world-stadium", "independence-stadium", "cramton-bowl", "ford-center", "yankee-stadium", "fenway-park", "juan-ramon-loubriel"]) {
+    assert.ok(neutralSlugs.has(slug), `${slug}: missing neutral venue guide`);
+  }
   for (const stadium of stadiums) {
-    assert.ok(stadium.capacity > 0, `${stadium.slug}: capacity missing`);
+    assert.ok(stadium.capacity == null || stadium.capacity > 0, `${stadium.slug}: invalid capacity`);
     assert.ok(stadium.clearBag.length > 10, `${stadium.slug}: clear-bag note missing`);
     assert.match(stadium.lastVerified, /^\d{4}-\d{2}-\d{2}$/, stadium.slug);
   }

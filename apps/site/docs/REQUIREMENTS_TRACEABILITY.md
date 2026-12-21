@@ -315,6 +315,36 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 | The sitemap lists the canonical reviewed player profile | `app/sitemap.ts`, `lib/player-records.ts` | `tests/rendered-html.test.mjs` checks `/players/javonnie-gibson` in the rendered sitemap. |
 | Site identity markup represents the publisher and website | `lib/aeo-content.ts` | `tests/rendered-html.test.mjs` checks the publisher reference and the graph's types on home, predictor and game pages. |
 
+## 2026-12-19 · IMP-11 first-round venue-entry data
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Keep each official entry fact beside its source address and read date | Nullable `Stadium.entry` data in `data/cfb-2026/stadiums/gameday-guides-2026.json`, preserved by `scripts/build-dataset.mjs` and mapped in `lib/cfb-dataset.ts` | `npm run typecheck`; `node --test --experimental-strip-types tests/domain.test.ts tests/postseason.test.ts`; rendered BYU assertions in `tests/rendered-html.test.mjs` |
+| Fill first-round host fields only when official pages state them | BYU, Tennessee, Texas, and Miami/Hard Rock Stadium entry records read on 2026-12-19; Hard Rock capacity remains empty; official street addresses are recorded with their sources | Rendered stadium-entry test checks no unsupported clear-bag size for BYU and the official BYU clutch, capacity, gate, prohibited-items, policy, and parking links |
+| Show new entry facts without inventing missing values | `lib/stadium-entry.ts` and `components/stadium-pages.tsx` render small bag, official capacity, and official parking labels only when populated | `docs/approval/IMP-07-words.md` row for the new labels; rendered HTML regression |
+
+## 2026-12-19 · IMP-11 quarterfinal and semifinal venue-entry data
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Add neutral venues through the existing stadium data and template | Null-team rows with explicit slugs for State Farm, AT&T, Mercedes-Benz, and Caesars Superdome in `data/cfb-2026/stadiums/gameday-guides-2026.json` | `npm run typecheck`; neutral-slug assertions in `tests/domain.test.ts`; rendered pages in `tests/rendered-html.test.mjs` |
+| Link each playoff game to its venue page and list hosted games with dates on venue pages | `venueGuides` map in `lib/watch-postseason.ts`; generic hosted-games section in `components/stadium-pages.tsx` | Rendered HTML regression checks venue links on /watch and game names with dates on each venue page |
+| Fill quarterfinal and semifinal venue fields only when official pages state them | Entry records read on 2026-12-19 for the four neutral venues, the Rose Bowl (ucla), and Hard Rock Stadium's Orange Bowl review; empty fields for unpublished capacity and gate facts | Rendered assertions cover present and absent fields per venue |
+
+## 2026-12-19 · IMP-11 championship venue-entry data
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Fill championship venue fields from official pages only | Allegiant Stadium neutral row read on 2026-12-19: bag policy, both bag sizes, prohibited items, championship-specific door time (3 hours before kickoff), capacity 65,000, parking page, and address | Rendered assertions in `tests/rendered-html.test.mjs` cover the championship and Las Vegas Bowl listings, capacity, clutch size, gate line, and watch links |
+
+## 2026-12-19 · IMP-11 bowl venue-entry data
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Fill every 2026–27 bowl venue's fields from official pages only | 18 school-home rows updated and 11 neutral venue rows added (Nissan, Reliant, EverBank, Bank of America, Camping World, Independence, Cramton, Ford Center, Yankee, Fenway, Juan Ramón Loubriel), each field carrying its source URL and 2026-12-19 read date | Rendered assertions in `tests/rendered-html.test.mjs` for venue-hosted game listings, capacities, bag sizes, gate lines, completed-game results, and deliberately empty fields; domain test requires every neutral slug |
+| Link each bowl game to its venue page and list hosted games with dates | `venueGuides` in `lib/watch-postseason.ts` maps all 33 non-playoff bowl ids and the completed December bowls to venue slugs; `/watch` rows link to `/stadiums/[slug]#cfp-host-entry` and venue pages list every hosted game with date, time, network, or final result | Rendered assertions iterate all bowl id → venue slug pairs and check `href="/watch#...` backlinks |
+| Use the bowl's own page where it states an event-specific policy | Boca Raton Bowl (bocaratonbowl.com game-day guide), Frisco Bowl (thefriscobowl.com stadium-policies), Independence Bowl (independencebowl.org stadium-rules), Sun Bowl (sunbowl.org stadium-policies), Salute to Veterans Bowl (salutetoveteransbowl.com stadium-info) | Per-field `source_url` values in the data rows name the exact page used |
+
 ## 2026-12-19 · CFP kickoff handoff
 
 | Requirement | Implementation | Verification |
