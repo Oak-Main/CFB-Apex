@@ -226,6 +226,7 @@ export function TeamPostseason({ slug }: { slug: string }) {
 	const game = postseason.find((g) => g.slugs.includes(slug) && !g.result);
 	if (!game) return null;
 	return (
+		<>
 		<aside className="ps-lead">
 			<div>
 				<span className="ps-label">
@@ -238,6 +239,16 @@ export function TeamPostseason({ slug }: { slug: string }) {
 			</div>
 			<a href={scheduleLink(game.id)}>Game listing →</a>
 		</aside>
+		{slug === "duke" && game.id === "holiday-bowl" && (
+			<aside className="ps-results" id="duke-holiday-bowl-fan-event" aria-label="Duke Holiday Bowl fan event">
+				<span className="ps-label">Separate fan event · Dec 27, 2026</span>
+				<h2>Duke Football Radio Show in San Diego</h2>
+				<p><time dateTime="2026-12-27T17:00:00-08:00">Sunday, Dec. 27, 5–6 p.m. PT</time> · Bub’s at the Ballpark, 715 J Street, San Diego.</p>
+				<p>Free entry to the radio show; no RSVP. Seating is first come, first served. Admission to the Holiday Bowl game is separate.</p>
+				<a href="https://goduke.com/news/2026/12/20/duke-football-radio-show-to-be-live-in-san-diego">Duke Athletics event announcement (Dec. 20)</a>
+			</aside>
+		)}
+		</>
 	);
 }
 
