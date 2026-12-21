@@ -14,7 +14,7 @@ import {
   dateLabel,
   kickoffTime,
   published,
-  type BroadcastGame,
+  type TickerGame,
   type BroadcastTeam,
 } from "@/lib/homepage";
 import { TeamMark } from "./primitives";
@@ -23,7 +23,7 @@ export function ScoreTicker({
   games,
   teams,
 }: {
-  games: readonly BroadcastGame[];
+  games: readonly TickerGame[];
   teams: readonly BroadcastTeam[];
 }) {
   const rail = useRef<HTMLElement>(null);
@@ -70,7 +70,7 @@ export function ScoreTicker({
         <div className="apex-ticker-label">
           <span className="apex-eyebrow">ON THE BOARD</span>
           <a href="/scores" className="font-display">
-            FBS SCORES
+            CFB SCORES
             <ChevronRight size={16} aria-hidden="true" />
           </a>
           <div>
@@ -120,38 +120,41 @@ export function ScoreTicker({
           {games.map((game) => {
             const awayTeam = bySlug.get(game.awayTeamId);
             const homeTeam = bySlug.get(game.homeTeamId);
-            if (!awayTeam || !homeTeam) return null;
-            const away = teamWithWeekRank(awayTeam, game.week);
-            const home = teamWithWeekRank(homeTeam, game.week);
+            if ((!awayTeam || !homeTeam) && !game.teamLabels) return null;
+            const away = awayTeam && teamWithWeekRank(awayTeam, game.week);
+            const home = homeTeam && teamWithWeekRank(homeTeam, game.week);
+            const awayLabel = game.teamLabels?.[0] ?? away?.shortName;
+            const homeLabel = game.teamLabels?.[1] ?? home?.shortName;
+            const status = game.href && game.status === "final" ? game.statusDetail : game.status;
             const hasScore = game.status === "final" || game.status === "live";
             return (
               <a
                 className="apex-ticker-game"
-                href={`/games/${game.id}`}
+                href={game.href ?? `/games/${game.id}`}
                 key={game.id}
-                aria-label={`${away.shortName} ${game.neutralSite ? "vs." : "at"} ${home.shortName}, ${game.status}, ${hasScore ? `${published(game.awayScore)} to ${published(game.homeScore)}` : kickoffTime(game)}`}
+                aria-label={`${awayLabel} ${game.neutralSite ? "vs." : "at"} ${homeLabel}, ${status}, ${hasScore ? `${published(game.awayScore)} to ${published(game.homeScore)}` : kickoffTime(game)}`}
               >
                 <div className="apex-ticker-status">
                   <span data-live={game.status === "live"}>
-                    {hasScore ? game.status : dateLabel(game.date)}
+                    {hasScore ? status : dateLabel(game.date)}
                   </span>
                   {game.broadcast && <b>{game.broadcast}</b>}
                 </div>
                 <div className="apex-ticker-team">
-                  <TeamMark team={away} size="xs" />
+                  {away && <TeamMark team={away} size="xs" />}
                   <span>
-                    {away.rank != null && <small>{away.rank}</small>}
-                    {away.abbreviation}
+                    {away?.rank != null && <small>{away.rank}</small>}
+                    {away?.abbreviation ?? awayLabel}
                   </span>
                   <strong className="font-display">
                     {hasScore ? published(game.awayScore) : ""}
                   </strong>
                 </div>
                 <div className="apex-ticker-team">
-                  <TeamMark team={home} size="xs" />
+                  {home && <TeamMark team={home} size="xs" />}
                   <span>
-                    {home.rank != null && <small>{home.rank}</small>}
-                    {home.abbreviation}
+                    {home?.rank != null && <small>{home.rank}</small>}
+                    {home?.abbreviation ?? homeLabel}
                   </span>
                   <strong className="font-display">
                     {hasScore ? published(game.homeScore) : ""}

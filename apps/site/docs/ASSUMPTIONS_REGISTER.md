@@ -267,3 +267,8 @@ The coaching ledger uses a positive published salary for salary titles. The stad
 For first-round games on the current Pacific calendar date, scheduled kickoff time alone does not confirm a start. The feature retains the earliest unconfirmed kickoff and links to the official game center. A reviewed start or final advances the feature. Other dates continue to use the scheduled calendar. Kickoff reviews are dated editorial checks. The source policy for publicly verified data and the provider rights regime continue to apply.
 
 If the CFP organizer's game center still shows pregame, the exact official game center of a participating school can establish the start when its published live game state is independently corroborated. This can be the home or visiting school's official athletics site. Review and record the source for the specific first-round fixture. The bracket retains the organizer's original fixture identity.
+
+
+## 2026-12-21 · December finals
+
+The current ticker uses reviewed postseason results already displayed on Watch, ordered by their recorded kickoff instants (no inferred final times). Older week tickers remain scoped to their archive. The FCS Celebration Bowl remains editorial only and does not enter the FBS dataset or models. Only San Juan is a newly verified score.

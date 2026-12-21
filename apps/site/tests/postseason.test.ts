@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { games, teams } from "../lib/cfb-dataset.ts";
-import { nextWindow, postseason, firstRound, playoff, resolveSchedule } from "../lib/watch-postseason.ts";
+import { nextWindow, postseason, firstRound, playoff, resolveSchedule, sanJuan } from "../lib/watch-postseason.ts";
+import { tickerGamesFor } from "../lib/homepage-data.ts";
 import { type Candidate, replay, playBracket, selectField } from "../lib/playoff-model.ts";
 import { firstRoundVenues } from "../lib/playoff-venues.ts";
 import { selected2026, simulateLockedField } from "../lib/simulation.ts";
@@ -188,4 +189,31 @@ test("a time cutoff excludes future outcomes and no unranked schedule proxy is u
 		),
 		r,
 	);
+});
+
+
+test("current ticker uses all reviewed December bowl and CFP finals, newest first", () => {
+	const expected = [
+		["cfp-miami-fl", 33, 35, "/watch#cfp-miami-fl"],
+		["cfp-texas", 18, 44, "/watch#cfp-texas"],
+		["cfp-tennessee", 25, 24, "/watch#cfp-tennessee"],
+		["cfp-byu", 21, 31, "/watch#cfp-byu"],
+		["gasparilla-bowl", 27, 37, "/watch#gasparilla-bowl"],
+		["boca-raton-bowl", 42, 17, "/watch#boca-raton-bowl"],
+		["san-juan-bowl", 7, 38, "/watch#san-juan-bowl"],
+		["frisco-football-classic", 35, 44, "/watch#frisco-football-classic"],
+		["salute-to-veterans-bowl", 23, 29, "/watch#salute-to-veterans-bowl"],
+		["2026-12-12-celebration-bowl", 51, 34, "/games/2026-12-12-celebration-bowl"],
+	];
+	const reviewed = tickerGamesFor(undefined).filter(game => game.href);
+	assert.deepEqual(reviewed.map(game => [game.id, game.awayScore, game.homeScore, game.href]), expected);
+	assert.ok(reviewed.every(game => game.status === "final"));
+	assert.deepEqual(reviewed.map(game => game.date), reviewed.map(game => game.date).sort().reverse());
+	assert.equal(reviewed[0].statusDetail, "final · 2OT");
+	assert.deepEqual(reviewed.at(-1)?.teamLabels, ["Prairie View A&M", "South Carolina State"]);
+	assert.equal(sanJuan.result, "Fresno State 38, South Alabama 7");
+	assert.match(sanJuan.source, /401932016/);
+	assert.match(sanJuan.secondarySource, /ncaa\.com\/scoreboard\/football\/fbs\/2026\/16/);
+	assert.ok(!tickerGamesFor(14).some(game => game.href));
+	assert.ok(!games.some(game => game.id === "san-juan-bowl"));
 });

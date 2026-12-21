@@ -1,4 +1,6 @@
-export const watchUpdatedOn = "2026-12-19";
+import { decemberGuides } from "./december-guides.ts";
+
+export const watchUpdatedOn = "2026-12-21";
 export const watchTitle = "2026–27 College Football Bowl & CFP TV Schedule";
 export const watchDescription = "See 2026–27 college football bowl and College Football Playoff dates, kickoff times, TV channels, and sources. Find official team radio and ticket links.";
 
@@ -159,11 +161,25 @@ export const postseason = resolveSchedule(finals, kickoffReviews);
 export type EventRow = (typeof postseason)[number];
 export const playoff = postseason.filter(row => row.round !== "bowl");
 export const firstRound = playoff.filter(row => row.round === "R");
+export const celebrationBowl = decemberGuides[0];
 export const recentBowls = [
-  { name: "Salute to Veterans Bowl", result: "Tulsa 29, Kennesaw State 23", ...december15Bowls[0] },
-  { name: "Frisco Football Classic", result: "North Texas 44, Buffalo 35", ...december15Bowls[1] },
-];
-export const sanJuan = {name:"San Juan Bowl", teams:"Fresno State vs South Alabama", start:"2026-12-16T19:30:00-05:00", network:"CBS Sports Network"};
+  { id: "salute-to-veterans-bowl", name: "Salute to Veterans Bowl", result: "Tulsa 29, Kennesaw State 23", slugs: ["kennesaw-state", "tulsa"], winnerSlug: "tulsa", ...december15Bowls[0] },
+  { id: "frisco-football-classic", name: "Frisco Football Classic", result: "North Texas 44, Buffalo 35", slugs: ["buffalo", "north-texas"], winnerSlug: "north-texas", ...december15Bowls[1] },
+] as const;
+// Both exact fixtures reported FINAL on December 21: ESPN 401932016 and
+// NCAA week 16 scoreboard contest 6679717 (startDate December 16).
+export const sanJuan = {
+  id: "san-juan-bowl",
+  name: "San Juan Bowl",
+  teams: "Fresno State vs South Alabama",
+  start: "2026-12-16T19:30:00-05:00",
+  network: "CBS Sports Network",
+  slugs: ["south-alabama", "fresno-state"],
+  winnerSlug: "fresno-state",
+  result: "Fresno State 38, South Alabama 7",
+  source: "https://www.espn.com/college-football/game/_/gameId/401932016",
+  secondarySource: "https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf",
+} as const;
 const dateFormat = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",weekday:"short", timeZone:"America/New_York"});
 const et = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
 const pt = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles"});
