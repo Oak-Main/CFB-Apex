@@ -156,6 +156,8 @@ const finals: Record<string, ReviewedFinal> = {
   "cfp-tennessee": { winner: "Iowa", slug: "iowa", score: "Iowa 25, Tennessee 24", source: "https://utsports.com/game-center/30512" },
   // December 19 Pacific: Texas's official full-time score and ESPN fixture 401874297 agree.
   "cfp-texas": { winner: "Texas", slug: "texas", score: "Texas 44, Boise State 18", source: "https://texaslonghorns.com/game-center/24055" },
+  // December 19 Pacific: Texas Tech's official final and ESPN fixture 401874298 agree (double overtime).
+  "cfp-miami-fl": { winner: "Miami", slug: "miami-fl", score: "Miami 35, Texas Tech 33 (2OT)", source: "https://texastech.com/game-center/22124?path=football" },
 };
 // Record a first-round start only after checking the official game status.
 // A scheduled time alone does not establish that a game has begun.
