@@ -998,8 +998,13 @@ test("image endpoints never redirect to another origin", async () => {
 
 test("December 12 has three distinct game guides, without adding FCS fixtures to the FBS board", async () => {
   const watch = await (await fetchRoute("/watch?week=15")).text();
-  const home = visibleText(await (await fetchRoute("/")).text());
-  assert.doesNotMatch(home, /Prairie View A&M|Youngstown State/);
+  const home = withoutComments(await (await fetchRoute("/")).text());
+  const homeBoard = home.replace(/<section class="apex-ticker-rail"[\s\S]*?<\/section>/, "");
+  // Celebration is intentionally present only in the editorial ticker;
+  // neither FCS result may leak into the regular FBS board or its counts.
+  assert.match(visibleText(home), /Prairie View A&M/);
+  assert.doesNotMatch(visibleText(homeBoard), /Prairie View A&M|Youngstown State/);
+  assert.doesNotMatch(visibleText(home), /Youngstown State/);
   const cases = [
     ["2026-12-12-navy-at-army", "army-navy", "2026-12-12T15:00:00-05:00", "CBS", "MetLife Stadium"],
     ["2026-12-12-celebration-bowl", "celebration-bowl", "2026-12-12T12:00:00-05:00", "ABC", "Mercedes-Benz Stadium"],
