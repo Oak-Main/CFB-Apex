@@ -1224,3 +1224,15 @@ test("the current score ticker renders reviewed postseason finals and uses exist
     assert.ok(watch.includes('id="' + path.split("#")[1] + '"'), path);
   }
 });
+
+test("Duke Holiday Bowl guide includes a separate dated free radio show, not game admission", async () => {
+  const html = withoutComments(await (await fetchRoute("/teams/duke")).text());
+  const card = html.match(/<aside[^>]+id="duke-holiday-bowl-fan-event"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert.ok(card);
+  assert.match(visibleText(card), /Sunday, Dec\. 27, 5–6 p\.m\. PT/);
+  assert.match(visibleText(card), /Bub’s at the Ballpark, 715 J Street/);
+  assert.match(visibleText(card), /Free entry to the radio show; no RSVP/);
+  assert.match(visibleText(card), /Admission to the Holiday Bowl game is separate/);
+  assert.match(card, /duke-football-radio-show-to-be-live-in-san-diego/);
+  assert.doesNotMatch(await (await fetchRoute("/teams/arizona")).text(), /id="duke-holiday-bowl-fan-event"/);
+});
