@@ -293,3 +293,8 @@ If the CFP organizer's game center still shows pregame, the exact official game 
 ## 2026-12-21 · December finals
 
 The current ticker uses reviewed postseason results already displayed on Watch, ordered by their recorded kickoff instants (no inferred final times). Older week tickers remain scoped to their archive. The FCS Celebration Bowl remains editorial only and does not enter the FBS dataset or models. Only San Juan is a newly verified score.
+
+
+## 2026-12-22 · Monday bowl results
+
+The two December 21 finals are editorial, independently confirmed, and do not modify GameDay datasets or models. Existing reviewed results and postseason ordering remain intact.
