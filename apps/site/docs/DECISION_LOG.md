@@ -430,3 +430,8 @@ Opened the [ESPN final game page (401932016)](https://www.espn.com/college-footb
 ## 2026-12-22 · December 21 bowl results
 
 App State 45, Middle Tennessee 10: [App State](https://appstatesports.com/news/2026/12/21/app-state-football-rolls-to-victory-at-myrtle-beach-bowl.aspx) and [Sun Belt](https://sunbeltsports.org/news/2026/12/21/football-app-state-becomes-first-repeat-victor-in-myrtle-beach-bowl-history-runs-bowl-record-to-8-2.aspx). Texas State 65, Western Michigan 17: [Texas State](https://txst.com/news/2026/12/21/football-texas-state-bobcats-are-famous-idaho-potato-bowl-champions.aspx) and [Western Michigan](https://wmubroncos.com/news/2026/12/22/football-broncos-fall-to-bobcats-in-famous-idaho-potato-bowl.aspx). The existing editorial finals map supplies Watch and ticker; December 22 ESPN kickoffs are unchanged. Preserve San Juan and archived FBS data.
+
+
+## 2026-12-22 · Postseason finals file
+
+Publish later bowl and playoff finals from `data/postseason-finals.json` on protected `main`, reread by the Worker, instead of a production release for each game day. The merged pull request is the editorial review. The protected publisher, its approval and its lease are unchanged and still govern every code release. The file can only add a score to a scheduled event; names and paths stay in code, and compiled finals win. The Watch page's visible update date and its existing `dateModified` value follow the file's review date when it adds a final.

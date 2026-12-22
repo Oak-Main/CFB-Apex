@@ -9,17 +9,15 @@ import {
 	firstRound,
 	kickoffConfirmed,
 	nextWindow,
-	playoff,
-	postseason,
 	recentBowls,
 	sanJuan,
 	scheduleLink,
 	scheduleSources as sources,
-	watchUpdatedOn,
 } from "@/lib/watch-postseason";
+import { usePostseason } from "./postseason-schedule";
 
 export function NextKickoff({ now }: { now: number }) {
-	const game = nextWindow(now);
+	const game = nextWindow(now, usePostseason().schedule);
 	const pending = game && Date.parse(game.start) <= now;
 	const href = pending && game.gameCenter
 		? game.gameCenter
@@ -45,7 +43,8 @@ export function NextKickoff({ now }: { now: number }) {
 }
 
 function Match({ game, now }: { game: EventRow; now: number }) {
-	const next = playoff.find((g) => g.id === game.next);
+	const { schedule } = usePostseason();
+	const next = schedule.find((g) => g.id === game.next);
 	return (
 		<li className="ps-row" id={game.id}>
 			<div>
@@ -101,10 +100,11 @@ function Results() {
 }
 
 export function PostseasonBoard({ now, scores = false }: { now: number; scores?: boolean }) {
+	const { schedule, updatedOn } = usePostseason();
 	const [query, setQuery] = useState("");
 	const [round, setRound] = useState("All games");
 	const words = query.toLowerCase().trim().split(/\s+/);
-	const feed = postseason.filter((game) => {
+	const feed = schedule.filter((game) => {
 		if (round === "Playoff" && game.round === "bowl") return false;
 		if (round === "Bowls" && game.round !== "bowl") return false;
 		const haystack = [
@@ -125,7 +125,7 @@ export function PostseasonBoard({ now, scores = false }: { now: number; scores?:
 	return (
 		<article className="ps-board" id="postseason">
 			<header>
-				<span className="ps-label">2026–27 · Last updated: {watchUpdatedOn}</span>
+				<span className="ps-label">2026–27 · Last updated: {updatedOn}</span>
 				<h2 className="font-display">
 					{scores ? "Bowl scores and playoff schedule" : "Bowl games and College Football Playoff"}
 				</h2>
@@ -223,7 +223,8 @@ export function PostseasonBoard({ now, scores = false }: { now: number; scores?:
 }
 
 export function TeamPostseason({ slug }: { slug: string }) {
-	const game = postseason.find((g) => g.slugs.includes(slug) && !g.result);
+	const { schedule } = usePostseason();
+	const game = schedule.find((g) => g.slugs.includes(slug) && !g.result);
 	if (!game) return null;
 	return (
 		<>
@@ -301,6 +302,7 @@ export function FutureFormat() {
 }
 
 export function KnockoutTimes() {
+	const { schedule } = usePostseason();
 	return (
 		<>
 			{firstRound.map((game) => game.result && (
@@ -312,8 +314,8 @@ export function KnockoutTimes() {
 				</p>
 			))}
 			<ul className="ps-paths">
-				{playoff
-					.filter((g) => g.round !== "R")
+				{schedule
+					.filter((g) => g.round !== "bowl" && g.round !== "R")
 					.map((g) => (
 						<li key={g.id}>
 							<a href={scheduleLink(g.id)}>

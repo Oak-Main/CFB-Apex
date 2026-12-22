@@ -298,3 +298,8 @@ The current ticker uses reviewed postseason results already displayed on Watch, 
 ## 2026-12-22 · Monday bowl results
 
 The two December 21 finals are editorial, independently confirmed, and do not modify GameDay datasets or models. Existing reviewed results and postseason ordering remain intact.
+
+
+## 2026-12-22 · Postseason finals file
+
+The repository is public, so the Worker reads the file from raw.githubusercontent.com without a credential. GitHub caches it for about five minutes and may rate-limit shared Cloudflare addresses. On any failure the site keeps its last good copy or the compiled finals. If the repository becomes private, published finals stop updating until the address changes.

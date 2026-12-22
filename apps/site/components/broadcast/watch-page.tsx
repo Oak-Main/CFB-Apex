@@ -19,9 +19,9 @@ import { boardWeeks, timeEtLabel, type RadioStation, type TvRow } from "@/lib/cf
 import type { Stadium, Team } from "@/lib/types";
 import {
 	championshipWeek,
-	watchUpdatedOn,
 } from "@/lib/watch-postseason";
 import { NextKickoff, PostseasonBoard } from "../postseason";
+import { usePostseason } from "../postseason-schedule";
 import { TeamMark } from "./primitives";
 import { DecemberLinks } from "../december-guides";
 import { withPacific } from "@/lib/kickoff-zones";
@@ -245,6 +245,7 @@ export function WatchPage({
 		[tvWeeks],
 	);
 	// The server-clock board week leads; otherwise the next listed game's week.
+	const { updatedOn } = usePostseason();
 	const [week, setWeek] = useState(() =>
 		defaultWeek != null && weeks.includes(defaultWeek)
 			? defaultWeek
@@ -310,7 +311,7 @@ export function WatchPage({
 							<div>
 								<span>BROADCAST BOARD</span>
 								<strong className="font-display">
-									GUIDE COMPILED <time dateTime={watchUpdatedOn}>{formatDate(watchUpdatedOn).toUpperCase()}</time>
+									GUIDE COMPILED <time dateTime={updatedOn}>{formatDate(updatedOn).toUpperCase()}</time>
 								</strong>
 								<small>
 									{tvRows.length} designations across {weeks.length} weeks

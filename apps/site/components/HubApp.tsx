@@ -1,5 +1,6 @@
 "use client";
 
+import { PostseasonContext } from "./postseason-schedule";
 import { FutureFormat, KnockoutTimes, PostseasonBoard, TeamPostseason } from "./postseason";
 import { displayStandings } from "@/lib/standings";
 import { sourceHref } from "@/lib/source-display";
@@ -49,6 +50,8 @@ import { cfpPollTable, cfpRankings } from "@/lib/cfp-rankings";
 import { december6Ap, december6Coaches, november29Ap, november29Coaches, pollsForWeek, teamWithWeekRank } from "@/lib/week14-ap";
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGamesFor } from "@/lib/homepage-data";
+import { noPublishedFinals, type PublishedFinals } from "@/lib/postseason-finals";
+import { latestReview, scheduleWith } from "@/lib/watch-postseason";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
 import { WeekSwitch, clockWeek, useBoardWeekCutover } from "./broadcast/week-switch";
 import { getRosterPlayerBySlug } from "@/lib/player-records";
@@ -1761,7 +1764,12 @@ function NotFoundPage() {
   return <EmptyState title="That route is not in the field." copy="The URL may be old, incomplete, or intentionally unavailable." href="/scores" action="Return to scores" />;
 }
 
-export function HubApp({ path = "/", boardWeek, watchWeek }: { path?: string; boardWeek?: BoardWeekSelection; watchWeek?: number | null }) {
+export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noPublishedFinals }: { path?: string; boardWeek?: BoardWeekSelection; watchWeek?: number | null; publishedFinals?: PublishedFinals }) {
+  // Resolved from the server's copy of the file, so hydration matches its HTML.
+  const postseasonState = useMemo(() => ({
+    schedule: scheduleWith(publishedFinals.finals),
+    updatedOn: latestReview(publishedFinals.updatedOn),
+  }), [publishedFinals]);
   const [mode, setMode] = useState<Mode>("clean");
   const [modeDialogOpen, setModeDialogOpen] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -1911,6 +1919,7 @@ export function HubApp({ path = "/", boardWeek, watchWeek }: { path?: string; bo
   else content = <NotFoundPage />;
 
   return (
+    <PostseasonContext value={postseasonState}>
     <FavoritesProvider favorites={favorites} onToggle={toggleFavorite}>
       <div className={root === "teams" && parts[1] ? "app-shell app-shell--team" : "app-shell"}>
         <BroadcastHeader
@@ -1919,11 +1928,12 @@ export function HubApp({ path = "/", boardWeek, watchWeek }: { path?: string; bo
           cleanMode={mode === "clean"}
           onCleanModeChange={(enabled) => enabled ? enableClean() : setModeDialogOpen(true)}
         />
-        <ScoreTicker games={tickerGamesFor(boardWeek?.week)} teams={teams} />
+        <ScoreTicker games={tickerGamesFor(boardWeek?.week, postseasonState.schedule)} teams={teams} />
         <main id="main-content" className="route-frame" key={normalizedPath}>{moduleCoverage[root] ? <aside className="apex-container apex-data-note" aria-label="Data coverage">{moduleCoverage[root]}</aside> : null}{content}</main>
         <BroadcastFooter />
         <ModeDialog open={modeDialogOpen} onClose={() => setModeDialogOpen(false)} onConfirm={enableAnalysis} />
       </div>
     </FavoritesProvider>
+    </PostseasonContext>
   );
 }

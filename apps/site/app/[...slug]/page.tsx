@@ -9,9 +9,10 @@ import { staticRootTitle } from "@/lib/seo-titles";
 import { STATIC_ROOTS } from "@/lib/static-roots";
 import { buildBreadcrumb, buildSportsEvent, jsonLd } from "@/lib/structured-data";
 import { parseWeekParam, selectBoardWeek } from "@/lib/week-cutover";
+import { loadPublishedFinals } from "@/lib/published-finals";
 import { brand, environment } from "@/lib/config";
 import { decemberGuide, heismanFeature } from "@/lib/december-guides";
-import { scheduleSources, watchDescription, watchTitle, watchUpdatedOn } from "@/lib/watch-postseason";
+import { scheduleSources, watchDescription, watchTitle, latestReview } from "@/lib/watch-postseason";
 
 // The scoreboard and ticker follow the request's server clock; never cache.
 export const dynamic = "force-dynamic";
@@ -175,6 +176,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   // Broadcast archives include early-season weeks absent from the reviewed
   // GameDay board. Keep their explicit selection local to the watch board.
   const watchWeek = slug[0] === "watch" ? parseWeekParam(week, tvWeeks().map((week) => ({ week }))) : null;
+  const publishedFinals = await loadPublishedFinals();
   return (
     <>
       {aeoGuide && aeoGuide.faqs.length > 0 && (
@@ -193,12 +195,12 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
             url: new URL("/watch", environment.siteUrl).href,
             name: watchTitle,
             description: watchDescription,
-            dateModified: watchUpdatedOn,
+            dateModified: latestReview(publishedFinals.updatedOn),
             citation: [scheduleSources.ncaa, scheduleSources.bowl, scheduleSources.bracket, scheduleSources.abc],
           })}
         </script>
       )}
-      <HubApp path={path} boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} watchWeek={watchWeek} />
+      <HubApp path={path} boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} watchWeek={watchWeek} publishedFinals={publishedFinals} />
     </>
   );
 }

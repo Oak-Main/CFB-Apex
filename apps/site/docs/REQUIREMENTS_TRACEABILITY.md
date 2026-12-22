@@ -363,3 +363,11 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 ## 2026-12-22 · Monday bowl results
 
 The two reviewed finals in `lib/watch-postseason.ts` feed Watch and the existing ticker. `tests/postseason.test.ts` checks their scores, orientations, chronological order, San Juan preservation and Tuesday rollover; `tests/rendered-html.test.mjs` checks visible Watch rows and ticker links.
+
+
+## 2026-12-22 · Postseason finals file
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Publish a reviewed final on every postseason surface by merging one data row | `lib/postseason-finals.ts` validates, `lib/published-finals.ts` loads, `components/postseason-schedule.tsx` supplies one schedule to the server HTML and hydration | `tests/postseason-finals.test.ts`, `tests/published-finals-rendered.test.mjs` |
+| Stop an invalid row before merge | `tools/release/tests/postseason-finals.test.mjs` | Runs in the required `release-validation` check |

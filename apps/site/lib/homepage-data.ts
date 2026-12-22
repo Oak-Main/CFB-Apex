@@ -13,7 +13,7 @@ import {
   verifiedRefresh,
 } from "./cfb-dataset.ts";
 import { weekGames, type HomepageData, type TickerGame } from "./homepage.ts";
-import { celebrationBowl, postseason, recentBowls, sanJuan } from "./watch-postseason.ts";
+import { celebrationBowl, postseason, recentBowls, sanJuan, type EventRow } from "./watch-postseason.ts";
 
 const legacyAsOf =
   [broadcastAsOf, portalAsOf, fantasyNotesAsOf, "2026-09-05"]
@@ -97,7 +97,7 @@ function tickerFinal(row: ReviewedTickerRow): TickerGame | undefined {
   };
 }
 
-const reviewedTickerRows: ReviewedTickerRow[] = [
+const reviewedTickerRows = (schedule: EventRow[]): ReviewedTickerRow[] => [
   {
     id: celebrationBowl.id, start: celebrationBowl.dateTime,
     slugs: ["prairie-view-am", "south-carolina-state"],
@@ -111,7 +111,7 @@ const reviewedTickerRows: ReviewedTickerRow[] = [
   })),
   { ...sanJuan, broadcast: sanJuan.network, venue: "Hiram Bithorn Stadium",
     href: "/watch#" + sanJuan.id, neutralSite: true },
-  ...postseason.flatMap(row => row.result ? [{
+  ...schedule.flatMap(row => row.result ? [{
     id: row.id, start: row.start, slugs: row.slugs,
     winnerSlug: row.result.slug, result: row.result.score,
     broadcast: row.network, venue: row.venue, href: "/watch#" + row.id,
@@ -119,17 +119,17 @@ const reviewedTickerRows: ReviewedTickerRow[] = [
   }] : []),
 ];
 
-const postseasonTickerFinals = reviewedTickerRows.flatMap(row => {
+const postseasonTickerFinals = (schedule: EventRow[]) => reviewedTickerRows(schedule).flatMap(row => {
   const game = tickerFinal(row);
   return game ? [game] : [];
 }).sort((a, b) => b.date.localeCompare(a.date));
 
 /** Lead the current board with every reviewed postseason final; retain archived week tickers. */
-export function tickerGamesFor(week: number | null | undefined): TickerGame[] {
+export function tickerGamesFor(week: number | null | undefined, schedule: EventRow[] = postseason): TickerGame[] {
   const selected = week ?? verifiedRefresh?.week ?? Number.POSITIVE_INFINITY;
   const slate = weekGames(games, boardWeekStart(week));
   const reviewed = selected >= (verifiedRefresh?.week ?? Number.POSITIVE_INFINITY)
-    ? postseasonTickerFinals : [];
+    ? postseasonTickerFinals(schedule) : [];
   return [
     ...reviewed,
     ...games
