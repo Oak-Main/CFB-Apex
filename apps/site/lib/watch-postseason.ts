@@ -1,6 +1,6 @@
 import { decemberGuides } from "./december-guides.ts";
 
-export const watchUpdatedOn = "2026-12-21";
+export const watchUpdatedOn = "2026-12-22";
 export const watchTitle = "2026–27 College Football Bowl & CFP TV Schedule";
 export const watchDescription = "See 2026–27 college football bowl and College Football Playoff dates, kickoff times, TV channels, and sources. Find official team radio and ticket links.";
 
@@ -151,6 +151,9 @@ export type ReviewedKickoff = { checkedAt: string; source: string };
 // Reviewed December 18 finals: official team/CFP recaps, cross-checked against CBS Sports bowl results.
 // cfp-byu: CFP calendar "Indiana 21, to, BYU 31" and ESPN's postseason schedule, read Dec 19 (SA-10).
 const finals: Record<string, ReviewedFinal> = {
+  // December 21 finals independently confirmed by school/conference and opposing school recaps.
+  "myrtle-beach-bowl": { winner: "App State", slug: "appalachian-state", score: "App State 45, Middle Tennessee 10", source: "https://appstatesports.com/news/2026/12/21/app-state-football-rolls-to-victory-at-myrtle-beach-bowl.aspx" },
+  "famous-idaho-potato-bowl": { winner: "Texas State", slug: "texas-state", score: "Texas State 65, Western Michigan 17", source: "https://txst.com/news/2026/12/21/football-texas-state-bobcats-are-famous-idaho-potato-bowl-champions.aspx" },
   "boca-raton-bowl": { winner: "UConn", slug: "uconn", score: "UConn 42, Florida Atlantic 17", source: "https://uconnhuskies.com/news/2026/12/18/football-huskies-cage-owls-for-boca-raton-bowl-title" },
   "gasparilla-bowl": { winner: "Alabama", slug: "alabama", score: "Alabama 37, Cincinnati 27", source: "https://rolltide.com/news/2026/12/18/football-no-13-13-13-alabama-wins-union-home-mortgage-gasparilla-bowl-defeats-cincinnati-37-27" },
   "cfp-byu": { winner: "BYU", slug: "byu", score: "BYU 31, Indiana 21", source: "https://collegefootballplayoff.com/news/2026/12/18/iu-byu-recap" },

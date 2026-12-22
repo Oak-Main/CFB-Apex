@@ -358,3 +358,8 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 | Requirement | Implementation | Verification |
 |---|---|---|
 | Record the dual-verified San Juan Bowl final and lead the current ticker with the existing reviewed December bowl and CFP finals, newest first | `lib/watch-postseason.ts`, `lib/homepage-data.ts`, `components/postseason.tsx`, `components/broadcast/score-ticker.tsx` | `tests/postseason.test.ts` checks score orientation, order, sources and archive isolation; `tests/rendered-html.test.mjs` checks ticker cards and working Watch anchors. |
+
+
+## 2026-12-22 · Monday bowl results
+
+The two reviewed finals in `lib/watch-postseason.ts` feed Watch and the existing ticker. `tests/postseason.test.ts` checks their scores, orientations, chronological order, San Juan preservation and Tuesday rollover; `tests/rendered-html.test.mjs` checks visible Watch rows and ticker links.

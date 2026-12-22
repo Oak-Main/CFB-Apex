@@ -425,3 +425,8 @@ December 19 Pacific at 4:19 p.m. Texas's official game center 24055 reported a 4
 ## 2026-12-21 · San Juan Bowl and ticker
 
 Opened the [ESPN final game page (401932016)](https://www.espn.com/college-football/game/_/gameId/401932016) and the [NCAA FBS week 16 scoreboard](https://www.ncaa.com/scoreboard/football/fbs/2026/16/all-conf) (contest 6679717, start date 12/16/2026); both returned HTTP 200 and reported Fresno State 38, South Alabama 7, final. Store the result with the early December bowls. The ticker derives cards from the same existing editorial result strings and links to actual Watch anchors or the Celebration Bowl guide instead of manufacturing FBS fixture IDs. Preserve archive week behavior and do not add other scores.
+
+
+## 2026-12-22 · December 21 bowl results
+
+App State 45, Middle Tennessee 10: [App State](https://appstatesports.com/news/2026/12/21/app-state-football-rolls-to-victory-at-myrtle-beach-bowl.aspx) and [Sun Belt](https://sunbeltsports.org/news/2026/12/21/football-app-state-becomes-first-repeat-victor-in-myrtle-beach-bowl-history-runs-bowl-record-to-8-2.aspx). Texas State 65, Western Michigan 17: [Texas State](https://txst.com/news/2026/12/21/football-texas-state-bobcats-are-famous-idaho-potato-bowl-champions.aspx) and [Western Michigan](https://wmubroncos.com/news/2026/12/22/football-broncos-fall-to-bobcats-in-famous-idaho-potato-bowl.aspx). The existing editorial finals map supplies Watch and ticker; December 22 ESPN kickoffs are unchanged. Preserve San Juan and archived FBS data.
