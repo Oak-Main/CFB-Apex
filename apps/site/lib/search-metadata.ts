@@ -53,7 +53,7 @@ function stadiumMetadata(stadium: Stadium) {
   return {
     name: stadium.name,
     title: title(`${subject}: ${answers}`, `${subject}: Parking`, `${stadium.name}: ${answers}`,
-      answers === "Bag Policy & Parking" ? stadiumPageTitle(stadium.name, getTeamBySlug(stadium.teamId)?.shortName) : `${subject} Gameday Guide`),
+      answers === "Bag Policy & Parking" ? stadiumPageTitle(stadium.name, stadium.teamId ? getTeamBySlug(stadium.teamId)?.shortName : undefined) : `${subject} Gameday Guide`),
     // A bag-policy search wants the rule itself, so it leads the snippet when the guide has it.
     description: (bagLine && fitted(bagLine,
       `Parking, transit, visitor seating and accessibility for ${city} are in the guide.`,

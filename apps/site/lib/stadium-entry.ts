@@ -27,22 +27,31 @@ const prohibitedItemPages = new Map([
 
 export function stadiumEntry(stadium: Stadium) {
   const host = firstRoundEntry(stadium.slug);
-  const policyUrl = [host?.bagsUrl, ...(stadium.sources ?? [])].find((url) => url && policyPages.has(url));
+  const official = stadium.entry;
+  const legacyPolicyUrl = [host?.bagsUrl, ...(stadium.sources ?? [])].find((url) => url && policyPages.has(url));
+  const policyUrl = official?.bagPolicy?.url ?? legacyPolicyUrl;
   const publishedPolicy = policyUrl && !stadium.clearBag.startsWith("A clear-bag policy is published") ? stadium.clearBag : undefined;
   const policy = host?.bags ?? publishedPolicy;
-  const prohibitedAnchor = policyUrl && prohibitedItemPages.get(policyUrl);
-  const size = policy && !policy.includes("no-bag policy")
+  const legacyAnchor = policyUrl && prohibitedItemPages.get(policyUrl);
+  const legacySize = policy && !policy.includes("no-bag policy")
     ? policy.match(/\b\d+\s*[×x]\s*\d+\s*[×x]\s*\d+ inches\b/)?.[0].replaceAll(" x ", " × ")
     : undefined;
-  const gates = host && /\b(?:gates open|opens general gates|gate opening)\b/.test(host.gates) ? host.gates : undefined;
+  const gates = host?.gates ?? official?.gatesOpen?.value;
+  const gatesUrl = host?.gatesUrl ?? official?.gatesOpen?.sourceUrl;
   const bagLine = policy?.split(/(?<=\.)\s+(?=[A-Z])/, 1)[0];
   return {
     bagLine: bagLine && policy?.includes("It can be opaque.") ? `${bagLine} It can be opaque.` : bagLine,
-    size,
-    prohibitedUrl: prohibitedAnchor != null ? `${policyUrl}${prohibitedAnchor}` : undefined,
+    size: official?.clearBagSize?.value ?? legacySize,
+    clutchSize: official?.smallClutchSize?.value,
+    prohibitedUrl: official?.prohibitedItems?.url ?? (legacyAnchor != null ? `${policyUrl}${legacyAnchor}` : undefined),
     gates,
-    gatesUrl: gates ? host?.gatesUrl : undefined,
+    gatesUrl: gates ? gatesUrl : undefined,
     policyUrl,
-    checkedOn: policy ? checkedOn : undefined,
+    address: official?.address?.value,
+    addressUrl: official?.address?.sourceUrl,
+    capacity: official?.capacity?.value,
+    capacityUrl: official?.capacity?.sourceUrl,
+    parkingUrl: official?.parking?.url,
+    checkedOn: official?.bagPolicy?.readOn ?? (policy ? checkedOn : undefined),
   };
 }

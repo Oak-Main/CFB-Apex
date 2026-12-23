@@ -330,7 +330,7 @@ export function GamedayLane({
             <h3 className="text-balance">{stadium.name}</h3>
             <p>
               <strong>
-                {stadium.capacity > 0
+                {stadium.capacity != null && stadium.capacity > 0
                   ? stadium.capacity.toLocaleString("en-US")
                   : "Not published"}
               </strong>{" "}

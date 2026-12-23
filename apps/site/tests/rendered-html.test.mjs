@@ -147,6 +147,82 @@ test("official host, availability and venue links cover this postseason",async()
     const html=await (await fetchRoute("/stadiums/"+slug)).text();
     assert.ok(html.includes('id="cfp-host-entry"') && visibleText(html).includes(expected),slug);
   }
+  for(const [slug,expected] of [["texas","Official capacity · 100,119"],["tennessee","Official capacity · 101,915"],["miami-fl","small bags or fanny packs up to 4.5 × 6.5 inches"]]){
+    const text=visibleText(await (await fetchRoute("/stadiums/"+slug)).text());
+    assert.ok(text.includes(expected),`${slug}: ${expected}`);
+  }
+  const miami=visibleText(await (await fetchRoute("/stadiums/miami-fl")).text());
+  assert.ok(miami.includes("Not published") && !miami.includes("Official capacity ·"));
+  assert.ok(miami.includes("Orange Bowl") && miami.includes("Thu, Jan 14"),"miami-fl lists the Orange Bowl semifinal");
+  for(const [slug,game,day] of [["state-farm-stadium","Fiesta Bowl","Wed, Dec 30"],["att-stadium","Cotton Bowl","Fri, Jan 1"],["mercedes-benz-stadium","Peach Bowl","Fri, Jan 1"],["ucla","Rose Bowl","Fri, Jan 1"]]){
+    const html=await (await fetchRoute("/stadiums/"+slug)).text();
+    const text=visibleText(html);
+    assert.ok(html.includes('id="cfp-host-entry"'),`${slug}: host anchor`);
+    assert.ok(text.includes(game) && text.includes(day),`${slug}: ${game} on ${day}`);
+    assert.ok(html.includes('href="/watch#'),`${slug}: watch link`);
+  }
+  const superdome=visibleText(await (await fetchRoute("/stadiums/caesars-superdome")).text());
+  assert.ok(superdome.includes("Sugar Bowl") && superdome.includes("Fri, Jan 15"),"superdome lists the Sugar Bowl semifinal");
+  assert.ok(superdome.includes("New Orleans Bowl") && superdome.includes("Wed, Dec 23"),"superdome lists the New Orleans Bowl");
+  assert.ok(superdome.includes("Official capacity · In excess of 73,000"),"superdome capacity");
+  for(const [slug,expected] of [["state-farm-stadium","Official capacity · 63,400 fixed, expandable to over 73,000"],["state-farm-stadium","Bag size limit · 12 × 6 × 12 inches"],["state-farm-stadium","Small bag limit · 4.5 × 6.5 inches"],["att-stadium","Bag size limit · 12 × 6 × 12 inches"],["mercedes-benz-stadium","Small bag limit · 4.5 × 6.5 inches"],["ucla","Official capacity · 90,888"],["caesars-superdome","Small bag limit · 4.5 × 6.5 inches"]]){
+    const text=visibleText(await (await fetchRoute("/stadiums/"+slug)).text());
+    assert.ok(text.includes(expected),`${slug}: ${expected}`);
+  }
+  for(const slug of ["att-stadium","mercedes-benz-stadium"]){
+    const text=visibleText(await (await fetchRoute("/stadiums/"+slug)).text());
+    assert.ok(!text.includes("Official capacity ·"),`${slug}: capacity unpublished`);
+    assert.ok(!text.includes("Gates open ·"),`${slug}: gates unpublished`);
+  }
+  const fiestaGates=visibleText(await (await fetchRoute("/stadiums/state-farm-stadium")).text());
+  assert.ok(fiestaGates.includes("Gates open · Main gates open 2 hours before kickoff"),"fiesta gates");
+  const allegiantHtml=await (await fetchRoute("/stadiums/unlv")).text();
+  const allegiant=visibleText(allegiantHtml);
+  assert.ok(allegiant.includes("CFP championship") && allegiant.includes("Mon, Jan 25"),"allegiant lists the championship");
+  assert.ok(allegiant.includes("Las Vegas Bowl") && allegiant.includes("Thu, Dec 31"),"allegiant lists the Las Vegas Bowl");
+  assert.ok(allegiant.includes("Official capacity · 65,000"),"allegiant capacity");
+  assert.ok(allegiant.includes("Small bag limit · 4.5 × 6.5 × 2 inches"),"allegiant clutch");
+  assert.ok(allegiant.includes("Gates open · Doors open 3 hours before kickoff"),"allegiant gates");
+  assert.ok(allegiantHtml.includes('id="cfp-host-entry"'),"allegiant host anchor");
+  assert.ok(allegiantHtml.includes('href="/watch#cfp-championship"'),"allegiant championship watch link");
+
+  const everbankHtml=await (await fetchRoute("/stadiums/everbank-stadium")).text();
+  const everbank=visibleText(everbankHtml);
+  assert.ok(everbank.includes("Gator Bowl") && everbank.includes("Wed, Dec 30"),"everbank lists the Gator Bowl");
+  assert.ok(everbank.includes("Official capacity · 42,465"),"everbank reduced capacity");
+  assert.ok(everbank.includes("Gates open · 2 hours before kickoff"),"everbank gates");
+  assert.ok(everbank.includes("Small bag limit · 4.5 × 6.5 inches"),"everbank clutch");
+
+  const rjHtml=await (await fetchRoute("/stadiums/south-florida")).text();
+  const rj=visibleText(rjHtml);
+  assert.ok(rj.includes("Gasparilla Bowl") && rj.includes("ReliaQuest Bowl"),"raymond james lists both bowls");
+  assert.ok(rj.includes("Small bag limit · 4.5 × 6.5 inches"),"raymond james clutch");
+  assert.ok(!rj.includes("Clear bag limit"),"raymond james has no clear-bag size (no-bag venue)");
+
+  const cramtonHtml=await (await fetchRoute("/stadiums/cramton-bowl")).text();
+  const cramton=visibleText(cramtonHtml);
+  assert.ok(cramton.includes("Salute to Veterans Bowl") && cramton.includes("Final"),"cramton lists the completed bowl");
+  assert.ok(cramton.includes("Tulsa 29, Kennesaw State 23"),"cramton lists the result");
+
+  const fordHtml=await (await fetchRoute("/stadiums/ford-center")).text();
+  const ford=visibleText(fordHtml);
+  assert.ok(ford.includes("Frisco Bowl") && ford.includes("Wed, Dec 23"),"ford center lists the Frisco Bowl");
+  assert.ok(ford.includes("Frisco Football Classic") && ford.includes("Final"),"ford center lists the completed classic");
+  assert.ok(ford.includes("Official capacity · 12,000"),"ford center capacity");
+
+  const yankeeHtml=await (await fetchRoute("/stadiums/yankee-stadium")).text();
+  const yankee=visibleText(yankeeHtml);
+  assert.ok(yankee.includes("Pinstripe Bowl") && yankee.includes("Sat, Dec 26"),"yankee lists the pinstripe bowl");
+  assert.ok(!yankee.includes("Clear bag limit"),"yankee has no clear-bag size");
+
+  const loubrielHtml=await (await fetchRoute("/stadiums/juan-ramon-loubriel")).text();
+  const loubriel=visibleText(loubrielHtml);
+  assert.ok(loubriel.includes("Puerto Rico Bowl") && loubriel.includes("Tue, Dec 22"),"loubriel lists the bowl");
+  assert.ok(!loubriel.includes("Bag policy ·"),"loubriel publishes no bag policy");
+  const watchHtml=await (await fetchRoute("/watch")).text();
+  for(const [id,slug] of [["fiesta-bowl","state-farm-stadium"],["cotton-bowl","att-stadium"],["peach-bowl","mercedes-benz-stadium"],["rose-bowl","ucla"],["orange-bowl","miami-fl"],["sugar-bowl","caesars-superdome"],["new-orleans-bowl","caesars-superdome"],["las-vegas-bowl","unlv"],["cfp-championship","unlv"],["gasparilla-bowl","south-florida"],["reliaquest-bowl","south-florida"],["armed-forces-bowl","tcu"],["music-city-bowl","nissan-stadium"],["texas-bowl","reliant-stadium"],["gator-bowl","everbank-stadium"],["dukes-mayo-bowl","bank-of-america-stadium"],["famous-idaho-potato-bowl","boise-state"],["myrtle-beach-bowl","coastal-carolina"],["new-mexico-bowl","new-mexico"],["68-ventures-bowl","south-alabama"],["military-bowl","navy"],["first-responder-bowl","smu"],["arizona-bowl","arizona"],["alamo-bowl","utsa"],["pop-tarts-bowl","camping-world-stadium"],["citrus-bowl","camping-world-stadium"],["boca-raton-bowl","florida-atlantic"],["cure-bowl","ucf"],["independence-bowl","independence-stadium"],["frisco-bowl","ford-center"],["hawaii-bowl","hawaii"],["pinstripe-bowl","yankee-stadium"],["fenway-bowl","fenway-park"],["cactus-bowl","arizona-state"],["birmingham-bowl","uab"],["sun-bowl","utep"],["liberty-bowl","memphis"],["puerto-rico-bowl","juan-ramon-loubriel"]]){
+    assert.ok(watchHtml.includes(`/stadiums/${slug}#cfp-host-entry`),`watch ${id} venue link`);
+  }
   const injuries=visibleText(await(await fetchRoute("/injuries")).text());
   assert.match(injuries,/90 minutes/);
   assert.match(injuries,/6:30 PM ET \/ 3:30 PM PT/);
@@ -199,7 +275,9 @@ test("stadium answers precede the hero and omit fields without a reviewed entry"
   const byuAnswer = byu.match(/<aside[^>]+aria-label="Stadium entry"[\s\S]+?<\/aside>/)?.[0];
   assert.ok(byuAnswer);
   assert.match(visibleText(byuAnswer), /no-bag policy/);
-  assert.match(visibleText(byuAnswer), /gates open two hours before/i);
+  assert.match(visibleText(byuAnswer), /gates open 120 minutes before the published start time/i);
+  assert.match(visibleText(byuAnswer), /Small bag limit · 5 × 8 × 1 inches/);
+  assert.match(visibleText(byuAnswer), /Official capacity · 62,073/);
   assert.doesNotMatch(byuAnswer, /Bag size limit/);
 
   const cincinnati = await (await fetchRoute("/stadiums/cincinnati")).text();
@@ -359,7 +437,7 @@ test("critical product routes render dataset-backed content", async () => {
     ["/coaches/kalen-deboer", /\$12,500,000/],
     ["/coaches/kalen-deboer", /Buyout:/],
     ["/stadiums", /Bryant-Denny Stadium/],
-    ["/stadiums", /138/],
+    ["/stadiums", /153/],
     ["/stadiums", /First Round/],
     ["/stadiums", /href="\/stadiums\/byu">Indiana at BYU(?:<!-- -->)? · (?:<!-- -->)?LaVell Edwards Stadium/],
     ["/stadiums", /href="\/stadiums\/tennessee">Iowa at Tennessee(?:<!-- -->)? · (?:<!-- -->)?Neyland Stadium/],

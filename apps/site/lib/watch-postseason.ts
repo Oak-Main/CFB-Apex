@@ -2,6 +2,11 @@ export const watchUpdatedOn = "2026-12-16";
 export const watchTitle = "2026–27 College Football Bowl & CFP TV Schedule";
 export const watchDescription = "See 2026–27 college football bowl and College Football Playoff dates, kickoff times, TV channels, and sources. Find official team radio and ticket links.";
 
+// Venue guide slugs for completed early bowls not present in the schedule slots.
+export const completedVenueGuides: Record<string, string> = {
+  "Salute to Veterans Bowl": "cramton-bowl",
+  "Frisco Football Classic": "ford-center",
+};
 export const december15Bowls = [
   { bowl: "Salute to Veterans Bowl", teams: "Kennesaw State vs. Tulsa", city: "Montgomery, Ala.", timeEt: "5:30 PM", timePt: "2:30 PM", utc: "2026-12-15T22:30:00Z", source: "https://tulsahurricane.com/news/2026/12/13/football-tulsa-kennesaw-state-set-to-meet-in-is4s-salute-to-veterans-bowl" },
   { bowl: "Frisco Football Classic", teams: "Buffalo vs. North Texas", city: "Frisco, Texas", timeEt: "9:00 PM", timePt: "6:00 PM", utc: "2026-12-16T02:00:00Z", source: "https://ubbulls.com/news/2026/12/6/football-bulls-to-play-north-texas-in-frisco-bowl" },
@@ -72,6 +77,51 @@ const slots: Slot[] = [
   ["cfp-championship", "2027-01-25T19:30:00-05:00", "F", "CFP championship", "", "Allegiant Stadium", "ABC, ESPN", []],
 ];
 
+// Stadium guide slug for each neutral-site or school-hosted postseason venue.
+// Keys are event ids; values are slugs in the stadium guide dataset.
+const venueGuides: Record<string, string> = {
+  "poinsettia-bowl": "san-diego-state",
+  "boca-raton-bowl": "florida-atlantic",
+  "cure-bowl": "ucf",
+  "independence-bowl": "independence-stadium",
+  "frisco-bowl": "ford-center",
+  "hawaii-bowl": "hawaii",
+  "pinstripe-bowl": "yankee-stadium",
+  "fenway-bowl": "fenway-park",
+  "cactus-bowl": "arizona-state",
+  "birmingham-bowl": "uab",
+  "sun-bowl": "utep",
+  "liberty-bowl": "memphis",
+  "puerto-rico-bowl": "juan-ramon-loubriel",
+  "famous-idaho-potato-bowl": "boise-state",
+  "myrtle-beach-bowl": "coastal-carolina",
+  "new-mexico-bowl": "new-mexico",
+  "68-ventures-bowl": "south-alabama",
+  "military-bowl": "navy",
+  "first-responder-bowl": "smu",
+  "arizona-bowl": "arizona",
+  "alamo-bowl": "utsa",
+  "pop-tarts-bowl": "camping-world-stadium",
+  "citrus-bowl": "camping-world-stadium",
+  "gasparilla-bowl": "south-florida",
+  "reliaquest-bowl": "south-florida",
+  "armed-forces-bowl": "tcu",
+  "music-city-bowl": "nissan-stadium",
+  "texas-bowl": "reliant-stadium",
+  "gator-bowl": "everbank-stadium",
+  "dukes-mayo-bowl": "bank-of-america-stadium",
+  "holiday-bowl": "san-diego-state",
+  "new-orleans-bowl": "caesars-superdome",
+  "fiesta-bowl": "state-farm-stadium",
+  "cotton-bowl": "att-stadium",
+  "peach-bowl": "mercedes-benz-stadium",
+  "rose-bowl": "ucla",
+  "orange-bowl": "miami-fl",
+  "sugar-bowl": "caesars-superdome",
+  "las-vegas-bowl": "unlv",
+  "cfp-championship": "unlv",
+};
+
 const paths: Record<string, string[]> = {
   "fiesta-bowl": ["cfp-miami-fl"], "cotton-bowl": ["cfp-tennessee"],
   "peach-bowl": ["cfp-byu"], "rose-bowl": ["cfp-texas"],
@@ -102,7 +152,7 @@ export function resolveSchedule(results: Record<string, ReviewedFinal>) {
       || !result.score || !result.source.startsWith("https://"))) throw new Error("Invalid result for " + id);
     complete.set(id, { players, name, slugs });
     const next = slots.find(([dest]) => paths[dest]?.includes(id))?.[0];
-    const guide = round === "R" ? participants[1] : ["poinsettia-bowl","holiday-bowl"].includes(id) ? "san-diego-state" : undefined;
+    const guide = round === "R" ? participants[1] : venueGuides[id];
     return {id, start, round, name, players, venue, network, slugs, result, next, guide};
   });
   for (const id of Object.keys(results)) if (!complete.has(id)) throw new Error("Unknown event " + id);

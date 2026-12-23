@@ -63,18 +63,48 @@
     "city": "Boone, NC",
     "address": "270 River Street, Boone, NC 28608",
     "capacity": 30000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around Kidd Brewer Stadium are managed by App State Athletics.",
     "transit": "AppalCART buses serve campus.",
     "tailgating": "Tailgating is allowed in designated lots under Mountaineer Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://appstatesports.com/",
-      "https://en.wikipedia.org/wiki/Kidd_Brewer_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Kidd_Brewer_Stadium",
+      "https://appstatesports.com/sports/2024/11/1/2025-26-mbb-and-wbb-fan-guide.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://appstatesports.com/sports/2024/11/1/2025-26-mbb-and-wbb-fan-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://appstatesports.com/sports/2024/11/1/2025-26-mbb-and-wbb-fan-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://appstatesports.com/sports/2024/11/1/2025-26-mbb-and-wbb-fan-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://appstatesports.com/sports/2024/11/1/2025-26-mbb-and-wbb-fan-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates will open two hours before kickoff",
+        "source_url": "https://appstatesports.com/sports/2024/11/1/2025-26-mbb-and-wbb-fan-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://appstatesports.com/sports/2024/11/1/2025-26-mbb-and-wbb-fan-guide.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "arizona",
@@ -82,18 +112,40 @@
     "city": "Tucson, AZ",
     "address": "1 National Championship Drive, Tucson, AZ 85719",
     "capacity": 50782,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Arizona Athletics venues accept clear plastic or vinyl bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small clutch bags approximately the size of a hand without a published numeric size.",
     "parking": "Lots around the stadium are managed by Arizona Athletics.",
     "transit": "Sun Link streetcar and Sun Tran buses serve campus.",
     "tailgating": "Tailgating is permitted in designated lots under Wildcat Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Arizona Stadium carries the Casino Del Sol Stadium name in 2026 listings.",
-    "last_verified": "2026-09-07",
+    "notes": "Arizona publishes clutch bags only as approximately the size of a hand with no numeric dimension, so the clutch size field is left empty. Gate opening times and official capacity are not stated on the pages reviewed.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://arizonawildcats.com/",
-      "https://en.wikipedia.org/wiki/Arizona_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Arizona_Stadium",
+      "https://arizonawildcats.com/sports/2016/1/13/210630606.aspx",
+      "https://arizonawildcats.com/sports/2022/8/30/AZFanGuide",
+      "https://arizonawildcats.com/sports/2014/8/13/ParkingInformation.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://arizonawildcats.com/sports/2016/1/13/210630606.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://arizonawildcats.com/sports/2016/1/13/210630606.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://arizonawildcats.com/sports/2022/8/30/AZFanGuide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://arizonawildcats.com/sports/2014/8/13/ParkingInformation.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "arizona-state",
@@ -101,18 +153,49 @@
     "city": "Tempe, AZ",
     "address": "500 E Veterans Way, Tempe, AZ 85281",
     "capacity": 53599,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Mountain America Stadium enforces a clear bag policy: clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small clutch bags no larger than 4.5 × 6.5 inches.",
     "parking": "Campus and stadium lots are permit or prepaid through ASU Athletics.",
     "transit": "Valley Metro light rail to Veterans Way/College Ave is the primary rail option.",
     "tailgating": "Tailgating is allowed in designated lots under Sun Devil Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "The Sun Devil Athletics game-day guide publishes the bag policy, prohibited items, and the 90-minute gate opening. The guide's capacity figures are a historical narrative without a current official number, so the capacity field is left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://thesundevils.com/",
-      "https://en.wikipedia.org/wiki/Mountain_America_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Mountain_America_Stadium",
+      "https://sundevils.com/fans-community/game-day/gameday-guide",
+      "https://sundevils.com/about/facilities-venues/parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://sundevils.com/fans-community/game-day/gameday-guide",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://sundevils.com/fans-community/game-day/gameday-guide",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://sundevils.com/fans-community/game-day/gameday-guide",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://sundevils.com/fans-community/game-day/gameday-guide",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Mountain America Stadium gates open 90 minutes before kickoff",
+        "source_url": "https://sundevils.com/fans-community/game-day/gameday-guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://sundevils.com/about/facilities-venues/parking",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "arkansas",
@@ -237,18 +320,44 @@
     "city": "Boise, ID",
     "address": "1400 Bronco Lane, Boise, ID 83725",
     "capacity": 36387,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Albertsons Stadium permits clear plastic, vinyl, or PVC bags up to 12 × 12 × 6 inches and a wallet or small purse up to 6.5 × 4.5 inches, with exceptions for diaper and medical bags.",
     "parking": "Campus lots around Albertsons Stadium are managed by Boise State Athletics.",
     "transit": "Valley Regional Transit buses serve campus.",
     "tailgating": "Tailgating is allowed in designated lots under Bronco Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Moved from the Mountain West to the Pac-12 for 2026.",
-    "last_verified": "2026-09-07",
+    "notes": "The Albertsons Stadium Fan Guide publishes the bag policy, prohibited items, and parking information in one document. Gate opening times and official capacity are not stated in the guide and are left empty. The prohibited-items source is the athletics department's published PDF.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://broncosports.com/",
-      "https://en.wikipedia.org/wiki/Albertsons_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Albertsons_Stadium",
+      "https://broncosports.com/sports/2025/8/12/albertsons-stadium-fan-guide",
+      "https://broncosports.com/documents/2021/8/25/Prohibited_Items.pdf"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://broncosports.com/sports/2025/8/12/albertsons-stadium-fan-guide",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 12 × 6 inches",
+        "source_url": "https://broncosports.com/sports/2025/8/12/albertsons-stadium-fan-guide",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "6.5 × 4.5 inches",
+        "source_url": "https://broncosports.com/sports/2025/8/12/albertsons-stadium-fan-guide",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://broncosports.com/documents/2021/8/25/Prohibited_Items.pdf",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://broncosports.com/sports/2025/8/12/albertsons-stadium-fan-guide",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "boston-college",
@@ -311,9 +420,9 @@
     "team_slug": "byu",
     "stadium": "LaVell Edwards Stadium",
     "city": "Provo, UT",
-    "address": "1700 N Canyon Road, Provo, UT 84604",
+    "address": "1700 N Canyon Road, Provo, UT",
     "capacity": 62073,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "LaVell Edwards Stadium has a no-bag policy. Small clutch bags no larger than 5 × 8 × 1 inches, with or without a handle or strap, are permitted. Medically necessary items, including diaper bags, are permitted after inspection; one bag per person.",
     "parking": "Campus lots around the stadium are permit-controlled.",
     "transit": "UTA FrontRunner to Provo plus UVX/bus connections serve campus.",
     "tailgating": "Tailgating is allowed in designated lots. Alcohol rules follow university policy.",
@@ -323,8 +432,44 @@
     "last_verified": "2026-09-07",
     "sources": [
       "https://byucougars.com/",
-      "https://en.wikipedia.org/wiki/LaVell_Edwards_Stadium"
-    ]
+      "https://byucougars.com/athletic-facilities",
+      "https://byucougars.com/lavell-edwards-stadium-policies",
+      "https://map.byu.edu/?layer=parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://byucougars.com/lavell-edwards-stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "5 × 8 × 1 inches",
+        "source_url": "https://byucougars.com/lavell-edwards-stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://byucougars.com/lavell-edwards-stadium-policies#prohibited",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "120 minutes prior to the published start time",
+        "source_url": "https://byucougars.com/lavell-edwards-stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "62,073",
+        "source_url": "https://byucougars.com/athletic-facilities",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://map.byu.edu/?layer=parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1700 N Canyon Road, Provo, UT",
+        "source_url": "https://map.byu.edu/",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "california",
@@ -351,18 +496,38 @@
     "city": "Mount Pleasant, MI",
     "address": "1280 E Campus Drive, Mount Pleasant, MI 48858",
     "capacity": 35127,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around Kelly/Shorts are managed by CMU Athletics.",
     "transit": "Limited city transit. Official lots are the primary option.",
     "tailgating": "Tailgating is allowed in designated lots under Chippewa Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://cmuchippewas.com/",
-      "https://en.wikipedia.org/wiki/Kelly/Shorts_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Kelly/Shorts_Stadium",
+      "https://cmuchippewas.com/sports/2021/9/11/game-day-information"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://cmuchippewas.com/sports/2021/9/11/game-day-information",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://cmuchippewas.com/sports/2021/9/11/game-day-information",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://cmuchippewas.com/sports/2021/9/11/game-day-information",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://cmuchippewas.com/sports/2021/9/11/game-day-information",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "charlotte",
@@ -370,18 +535,43 @@
     "city": "Charlotte, NC",
     "address": "801 Burton Fales Drive, Charlotte, NC 28262",
     "capacity": 15314,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots next to the stadium are managed by Charlotte Athletics.",
     "transit": "CATS buses serve UNC Charlotte. LYNX does not stop at the stadium.",
     "tailgating": "Tailgating is permitted in designated lots under 49ers Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://charlotte49ers.com/",
-      "https://en.wikipedia.org/wiki/Jerry_Richardson_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Jerry_Richardson_Stadium",
+      "https://charlotte49ers.com/sports/2021/7/16/game-day-information"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://charlotte49ers.com/sports/2021/7/16/game-day-information",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://charlotte49ers.com/sports/2021/7/16/game-day-information",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://charlotte49ers.com/sports/2021/7/16/game-day-information",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://charlotte49ers.com/sports/2021/7/16/game-day-information",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://charlotte49ers.com/sports/2021/7/16/game-day-information",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "cincinnati",
@@ -427,18 +617,44 @@
     "city": "Conway, SC",
     "address": "100 Stadium Drive, Conway, SC 29526",
     "capacity": 21000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Coastal Carolina ticketed venues permit clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small clutch bags no larger than 4.5 × 6.5 inches.",
     "parking": "Lots around Brooks Stadium are managed by Coastal Carolina Athletics.",
     "transit": "Coast RTA buses serve the area. Most fans use official lots.",
     "tailgating": "Tailgating is allowed in designated lots under Chanticleer Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Gate opening times and official capacity are not stated on the Coastal Carolina pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://goccusports.com/",
-      "https://en.wikipedia.org/wiki/Brooks_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Brooks_Stadium",
+      "https://goccusports.com/sports/2018/5/24/clearbag",
+      "https://goccusports.com/sports/2026/8/17/2025-football-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://goccusports.com/sports/2018/5/24/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://goccusports.com/sports/2018/5/24/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://goccusports.com/sports/2018/5/24/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://goccusports.com/sports/2018/5/24/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://goccusports.com/sports/2026/8/17/2025-football-parking",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "colorado",
@@ -465,18 +681,38 @@
     "city": "Fort Collins, CO",
     "address": "700 W Pitkin Street, Fort Collins, CO 80521",
     "capacity": 41000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots around Canvas Stadium are managed by Colorado State Athletics.",
     "transit": "Transfort buses serve campus.",
     "tailgating": "Tailgating is permitted in designated lots under Ram Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Moved from the Mountain West to the Pac-12 for 2026. Also listed as Sonny Lubick Field at Canvas Stadium.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://csurams.com/",
-      "https://en.wikipedia.org/wiki/Canvas_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Canvas_Stadium",
+      "https://csurams.com/sports/2020/7/13/Clear-Bag-Policy"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://csurams.com/sports/2020/7/13/Clear-Bag-Policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://csurams.com/sports/2020/7/13/Clear-Bag-Policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://csurams.com/sports/2020/7/13/Clear-Bag-Policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://csurams.com/sports/2020/7/13/Clear-Bag-Policy",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "delaware",
@@ -560,18 +796,44 @@
     "city": "Boca Raton, FL",
     "address": "777 Glades Road, Boca Raton, FL 33431",
     "capacity": 30000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Boca Raton Bowl game-day policy: bags that are clear plastic, vinyl, or PVC up to 12 × 6 × 12 inches or a one-gallon plastic freezer bag; small clutch bags no larger than 6.5 × 4.5 inches.",
     "parking": "Campus lots around the stadium are managed by FAU Athletics.",
     "transit": "Palm Tran buses serve campus. Most fans use official lots.",
     "tailgating": "Tailgating is permitted in designated lots under Owl Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Also listed as Howard Schnellenberger Field at Flagler Credit Union Stadium.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry values are published by the Boca Raton Bowl on its game-day guide for the bowl game at Flagler Credit Union Stadium, as the bowl's own page states the event policy. Gate opening times and official capacity are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://fausports.com/",
-      "https://en.wikipedia.org/wiki/FAU_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/FAU_Stadium",
+      "https://bocaratonbowl.com/game-day-guide/",
+      "https://fausports.com/facilities/fau-football-stadium/79"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://bocaratonbowl.com/game-day-guide/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://bocaratonbowl.com/game-day-guide/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "6.5 × 4.5 inches",
+        "source_url": "https://bocaratonbowl.com/game-day-guide/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://bocaratonbowl.com/game-day-guide/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://bocaratonbowl.com/game-day-guide/",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "fiu",
@@ -598,19 +860,50 @@
     "city": "Gainesville, FL",
     "address": "157 Gale Lemerand Drive, Gainesville, FL 32611",
     "capacity": 88548,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Gator Athletics parking lots and garages require permits or prepaid passes published on the official gameday page.",
     "transit": "RTS and university game-day shuttles serve campus from designated park-and-ride lots.",
     "tailgating": "Tailgating is allowed in designated lots. Tent and alcohol rules are in the official Florida gameday guide.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://floridagators.com/",
       "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
-      "https://www.secsports.com/clearbag"
-    ]
+      "https://www.secsports.com/clearbag",
+      "https://floridagators.com/sports/2015/12/10/_gameday_prohibited_items_",
+      "https://floridagators.com/sports/2015/12/10/_facilities_parking_"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://floridagators.com/sports/2015/12/10/_gameday_prohibited_items_",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://floridagators.com/sports/2015/12/10/_gameday_prohibited_items_",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://floridagators.com/sports/2015/12/10/_gameday_prohibited_items_",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://floridagators.com/sports/2015/12/10/_gameday_prohibited_items_",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates open 90 minutes prior to kickoff",
+        "source_url": "https://floridagators.com/sports/2015/12/10/_gameday_prohibited_items_",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://floridagators.com/sports/2015/12/10/_facilities_parking_",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "florida-state",
@@ -618,18 +911,48 @@
     "city": "Tallahassee, FL",
     "address": "403 Stadium Drive W, Tallahassee, FL 32304",
     "capacity": 67277,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around Doak Campbell are permit or prepaid through FSU Athletics.",
     "transit": "StarMetro and university shuttles operate published gameday routes.",
     "tailgating": "Tailgating is permitted in designated lots under Seminole Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Official FSU facility page lists capacity at 67,277 after the 2024-25 renovation. Pre-renovation capacity was 79,560.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://seminoles.com/sports/2026/1/16/doak-campbell-stadium",
-      "https://en.wikipedia.org/wiki/Doak_Campbell_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Doak_Campbell_Stadium",
+      "https://seminoles.com/sports/2023/6/21/fsu-clear-bag-policy-prohibited-item-list"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://seminoles.com/sports/2023/6/21/fsu-clear-bag-policy-prohibited-item-list",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://seminoles.com/sports/2023/6/21/fsu-clear-bag-policy-prohibited-item-list",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://seminoles.com/sports/2023/6/21/fsu-clear-bag-policy-prohibited-item-list",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://seminoles.com/sports/2023/6/21/fsu-clear-bag-policy-prohibited-item-list",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates open two hours prior to kickoff",
+        "source_url": "https://seminoles.com/sports/2023/6/21/fsu-clear-bag-policy-prohibited-item-list",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://seminoles.com/sports/2023/6/21/fsu-clear-bag-policy-prohibited-item-list",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "fresno-state",
@@ -637,18 +960,43 @@
     "city": "Fresno, CA",
     "address": "1620 E Bulldog Lane, Fresno, CA 93710",
     "capacity": 40727,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around the stadium are managed by Fresno State Athletics.",
     "transit": "FAX buses serve campus.",
     "tailgating": "Tailgating is allowed in designated lots under Bulldog Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Moved from the Mountain West to the Pac-12 for 2026. Also known as Bulldog Stadium.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gobulldogs.com/",
-      "https://en.wikipedia.org/wiki/Valley_Children%27s_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Valley_Children%27s_Stadium",
+      "https://gobulldogs.com/sports/2021/7/25/gameday-info-vcs"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://gobulldogs.com/sports/2021/7/25/gameday-info-vcs",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://gobulldogs.com/sports/2021/7/25/gameday-info-vcs",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://gobulldogs.com/sports/2021/7/25/gameday-info-vcs",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://gobulldogs.com/sports/2021/7/25/gameday-info-vcs",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://gobulldogs.com/sports/2021/7/25/gameday-info-vcs",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "georgia",
@@ -676,18 +1024,43 @@
     "city": "Statesboro, GA",
     "address": "203 Lanier Drive, Statesboro, GA 30458",
     "capacity": 25000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots around Paulson Stadium are managed by Georgia Southern Athletics.",
     "transit": "Limited city transit. Official lots are the primary option.",
     "tailgating": "Tailgating is permitted in designated lots under Eagle Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gseagles.com/",
-      "https://en.wikipedia.org/wiki/Paulson_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Paulson_Stadium",
+      "https://gseagles.com/sports/2017/6/19/clear-bag-policy?id=258"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://gseagles.com/sports/2017/6/19/clear-bag-policy?id=258",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://gseagles.com/sports/2017/6/19/clear-bag-policy?id=258",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://gseagles.com/sports/2017/6/19/clear-bag-policy?id=258",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://gseagles.com/sports/2017/6/19/clear-bag-policy?id=258",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://gseagles.com/sports/2017/6/19/clear-bag-policy?id=258",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "georgia-state",
@@ -733,18 +1106,43 @@
     "city": "Honolulu, HI",
     "address": "1337 Lower Campus Road, Honolulu, HI 96822",
     "capacity": 15194,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Clarence T.C. Ching Athletics Complex allows one clear bag no larger than 12 × 6 × 12 inches per person, with exceptions for a 5.5 × 8.5 inch or 3 × 4 inch clutch purse.",
     "parking": "Campus lots around the Ching Complex are limited. Official UH Athletics parking instructions are published per game.",
     "transit": "TheBus serves the Manoa campus. No rail station at the stadium.",
     "tailgating": "Tailgating space is limited on the Manoa campus. Follow the official Rainbow Warrior gameday guide.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Temporary on-campus venue while a new Aloha Stadium is planned. A replacement Aloha Stadium is projected around 2029.",
-    "last_verified": "2026-09-07",
+    "notes": "The Hawaii game-day information page publishes the clear bag policy, prohibited items, and parking information in one document; it lists two permitted clutch purse dimensions. Gate opening times and official capacity are not stated on the page and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://hawaiiathletics.com/",
-      "https://en.wikipedia.org/wiki/Clarence_T._C._Ching_Athletics_Complex"
-    ]
+      "https://en.wikipedia.org/wiki/Clarence_T._C._Ching_Athletics_Complex",
+      "https://hawaiiathletics.com/sports/2021/8/15/clarence-t-c-ching-athletics-complex-game-day-information.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://hawaiiathletics.com/sports/2021/8/15/clarence-t-c-ching-athletics-complex-game-day-information.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://hawaiiathletics.com/sports/2021/8/15/clarence-t-c-ching-athletics-complex-game-day-information.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "5.5 × 8.5 inches or 3 × 4 inches",
+        "source_url": "https://hawaiiathletics.com/sports/2021/8/15/clarence-t-c-ching-athletics-complex-game-day-information.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://hawaiiathletics.com/sports/2021/8/15/clarence-t-c-ching-athletics-complex-game-day-information.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://hawaiiathletics.com/sports/2021/8/15/clarence-t-c-ching-athletics-complex-game-day-information.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "houston",
@@ -771,18 +1169,44 @@
     "city": "Champaign, IL",
     "address": "1402 S 1st Street, Champaign, IL 61820",
     "capacity": 60670,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots near the stadium are permit or prepaid through Illinois Athletics.",
     "transit": "MTD buses serve campus. Game-day shuttle details appear on the official gameday page.",
     "tailgating": "Tailgating is allowed in designated lots under university rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Memorial Stadium was renamed Gies Memorial Stadium.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://fightingillini.com/",
-      "https://en.wikipedia.org/wiki/Memorial_Stadium_(Champaign)"
-    ]
+      "https://en.wikipedia.org/wiki/Memorial_Stadium_(Champaign)",
+      "https://fightingillini.com/sports/2018/8/10/clear-bag-policy",
+      "https://fightingillini.com/sports/2015/11/30/sfc_fanguide#parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://fightingillini.com/sports/2018/8/10/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://fightingillini.com/sports/2018/8/10/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 7 inches",
+        "source_url": "https://fightingillini.com/sports/2018/8/10/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://fightingillini.com/sports/2018/8/10/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://fightingillini.com/sports/2015/11/30/sfc_fanguide#parking",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "indiana",
@@ -828,18 +1252,43 @@
     "city": "Ames, IA",
     "address": "1798 S 4th Street, Ames, IA 50010",
     "capacity": 61500,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots south of campus are permit-controlled through Iowa State Athletics.",
     "transit": "CyRide buses serve the stadium area.",
     "tailgating": "Tailgating is allowed in designated lots under Cyclone Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://cyclones.com/",
-      "https://en.wikipedia.org/wiki/Jack_Trice_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Jack_Trice_Stadium",
+      "https://cyclones.com/feature/Gameday-Hospitality2"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://cyclones.com/feature/Gameday-Hospitality2",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://cyclones.com/feature/Gameday-Hospitality2",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://cyclones.com/feature/Gameday-Hospitality2",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates open 90 minutes prior to kickoff",
+        "source_url": "https://cyclones.com/feature/Gameday-Hospitality2",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://cyclones.com/feature/Gameday-Hospitality2",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "jacksonville-state",
@@ -866,18 +1315,43 @@
     "city": "Harrisonburg, VA",
     "address": "250 E Grace Street, Harrisonburg, VA 22807",
     "capacity": 24877,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around Bridgeforth Stadium are managed by JMU Athletics.",
     "transit": "Harrisonburg Transit buses serve campus.",
     "tailgating": "Tailgating is permitted in designated lots under Duke Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://jmusports.com/",
-      "https://en.wikipedia.org/wiki/Bridgeforth_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Bridgeforth_Stadium",
+      "https://jmusports.com/sports/2020/6/25/game-day-shuttles.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://jmusports.com/sports/2020/6/25/game-day-shuttles.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://jmusports.com/sports/2020/6/25/game-day-shuttles.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://jmusports.com/sports/2020/6/25/game-day-shuttles.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://jmusports.com/sports/2020/6/25/game-day-shuttles.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://jmusports.com/sports/2020/6/25/game-day-shuttles.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "kansas",
@@ -885,18 +1359,43 @@
     "city": "Lawrence, KS",
     "address": "1101 Mississippi Street, Lawrence, KS 66045",
     "capacity": 41525,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots near the stadium are managed by Kansas Athletics.",
     "transit": "Lawrence Transit serves campus. Game-day shuttles are posted when offered.",
     "tailgating": "Tailgating is permitted in designated lots. Ongoing stadium work can close some traditional spaces.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Stadium renovation work has changed capacity and concourse access in recent seasons. Confirm the 2026 listed capacity and lot map before you travel.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://kuathletics.com/",
-      "https://en.wikipedia.org/wiki/David_Booth_Kansas_Memorial_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/David_Booth_Kansas_Memorial_Stadium",
+      "https://kuathletics.com/sports/2024/4/9/clear-bag-policy.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://kuathletics.com/sports/2024/4/9/clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://kuathletics.com/sports/2024/4/9/clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "6 × 9 inches",
+        "source_url": "https://kuathletics.com/sports/2024/4/9/clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://kuathletics.com/sports/2024/4/9/clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://kuathletics.com/sports/2024/4/9/clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "kansas-state",
@@ -1078,18 +1577,43 @@
     "city": "Huntington, WV",
     "address": "2001 3rd Avenue, Huntington, WV 25703",
     "capacity": 30475,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots around Edwards Stadium are managed by Marshall Athletics.",
     "transit": "TTA buses serve Huntington. Most fans use official lots.",
     "tailgating": "Tailgating is allowed in designated lots under Thundering Herd Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://herdzone.com/",
-      "https://en.wikipedia.org/wiki/Joan_C._Edwards_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Joan_C._Edwards_Stadium",
+      "https://herdzone.com/sports/2023/5/31/clear-bag-policy"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://herdzone.com/sports/2023/5/31/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://herdzone.com/sports/2023/5/31/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://herdzone.com/sports/2023/5/31/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://herdzone.com/sports/2023/5/31/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://herdzone.com/sports/2023/5/31/clear-bag-policy",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "maryland",
@@ -1097,18 +1621,43 @@
     "city": "College Park, MD",
     "address": "90 Stadium Drive, College Park, MD 20742",
     "capacity": 51802,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots and the Xfinity Center area are used on gameday. Permits are sold through Maryland Athletics.",
     "transit": "WMATA Green Line to College Park and campus Shuttle-UM are the primary transit options.",
     "tailgating": "Tailgating is permitted in designated lots. Metro-adjacent lots have tighter time windows.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Capacity figures vary by source between about 46,185 and 51,802 after recent seating changes. Confirm on the official facility page.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://umterps.com/",
-      "https://en.wikipedia.org/wiki/SECU_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/SECU_Stadium",
+      "https://umterps.com/sports/2019/8/19/clear-bag-policy"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://umterps.com/sports/2019/8/19/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://umterps.com/sports/2019/8/19/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://umterps.com/sports/2019/8/19/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://umterps.com/sports/2019/8/19/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://umterps.com/sports/2019/8/19/clear-bag-policy",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "memphis",
@@ -1116,26 +1665,53 @@
     "city": "Memphis, TN",
     "address": "393 S Dudley Street, Memphis, TN 38104",
     "capacity": 58325,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Simmons Bank Liberty Stadium enforces a clear bag policy: clear bags and totes up to 12 × 6 × 12 inches, and small clutches or purses up to 5 × 7 inches.",
     "parking": "Stadium lots at the Mid-South Fairgrounds are sold through Memphis Athletics and the venue.",
     "transit": "MATA buses serve the fairgrounds area. No dedicated rail station.",
     "tailgating": "Tailgating is allowed in designated stadium lots under Tiger Athletics and venue rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Off-campus municipal stadium. Capacity listings vary by configuration; some 2026 tables use 50,000.",
-    "last_verified": "2026-09-07",
+    "notes": "The stadium's published policy permits small clutches and purses up to 5 × 7 inches, smaller than the 4.5 × 6.5 inch standard at most venues. The Liberty Bowl's own game-day pages publish the same sizes for the bowl game. Gate opening times are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gotigersgo.com/",
-      "https://en.wikipedia.org/wiki/Simmons_Bank_Liberty_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Simmons_Bank_Liberty_Stadium",
+      "https://www.simmonsbankstadium.com/building-policies/",
+      "https://gotigersgo.com/facilities/simmons-bank-liberty-stadium/8?path=football"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.simmonsbankstadium.com/building-policies/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.simmonsbankstadium.com/building-policies/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "5 × 7 inches",
+        "source_url": "https://www.simmonsbankstadium.com/building-policies/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.simmonsbankstadium.com/building-policies/",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "58,325",
+        "source_url": "https://gotigersgo.com/facilities/simmons-bank-liberty-stadium/8?path=football",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "miami-fl",
     "stadium": "Hard Rock Stadium",
     "city": "Miami Gardens, FL",
-    "address": "347 Don Shula Drive, Miami Gardens, FL 33056",
-    "capacity": 64767,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "address": "347 Don Shula Dr, Miami Gardens, FL 33056",
+    "capacity": null,
+    "clear_bag": "Hard Rock Stadium permits clear plastic bags up to 12 × 6 × 12 inches and small bags or fanny packs up to 4.5 × 6.5 inches. Diaper bags are permitted and subject to search.",
     "parking": "Hard Rock Stadium lots are sold through the stadium and Miami Athletics. Lot prices are published per event by the venue.",
     "transit": "Official stadium shuttles from park-and-ride sites are posted per game. No direct Metrorail station at the stadium.",
     "tailgating": "Tailgating is allowed in designated stadium lots under Hard Rock Stadium rules.",
@@ -1145,8 +1721,44 @@
     "last_verified": "2026-09-07",
     "sources": [
       "https://miamihurricanes.com/",
-      "https://en.wikipedia.org/wiki/Hard_Rock_Stadium"
-    ]
+      "https://www.hardrockstadium.com/stadium-policy/",
+      "https://www.hardrockstadium.com/a-z-guide/",
+      "https://www.hardrockstadium.com/parking/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.hardrockstadium.com/stadium-policy/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.hardrockstadium.com/stadium-policy/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.hardrockstadium.com/stadium-policy/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.hardrockstadium.com/a-z-guide/#faq_1-12773",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "90 minutes prior to kickoff for University of Miami games",
+        "source_url": "https://www.hardrockstadium.com/a-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.hardrockstadium.com/parking/",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "347 Don Shula Dr, Miami Gardens, FL 33056",
+        "source_url": "https://www.hardrockstadium.com/parking/",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "miami-oh",
@@ -1192,18 +1804,38 @@
     "city": "East Lansing, MI",
     "address": "325 W Shaw Lane, East Lansing, MI 48824",
     "capacity": 74866,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots require MSU Athletics permits or prepaid passes.",
     "transit": "CATA buses serve campus. Game-day shuttles from remote lots are posted when offered.",
     "tailgating": "Tailgating is permitted in designated lots under MSU Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://msuspartans.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
+      "https://msuspartans.com/sports/2022/8/26/michigan-state-athletics-clear-bag-policy"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://msuspartans.com/sports/2022/8/26/michigan-state-athletics-clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://msuspartans.com/sports/2022/8/26/michigan-state-athletics-clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://msuspartans.com/sports/2022/8/26/michigan-state-athletics-clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://msuspartans.com/sports/2022/8/26/michigan-state-athletics-clear-bag-policy",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "middle-tennessee",
@@ -1269,19 +1901,44 @@
     "city": "Columbia, MO",
     "address": "600 E Stadium Boulevard, Columbia, MO 65211",
     "capacity": 62500,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots near Memorial Stadium are permit or prepaid. Public options are listed on the official Mizzou parking map.",
     "transit": "Tiger Line and city buses serve campus. Game-day shuttle details appear on the official gameday page.",
     "tailgating": "Tailgating is allowed in designated lots, including Traditions Plaza-area spaces, under university rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Wikipedia 2026 list shows 65,000; some athletics materials still cite about 62,500. Confirm the current listed capacity on the official facility page.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://mutigers.com/",
       "https://en.wikipedia.org/wiki/Faurot_Field",
-      "https://www.secsports.com/clearbag"
-    ]
+      "https://www.secsports.com/clearbag",
+      "https://mutigers.com/mizzou-basketball-gameday-information"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://mutigers.com/mizzou-basketball-gameday-information",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://mutigers.com/mizzou-basketball-gameday-information",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://mutigers.com/mizzou-basketball-gameday-information",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://mutigers.com/mizzou-basketball-gameday-information",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://mutigers.com/mizzou-basketball-gameday-information",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "missouri-state",
@@ -1289,18 +1946,38 @@
     "city": "Springfield, MO",
     "address": "1070 E Grand Street, Springfield, MO 65897",
     "capacity": 17500,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Paid parking is available in Lots 18 and 22 and the BearPark South garage based on availability. Missouri State published advance parking at $15 per vehicle and game-day parking at $20 per vehicle for 2026, cashless on site.",
     "transit": "Limited campus transit. Most fans use official lots.",
     "tailgating": "BearFest Village tailgate space is reserved through Missouri State Athletics. Student tailgating is in Lot 24. Construction at McDonald Arena closes some nearby streets in 2026.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "First full FBS membership season in 2026 after a CUSA transition.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://missouristatebears.com/news/2026/8/7/tailgate-and-parking-updates-for-2026-football-season",
-      "https://en.wikipedia.org/wiki/Missouri_State_Bears_football"
-    ]
+      "https://en.wikipedia.org/wiki/Missouri_State_Bears_football",
+      "https://missouristatebears.com/documents/2025/7/9/ClearBagPolicy2025.pdf"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://missouristatebears.com/documents/2025/7/9/ClearBagPolicy2025.pdf",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://missouristatebears.com/documents/2025/7/9/ClearBagPolicy2025.pdf",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://missouristatebears.com/documents/2025/7/9/ClearBagPolicy2025.pdf",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://missouristatebears.com/documents/2025/7/9/ClearBagPolicy2025.pdf",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "navy",
@@ -1308,18 +1985,48 @@
     "city": "Annapolis, MD",
     "address": "550 Taylor Avenue, Annapolis, MD 21401",
     "capacity": 34000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Navy-Marine Corps Memorial Stadium permits clear bags no larger than 12 × 12 × 6 inches and small clutch purses no larger than 4.5 × 6.5 inches.",
     "parking": "Stadium lots are managed by Navy Athletics. Downtown Annapolis parking is separate and limited.",
     "transit": "No rail station at the stadium. Official shuttles from campus or remote lots are posted when offered.",
     "tailgating": "Tailgating is permitted in designated lots under Navy Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "The Navy gameday guide publishes the bag policy, prohibited items, parking, and the two-hour gate opening in one document. Official capacity is not stated in the guide and is left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://navysports.com/",
-      "https://en.wikipedia.org/wiki/Navy%E2%80%93Marine_Corps_Memorial_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Navy%E2%80%93Marine_Corps_Memorial_Stadium",
+      "https://navysports.com/sports/2018/7/23/sports-m-footbl-spec-rel-17-gameday-guide-html.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://navysports.com/sports/2018/7/23/sports-m-footbl-spec-rel-17-gameday-guide-html.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 12 × 6 inches",
+        "source_url": "https://navysports.com/sports/2018/7/23/sports-m-footbl-spec-rel-17-gameday-guide-html.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://navysports.com/sports/2018/7/23/sports-m-footbl-spec-rel-17-gameday-guide-html.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://navysports.com/sports/2018/7/23/sports-m-footbl-spec-rel-17-gameday-guide-html.aspx",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Two hours before kickoff for Navy home games; the Military Bowl has not published its own gate time",
+        "source_url": "https://navysports.com/sports/2018/7/23/sports-m-footbl-spec-rel-17-gameday-guide-html.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://navysports.com/sports/2018/7/23/sports-m-footbl-spec-rel-17-gameday-guide-html.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "nc-state",
@@ -1327,18 +2034,43 @@
     "city": "Raleigh, NC",
     "address": "4600 Trinity Road, Raleigh, NC 27607",
     "capacity": 56919,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots around Carter-Finley and the State Fairgrounds are used. Permits are sold through NC State Athletics.",
     "transit": "GoRaleigh and official shuttles from campus and remote lots operate on published routes.",
     "tailgating": "Tailgating is allowed in designated stadium and fairgrounds lots.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gopack.com/",
-      "https://en.wikipedia.org/wiki/Carter%E2%80%93Finley_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Carter%E2%80%93Finley_Stadium",
+      "https://gopack.com/sports/2022/8/10/gameday-central-all-sports"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://gopack.com/sports/2022/8/10/gameday-central-all-sports",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://gopack.com/sports/2022/8/10/gameday-central-all-sports",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "6.5 × 4.5 inches",
+        "source_url": "https://gopack.com/sports/2022/8/10/gameday-central-all-sports",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://gopack.com/sports/2022/8/10/gameday-central-all-sports",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://gopack.com/sports/2022/8/10/gameday-central-all-sports",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "nebraska",
@@ -1346,18 +2078,42 @@
     "city": "Lincoln, NE",
     "address": "1 Memorial Stadium, Lincoln, NE 68588",
     "capacity": 85458,
-    "clear_bag": "Nebraska Athletics allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small bag no larger than 4.5 x 6.5 inches. Medically necessary items are excepted after inspection.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Athletics lots surround Memorial Stadium. Permits are distributed through Nebraska Athletics.",
     "transit": "StarTran and walking from downtown Lincoln are the primary options.",
     "tailgating": "Tailgating is allowed in designated lots under Husker Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://huskers.com/clearbag",
       "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://huskers.com/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://huskers.com/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://huskers.com/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://huskers.com/clearbag",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://huskers.com/clearbag",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "nevada",
@@ -1365,18 +2121,43 @@
     "city": "Reno, NV",
     "address": "1664 N Virginia Street, Reno, NV 89503",
     "capacity": 27000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around Mackay Stadium are managed by Nevada Athletics.",
     "transit": "RTC Ride buses serve campus.",
     "tailgating": "Tailgating is permitted in designated lots under Wolf Pack Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://nevadawolfpack.com/",
-      "https://en.wikipedia.org/wiki/Mackay_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Mackay_Stadium",
+      "https://nevadawolfpack.com/sports/2018/10/30/lawlor-gameday-guide.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://nevadawolfpack.com/sports/2018/10/30/lawlor-gameday-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://nevadawolfpack.com/sports/2018/10/30/lawlor-gameday-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://nevadawolfpack.com/sports/2018/10/30/lawlor-gameday-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://nevadawolfpack.com/sports/2018/10/30/lawlor-gameday-guide.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://nevadawolfpack.com/sports/2018/10/30/lawlor-gameday-guide.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "new-mexico",
@@ -1384,18 +2165,39 @@
     "city": "Albuquerque, NM",
     "address": "1111 University Boulevard SE, Albuquerque, NM 87106",
     "capacity": 39224,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "University Stadium events require clear bags no larger than 12 × 6 × 12 inches or a gallon-sized freezer bag; palm-sized clutch purses or wallets must also be clear under the policy in effect since July 2024.",
     "parking": "Lots around University Stadium are managed by New Mexico Athletics.",
     "transit": "ABQ RIDE buses serve the south campus area.",
     "tailgating": "Tailgating is allowed in designated lots under Lobo Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "New Mexico requires clutch purses to be clear as well, and no numeric clutch dimension is published, so the clutch size field is left empty. Gate opening times and official capacity are not stated on the pages reviewed.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://golobos.com/",
-      "https://en.wikipedia.org/wiki/University_Stadium_(Albuquerque)"
-    ]
+      "https://en.wikipedia.org/wiki/University_Stadium_(Albuquerque)",
+      "https://golobos.com/clear-bag-policy/",
+      "https://golobos.com/football-gameday"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://golobos.com/clear-bag-policy/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://golobos.com/clear-bag-policy/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://golobos.com/clear-bag-policy/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://golobos.com/football-gameday",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "new-mexico-state",
@@ -1518,18 +2320,43 @@
     "city": "Notre Dame, IN",
     "address": "2000 Moose Krause Circle, Notre Dame, IN 46556",
     "capacity": 77622,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots are assigned through Notre Dame Athletics. Many visitors use official off-campus lots.",
     "transit": "Transpo buses serve the area. South Shore Line to South Bend plus a shuttle or rideshare is an option.",
     "tailgating": "Tailgating is permitted in designated lots under university rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Notre Dame is an FBS independent. The Sept. 6, 2026 game vs. Wisconsin is scheduled at Lambeau Field, not Notre Dame Stadium.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://und.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
+      "https://und.com/fbgameday/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://und.com/fbgameday/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://und.com/fbgameday/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://und.com/fbgameday/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://und.com/fbgameday/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://und.com/fbgameday/",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "ohio",
@@ -1575,19 +2402,45 @@
     "city": "Norman, OK",
     "address": "180 W Brooks Street, Norman, OK 73019",
     "capacity": 80126,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "OU Athletics lots require permits or prepaid passes. Maps are published on the official gameday page.",
     "transit": "EMBARK Norman and campus shuttles may operate on gameday; check the official transportation listing.",
     "tailgating": "The OU Traditions area and designated lots allow tailgating under university time and alcohol rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://soonersports.com/",
       "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
-      "https://www.secsports.com/clearbag"
-    ]
+      "https://www.secsports.com/clearbag",
+      "https://soonersports.com/sports/2023/7/25/clear-bag-policy-gameday-page",
+      "https://soonersports.com/sports/2026/8/19/game-day-parking-and-traffic"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://soonersports.com/sports/2023/7/25/clear-bag-policy-gameday-page",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://soonersports.com/sports/2023/7/25/clear-bag-policy-gameday-page",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "7.5 × 5.5 inches",
+        "source_url": "https://soonersports.com/sports/2023/7/25/clear-bag-policy-gameday-page",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://soonersports.com/sports/2023/7/25/clear-bag-policy-gameday-page",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://soonersports.com/sports/2026/8/19/game-day-parking-and-traffic",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "oklahoma-state",
@@ -1691,19 +2544,49 @@
     "city": "University Park, PA",
     "address": "1 Beaver Stadium, University Park, PA 16802",
     "capacity": 106304,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots on the University Park campus are color-coded and permit-controlled. RV and general parking maps are published by Penn State Athletics.",
     "transit": "CATA Campus Loop and game-day shuttles from remote lots operate on published routes.",
     "tailgating": "Tailgating is permitted in designated lots. Hours and tent rules are in the official gameday guide.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "A multi-year renovation runs through 2027. Official 2025 listed capacity was 106,304. Athletics officials said west-side upper seating could push 2026 capacity toward about 109,000 later in the season. Confirm the listed figure for your game date.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gopsusports.com/",
       "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
-      "https://onwardstate.com/2026/06/25/beaver-stadium-capacity-to-approach-109000-for-2026-27-season/"
-    ]
+      "https://onwardstate.com/2026/06/25/beaver-stadium-capacity-to-approach-109000-for-2026-27-season/",
+      "https://gopsusports.com/gameday"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://gopsusports.com/gameday",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://gopsusports.com/gameday",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4 × 6 inches",
+        "source_url": "https://gopsusports.com/gameday",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://gopsusports.com/gameday",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates open 2 hours prior to kickoff",
+        "source_url": "https://gopsusports.com/gameday",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://gopsusports.com/gameday",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "pittsburgh",
@@ -1825,18 +2708,50 @@
     "city": "San Diego, CA",
     "address": "2101 Stadium Way, San Diego, CA 92108",
     "capacity": 35000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Snapdragon Stadium is a clear-bag-only venue: clear plastic or vinyl bags up to 12 × 6 × 12 inches or a one-gallon clear freezer bag, plus purses or clutches no larger than 4.5 × 6.5 inches.",
     "parking": "Snapdragon Stadium lots are sold through SDSU Athletics and the venue.",
     "transit": "MTS Green Line trolley to Stadium station is the primary rail option.",
     "tailgating": "Tailgating is allowed in designated stadium lots under Aztec Athletics and venue rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Moved from the Mountain West to the Pac-12 for 2026. Off-campus Mission Valley stadium.",
-    "last_verified": "2026-09-07",
+    "notes": "The published gate time applies to San Diego State football events; bowl games at Snapdragon Stadium may set their own timelines. Official capacity is not stated on the venue pages reviewed and is left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://goaztecs.com/",
-      "https://en.wikipedia.org/wiki/Snapdragon_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Snapdragon_Stadium",
+      "https://www.snapdragonstadium.com/visit/bag-policy",
+      "https://www.snapdragonstadium.com/visit/a-z-guide",
+      "https://www.snapdragonstadium.com/visit/directions-parking-and-transportation"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.snapdragonstadium.com/visit/bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.snapdragonstadium.com/visit/bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.snapdragonstadium.com/visit/bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.snapdragonstadium.com/visit/a-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "For SDSU football events, entry gates open 2 hours before kickoff",
+        "source_url": "https://www.snapdragonstadium.com/visit/directions-parking-and-transportation",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.snapdragonstadium.com/visit/directions-parking-and-transportation",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "san-jose-state",
@@ -1844,18 +2759,40 @@
     "city": "San Jose, CA",
     "address": "1257 S 10th Street, San Jose, CA 95112",
     "capacity": 18203,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots around CEFCU Stadium are managed by San Jose State Athletics.",
     "transit": "VTA light rail and buses serve campus.",
     "tailgating": "Tailgating is permitted in designated lots under Spartan Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://sjsuspartans.com/",
-      "https://en.wikipedia.org/wiki/CEFCU_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/CEFCU_Stadium",
+      "https://sjsuspartans.com/sjsu-clear-bag-policy",
+      "https://sjsuspartans.com/cefcu-prohibited-items",
+      "https://sjsuspartans.com/parking-tailgate"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://sjsuspartans.com/sjsu-clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://sjsuspartans.com/sjsu-clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://sjsuspartans.com/cefcu-prohibited-items",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://sjsuspartans.com/parking-tailgate",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "smu",
@@ -1863,18 +2800,35 @@
     "city": "University Park, TX",
     "address": "5800 Ownby Drive, Dallas, TX 75205",
     "capacity": 32000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Gerald J. Ford Stadium requires all bags to be clear plastic, vinyl, or PVC no larger than 12 × 6 × 12 inches or one-gallon clear plastic freezer bags; small clutch bags about the size of a hand are permitted without a published numeric size.",
     "parking": "Campus lots around Ford Stadium are managed by SMU Athletics.",
     "transit": "DART to Mockingbird Station plus a short ride or walk is the main rail option.",
     "tailgating": "The Boulevard and designated lots host tailgating under SMU rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "SMU publishes clutch bags only as about the size of a hand with no numeric dimension, so the clutch size field is left empty. Gate opening times, official capacity, and a dedicated parking page were not found on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://smumustangs.com/",
-      "https://en.wikipedia.org/wiki/Gerald_J._Ford_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Gerald_J._Ford_Stadium",
+      "https://smumustangs.com/sports/2024/10/31/smu-athletics-bag-policy",
+      "https://smumustangs.com/sports/2018/8/29/stadium-policies-gerald-j-ford-stadium"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://smumustangs.com/sports/2024/10/31/smu-athletics-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://smumustangs.com/sports/2024/10/31/smu-athletics-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://smumustangs.com/sports/2018/8/29/stadium-policies-gerald-j-ford-stadium",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "south-alabama",
@@ -1882,18 +2836,44 @@
     "city": "Mobile, AL",
     "address": "600 Stadium Drive, Mobile, AL 36688",
     "capacity": 25450,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Hancock Whitney Stadium permits clear plastic bags up to 12 × 6 × 12 inches, one-gallon clear resealable plastic storage bags, and small clutch bags or purses no larger than 4.5 × 6.5 inches.",
     "parking": "Lots around Hancock Whitney Stadium are managed by South Alabama Athletics.",
     "transit": "The Wave Transit buses serve campus. Most fans use official lots.",
     "tailgating": "Tailgating is allowed in designated lots under Jaguar Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Stadium gate opening times and official capacity are not stated on the South Alabama pages reviewed and are left empty; parking gates open at 7 a.m. on game day for tailgating.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://usajaguars.com/",
-      "https://en.wikipedia.org/wiki/Hancock_Whitney_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Hancock_Whitney_Stadium",
+      "https://usajaguars.com/feature/HWSGameDay",
+      "https://usajaguars.com/parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://usajaguars.com/feature/HWSGameDay",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://usajaguars.com/feature/HWSGameDay",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://usajaguars.com/feature/HWSGameDay",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://usajaguars.com/feature/HWSGameDay",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://usajaguars.com/feature/HWSGameDay",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "south-carolina",
@@ -1921,18 +2901,39 @@
     "city": "Tampa, FL",
     "address": "4201 N Dale Mabry Highway, Tampa, FL 33607",
     "capacity": 69218,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Raymond James Stadium enforces a no-bag policy for all events: only one small clutch purse no larger than 4.5 × 6.5 inches is permitted, and it does not have to be clear.",
     "parking": "Raymond James Stadium lots are sold through the venue and USF Athletics. Lot prices are published per event by the stadium.",
     "transit": "HART buses serve the stadium area. Official shuttles are posted when offered.",
     "tailgating": "Tailgating is allowed in designated stadium lots under Raymond James Stadium rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Final USF season at the off-campus NFL stadium. A new on-campus stadium is scheduled to open in 2027.",
-    "last_verified": "2026-09-07",
+    "notes": "Raymond James Stadium publishes a no-bag policy for all events, so no clear-bag size is listed. Storage lockers are available outside the stadium for a fee. Gate times and official capacity are not stated on the stadium's official pages and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gousfbulls.com/sports/football/schedule/text",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
+      "https://raymondjamesstadium.com/az-guide",
+      "https://raymondjamesstadium.com/parking-transportation"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://raymondjamesstadium.com/az-guide",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://raymondjamesstadium.com/az-guide",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://raymondjamesstadium.com/az-guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://raymondjamesstadium.com/parking-transportation",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "southern-miss",
@@ -1959,18 +2960,43 @@
     "city": "Stanford, CA",
     "address": "625 Nelson Road, Stanford, CA 94305",
     "capacity": 50424,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around Stanford Stadium are permit or prepaid.",
     "transit": "Caltrain to Palo Alto or Stanford plus Marguerite shuttles is the main option.",
     "tailgating": "Tailgating is permitted in designated lots under Stanford Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gostanford.com/",
-      "https://en.wikipedia.org/wiki/Stanford_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Stanford_Stadium",
+      "https://gostanford.com/stanford-football-gameday-central"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://gostanford.com/stanford-football-gameday-central",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://gostanford.com/stanford-football-gameday-central",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://gostanford.com/stanford-football-gameday-central",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://gostanford.com/stanford-football-gameday-central",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://gostanford.com/stanford-football-gameday-central",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "syracuse",
@@ -1997,18 +3023,44 @@
     "city": "Fort Worth, TX",
     "address": "2850 Stadium Drive, Fort Worth, TX 76129",
     "capacity": 47000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "TCU athletics facilities permit clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, clear drawstring bags up to 12 × 12 inches, one-gallon clear storage bags, and a small clutch purse no larger than 4.5 × 6.5 inches.",
     "parking": "Campus lots around the stadium are managed by TCU Athletics.",
     "transit": "Trinity Metro buses serve the area. Most fans drive to official lots.",
     "tailgating": "Tailgating is allowed in designated lots under Frog Club and athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Gate opening times and official capacity are not stated on the TCU pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gofrogs.com/",
-      "https://en.wikipedia.org/wiki/Amon_G._Carter_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Amon_G._Carter_Stadium",
+      "https://gofrogs.com/sports/2020/6/8/clear-bag-policy",
+      "https://tcufrogclub.com/sports/2021/11/15/football-game-day-parking.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://gofrogs.com/sports/2020/6/8/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://gofrogs.com/sports/2020/6/8/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://gofrogs.com/sports/2020/6/8/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://gofrogs.com/sports/2020/6/8/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://tcufrogclub.com/sports/2021/11/15/football-game-day-parking.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "temple",
@@ -2033,9 +3085,9 @@
     "team_slug": "tennessee",
     "stadium": "Neyland Stadium",
     "city": "Knoxville, TN",
-    "address": "1233 Pat Head Summitt Street, Knoxville, TN 37996",
+    "address": "1235 Phillip Fulmer Way SW, Knoxville, TN 37996",
     "capacity": 101915,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "Neyland Stadium limits fans to one clear plastic bag no larger than 12 × 6 × 12 inches or one one-gallon clear resealable plastic storage bag per person. A small clutch purse no larger than 4.5 × 6.5 inches is also permitted.",
     "parking": "Campus and Neyland Drive lots are assigned by UT Athletics. Volunteer Navy docking rules are separate and published by the university.",
     "transit": "Knoxville Trolley and game-day shuttles serve downtown and remote lots on published routes.",
     "tailgating": "Tailgating is allowed in designated lots and along the Volunteer Navy when space is assigned.",
@@ -2045,17 +3097,57 @@
     "last_verified": "2026-09-07",
     "sources": [
       "https://utsports.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
-      "https://www.secsports.com/clearbag"
-    ]
+      "https://utsports.com/facilities/neyland-stadium/54",
+      "https://utsports.com/sports/2019/7/29/football-gameday",
+      "https://utsports.com/sports/2026/7/29/2026-football-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://utsports.com/sports/2019/7/29/football-gameday#clearbag",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://utsports.com/sports/2019/7/29/football-gameday#clearbag",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://utsports.com/sports/2019/7/29/football-gameday#clearbag",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://utsports.com/sports/2019/7/23/gameday-central#prohibited-items",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "3 hours before kickoff",
+        "source_url": "https://utsports.com/sports/2019/7/29/football-gameday",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "101,915",
+        "source_url": "https://utsports.com/facilities/neyland-stadium/54",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://utsports.com/sports/2026/7/29/2026-football-parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1235 Phillip Fulmer Way SW, Knoxville, TN 37996",
+        "source_url": "https://utsports.com/facilities/neyland-stadium/54",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "texas",
     "stadium": "Darrell K Royal-Texas Memorial Stadium",
     "city": "Austin, TX",
-    "address": "2139 San Jacinto Boulevard, Austin, TX 78712",
+    "address": "2139 San Jacinto Blvd., Austin, TX 78712",
     "capacity": 100119,
-    "clear_bag": "SEC regular-season policy allows one clear plastic, vinyl, or PVC bag no larger than 12 x 6 x 12 inches, or one one-gallon clear freezer bag, plus one small clutch no larger than 4.5 x 6.5 inches. Medically necessary bags are excepted after inspection at a designated gate.",
+    "clear_bag": "Texas permits clear plastic bags not exceeding 12 × 6 × 12 inches and one-gallon clear resealable plastic storage bags. Clutch bags, purses, and wallets smaller than 4.5 × 6.5 inches are permitted.",
     "parking": "Campus garages and surface lots are permit or prepaid through Texas Athletics. Downtown garages are an option via city parking systems.",
     "transit": "CapMetro rail and buses serve campus. Game-day shuttle details are on the official gameday page.",
     "tailgating": "Designated campus lots allow tailgating under UT time, tent, and alcohol rules.",
@@ -2065,9 +3157,49 @@
     "last_verified": "2026-09-07",
     "sources": [
       "https://texassports.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
-      "https://www.secsports.com/clearbag"
-    ]
+      "https://texaslonghorns.com/sports/2013/7/24/facilities_0724133148",
+      "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide",
+      "https://texaslonghorns.com/sports/2026/1/27/parking-information"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-6",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-6",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-6",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide#accordion-button-7",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "2 hours before kickoff; eligible Big Ticket football students 3 hours before kickoff at ShopBack Gate",
+        "source_url": "https://texaslonghorns.com/sports/2026/2/10/football-fan-guide",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "100,119",
+        "source_url": "https://texaslonghorns.com/sports/2013/7/24/facilities_0724133148",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://texaslonghorns.com/sports/2026/1/27/parking-information",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "2139 San Jacinto Blvd., Austin, TX 78712",
+        "source_url": "https://texaslonghorns.com/sports/2013/7/24/facilities_0724133148",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "texas-am",
@@ -2114,18 +3246,48 @@
     "city": "Lubbock, TX",
     "address": "2526 6th Street, Lubbock, TX 79409",
     "capacity": 60229,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around the stadium are permit or prepaid through Texas Tech Athletics.",
     "transit": "Citibus serves campus. Game-day shuttle details appear on the official gameday page.",
     "tailgating": "Tailgating is permitted in designated lots under Red Raider Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Jones AT&T Stadium was renamed Galaxy Stadium beginning with the 2026 season.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://texastech.com/facilities/galaxy-stadium/2",
-      "https://en.wikipedia.org/wiki/Jones_AT%26T_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Jones_AT%26T_Stadium",
+      "https://texastech.com/clearbagpolicy"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://texastech.com/clearbagpolicy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://texastech.com/clearbagpolicy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://texastech.com/clearbagpolicy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://texastech.com/clearbagpolicy",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates open 90 minutes before kickoff",
+        "source_url": "https://texastech.com/clearbagpolicy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://texastech.com/clearbagpolicy",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "toledo",
@@ -2152,18 +3314,48 @@
     "city": "Troy, AL",
     "address": "5000 Veterans Stadium Drive, Troy, AL 36082",
     "capacity": 30470,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots around Veterans Memorial Stadium are managed by Troy Athletics.",
     "transit": "Limited city transit. Official lots are the primary option.",
     "tailgating": "Tailgating is allowed in designated lots under Trojan Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://troytrojans.com/",
-      "https://en.wikipedia.org/wiki/Veterans_Memorial_Stadium_(Troy_University)"
-    ]
+      "https://en.wikipedia.org/wiki/Veterans_Memorial_Stadium_(Troy_University)",
+      "https://troytrojans.com/gamedaycentral"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://troytrojans.com/gamedaycentral",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://troytrojans.com/gamedaycentral",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://troytrojans.com/gamedaycentral",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://troytrojans.com/gamedaycentral",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates open 90 minutes prior to kickoff",
+        "source_url": "https://troytrojans.com/gamedaycentral",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://troytrojans.com/gamedaycentral",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "tulane",
@@ -2190,18 +3382,44 @@
     "city": "Tulsa, OK",
     "address": "3112 E 8th Street, Tulsa, OK 74104",
     "capacity": 30000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots near Chapman Stadium are managed by Tulsa Athletics.",
     "transit": "Tulsa Transit buses serve the area. Most fans use official lots.",
     "tailgating": "Tailgating is permitted in designated lots under Hurricane Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Some listings still use a 30,000 reduced capacity after earlier renovations.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://tulsahurricane.com/",
-      "https://en.wikipedia.org/wiki/Skelly_Field_at_H.A._Chapman_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Skelly_Field_at_H.A._Chapman_Stadium",
+      "https://tulsahurricane.com/sports/2019/6/17/clear-bag-policy",
+      "https://tulsahurricane.com/sports/2022/8/30/2022-champions-fund-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://tulsahurricane.com/sports/2019/6/17/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://tulsahurricane.com/sports/2019/6/17/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://tulsahurricane.com/sports/2019/6/17/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://tulsahurricane.com/sports/2019/6/17/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://tulsahurricane.com/sports/2022/8/30/2022-champions-fund-parking",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "uab",
@@ -2209,18 +3427,45 @@
     "city": "Birmingham, AL",
     "address": "2100 Gold Service Place, Birmingham, AL 35203",
     "capacity": 47100,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Protective Stadium allows one clear plastic, vinyl, or PVC bag per guest up to 12 × 6 × 12 inches; non-clear bags are allowed only if smaller than 5 × 7 inches.",
     "parking": "Stadium and downtown decks serve Protective Stadium. Official maps are published per event.",
     "transit": "BJCTA buses serve downtown. Walking from the Birmingham Civil Rights District is possible.",
     "tailgating": "Tailgating follows Protective Stadium and city rules rather than a large campus lot system.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Off-campus downtown stadium.",
-    "last_verified": "2026-09-07",
+    "notes": "Bag values are from Protective Stadium's own bag-policy page, which permits non-clear bags only smaller than 5 × 7 inches; UAB's Blazer Gameday pages publish the same clear-bag dimensions for Blazers home games. Gate opening times and official capacity are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://uabsports.com/",
-      "https://en.wikipedia.org/wiki/Protective_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Protective_Stadium",
+      "https://protectivestadium.com/bag-policy-and-prohibited-items/",
+      "https://protectivestadium.com/directions-and-parking/",
+      "https://blazergameday.com/prohibited-items"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://protectivestadium.com/bag-policy-and-prohibited-items/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://protectivestadium.com/bag-policy-and-prohibited-items/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "5 × 7 inches",
+        "source_url": "https://protectivestadium.com/bag-policy-and-prohibited-items/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://protectivestadium.com/bag-policy-and-prohibited-items/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://protectivestadium.com/directions-and-parking/",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "ucf",
@@ -2228,26 +3473,53 @@
     "city": "Orlando, FL",
     "address": "4465 Knights Victory Way, Orlando, FL 32816",
     "capacity": 44206,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "UCF football games are clear-bags-only: clear plastic bags up to 12 × 6 × 12 inches or one-gallon clear resealable plastic storage bags; small clutch bags or purses up to 4.5 × 6.5 inches do not have to be clear.",
     "parking": "Campus lots around the stadium are managed by UCF Athletics.",
     "transit": "Lynx buses serve campus. Most fans use official lots.",
     "tailgating": "Tailgating is allowed in designated lots, including the Bounce House village areas, under Knight Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Formerly FBC Mortgage Stadium / Bounce House.",
-    "last_verified": "2026-09-07",
+    "notes": "No bag check service is provided at UCF football games. Gate opening times and official capacity are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://ucfknights.com/",
-      "https://en.wikipedia.org/wiki/FBC_Mortgage_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/FBC_Mortgage_Stadium",
+      "https://ucfknights.com/approved-bags-items-and-metal-detection",
+      "https://ucfknights.com/2026-parking-information",
+      "https://ucfknights.com/2026-gameday-guide"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://ucfknights.com/approved-bags-items-and-metal-detection",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://ucfknights.com/approved-bags-items-and-metal-detection",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://ucfknights.com/approved-bags-items-and-metal-detection",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://ucfknights.com/approved-bags-items-and-metal-detection",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://ucfknights.com/2026-parking-information",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "ucla",
     "stadium": "Rose Bowl",
     "city": "Pasadena, CA",
     "address": "1001 Rose Bowl Drive, Pasadena, CA 91103",
-    "capacity": 89702,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "capacity": 90888,
+    "clear_bag": "The Rose Bowl permits clear plastic bags up to 12 × 6 × 12 inches, one-gallon plastic freezer bags, and clutches up to 4.5 × 6.5 inches. Diaper bags are permitted when accompanied by a child.",
     "parking": "Rose Bowl parking lots on the Brookside Golf Course and surrounding city lots are sold through the Rose Bowl and UCLA Athletics.",
     "transit": "Metro J Line and Pasadena Transit plus official shuttles from Old Pasadena are the published transit options.",
     "tailgating": "Tailgating is allowed in designated Rose Bowl lots under stadium and city rules. Lot opening times are published per event.",
@@ -2257,8 +3529,44 @@
     "last_verified": "2026-09-07",
     "sources": [
       "https://uclabruins.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+      "https://www.rosebowlstadium.com/clear-bag-policy",
+      "https://rosebowlgame.com/sports/2021/10/6/game-day-guide",
+      "https://www.rosebowlstadium.com/parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://rosebowlgame.com/sports/2021/10/4/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://rosebowlgame.com/sports/2021/10/4/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://rosebowlgame.com/sports/2021/10/4/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://rosebowlgame.com/sports/2021/10/6/game-day-guide",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "90,888",
+        "source_url": "https://www.rosebowlstadium.com/history",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.rosebowlstadium.com/parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1001 Rose Bowl Drive, Pasadena, California 91103",
+        "source_url": "https://www.rosebowlstadium.com/history",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "uconn",
@@ -2304,18 +3612,48 @@
     "city": "Hadley, MA",
     "address": "300 Stadium Drive, Hadley, MA 01035",
     "capacity": 17000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 14 × 6 × 14 inches.",
     "parking": "Lots around McGuirk Stadium are managed by UMass Athletics.",
     "transit": "PVTA buses serve the UMass campus and Hadley.",
     "tailgating": "Tailgating is permitted in designated lots under Minuteman Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Some listings cite expandable capacity to about 21,430. UMass plays in the MAC in 2026.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://umassathletics.com/",
-      "https://en.wikipedia.org/wiki/Warren_McGuirk_Alumni_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Warren_McGuirk_Alumni_Stadium",
+      "https://umassathletics.com/sports/2018/8/22/2018-football-gameday-101.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://umassathletics.com/sports/2018/8/22/2018-football-gameday-101.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "14 × 6 × 14 inches",
+        "source_url": "https://umassathletics.com/sports/2018/8/22/2018-football-gameday-101.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "5 × 8 inches",
+        "source_url": "https://umassathletics.com/sports/2018/8/22/2018-football-gameday-101.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://umassathletics.com/sports/2018/8/22/2018-football-gameday-101.aspx",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Stadium gates open 90 minutes prior to kickoff",
+        "source_url": "https://umassathletics.com/sports/2018/8/22/2018-football-gameday-101.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://umassathletics.com/sports/2018/8/22/2018-football-gameday-101.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "unlv",
@@ -2323,18 +3661,61 @@
     "city": "Paradise, NV",
     "address": "3333 Al Davis Way, Paradise, NV 89118",
     "capacity": 65000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Allegiant Stadium requires clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches. Small clutch bags, purses, or wallets up to 4.5 × 6.5 × 2 inches are also permitted.",
     "parking": "Allegiant Stadium lots and nearby hired lots are sold through the venue. Prices are published per event.",
     "transit": "RTC buses and official shuttles from the Strip are posted per event. No rail station at the stadium.",
     "tailgating": "Tailgating is limited at this NFL stadium. Follow Allegiant Stadium published rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "UNLV plays at the off-campus NFL stadium.",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text. The stadium hosts the Las Vegas Bowl on December 31 and the CFP National Championship on January 25; doors open 3 hours before kickoff for the championship. Bag and entry values are the venue operator’s publications, which apply to all events.",
     "last_verified": "2026-09-07",
     "sources": [
       "https://unlvrebels.com/",
-      "https://en.wikipedia.org/wiki/Allegiant_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Allegiant_Stadium",
+      "https://www.unlvtickets.com/rebel-football/fan-guide/",
+      "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
+      "https://www.allegiantstadium.com/plan-your-visit/a-z-guide",
+      "https://www.allegiantstadium.com/plan-your-visit/directions-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 × 2 inches",
+        "source_url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.allegiantstadium.com/plan-your-visit/bag-check-policy",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Doors open 3 hours before kickoff for the CFP National Championship (1:30 p.m. for the 4:30 p.m. PT kickoff)",
+        "source_url": "https://www.allegiantstadium.com/events/detail/2027-college-football-playoff-national-championship",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "65,000",
+        "source_url": "https://www.allegiantstadium.com/stadium/about-allegiant-stadium",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.allegiantstadium.com/plan-your-visit/directions-parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "3333 Al Davis Way, Las Vegas, NV 89118",
+        "source_url": "https://www.allegiantstadium.com/plan-your-visit/a-z-guide",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "usc",
@@ -2342,18 +3723,39 @@
     "city": "Los Angeles, CA",
     "address": "3911 S Figueroa Street, Los Angeles, CA 90037",
     "capacity": 77500,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Coliseum and Exposition Park lots are limited and often prepaid. USC Athletics publishes the official parking map.",
     "transit": "Metro E Line to Expo Park/USC is the primary rail option.",
     "tailgating": "Tailgating is restricted compared with campus venues. Follow Exposition Park and USC published rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://usctrojans.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
+      "https://usctrojans.com/sports/2020/7/16/usc-trojans-athletics-clear-bag-policy-coliseum-galen-center",
+      "https://usctrojans.com/sports/2021/8/25/usc-trojans-football-gameday-central-parking-transportation-coliseum"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://usctrojans.com/sports/2020/7/16/usc-trojans-athletics-clear-bag-policy-coliseum-galen-center",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://usctrojans.com/sports/2020/7/16/usc-trojans-athletics-clear-bag-policy-coliseum-galen-center",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://usctrojans.com/sports/2020/7/16/usc-trojans-athletics-clear-bag-policy-coliseum-galen-center",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://usctrojans.com/sports/2021/8/25/usc-trojans-football-gameday-central-parking-transportation-coliseum",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "utah",
@@ -2399,18 +3801,49 @@
     "city": "El Paso, TX",
     "address": "2701 Sun Bowl Drive, El Paso, TX 79968",
     "capacity": 51500,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "Sun Bowl Stadium is a clear-bag venue for the Sun Bowl game: clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small clutch bags up to 4.5 × 6.5 inches, as published by the Sun Bowl organization.",
     "parking": "Lots around the Sun Bowl are managed by UTEP Athletics.",
     "transit": "Sun Metro buses serve campus.",
     "tailgating": "Tailgating is allowed in designated lots under Miner Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Moved from Conference USA to the Mountain West for 2026.",
-    "last_verified": "2026-09-07",
+    "notes": "Bag sizes are published by the Sun Bowl organization on its stadium-policies page for the bowl game; UTEP's football gameday guide publishes the gate times and parking information for Miners home games but does not state numeric bag sizes. Official capacity is not stated on the pages reviewed.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://utepminers.com/sports/football/schedule/2026",
-      "https://en.wikipedia.org/wiki/Sun_Bowl_(stadium)"
-    ]
+      "https://en.wikipedia.org/wiki/Sun_Bowl_(stadium)",
+      "https://sunbowl.org/plan-your-game-day/stadium-policies",
+      "https://utepminers.com/sports/2020/9/2/football-gameday.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://sunbowl.org/plan-your-game-day/stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://sunbowl.org/plan-your-game-day/stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://sunbowl.org/plan-your-game-day/stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://sunbowl.org/plan-your-game-day/stadium-policies",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Premium seat entrances open 1.5 hours before kickoff and all other gates open one hour before kickoff for UTEP home games",
+        "source_url": "https://utepminers.com/sports/2020/9/2/football-gameday.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://utepminers.com/sports/2020/9/2/football-gameday.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "utsa",
@@ -2418,18 +3851,44 @@
     "city": "San Antonio, TX",
     "address": "100 Montana Street, San Antonio, TX 78203",
     "capacity": 64000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The Alamodome permits small bags or clutches up to 5.5 × 8.5 inches, clear fanny packs, backpacks, and plastic bags up to 12 × 6 × 12 inches, a 3 × 4 inch clutch purse, and one-gallon clear plastic storage bags for most events.",
     "parking": "Alamodome lots and downtown garages serve the venue. Prices are published per event by the dome.",
     "transit": "VIA buses and the downtown streetcar area serve the Alamodome.",
     "tailgating": "Tailgating is allowed in designated Alamodome lots under venue rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Off-campus city dome. Football configuration capacity is commonly listed at 64,000.",
-    "last_verified": "2026-09-07",
+    "notes": "The Alamodome clear bag policy lists both small bags or clutches up to 5.5 × 8.5 inches and a separate 3 × 4 inch clutch purse specification for most events. Gate opening times and official capacity are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://goutsa.com/",
-      "https://en.wikipedia.org/wiki/Alamodome"
-    ]
+      "https://en.wikipedia.org/wiki/Alamodome",
+      "https://www.alamodome.com/plan-your-visit/clear-bag-policy",
+      "https://www.alamodome.com/plan-your-visit/parking-tailgating"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.alamodome.com/plan-your-visit/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.alamodome.com/plan-your-visit/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "5.5 × 8.5 inches",
+        "source_url": "https://www.alamodome.com/plan-your-visit/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.alamodome.com/plan-your-visit/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.alamodome.com/plan-your-visit/parking-tailgating",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "vanderbilt",
@@ -2495,18 +3954,48 @@
     "city": "Winston-Salem, NC",
     "address": "411 Deacon Boulevard, Winston-Salem, NC 27105",
     "capacity": 31500,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots adjacent to the stadium are managed by Wake Forest Athletics.",
     "transit": "WSTA buses serve the area. Most fans drive or use official lots.",
     "tailgating": "Tailgating is allowed in designated lots under Demon Deacon Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://godeacs.com/",
-      "https://en.wikipedia.org/wiki/Allegacy_Federal_Credit_Union_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Allegacy_Federal_Credit_Union_Stadium",
+      "https://godeacs.com/api/v2/promotions/266/click?redirect=https%3a%2f%2fgodeacs.com%2fsports%2f2018%2f7%2f27%2fgameday"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://godeacs.com/api/v2/promotions/266/click?redirect=https%3a%2f%2fgodeacs.com%2fsports%2f2018%2f7%2f27%2fgameday",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://godeacs.com/api/v2/promotions/266/click?redirect=https%3a%2f%2fgodeacs.com%2fsports%2f2018%2f7%2f27%2fgameday",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "6.5 × 4.5 inches",
+        "source_url": "https://godeacs.com/api/v2/promotions/266/click?redirect=https%3a%2f%2fgodeacs.com%2fsports%2f2018%2f7%2f27%2fgameday",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://godeacs.com/api/v2/promotions/266/click?redirect=https%3a%2f%2fgodeacs.com%2fsports%2f2018%2f7%2f27%2fgameday",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Gates open 90 minutes prior to kickoff",
+        "source_url": "https://godeacs.com/api/v2/promotions/266/click?redirect=https%3a%2f%2fgodeacs.com%2fsports%2f2018%2f7%2f27%2fgameday",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://godeacs.com/api/v2/promotions/266/click?redirect=https%3a%2f%2fgodeacs.com%2fsports%2f2018%2f7%2f27%2fgameday",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "washington",
@@ -2514,18 +4003,43 @@
     "city": "Seattle, WA",
     "address": "3800 Montlake Boulevard NE, Seattle, WA 98195",
     "capacity": 70083,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots are limited. Many fans use official remote lots.",
     "transit": "Sound Transit light rail to University of Washington Station is the primary gameday option. Boat-in access on Lake Washington is a local tradition when slips are available.",
     "tailgating": "Tailgating is allowed in designated lots. Boatgating follows separate marina rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://gohuskies.com/",
-      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country"
-    ]
+      "https://www.ncaa.com/news/football/article/2018-07-30/25-biggest-college-football-stadiums-country",
+      "https://gohuskies.com/sports/2020/2/12/clear-bag-policy"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://gohuskies.com/sports/2020/2/12/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://gohuskies.com/sports/2020/2/12/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://gohuskies.com/sports/2020/2/12/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://gohuskies.com/sports/2020/2/12/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://gohuskies.com/sports/2020/2/12/clear-bag-policy",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "washington-state",
@@ -2533,18 +4047,43 @@
     "city": "Pullman, WA",
     "address": "720 NE B Street, Pullman, WA 99164",
     "capacity": 32952,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 14 × 8 × 14 inches.",
     "parking": "Campus lots around Martin Stadium are managed by Washington State Athletics.",
     "transit": "Pullman Transit serves campus.",
     "tailgating": "Tailgating is permitted in designated lots under Cougar Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://wsucougars.com/",
-      "https://en.wikipedia.org/wiki/Martin_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Martin_Stadium",
+      "https://wsucougars.com/clear-bag-policy"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://wsucougars.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "14 × 8 × 14 inches",
+        "source_url": "https://wsucougars.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://wsucougars.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://wsucougars.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://wsucougars.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "west-virginia",
@@ -2552,18 +4091,44 @@
     "city": "Morgantown, WV",
     "address": "1 Ira E. Rogers Way, Morgantown, WV 26505",
     "capacity": 60000,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Lots around the stadium and the Coliseum are used. Permits are sold through WVU Athletics.",
     "transit": "Mountain Line Transit and the PRT serve campus. Game-day shuttles are posted when offered.",
     "tailgating": "Tailgating is allowed in designated lots under Mountaineer Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": null,
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://wvusports.com/",
-      "https://en.wikipedia.org/wiki/Milan_Puskar_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Milan_Puskar_Stadium",
+      "https://wvusports.com/sports/2017/8/2/clear-bag-policy",
+      "https://wvusports.com/sports/2019/9/4/parking-football"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://wvusports.com/sports/2017/8/2/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://wvusports.com/sports/2017/8/2/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "6 × 9 inches",
+        "source_url": "https://wvusports.com/sports/2017/8/2/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://wvusports.com/sports/2017/8/2/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://wvusports.com/sports/2019/9/4/parking-football",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "western-kentucky",
@@ -2590,18 +4155,43 @@
     "city": "Kalamazoo, MI",
     "address": "1903 W Michigan Avenue, Kalamazoo, MI 49008",
     "capacity": 30200,
-    "clear_bag": "A clear-bag policy is published on the official athletics gameday page. Confirm the current permitted bag types and exact size limits with that page before you travel.",
+    "clear_bag": "The official athletics page publishes a clear bag policy permitting clear bags up to 12 × 6 × 12 inches.",
     "parking": "Campus lots around Waldo Stadium are managed by WMU Athletics.",
     "transit": "Metro Transit buses serve campus.",
     "tailgating": "Tailgating is allowed in designated lots under Bronco Athletics rules.",
     "visitor_section": "Visitor tickets are sold through the visiting athletic department. The home ticket office assigns the visiting allotment; location can change by opponent.",
     "accessibility": "Accessible seating, companion seats, accessible parking, and guest services are offered. Buy ADA tickets through the official ticket office and arrive early at the designated accessible entrance.",
-    "notes": "Wikipedia 2026 list cites 36,361; some current guides use about 30,200. Confirm on the official facility page.",
-    "last_verified": "2026-09-07",
+    "notes": "Entry fields without a published official value are left empty; see the source pages for the full policy text.",
+    "last_verified": "2026-12-19",
     "sources": [
       "https://wmubroncos.com/",
-      "https://en.wikipedia.org/wiki/Waldo_Stadium"
-    ]
+      "https://en.wikipedia.org/wiki/Waldo_Stadium",
+      "http://admin.wmubroncos.com/sports/2017/7/24/western-michigan-clear-bag-policy.aspx"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "http://admin.wmubroncos.com/sports/2017/7/24/western-michigan-clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "http://admin.wmubroncos.com/sports/2017/7/24/western-michigan-clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "http://admin.wmubroncos.com/sports/2017/7/24/western-michigan-clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "http://admin.wmubroncos.com/sports/2017/7/24/western-michigan-clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "http://admin.wmubroncos.com/sports/2017/7/24/western-michigan-clear-bag-policy.aspx",
+        "read_on": "2026-12-19"
+      }
+    }
   },
   {
     "team_slug": "wisconsin",
@@ -2640,5 +4230,687 @@
       "https://gowyo.com/",
       "https://en.wikipedia.org/wiki/War_Memorial_Stadium_(Wyoming)"
     ]
+  },
+  {
+    "team_slug": null,
+    "slug": "state-farm-stadium",
+    "stadium": "State Farm Stadium",
+    "city": "Glendale, AZ",
+    "address": "1 Cardinals Drive, Glendale, Arizona 85305",
+    "capacity": 63400,
+    "clear_bag": "State Farm Stadium permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, including clear backpacks and fanny packs, plus small non-clear bags up to 4.5 × 6.5 inches. One-gallon clear freezer bags are permitted.",
+    "parking": "State Farm Stadium recommends buying parking in advance through SeatGeek. Fans without pre-paid parking pay by credit or debit card at the carpark; cash is not accepted.",
+    "transit": "The stadium publishes freeway directions, lot maps, and rideshare guidance on its official directions and parking page.",
+    "tailgating": "Tailgating is allowed in stadium carparks under posted rules. For the Fiesta Bowl, the stadium lists a tailgate on the Great Lawn before kickoff.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "Accessible parking, seating, entry, and guest services are published in the stadium A-Z guide.",
+    "notes": "Home of the NFL's Arizona Cardinals and the annual Fiesta Bowl.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.statefarmstadium.com/clear-bag-policy",
+      "https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2",
+      "https://www.statefarmstadium.com/plan-your-visit/directions-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.statefarmstadium.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.statefarmstadium.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.statefarmstadium.com/clear-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Main gates open 2 hours before kickoff; the Fiesta Bowl timeline lists gates opening at 3:30 p.m. for the 5:30 p.m. kickoff",
+        "source_url": "https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "63,400 fixed, expandable to over 73,000",
+        "source_url": "https://www.statefarmstadium.com/about",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.statefarmstadium.com/plan-your-visit/directions-parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1 Cardinals Drive, Glendale, Arizona 85305",
+        "source_url": "https://www.statefarmstadium.com/about",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "att-stadium",
+    "stadium": "AT&T Stadium",
+    "city": "Arlington, TX",
+    "address": "One AT&T Way, Arlington, TX 76011",
+    "capacity": null,
+    "clear_bag": "AT&T Stadium permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon resealable clear plastic bags, and small clutch purses up to 4.5 × 6.5 inches.",
+    "parking": "AT&T Stadium parking areas generally open five hours before Cowboys games; event-specific opening times are published per event. About 12,000 spaces sit in numbered lots, with additional lettered lots near the Rangers ballpark.",
+    "transit": "The stadium publishes driving directions, parking lot maps, and event-day guidance on its official parking page.",
+    "tailgating": "Tailgating is permitted in grass areas on the perimeter of the parking lots, confined to the space behind each vehicle. Deep fryers and open-flame fires are prohibited.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "The stadium publishes accessibility services, including accessible parking, seating, and guest services, in its A-Z guide.",
+    "notes": "Home of the NFL's Dallas Cowboys and the annual Cotton Bowl Classic.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://attstadium.com/stadium-info/bags/",
+      "https://attstadium.com/stadium-info/a-to-z-guide/",
+      "https://attstadium.com/stadium-info/parking/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://attstadium.com/stadium-info/bags/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://attstadium.com/stadium-info/bags/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://attstadium.com/stadium-info/bags/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://attstadium.com/stadium-info/a-to-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://attstadium.com/stadium-info/parking/",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "One AT&T Way, Arlington, TX 76011",
+        "source_url": "https://attstadium.com/stadium-info/a-to-z-guide/",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "mercedes-benz-stadium",
+    "stadium": "Mercedes-Benz Stadium",
+    "city": "Atlanta, GA",
+    "address": "1 AMB Drive, Atlanta, GA 30313",
+    "capacity": null,
+    "clear_bag": "Mercedes-Benz Stadium permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small non-clear bags up to 4.5 × 6.5 inches.",
+    "parking": "Mercedes-Benz Stadium sells event parking through its official parking portal. Peach Bowl tailgating activities must end 30 minutes after kickoff.",
+    "transit": "MARTA rail serves the stadium downtown. The venue publishes transit, rideshare zone, and shuttle guidance on its parking and transportation page.",
+    "tailgating": "Tailgating rules are published in the venue's parking and tailgating guidelines. Peach Bowl tailgating must end 30 minutes after kickoff.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "The stadium publishes accessibility and sensory services, including accessible gates and guest service centers, in its A-Z guide.",
+    "notes": "Home of the NFL's Atlanta Falcons and the annual Peach Bowl.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.mercedesbenzstadium.com/visit/guidelines",
+      "https://www.mercedesbenzstadium.com/visit/a-to-z-guide",
+      "https://www.mercedesbenzstadium.com/visit/parking-and-transportation"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.mercedesbenzstadium.com/visit/guidelines",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.mercedesbenzstadium.com/visit/guidelines",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.mercedesbenzstadium.com/visit/guidelines",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.mercedesbenzstadium.com/visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.mercedesbenzstadium.com/visit/parking-and-transportation",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1 AMB Drive, Atlanta, GA 30313",
+        "source_url": "https://www.mercedesbenzstadium.com/visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "caesars-superdome",
+    "stadium": "Caesars Superdome",
+    "city": "New Orleans, LA",
+    "address": "1500 Sugar Bowl Drive, New Orleans, LA 70112",
+    "capacity": null,
+    "clear_bag": "Caesars Superdome permits clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic bags, and small clutch bags up to 4.5 × 6.5 inches. Non-clear diaper bags are prohibited.",
+    "parking": "Event parking is sold in advance through the stadium's official parking portal. Rates, lot locations, and opening times vary by event.",
+    "transit": "The venue publishes driving directions and parking guidance on its official directions and parking page.",
+    "tailgating": "The venue does not publish bowl-specific tailgating rules on its reviewed pages.",
+    "visitor_section": "Neutral-site game seating is allocated by the event organizer and the participating schools. Check the seating map on your ticket.",
+    "accessibility": "The venue publishes accessibility services, including designated entry gates and sensory bags, in its A-Z guide.",
+    "notes": "Home of the NFL's New Orleans Saints. The stadium hosts both the New Orleans Bowl and the CFP Semifinal at the Sugar Bowl in the 2026–27 postseason.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+      "https://www.caesarssuperdome.com/plan-your-visit/a-to-z-guide",
+      "https://www.caesarssuperdome.com/parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.caesarssuperdome.com/plan-your-visit/nfl-bag-and-screening-policies",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "In excess of 73,000",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.caesarssuperdome.com/parking",
+        "read_on": "2026-12-19"
+      },
+      "address": {
+        "value": "1500 Sugar Bowl Dr., New Orleans, LA 70112",
+        "source_url": "https://www.caesarssuperdome.com/plan-your-visit/a-to-z-guide",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "nissan-stadium",
+    "stadium": "Nissan Stadium",
+    "city": "Nashville, Tennessee",
+    "address": "1 Titans Way, Nashville, Tennessee 37213",
+    "capacity": null,
+    "clear_bag": "Nissan Stadium follows the NFL clear bag policy: clear bags 12 × 12 × 6 inches or smaller of any style, and non-transparent bags no larger than 4.5 × 6.5 inches.",
+    "parking": "Parking, shuttle, rideshare, and pedestrian routes are published on the stadium's official transportation page.",
+    "transit": "The stadium's transportation page lists shuttle, rideshare, bicycle, and pedestrian bridge routes from downtown Nashville.",
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "Home of the Music City Bowl. Gate times and official capacity are not stated on the stadium's official pages and are left empty.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://nissanstadium.com/clear-bag-policy/",
+      "https://nissanstadium.com/policies/",
+      "https://nissanstadium.com/transportation/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://nissanstadium.com/clear-bag-policy/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 12 × 6 inches",
+        "source_url": "https://nissanstadium.com/clear-bag-policy/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://nissanstadium.com/clear-bag-policy/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://nissanstadium.com/policies/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://nissanstadium.com/transportation/",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "reliant-stadium",
+    "stadium": "Reliant Stadium",
+    "city": "Houston, Texas",
+    "address": "8825 Kirby Drive, Houston, Texas 77054",
+    "capacity": null,
+    "clear_bag": "Reliant Stadium publishes the NFL clear bag policy as its default: one clear plastic, vinyl, or PVC bag no larger than 12 × 6 × 12 inches, a one-gallon clear plastic ziploc bag, or a small clutch purse no larger than 4.5 × 6.5 inches. Bag policies vary per event.",
+    "parking": "Parking maps, rates, and gate directions are published on the venue's official directions and parking page.",
+    "transit": null,
+    "tailgating": "Parking lots open 4 hours before kickoff for Houston Texans games and at the discretion of management for other events.",
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "Listed in the postseason schedule as Reliant Stadium (NRG Stadium); the venue operator's official site publishes as Reliant Park. The stadium's stated 2-hour gate opening applies to Houston Texans games; other events are at the discretion of management, so the Texas Bowl gate time is left empty. Official capacity is not stated on the venue pages reviewed.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.reliantpark.com/a-z-guide/",
+      "https://www.reliantpark.com/directions-parking/",
+      "https://www.reliantpark.com/plan-your-visit/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.reliantpark.com/a-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://www.reliantpark.com/a-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.reliantpark.com/a-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.reliantpark.com/a-z-guide/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.reliantpark.com/directions-parking/",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "everbank-stadium",
+    "stadium": "EverBank Stadium",
+    "city": "Jacksonville, Florida",
+    "address": "1 EverBank Stadium Drive, Jacksonville, Florida 32202",
+    "capacity": 42465,
+    "clear_bag": "EverBank Stadium enforces a clear bag policy: clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches or a one-gallon clear plastic bag, plus a small clutch, wallet, or bag no larger than 4.5 × 6.5 inches.",
+    "parking": "Game-day parking guidance and maps are published on the stadium's official parking page.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "The stadium's official game-day guidance states capacity is decreased to 42,465 for the 2026 season while seats are removed during renovations, and that gates open 2 hours before kickoff. The gate-time guidance is published for Jaguars game days; the Gator Bowl may publish its own timeline.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://everbankstadium.com/purse-bag-policy",
+      "https://everbankstadium.com/kbyg",
+      "https://everbankstadium.com/parking",
+      "https://everbankstadium.com/a-z-guide"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://everbankstadium.com/purse-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://everbankstadium.com/purse-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://everbankstadium.com/purse-bag-policy",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://everbankstadium.com/a-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "2 hours before kickoff in the stadium game-day guidance written for Jaguars games; the Gator Bowl has not published its own gate time",
+        "source_url": "https://everbankstadium.com/kbyg",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "42,465 for the 2026 season during renovations",
+        "source_url": "https://everbankstadium.com/kbyg",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://everbankstadium.com/parking",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "bank-of-america-stadium",
+    "stadium": "Bank of America Stadium",
+    "city": "Charlotte, North Carolina",
+    "address": "800 South Mint Street, Charlotte, North Carolina 28202",
+    "capacity": 75525,
+    "clear_bag": "Bank of America Stadium enforces a clear bag policy: transparent plastic, vinyl, or PVC bags no larger than 12 × 6 × 12 inches, or purses, bags, clutches, or fanny packs no larger than 4.5 × 6.5 inches.",
+    "parking": "Parking and directions are published on the stadium's official parking page; most parking is provided by independent operators in the downtown area.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "The stadium's official policies state that gates normally open two hours before kickoff, and the stadium information page lists a capacity of 75,525.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://bankofamericastadium.com/stadium/clear-bag.html",
+      "https://bankofamericastadium.com/stadium/boastadiumpolicies.html",
+      "https://bankofamericastadium.com/stadium/parking.html",
+      "https://bankofamericastadium.com/stadium/stadiuminfo.html"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://bankofamericastadium.com/stadium/clear-bag.html",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://bankofamericastadium.com/stadium/clear-bag.html",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://bankofamericastadium.com/stadium/clear-bag.html",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://bankofamericastadium.com/stadium/boastadiumpolicies.html",
+        "read_on": "2026-12-19"
+      },
+      "gates_open": {
+        "value": "Normally two hours before kickoff",
+        "source_url": "https://bankofamericastadium.com/stadium/boastadiumpolicies.html",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "75,525",
+        "source_url": "https://bankofamericastadium.com/stadium/stadiuminfo.html",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://bankofamericastadium.com/stadium/parking.html",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "camping-world-stadium",
+    "stadium": "Camping World Stadium",
+    "city": "Orlando, Florida",
+    "address": "1 Citrus Bowl Place, Orlando, Florida 32805",
+    "capacity": null,
+    "clear_bag": "Camping World Stadium implements a clear bag policy for major events: clear plastic, vinyl, or PVC bags up to 14 × 14 × 6 inches or a one-gallon clear plastic freezer bag; non-clear bags larger than 4.5 × 6.5 inches may not enter.",
+    "parking": "Event parking and directions are published on the stadium's official directions and parking page.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "Hosts the Pop-Tarts Bowl and the Citrus Bowl. The venue publishes its clear bag policy for listed upcoming events. Gate opening times and official capacity are not stated on the venue pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.campingworldstadium.com/plan-your-visit/a-z-guide",
+      "https://www.campingworldstadium.com/plan-your-visit/directions-parking"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.campingworldstadium.com/plan-your-visit/a-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "14 × 14 × 6 inches",
+        "source_url": "https://www.campingworldstadium.com/plan-your-visit/a-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://www.campingworldstadium.com/plan-your-visit/a-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.campingworldstadium.com/plan-your-visit/a-z-guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.campingworldstadium.com/plan-your-visit/directions-parking",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "independence-stadium",
+    "stadium": "Independence Stadium",
+    "city": "Shreveport, Louisiana",
+    "address": null,
+    "capacity": null,
+    "clear_bag": "Independence Bowl stadium rules permit clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small clutch bags up to 4.5 × 6.5 inches.",
+    "parking": "Parking and transportation information is published on the Independence Bowl's official parking page.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "The entry policy is published by the Independence Bowl on its stadium-rules page for the bowl game. Gate opening times, official capacity, and a published street address are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://independencebowl.org/stadium-rules/",
+      "https://independencebowl.org/parking-and-transportation"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://independencebowl.org/stadium-rules/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://independencebowl.org/stadium-rules/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://independencebowl.org/stadium-rules/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://independencebowl.org/stadium-rules/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://independencebowl.org/parking-and-transportation",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "cramton-bowl",
+    "stadium": "Cramton Bowl",
+    "city": "Montgomery, Alabama",
+    "address": null,
+    "capacity": null,
+    "clear_bag": "The Salute to Veterans Bowl publishes that only clear bags no larger than 12 × 12 inches are allowed in Cramton Bowl.",
+    "parking": "Parking and transportation information is published on the bowl's official parking page.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "The bag policy is published by the Salute to Veterans Bowl on its stadium-info page. The bowl does not publish separate clear-bag dimensions beyond 12 × 12 inches or a clutch size, so those fields are left empty. Gate opening times and official capacity are not stated on the pages reviewed.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.salutetoveteransbowl.com/about-us/stadium-info/",
+      "https://www.salutetoveteransbowl.com/the-game/parking-and-transportation/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.salutetoveteransbowl.com/about-us/stadium-info/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 12 inches",
+        "source_url": "https://www.salutetoveteransbowl.com/about-us/stadium-info/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.salutetoveteransbowl.com/about-us/stadium-info/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.salutetoveteransbowl.com/the-game/parking-and-transportation/",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "ford-center",
+    "stadium": "Ford Center at The Star",
+    "city": "Frisco, Texas",
+    "address": null,
+    "capacity": 12000,
+    "clear_bag": "Ford Center enforces a clear bag policy for the Frisco Bowl: clear plastic, vinyl, or PVC bags up to 12 × 6 × 12 inches, one-gallon clear plastic freezer bags, and small one-compartment clutch bags no larger than 4.5 × 6.5 inches.",
+    "parking": "Parking and tailgating information is published on the Frisco Bowl's official parking page.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "Hosts the Frisco Bowl and the Frisco Football Classic. Bag values are published by the Frisco Bowl on its stadium-policies page. The Star in Frisco describes Ford Center as a 12,000-seat indoor stadium. Gate opening times and a published street address are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://thefriscobowl.com/stadium-policies/",
+      "https://thefriscobowl.com/parking-and-tailgating/",
+      "https://thestarinfrisco.com/ford-center/"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://thefriscobowl.com/stadium-policies/",
+        "read_on": "2026-12-19"
+      },
+      "clear_bag_size": {
+        "value": "12 × 6 × 12 inches",
+        "source_url": "https://thefriscobowl.com/stadium-policies/",
+        "read_on": "2026-12-19"
+      },
+      "small_clutch_size": {
+        "value": "4.5 × 6.5 inches",
+        "source_url": "https://thefriscobowl.com/stadium-policies/",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://thefriscobowl.com/stadium-policies/",
+        "read_on": "2026-12-19"
+      },
+      "capacity": {
+        "value": "12,000",
+        "source_url": "https://thestarinfrisco.com/ford-center/",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://thefriscobowl.com/parking-and-tailgating/",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "yankee-stadium",
+    "stadium": "Yankee Stadium",
+    "city": "Bronx, New York",
+    "address": null,
+    "capacity": null,
+    "clear_bag": "Yankee Stadium does not use a clear bag policy: only MLB-compliant soft-sided bags 16 × 16 × 8 inches or smaller and small soft-sided personal items are admitted.",
+    "parking": "Parking and transportation information appears in the official Yankee Stadium information guide.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "Hosts the Pinstripe Bowl. Yankee Stadium permits soft-sided bags up to 16 × 16 × 8 inches rather than clear bags, so the clear-bag and clutch size fields are left empty. Gate opening times for the bowl, official capacity, and a published street address are not stated on the pages reviewed and are left empty.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.mlb.com/yankees/ballpark/information/entry",
+      "https://www.mlb.com/yankees/ballpark/information/guide"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.mlb.com/yankees/ballpark/information/entry",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.mlb.com/yankees/ballpark/information/entry",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.mlb.com/yankees/ballpark/information/guide",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "fenway-park",
+    "stadium": "Fenway Park",
+    "city": "Boston, Massachusetts",
+    "address": null,
+    "capacity": null,
+    "clear_bag": "Fenway Park does not use a clear bag policy: bags must be single-compartment and no larger than 12 × 12 × 6 inches; backpacks and other multi-compartment bags are not permitted.",
+    "parking": "Parking and transportation information is published on the ballpark's official transportation page.",
+    "transit": null,
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "Hosts the Fenway Bowl. Fenway Park permits single-compartment bags up to 12 × 12 × 6 inches rather than clear bags, so the clear-bag and clutch size fields are left empty. The ballpark's standing rule that gates open 90 minutes before games applies to baseball and is not recorded for the bowl. Official capacity is not stated on the pages reviewed.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://www.mlb.com/redsox/ballpark/information/guide",
+      "https://www.mlb.com/redsox/ballpark/transportation"
+    ],
+    "entry": {
+      "bag_policy": {
+        "url": "https://www.mlb.com/redsox/ballpark/information/guide",
+        "read_on": "2026-12-19"
+      },
+      "prohibited_items": {
+        "url": "https://www.mlb.com/redsox/ballpark/information/guide",
+        "read_on": "2026-12-19"
+      },
+      "parking": {
+        "url": "https://www.mlb.com/redsox/ballpark/transportation",
+        "read_on": "2026-12-19"
+      }
+    }
+  },
+  {
+    "team_slug": null,
+    "slug": "juan-ramon-loubriel",
+    "stadium": "Juan Ramón Loubriel Stadium",
+    "city": "Bayamón, Puerto Rico",
+    "address": null,
+    "capacity": null,
+    "clear_bag": "Neither the Puerto Rico Bowl's official site nor a stadium page publishes a bag policy for this venue, so no bag guidance is available.",
+    "parking": "No official parking page is published for this venue.",
+    "transit": "The Tren Urbano Deportivo station is about a five-minute walk from the stadium, per the bowl's official site.",
+    "tailgating": null,
+    "visitor_section": null,
+    "accessibility": null,
+    "notes": "Hosts the Puerto Rico Bowl on December 22. The bowl's official site publishes no bag policy, prohibited-items list, gate times, capacity, or parking page, so those fields are left empty.",
+    "last_verified": "2026-12-19",
+    "sources": [
+      "https://puertoricobowl.net/"
+    ],
+    "entry": {}
   }
 ]
