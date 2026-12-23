@@ -1,5 +1,13 @@
 {
   "schema": "cfb-apex-postseason-finals/v1",
-  "updatedOn": "2026-12-22",
-  "finals": {}
+  "updatedOn": "2026-12-23",
+  "finals": {
+    "new-orleans-bowl": {
+      "score": { "louisiana": 31, "jacksonville-state": 25 },
+      "sources": [
+        "https://www.espn.com/college-football/game/_/gameId/401874412",
+        "https://www.ncaa.com/game/6679724"
+      ]
+    }
+  }
 }
