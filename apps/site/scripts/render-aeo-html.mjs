@@ -16,6 +16,11 @@ const configPath = resolve(repoDir, "aeo.config.json");
 const outDir = resolve(siteDir, "dist", "_aeo_html");
 
 const aeoConfig = JSON.parse(readFileSync(configPath, "utf8"));
+// The live site adds later finals from this file on main without a release, so the
+// snapshot reads the committed copy. Every other outbound request stays disabled.
+const FINALS_URL =
+  "https://raw.githubusercontent.com/Oak-Main/CFB-Apex/main/apps/site/data/postseason-finals.json";
+const finalsFile = readFileSync(resolve(siteDir, "data", "postseason-finals.json"), "utf8");
 const deployConfig = readFileSync(resolve(siteDir, "wrangler.deploy.jsonc"), "utf8");
 const compatibilityDate = deployConfig.match(/"compatibility_date":\s*"([\d-]+)"/)?.[1];
 const compatibilityFlags = JSON.parse(
@@ -36,8 +41,10 @@ const runtime = new Miniflare(convertV4MiniflareOptions({
   })),
   compatibilityDate,
   compatibilityFlags,
-  outboundService: () =>
-    new Response("Outbound requests are disabled during AEO HTML capture", { status: 503 }),
+  outboundService: (request) =>
+    request.url === FINALS_URL
+      ? new Response(finalsFile, { headers: { "content-type": "application/json" } })
+      : new Response("Outbound requests are disabled during AEO HTML capture", { status: 503 }),
   serviceBindings: {
     ASSETS: () => new Response("Not found", { status: 404 }),
   },

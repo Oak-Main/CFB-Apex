@@ -376,6 +376,7 @@ The three reviewed finals in `lib/watch-postseason.ts` feed Watch and the existi
 |---|---|---|
 | Publish a reviewed final on every postseason surface by merging one data row | `lib/postseason-finals.ts` validates, `lib/published-finals.ts` loads, `components/postseason-schedule.tsx` supplies one schedule to the server HTML and hydration | `tests/postseason-finals.test.ts`, `tests/published-finals-rendered.test.mjs` |
 | Stop an invalid row before merge | `tools/release/tests/postseason-finals.test.mjs` | Runs in the required `release-validation` check |
+| Refresh the Markdown mirrors after a release or a published final | `.github/workflows/publish-mirrors.yml`, `scripts/md-mirrors-kv.mjs`, `apps/site/scripts/render-aeo-html.mjs` | `scripts/test-md-mirrors-kv.mjs` in the AEO gate; the run fails if any live mirror differs |
 
 
 ## 2026-12-23 · Poinsettia Bowl trolley service

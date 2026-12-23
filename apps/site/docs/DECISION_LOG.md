@@ -445,3 +445,8 @@ Publish later bowl and playoff finals from `data/postseason-finals.json` on prot
 ## 2026-12-23 · Poinsettia Bowl trolley service
 
 Add the [MTS event service](https://www.sdmts.com/rider-info/events/sdccu-poinsettia-bowl) times to the Poinsettia Bowl line on the Snapdragon Stadium guide. Drop the notice once the game has a final. MTS also lists a 3:30 PM gate time; it is left out because the bowl's own parking page does not confirm it.
+
+
+## 2026-12-23 · Markdown mirrors after each release
+
+Publish `/*.md` and `/llms.txt` to the shared `AEO_MD_KV` namespace from a separate `publish-mirrors.yml` run, because a Worker release never writes KV. Keep it out of `deploy-site.yml`: a receipt needs its whole run to succeed, so a KV failure there would block the next release. Build from the commit `/api/release` reports, plus the finals file on `main`, and keep the protected environment's approval.
