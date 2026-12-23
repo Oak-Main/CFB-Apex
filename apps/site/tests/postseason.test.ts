@@ -44,9 +44,12 @@ test("coverage is complete, chronological and linked to real members", () => {
 	// Replay the pre-Monday edition without later finals.
 	const preMonday = resolveSchedule(Object.fromEntries(postseason.flatMap(g => g.result && Date.parse(g.start) < Date.parse("2026-12-21T00:00Z") ? [[g.id, g.result]] : [])));
 	assert.equal(nextWindow(Date.parse("2026-12-20T05:10Z"), preMonday)?.id, "myrtle-beach-bowl");
-	assert.equal(nextWindow(Date.parse("2026-12-22T16:00Z"))?.id, "puerto-rico-bowl");
+	assert.equal(nextWindow(Date.parse("2026-12-23T05:30Z"))?.id, "new-orleans-bowl");
 	assert.equal(postseason.find(g => g.id === "myrtle-beach-bowl")?.result?.score, "App State 45, Middle Tennessee 10");
 	assert.equal(postseason.find(g => g.id === "famous-idaho-potato-bowl")?.result?.score, "Texas State 65, Western Michigan 17");
+	assert.equal(postseason.find(g => g.id === "puerto-rico-bowl")?.result?.score, "Miami (Ohio) 28, Delaware 9");
+	assert.equal(postseason.find(g => g.id === "cure-bowl")?.result?.score, "Georgia Southern 21, Toledo 13");
+	assert.equal(postseason.find(g => g.id === "independence-bowl")?.result?.score, "Washington 41, Arizona State 23");
 	assert.deepEqual(postseason.filter(g => g.start.startsWith("2026-12-22")).map(g => [g.id, g.start, g.network]), [
 		["puerto-rico-bowl", "2026-12-22T13:30:00-05:00", "ESPN"],
 		["cure-bowl", "2026-12-22T17:00:00-05:00", "ESPN"],
@@ -204,6 +207,9 @@ test("a time cutoff excludes future outcomes and no unranked schedule proxy is u
 
 test("current ticker uses all reviewed December bowl and CFP finals, newest first", () => {
 	const expected = [
+		["independence-bowl", 23, 41, "/watch#independence-bowl"],
+		["cure-bowl", 13, 21, "/watch#cure-bowl"],
+		["puerto-rico-bowl", 9, 28, "/watch#puerto-rico-bowl"],
 		["famous-idaho-potato-bowl", 17, 65, "/watch#famous-idaho-potato-bowl"],
 		["myrtle-beach-bowl", 45, 10, "/watch#myrtle-beach-bowl"],
 		["cfp-miami-fl", 33, 35, "/watch#cfp-miami-fl"],
@@ -221,7 +227,7 @@ test("current ticker uses all reviewed December bowl and CFP finals, newest firs
 	assert.deepEqual(reviewed.map(game => [game.id, game.awayScore, game.homeScore, game.href]), expected);
 	assert.ok(reviewed.every(game => game.status === "final"));
 	assert.deepEqual(reviewed.map(game => game.date), reviewed.map(game => game.date).sort().reverse());
-	assert.equal(reviewed[2].statusDetail, "final · 2OT");
+	assert.equal(reviewed[5].statusDetail, "final · 2OT");
 	assert.deepEqual(reviewed.at(-1)?.teamLabels, ["Prairie View A&M", "South Carolina State"]);
 	assert.equal(sanJuan.result, "Fresno State 38, South Alabama 7");
 	assert.match(sanJuan.source, /401932016/);

@@ -365,6 +365,11 @@ The calendar, playoff paths, site and team entry points, first-round reports, ev
 The two reviewed finals in `lib/watch-postseason.ts` feed Watch and the existing ticker. `tests/postseason.test.ts` checks their scores, orientations, chronological order, San Juan preservation and Tuesday rollover; `tests/rendered-html.test.mjs` checks visible Watch rows and ticker links.
 
 
+## 2026-12-22 · Tuesday bowl results
+
+The three reviewed finals in `lib/watch-postseason.ts` feed Watch and the existing ticker. `tests/postseason.test.ts` checks scores, orientation, order and the Wednesday rollover; `tests/rendered-html.test.mjs` checks visible Watch rows and ticker cards.
+
+
 ## 2026-12-22 · Postseason finals file
 
 | Requirement | Implementation | Verification |
