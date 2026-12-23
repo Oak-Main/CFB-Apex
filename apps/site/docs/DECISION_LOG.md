@@ -440,3 +440,8 @@ Miami (Ohio) 28, Delaware 9: [Miami](https://miamiredhawks.com/news/2026/12/22/f
 ## 2026-12-22 · Postseason finals file
 
 Publish later bowl and playoff finals from `data/postseason-finals.json` on protected `main`, reread by the Worker, instead of a production release for each game day. The merged pull request is the editorial review. The protected publisher, its approval and its lease are unchanged and still govern every code release. The file can only add a score to a scheduled event; names and paths stay in code, and compiled finals win. The Watch page's visible update date and its existing `dateModified` value follow the file's review date when it adds a final.
+
+
+## 2026-12-23 · Poinsettia Bowl trolley service
+
+Add the [MTS event service](https://www.sdmts.com/rider-info/events/sdccu-poinsettia-bowl) times to the Poinsettia Bowl line on the Snapdragon Stadium guide. Drop the notice once the game has a final. MTS also lists a 3:30 PM gate time; it is left out because the bowl's own parking page does not confirm it.

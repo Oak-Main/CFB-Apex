@@ -256,6 +256,16 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
   );
 }
 
+/** Event transit service, shown until the game has a final. */
+const bowlTransit: Record<string, { copy: string; label: string; url: string; checkedOn: string }> = {
+  "poinsettia-bowl": {
+    copy: "Extra Green Line trolleys run from SDSU to Stadium station from 2:59 to 4:13 PM PT. After the game, trolleys back to SDSU run every 7.5 minutes from 7:22 to 8:07 PM PT, or until crowds clear if that is sooner.",
+    label: "MTS event service",
+    url: "https://www.sdmts.com/rider-info/events/sdccu-poinsettia-bowl",
+    checkedOn: "2026-12-23",
+  },
+};
+
 const bowlEventLinks: Record<string, { label: string; url: string }> = {
   "poinsettia-bowl": { label: "Event parking and entry", url: "https://poinsettiabowl.com/stadium-parking/" },
   "holiday-bowl": { label: "Event parking and entry", url: "https://holidaybowl.com/game-day/holiday-bowl-faqs/" },
@@ -395,6 +405,14 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
               {bowlEventLinks[game.id] ? (
                 <>
                   {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
+                </>
+              ) : null}
+              {bowlTransit[game.id] && !game.result ? (
+                <>
+                  <br />
+                  {bowlTransit[game.id].copy}{" "}
+                  <a href={bowlTransit[game.id].url}>{bowlTransit[game.id].label}</a>
+                  {" · Checked "}{formatVerifiedDate(bowlTransit[game.id].checkedOn)}
                 </>
               ) : null}
             </p>

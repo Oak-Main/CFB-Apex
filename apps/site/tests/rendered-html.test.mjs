@@ -5,6 +5,7 @@ import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { parse } from "parse5";
+import { postseason } from "../lib/watch-postseason.ts";
 import { visibleText, withoutComments } from "./html-text.mjs";
 
 // vinext 1.2 emits a native `cloudflare:workers` import that Node cannot load.
@@ -152,6 +153,8 @@ test("official host, availability and venue links cover this postseason",async()
     const text=visibleText(await (await fetchRoute("/stadiums/"+slug)).text());
     assert.ok(text.includes(expected),`${slug}: ${expected}`);
   }
+  const snapdragon=await (await fetchRoute("/stadiums/san-diego-state")).text();
+  assert.equal(snapdragon.includes("sdmts.com/rider-info/events/sdccu-poinsettia-bowl"),!postseason.find((game)=>game.id==="poinsettia-bowl").result,"trolley notice shows until the final");
   const miami=visibleText(await (await fetchRoute("/stadiums/miami-fl")).text());
   assert.ok(miami.includes("Not published") && !miami.includes("Official capacity ·"));
   assert.ok(miami.includes("Orange Bowl") && miami.includes("Thu, Jan 14"),"miami-fl lists the Orange Bowl semifinal");
