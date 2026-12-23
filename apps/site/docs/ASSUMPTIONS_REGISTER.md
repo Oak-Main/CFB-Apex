@@ -298,3 +298,8 @@ The current ticker uses reviewed postseason results already displayed on Watch, 
 ## 2026-12-22 · Monday bowl results
 
 The two December 21 finals are editorial, independently confirmed, and do not modify GameDay datasets or models. Existing reviewed results and postseason ordering remain intact.
+
+
+## 2026-12-22 · Tuesday bowl results
+
+The three December 22 finals are editorial, independently confirmed, and do not modify GameDay datasets or models.
