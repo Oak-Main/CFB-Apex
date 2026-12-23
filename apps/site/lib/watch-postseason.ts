@@ -151,6 +151,10 @@ export type ReviewedKickoff = { checkedAt: string; source: string };
 // Reviewed December 18 finals: official team/CFP recaps, cross-checked against CBS Sports bowl results.
 // cfp-byu: CFP calendar "Indiana 21, to, BYU 31" and ESPN's postseason schedule, read Dec 19 (SA-10).
 const finals: Record<string, ReviewedFinal> = {
+  // December 22 finals: school recaps from both teams and AP; Independence Bowl from ESPN and NCAA.com finals.
+  "puerto-rico-bowl": { winner: "Miami (Ohio)", slug: "miami-oh", score: "Miami (Ohio) 28, Delaware 9", source: "https://miamiredhawks.com/news/2026/12/22/football-redhawks-take-down-delaware-28-9-in-puerto-rico" },
+  "cure-bowl": { winner: "Georgia Southern", slug: "georgia-southern", score: "Georgia Southern 21, Toledo 13", source: "https://gseagles.com/news/2026/12/22/football-eagles-cap-10-win-season-with-cure-bowl-win" },
+  "independence-bowl": { winner: "Washington", slug: "washington", score: "Washington 41, Arizona State 23", source: "https://www.espn.com/college-football/game/_/gameId/401874411" },
   // December 21 finals independently confirmed by school/conference and opposing school recaps.
   "myrtle-beach-bowl": { winner: "App State", slug: "appalachian-state", score: "App State 45, Middle Tennessee 10", source: "https://appstatesports.com/news/2026/12/21/app-state-football-rolls-to-victory-at-myrtle-beach-bowl.aspx" },
   "famous-idaho-potato-bowl": { winner: "Texas State", slug: "texas-state", score: "Texas State 65, Western Michigan 17", source: "https://txst.com/news/2026/12/21/football-texas-state-bobcats-are-famous-idaho-potato-bowl-champions.aspx" },

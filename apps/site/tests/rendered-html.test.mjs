@@ -1209,23 +1209,30 @@ test("the current score ticker renders reviewed postseason finals and uses exist
   assert.ok(rail);
   const cards = [...rail.matchAll(/<a class="apex-ticker-game" href="([^"]+)"[\s\S]*?<\/a>/g)];
   const hrefs = cards.map(card => card[1]);
-  assert.deepEqual(hrefs.slice(0, 12), [
+  assert.deepEqual(hrefs.slice(0, 15), [
+    "/watch#independence-bowl", "/watch#cure-bowl", "/watch#puerto-rico-bowl",
     "/watch#famous-idaho-potato-bowl", "/watch#myrtle-beach-bowl",
     "/watch#cfp-miami-fl", "/watch#cfp-texas", "/watch#cfp-tennessee",
     "/watch#cfp-byu", "/watch#gasparilla-bowl", "/watch#boca-raton-bowl",
     "/watch#san-juan-bowl", "/watch#frisco-football-classic", "/watch#salute-to-veterans-bowl",
     "/games/2026-12-12-celebration-bowl",
   ]);
-  assert.match(cards[0][0], /Western Michigan vs\. Texas State, final, 17 to 65/);
-  assert.match(cards[1][0], /App State vs\. Middle Tennessee, final, 45 to 10/);
-  assert.match(cards[2][0], /Texas Tech at Miami, final · 2OT, 33 to 35/);
-  assert.match(cards[8][0], /South Alabama vs\. Fresno State, final, 7 to 38/);
-  assert.match(cards[11][0], /51 to 34/);
+  assert.match(cards[0][0], /Arizona State vs\. Washington, final, 23 to 41/);
+  assert.match(cards[1][0], /Toledo vs\. Georgia Southern, final, 13 to 21/);
+  assert.match(cards[2][0], /Delaware vs\. Miami \(Ohio\), final, 9 to 28/);
+  assert.match(cards[3][0], /Western Michigan vs\. Texas State, final, 17 to 65/);
+  assert.match(cards[4][0], /App State vs\. Middle Tennessee, final, 45 to 10/);
+  assert.match(cards[5][0], /Texas Tech at Miami, final · 2OT, 33 to 35/);
+  assert.match(cards[11][0], /South Alabama vs\. Fresno State, final, 7 to 38/);
+  assert.match(cards[14][0], /51 to 34/);
   const watch = withoutComments(await (await fetchRoute("/watch")).text());
   assert.match(visibleText(watch), /Dec 16 · San Juan Bowl · Final · Fresno State 38, South Alabama 7/);
   assert.match(visibleText(watch), /Final · App State 45, Middle Tennessee 10/);
   assert.match(visibleText(watch), /Final · Texas State 65, Western Michigan 17/);
-  for (const path of hrefs.slice(0, 11)) {
+  assert.match(visibleText(watch), /Final · Miami \(Ohio\) 28, Delaware 9/);
+  assert.match(visibleText(watch), /Final · Georgia Southern 21, Toledo 13/);
+  assert.match(visibleText(watch), /Final · Washington 41, Arizona State 23/);
+  for (const path of hrefs.slice(0, 14)) {
     assert.ok(watch.includes('id="' + path.split("#")[1] + '"'), path);
   }
 });
