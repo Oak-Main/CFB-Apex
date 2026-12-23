@@ -3,6 +3,7 @@ import { HubApp } from "@/components/HubApp";
 import { buildFaqStructuredData, HOME_AEO_GUIDE } from "@/lib/aeo-content";
 import { boardWeeks } from "@/lib/cfb-dataset";
 import { environment } from "@/lib/config";
+import { loadPublishedFinals } from "@/lib/published-finals";
 import { selectBoardWeek } from "@/lib/week-cutover";
 
 // The board week follows the request's server clock, so the page is never
@@ -28,7 +29,7 @@ export default async function Home({
       <script type="application/ld+json">
         {JSON.stringify(faqSchema).replaceAll("<", "\\u003c")}
       </script>
-      <HubApp path="/" boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} />
+      <HubApp path="/" boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} publishedFinals={await loadPublishedFinals()} />
     </>
   );
 }

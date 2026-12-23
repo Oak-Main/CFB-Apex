@@ -214,10 +214,15 @@ export function resolveSchedule(results: Record<string, ReviewedFinal>, starts: 
   for (const id of Object.keys(starts)) if (!complete.has(id)) throw new Error("Unknown event " + id);
   return schedule;
 }
-export const postseason = resolveSchedule(finals, kickoffReviews);
+/** The compiled schedule plus later published finals. Compiled finals win. */
+export const scheduleWith = (published: Record<string, ReviewedFinal>, compiled = finals) => resolveSchedule({ ...published, ...compiled }, kickoffReviews);
+export const postseason = scheduleWith({});
 export type EventRow = (typeof postseason)[number];
 export const playoff = postseason.filter(row => row.round !== "bowl");
 export const firstRound = playoff.filter(row => row.round === "R");
+/** The later of the compiled review date and the published finals' date. */
+export const latestReview = (publishedOn: string | null | undefined) =>
+  publishedOn && publishedOn > watchUpdatedOn ? publishedOn : watchUpdatedOn;
 export const celebrationBowl = decemberGuides[0];
 export const recentBowls = [
   { id: "salute-to-veterans-bowl", name: "Salute to Veterans Bowl", result: "Tulsa 29, Kennesaw State 23", slugs: ["kennesaw-state", "tulsa"], winnerSlug: "tulsa", ...december15Bowls[0] },

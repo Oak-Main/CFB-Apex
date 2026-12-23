@@ -19,7 +19,8 @@ import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
-import { completedVenueGuides, eventDay, eventTime, postseason, recentBowls, scheduleLink } from "@/lib/watch-postseason";
+import { completedVenueGuides, eventDay, eventTime, recentBowls, scheduleLink } from "@/lib/watch-postseason";
+import { usePostseason } from "./postseason-schedule";
 import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
 import { stadiumEntry } from "@/lib/stadium-entry";
 
@@ -264,7 +265,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const firstRound = firstRoundVenues.find((game) => game.slug === stadium.slug);
   const entry = firstRoundEntry(stadium.slug);
   const answer = stadiumEntry(stadium);
-  const hostedGames = postseason.filter(
+  const hostedGames = usePostseason().schedule.filter(
     (game) => game.guide === stadium.slug && game.id !== firstRound?.id,
   );
   const completedHosted = recentBowls.filter(

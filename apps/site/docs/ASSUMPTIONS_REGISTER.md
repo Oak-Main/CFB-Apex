@@ -303,3 +303,8 @@ The two December 21 finals are editorial, independently confirmed, and do not mo
 ## 2026-12-22 · Tuesday bowl results
 
 The three December 22 finals are editorial, independently confirmed, and do not modify GameDay datasets or models.
+
+
+## 2026-12-22 · Postseason finals file
+
+The repository is public, so the Worker reads the file from raw.githubusercontent.com without a credential. GitHub caches it for about five minutes and may rate-limit shared Cloudflare addresses. On any failure the site keeps its last good copy or the compiled finals. If the repository becomes private, published finals stop updating until the address changes.
