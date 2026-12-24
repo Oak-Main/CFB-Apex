@@ -123,9 +123,9 @@ function playerMetadata(slug: string) {
 
 function portalMetadata(team?: Team) {
   if (!team) return {
-    title: title("College Football Transfer Portal Tracker"),
+    title: title("2027 CFB Transfer Portal Dates and Tracker"),
     description: portalEvents.length
-      ? "Track college football transfers by player or program. See recorded commitments, the schools involved, and team ledgers for incoming and outgoing moves."
+      ? "The 2027 college football transfer window runs January 4–13, 2027. See the exceptions, then browse every recorded 2026 move by player or program."
       : "Browse the college football transfer portal by program. Team ledgers show incoming and outgoing moves as sourced roster records become available.",
   };
 

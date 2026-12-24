@@ -42,7 +42,10 @@ export function useBoardWeekCutover(
   }, [active, serverNow, weeks]);
 }
 
-/** Explicit week navigation: plain links, so it works before hydration too. */
+/**
+ * Explicit week navigation: plain links, so it works before hydration too.
+ * A null `current` means the regular season is over, so every week is an archive.
+ */
 export function WeekSwitch({
   weeks,
   selected,
@@ -57,9 +60,15 @@ export function WeekSwitch({
   if (weeks.length < 2) return null;
   return (
     <nav className="apex-week-nav" aria-label="Board week">
+      {current == null && basePath === "/" && selected != null ? (
+        <a href="/" className="apex-week-nav__link">
+          <strong>Bowls and playoff</strong>
+          <span>Current</span>
+        </a>
+      ) : null}
       {weeks.map((entry) => {
         const href = entry.week === current ? basePath : `${basePath}?week=${entry.week}`;
-        const tag = entry.week === current ? "Current" : entry.week < (current ?? entry.week) ? "Archive" : "Preview";
+        const tag = entry.week === current ? "Current" : current == null || entry.week < current ? "Archive" : "Preview";
         return (
           <a
             key={entry.week}

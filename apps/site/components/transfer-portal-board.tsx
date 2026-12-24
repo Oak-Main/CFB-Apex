@@ -18,7 +18,10 @@ import {
 } from "./data-board-primitives";
 import { MobileDataCard, MobileDataCardStack } from "./polish/mobile-data-card";
 import { BoardSkeleton } from "./polish/skeletons";
-import { TransferPortalGuide } from "./transfer-portal-guide";
+import { PortalWindowCard } from "./portal-window-card";
+import { PortalWindow2027, TransferPortalGuide } from "./transfer-portal-guide";
+
+const PAGE_SIZE = 50;
 
 interface PortalCounts {
   incoming: number;
@@ -32,6 +35,8 @@ interface TransferPortalBoardProps {
   asOf: string | null;
   statusNote: string | null;
   countsFor: (slug: string) => PortalCounts;
+  /** The server's clock for this request. */
+  now: number;
   teamSlug?: string;
 }
 
@@ -210,10 +215,12 @@ export function TransferPortalBoard({
   asOf,
   statusNote,
   countsFor,
+  now,
   teamSlug,
 }: TransferPortalBoardProps) {
   const [position, setPosition] = useState("All positions");
   const [status, setStatus] = useState("All statuses");
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const [isPending, startTransition] = useTransition();
   const teamBySlug = useMemo(
     () => new Map(teams.map((team) => [team.slug, team])),
@@ -247,6 +254,7 @@ export function TransferPortalBoard({
       ),
     [events, position, status],
   );
+  const shownEvents = filteredEvents.slice(0, limit);
   const busiest = useMemo(
     () =>
       teams
@@ -277,9 +285,9 @@ export function TransferPortalBoard({
   return (
     <div className="db-page db-page--portal">
       <DataBoardHero
-        eyebrow="CFB transfers · 2026 cycle"
-        title="CFB Transfer Portal: 2026 Window Dates"
-        description="Explore the dated 2026 FBS transfer compilation by player, position, origin, destination, status and source confidence."
+        eyebrow="CFB transfers · 2027 window"
+        title="CFB Transfer Portal: 2027 Window Dates"
+        description="The 2027 FBS transfer window runs January 4–13, 2027. See who gets different dates, then browse the 2026 moves by player, position and school."
         action={
           <a className="db-hero-link" href="/methodology#portal">
             Portal methodology
@@ -287,11 +295,15 @@ export function TransferPortalBoard({
           </a>
         }
       />
+      <div className="apex-container">
+        <PortalWindowCard now={now} link={false} />
+      </div>
+      <PortalWindow2027 />
       <DataBoardSummary
-        label="Transfer portal dataset summary"
+        label="2026 transfer archive summary"
         caption={statusNote}
         items={[
-          { label: "Verified transfers", value: events.length, emphasis: true },
+          { label: "Verified 2026 transfers", value: events.length, emphasis: true },
           { label: "Programs tracked", value: teams.length },
           { label: "Compilation date", value: formatDataDate(asOf) },
         ]}
@@ -303,7 +315,7 @@ export function TransferPortalBoard({
           <section className="apex-container db-section" aria-labelledby="busiest-movers-title">
             <div className="db-section-heading">
               <div>
-                <span className="db-eyebrow">Roster velocity</span>
+                <span className="db-eyebrow">2026 archive</span>
                 <h2 id="busiest-movers-title" className="font-display">
                   Busiest movers
                 </h2>
@@ -352,7 +364,7 @@ export function TransferPortalBoard({
           <section className="apex-container db-section db-section--table" aria-labelledby="portal-table-title">
             <div className="db-table-toolbar">
               <div>
-                <span className="db-eyebrow">Complete ledger</span>
+                <span className="db-eyebrow">2026 archive</span>
                 <h2 id="portal-table-title" className="font-display">
                   Player movement
                 </h2>
@@ -379,7 +391,7 @@ export function TransferPortalBoard({
               </fieldset>
             </div>
             <p className="db-result-count" aria-live="polite">
-              Showing <strong>{filteredEvents.length}</strong> of {events.length} verified records
+              Showing <strong>{shownEvents.length}</strong> of {filteredEvents.length} matching records
             </p>
             {isPending ? <BoardSkeleton rows={3} /> : null}
             <section
@@ -404,7 +416,7 @@ export function TransferPortalBoard({
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredEvents.map((event) => {
+                  {shownEvents.map((event) => {
                     const origin = teamBySlug.get(event.fromTeamId);
                     const destination = event.toTeamId
                       ? teamBySlug.get(event.toTeamId)
@@ -474,7 +486,7 @@ export function TransferPortalBoard({
             </section>
             {!isPending ? (
               <MobileDataCardStack label="Transfer portal records">
-                {filteredEvents.map((event) => {
+                {shownEvents.map((event) => {
                 const origin = teamBySlug.get(event.fromTeamId);
                 const destination = event.toTeamId
                   ? teamBySlug.get(event.toTeamId)
@@ -507,6 +519,11 @@ export function TransferPortalBoard({
                 );
                 })}
               </MobileDataCardStack>
+            ) : null}
+            {!isPending && shownEvents.length < filteredEvents.length ? (
+              <button className="button button--ghost" type="button" onClick={() => setLimit(limit + PAGE_SIZE)}>
+                Show {Math.min(PAGE_SIZE, filteredEvents.length - shownEvents.length)} more
+              </button>
             ) : null}
           </section>
         </>

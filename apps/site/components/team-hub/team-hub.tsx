@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
 import type { TeamHubProps } from "@/lib/team-hub";
 import { FavoriteButton } from "@/components/polish/favorites";
 import { WeekGames } from "@/components/WeekGames";
+import { usePostseason, type PostseasonState } from "@/components/postseason-schedule";
+import { eventDay } from "@/lib/watch-postseason";
 import { ScheduleSection } from "./schedule";
 import { RosterSection } from "./roster";
 import {
@@ -24,6 +26,16 @@ const sections = [
   "history",
 ] as const;
 type SectionId = (typeof sections)[number];
+
+/** The team's latest bowl or playoff game: its next kickoff, else its last final. */
+function postseasonStat(slug: string, { schedule, finals }: PostseasonState) {
+  const next = schedule.find((game) => game.slugs.includes(slug) && !game.result);
+  if (next) return { label: "POSTSEASON", value: eventDay(next.start), detail: next.name };
+  const last = finals.find((game) => game.slugs.includes(slug));
+  if (!last) return { label: "POSTSEASON", value: "No bowl", detail: "2026 season complete" };
+  const [own, other] = last.slugs[0] === slug ? last.points : [last.points[1], last.points[0]];
+  return { label: "POSTSEASON", value: `${last.winnerSlug === slug ? "W" : "L"} ${own}–${other}`, detail: last.name };
+}
 
 export function TeamHub(props: TeamHubProps) {
   const { team, season, preseason, asOf, pollDate } = props;
@@ -55,11 +67,7 @@ export function TeamHub(props: TeamHubProps) {
       value: decimal(preseason?.wins?.line),
       detail: "Published line",
     },
-    {
-      label: "PLAYOFF ODDS",
-      value: published(preseason?.playoff?.value),
-      detail: preseason?.playoff?.outlet ?? "Outlet not published",
-    },
+    postseasonStat(team.slug, usePostseason()),
   ];
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: Changing programs remounts the keyed sections, so observers must reacquire their DOM nodes.

@@ -18,6 +18,7 @@ import bundle from "./cfb-2026.generated.ts";
 import { easternDate, easternKickoff, gameKey, seasonWeek, weekStart } from "./game-calendar.ts";
 import { correctedGameId } from "./retired-game-ids.ts";
 import { teamCodes } from "./team-codes.ts";
+import { december6Ap as latestAp } from "./week14-ap.ts";
 import type {
   Coach,
   DfsPlayer,
@@ -141,6 +142,8 @@ const validFollowUpRecords = followUpRecords && fullRecordsVerifiedAt &&
 const resultRecords = verifiedRefresh?.team_records_review?.result_update;
 const validResultRecords = resultRecords && fullRecordsVerifiedAt &&
   Date.parse(resultRecords.as_of) > Date.parse(validFollowUpRecords?.as_of ?? validPartialRecords?.as_of ?? fullRecordsVerifiedAt) ? resultRecords : null;
+/** Records include every final through this instant. Later bowl and playoff finals are added from the reviewed schedule. */
+export const recordsReviewedAt = (validResultRecords ?? validFollowUpRecords ?? validPartialRecords)?.as_of ?? fullRecordsVerifiedAt;
 export const partialRecordsReview = validResultRecords ?? validFollowUpRecords ?? validPartialRecords;
 /** Board weeks in calendar order; a snapshot without them covers only its own week. */
 export const boardWeeks: BoardWeekRow[] = verifiedRefresh
@@ -305,12 +308,9 @@ function abbreviationFor(slug: string) {
   return code;
 }
 
-/* AP preseason rank per team slug. */
-const apRankBySlug = new Map<string, number>();
-const apPollTable = (bundle.polls as PollTable[]).find((poll) => poll.poll === "ap");
-for (const entry of apPollTable?.rankings ?? []) {
-  if (entry.team_slug) apRankBySlug.set(entry.team_slug, entry.rank);
-}
+/* Latest AP rank per team slug. Archived boards swap in their own edition (lib/week14-ap.ts). */
+const apRankBySlug = new Map(latestAp.rankings.map((entry) => [entry.team_slug, entry.rank]));
+export const apReleaseDate = latestAp.release_date;
 
 /* Played 2026 games → per-team records and the displayable scoreboard. */
 interface PlayedGame {
@@ -395,7 +395,6 @@ export interface ConferenceHub {
   teams: Team[];
   scheduledGames: Game[];
   topSPPlus: Array<{ team: Team; rank: number; overall: number }>;
-  playoffContenders: Array<{ team: Team; odds: string; outlet: string }>;
   tvGamesThisWeek: Array<{ game: Game; network: string }>;
 }
 
@@ -425,17 +424,6 @@ export function getConferenceHub(slug: string): ConferenceHub | null {
     .sort((a, b) => a.rank - b.rank)
     .slice(0, 5);
 
-  const playoffContenders = conferenceTeams
-    .map((team) => {
-      const rating = preseasonRatings[team.slug];
-      return rating?.playoff?.value
-        ? { team, odds: rating.playoff.value, outlet: rating.playoff.outlet }
-        : null;
-    })
-    .filter((row): row is { team: Team; odds: string; outlet: string } => row !== null)
-    .sort((a, b) => parseFloat(b.odds) - parseFloat(a.odds))
-    .slice(0, 5);
-
   const now = Date.now();
   const tvGamesThisWeek = scheduledGames
     .filter(
@@ -461,7 +449,6 @@ export function getConferenceHub(slug: string): ConferenceHub | null {
     teams: conferenceTeams.sort((a, b) => a.shortName.localeCompare(b.shortName)),
     scheduledGames,
     topSPPlus,
-    playoffContenders,
     tvGamesThisWeek,
   };
   conferenceHubCache.set(slug, hub);
@@ -1244,7 +1231,31 @@ export interface ConferenceStanding {
   short: string;
   rows: ConferenceStandingRow[];
 }
-export const conferenceStandings = (bundle.conferenceStandings ?? []) as ConferenceStanding[];
+/* The dataset's standings stop at Week 12. The reviewed Week 13 conference finals finish them.
+   Pac-12 flex games that week did not count in its standings. */
+const countsInStandings = (game: Game) => {
+  if (game.week !== 13 || game.status !== "final") return false;
+  const [away, home] = [game.awayTeamId, game.homeTeamId].map((slug) => datasetTeams.find((team) => team.slug === slug)?.conference_slug);
+  return away === home && away !== "pac12" && away !== "independents";
+};
+export const conferenceStandings = ((bundle.conferenceStandings ?? []) as ConferenceStanding[]).map((conference) => ({
+  ...conference,
+  rows: conference.rows.map((row) => {
+    let [wins, losses] = [Number(row.w), Number(row.l)];
+    for (const game of games.filter(countsInStandings)) {
+      if (row.team_slug !== game.awayTeamId && row.team_slug !== game.homeTeamId) continue;
+      const homeWon = (game.homeScore ?? 0) > (game.awayScore ?? 0);
+      if (homeWon === (row.team_slug === game.homeTeamId)) wins += 1;
+      else losses += 1;
+    }
+    const played = wins + losses + Number(row.t);
+    return {
+      ...row, w: String(wins), l: String(losses),
+      pct: played ? ((wins + Number(row.t) / 2) / played).toFixed(3) : row.pct,
+      overall: row.team_slug ? recordFor(row.team_slug) : row.overall,
+    };
+  }),
+}));
 export const pollsStatusNote = (bundle.pollsStatus as string | null) ?? null;
 export const sosAsOf = (bundle.sosAsOf as string | null) ?? null;
 

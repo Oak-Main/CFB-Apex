@@ -13,6 +13,10 @@ import { WeekSwitch, clockWeek, useBoardWeekCutover } from "./week-switch";
 import { WeekHeaderStrip } from "./primitives";
 import { MarqueeGame } from "./marquee-game";
 import { NextKickoff } from "../postseason";
+import { usePostseason } from "../postseason-schedule";
+import { PortalWindowCard } from "../portal-window-card";
+import { PostseasonDesk } from "./postseason-desk";
+import { regularSeasonOver, showsPostseason } from "@/lib/season-state";
 import { WeekScoreboard } from "./week-scoreboard";
 import { SaturdayBoard } from "./saturday-board";
 import { LaneHeading } from "./primitives";
@@ -65,8 +69,11 @@ export function BroadcastHomepage({
   const boardTeams = data.teams.map((team) => teamWithWeekRank(team, board?.week));
   const boardPolls = pollsForWeek(data.pollTables, board?.week);
   const previousBoard = board ? weeks[weeks.indexOf(board) - 1] : undefined;
-  const current = selection ? clockWeek(weeks, selection) : (latest?.week ?? null);
+  const seasonOver = regularSeasonOver(selection);
+  const current = seasonOver ? null : selection ? clockWeek(weeks, selection) : (latest?.week ?? null);
   useBoardWeekCutover(weeks, selection, true);
+  const { updatedOn } = usePostseason();
+  const postseason = showsPostseason(selection);
   const slate = weekGames(data.games, boardStart);
   // A story belongs to one board week; untagged stories ride the snapshot's own week.
   const storylines = refreshStorylines.filter(
@@ -75,8 +82,9 @@ export function BroadcastHomepage({
   // Shared weekly-header grammar, derived from the verified snapshot so it can
   // never advertise a stale week. Hidden entirely when no snapshot ships.
   const isLatest = board == null || board === latest;
-  const weekStatus =
-    board == null || current == null || board.week === current
+  const weekStatus = seasonOver
+    ? "ARCHIVE"
+    : board == null || current == null || board.week === current
       ? `AS OF ${(board?.retrieved_at ?? verifiedRefresh?.retrieved_at ?? "").slice(0, 10)}`
       : board.week < current
         ? "ARCHIVE"
@@ -114,6 +122,27 @@ export function BroadcastHomepage({
         </div>
       </div>
       {!selection?.explicit && <NextKickoff now={selection?.serverNow ?? 0} />}
+      {postseason ? (
+        <>
+          <PostseasonDesk now={selection?.serverNow ?? 0} teams={data.teams} />
+          <PortalWindowCard now={selection?.serverNow ?? 0} />
+          <RankingsLane pollTables={boardPolls} teams={data.teams} />
+          <GamedayLane stadium={stadium} team={stadiumTeam} />
+          <details className="apex-lane">
+            <summary className="apex-eyebrow">Regular-season archive</summary>
+            <WeekSwitch weeks={weeks} selected={null} current={null} />
+          </details>
+          <AeoReferenceGuide guide={HOME_AEO_GUIDE} />
+          <p className="apex-data-note">
+            Independent college football intelligence · Bowl and playoff results updated {updatedOn} · AP poll released{" "}
+            {boardPolls.find((poll) => poll.poll === "ap")?.release_date} ·{" "}
+            <a href="/data-sources" className="underline underline-offset-4">
+              Sources & data status
+            </a>
+          </p>
+        </>
+      ) : (
+        <>
       <WeekHeaderStrip eyebrow={weekEyebrow} chips={weekChips(board, isLatest, boardPolls.find((poll) => poll.poll === "ap")?.release_date)} />
       <WeekSwitch weeks={weeks} selected={board?.week ?? null} current={current} />
       {board?.note ? <p className="apex-data-note apex-week-note">{board.note}</p> : null}
@@ -215,6 +244,8 @@ export function BroadcastHomepage({
           Sources & data status
         </a>
       </p>
+        </>
+      )}
     </div>
   );
 }

@@ -457,3 +457,13 @@ Once a hosted bowl has a verified final, its line on the stadium guide shows the
 - The 16 charts from the September 6 SEC research export and the James Madison projection are withheld (`depth-charts-withheld.json`). They named players who had transferred or been drafted. The build now fails when a published chart lists a player from the outgoing transfer ledger or the 2026 draft.
 - Postseason ticker cards use the December 6 AP poll. Replace that edition when the final poll is reviewed after the national championship.
 - `lib/team-codes.ts` gives each school one unique scoreboard code.
+
+
+## 2026-12-24 · Pages follow the bowls and the playoff
+
+- After the December 13 cutover the homepage and Command Center lead with the current playoff round, the next kickoffs and the latest finals from the Watch schedule. Every board week becomes an archive under `?week=`.
+- Team records add reviewed postseason finals to the regular-season record, so the finals file updates them without a release. Conference tables include the last regular-season week. The Pac-12 keeps its November 23 table, because its last conference games were scheduled separately.
+- Team ranks use the December 6 AP poll. Replace it when the final poll is reviewed after the national championship.
+- The transfer portal page leads with the January 4–13, 2027 window and its exceptions. The 2026 ledger is labeled as an archive and shows 50 rows at a time.
+- The injuries page lists report deadlines for the playoff round in progress. Preseason playoff odds no longer appear as current figures.
+- The scoreboard feed includes postseason games and reports itself as degraded when every provider game was withheld.
