@@ -1,3 +1,6 @@
+import { loadPublishedFinals } from "@/lib/published-finals";
+import { postseasonFinals } from "@/lib/season-state";
+import { latestReview, scheduleWith, watchUpdatedOn } from "@/lib/watch-postseason";
 import { boardWeeks, games, teams, verifiedRefresh } from "@/lib/cfb-dataset";
 import { mergeNcaafFeeds, reconcileNcaafEvents, windowThisWeek, type NcaafGameEvent, type NcaafScoreboardPayload, type TsdbRawEvent } from "@/lib/ncaaf-scoreboard";
 
@@ -16,6 +19,19 @@ const canonical: NcaafGameEvent[] = games.filter((game) => reviewedWeeks.has(gam
   awayScore: game.awayScore ?? null, state: game.status === "final" ? "final" : "scheduled",
   statusLabel: game.status === "final" ? game.statusDetail : null, venue: game.venue,
 }));
+/** Bowl and playoff games with two known teams, from the reviewed /watch schedule. */
+function postseasonEvents(schedule: ReturnType<typeof scheduleWith>): NcaafGameEvent[] {
+  const finals = new Map(postseasonFinals(schedule).map((game) => [game.id, game]));
+  return schedule.filter((row) => row.slugs.length === 2).map((row) => {
+    const final = finals.get(row.id);
+    const [away, home] = row.slugs;
+    return {
+      id: row.id, utc: new Date(row.start).toISOString(), away: names.get(away) ?? away, home: names.get(home) ?? home,
+      awayScore: final?.points[0] ?? null, homeScore: final?.points[1] ?? null,
+      state: final ? "final" : "scheduled", statusLabel: final?.note ?? null, venue: row.venue,
+    };
+  });
+}
 /** Builds the empty-events fallback payload, stamping its snapshot labels (canonicalAsOf/finalsAsOf) from the reviewed dataset, not from this request's fetch time. */
 function envelope(nowMs: number): NcaafScoreboardPayload {
   return { events: [], asOf: null, fetchedAt: new Date(nowMs).toISOString(), upstreamFetchedAt: [],
@@ -52,10 +68,14 @@ export async function GET() {
       resolveFeed(key, "/eventsnextleague.php?id=4479"), resolveFeed(key, "/eventspastleague.php?id=4479"),
     ]);
     if (next || past) {
-      const reconciled = reconcileNcaafEvents(mergeNcaafFeeds(next?.events ?? [], past?.events ?? []), canonical);
+      const published = await loadPublishedFinals();
+      const provided = mergeNcaafFeeds(next?.events ?? [], past?.events ?? []);
+      const reconciled = reconcileNcaafEvents(provided, [...canonical, ...postseasonEvents(scheduleWith(published.finals))]);
       payload = { ...payload, ...reconciled, events: windowThisWeek(reconciled.events, nowMs), source: "thesportsdb",
         upstreamFetchedAt: [next?.fetchedAt, past?.fetchedAt].filter((value): value is string => typeof value === "string"),
-        degraded: next == null || past == null };
+        canonicalAsOf: watchUpdatedOn, finalsAsOf: latestReview(published.updatedOn),
+        // Withholding every game the provider sent means this feed has nothing to show.
+        degraded: next == null || past == null || (provided.length > 0 && reconciled.events.length === 0) };
     }
   }
   cached = { at: nowMs, payload };

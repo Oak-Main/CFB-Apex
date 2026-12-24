@@ -1,3 +1,54 @@
+import { portalWindow } from "@/lib/portal-window";
+import { formatDataDate } from "./data-board-primitives";
+
+const windowRules = "https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change";
+const windowManual = "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027";
+
+/** The next window and its exceptions, shown before the 2026 archive. */
+export function PortalWindow2027() {
+  return (
+    <section className="apex-container db-section db-section--table" aria-labelledby="portal-2027-title" id="portal-2027">
+      <div className="db-section-heading">
+        <div>
+          <span className="db-eyebrow">Next window · Checked {formatDataDate(portalWindow.checkedOn)}</span>
+          <h2 id="portal-2027-title" className="font-display">2027 transfer window and exceptions</h2>
+        </div>
+      </div>
+      <section className="db-table-wrap" tabIndex={0} aria-label="2027 transfer window dates">
+        <table className="db-table">
+          <thead>
+            <tr><th scope="col">Who</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Most FBS players</th>
+              <td><span><time dateTime={portalWindow.opens}>January 4</time>–<time dateTime={portalWindow.closes}>13, 2027</time></span></td>
+            </tr>
+            <tr>
+              <th scope="row">Teams that play on or after January 12</th>
+              <td>Five days, starting the day after their last game. For the January 25 championship teams, that is January 26–30.</td>
+            </tr>
+            <tr>
+              <th scope="row">Teams that change head coach</th>
+              <td>Fifteen days, starting five days after the new coach is hired or announced. If nobody is named within 30 days, the window can open then.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <p>
+        Players enter by notifying their school. Each player should confirm their own dates with the school’s compliance office.
+        Sources: <a href={portalWindow.official}>NCAA transfer rules</a> · <a href={windowRules}>CBS Sports on the exceptions</a> · <a href={windowManual}>2027 dates with NCAA manual references</a>.
+      </p>
+      <p>
+        Schools may not recruit a player before the player enters the portal. In its December 18 UTEP football decision, the NCAA found
+        impermissible conversations with a prospective transfer and the player’s agent before entry.
+        {" "}<a href="https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/">NCAA infractions decision</a>.
+      </p>
+      <p>CFB Apex is not tracking 2027 moves yet. The moves below are from the 2026 cycle.</p>
+    </section>
+  );
+}
+
 export function TransferPortalGuide() {
   return (
     <>
@@ -14,7 +65,7 @@ export function TransferPortalGuide() {
         <p>
           The college football transfer portal is the roster-movement process behind a player changing programs.
           On CFB Apex, each transfer row records the player, position, origin, destination, status, event date and
-          source confidence. The board covers verified FBS-to-FBS movement in the current 2026-cycle dataset rather
+          source confidence. The board covers verified FBS-to-FBS movement in the 2026-cycle dataset rather
           than rumors or inferred destinations.
         </p>
       </section>
@@ -22,12 +73,12 @@ export function TransferPortalGuide() {
       <section className="apex-container db-section db-section--table" aria-labelledby="portal-window-title">
         <div className="db-section-heading">
           <div>
-            <span className="db-eyebrow">Current dataset cycle</span>
+            <span className="db-eyebrow">2026 archive</span>
             <h2 id="portal-window-title" className="font-display">
               2026 transfer portal window dates
             </h2>
           </div>
-          <p>Dates stated by the existing 2026-cycle transfer compilation.</p>
+          <p>Last season’s dates, as stated by the 2026-cycle compilation.</p>
         </div>
         <section className="db-table-wrap" tabIndex={0} aria-label="2026 transfer portal cycle dates">
           <table className="db-table">
@@ -43,9 +94,9 @@ export function TransferPortalGuide() {
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Current dataset cycle</th>
+                <th scope="row">Dataset cycle</th>
                 <td>2026 cycle</td>
-                <td>The current ledger is the site’s 2026-cycle FBS-to-FBS compilation.</td>
+                <td>The ledger is the site’s 2026-cycle FBS-to-FBS compilation.</td>
               </tr>
               <tr>
                 <th scope="row">Winter entry window</th>
@@ -65,33 +116,11 @@ export function TransferPortalGuide() {
               <tr>
                 <th scope="row">Dataset compiled</th>
                 <td><time dateTime="2026-09-07">September 7, 2026</time></td>
-                <td>The compilation date attached to the current transfer records.</td>
+                <td>The compilation date attached to the transfer records.</td>
               </tr>
             </tbody>
           </table>
         </section>
-        <p>
-          These dates describe the CFB Apex ledger compiled in September 2026. The NCAA publishes a separate entry window for the 2026–27 season.
-        </p>
-      </section>
-
-      <section className="apex-container db-section" aria-labelledby="portal-2027-title">
-        <div className="db-section-heading">
-          <div>
-            <span className="db-eyebrow">Official NCAA guidance · Checked Dec 19, 2026</span>
-            <h2 id="portal-2027-title" className="font-display">2027 FBS transfer window and recruiting contact</h2>
-          </div>
-        </div>
-        <p>
-          The NCAA lists the standard FBS transfer notification window as <time dateTime="2027-01-04">January 4</time>–<time dateTime="2027-01-13">13, 2027</time>.
-          Limited exceptions may apply. Players should confirm individual eligibility and timing with their school compliance office.
-          {" "}<a href="https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/">Official NCAA transfer window</a>.
-        </p>
-        <p>
-          In its December 18 UTEP football decision, the NCAA found impermissible recruiting conversations with a prospective transfer and the player’s agent before the player entered the portal.
-          Portal entry and permissible recruiting contact are distinct requirements. The decision concerns prior contact and does not change the published FBS entry dates.
-          {" "}<a href="https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/">NCAA infractions decision</a>.
-        </p>
       </section>
 
       <section className="apex-container db-section" aria-labelledby="portal-inclusion-title">
@@ -163,10 +192,10 @@ export function TransferPortalGuide() {
         </div>
         <details>
           <summary><strong>What does “CFB transfers” mean on this page?</strong></summary>
-          <p>Verified FBS-to-FBS player movement included in the current CFB Apex 2026-cycle compilation.</p>
+          <p>Verified FBS-to-FBS player movement included in the CFB Apex 2026-cycle compilation.</p>
         </details>
         <details>
-          <summary><strong>What were the current dataset’s winter portal dates?</strong></summary>
+          <summary><strong>What were the 2026 winter portal dates?</strong></summary>
           <p>January 2–16, 2026. The dataset also notes a championship extra window without giving separate dates.</p>
         </details>
         <details>
@@ -174,8 +203,8 @@ export function TransferPortalGuide() {
           <p>No. It is a verified working subset, and available or unsigned players are omitted unless a destination was announced.</p>
         </details>
         <details>
-          <summary><strong>Are 2027 transfer portal dates published here?</strong></summary>
-          <p>The NCAA lists January 4–13, 2027 as the standard FBS entry window. Limited exceptions may apply. <a href="https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/">Official dates</a>.</p>
+          <summary><strong>When does the 2027 transfer portal open?</strong></summary>
+          <p>The standard FBS window is January 4–13, 2027. Players on teams still playing in mid-January and teams that change coaches get other dates. <a href="#portal-2027-title">See the exceptions</a>.</p>
         </details>
       </section>
     </>

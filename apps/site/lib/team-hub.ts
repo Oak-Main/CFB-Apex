@@ -1,4 +1,5 @@
 import {
+  apReleaseDate,
   coaches,
   fantasyNotesForTeam,
   getDepthChart,
@@ -11,7 +12,6 @@ import {
   getTeamSchedule,
   getTeamSeasons,
   injuriesAsOf,
-  pollTables,
   portalAsOf,
   portalEvents,
   radioAsOf,
@@ -156,10 +156,6 @@ export function getTeamHubData(
   team: Team,
   referenceDate = new Date().toISOString().slice(0, 10),
 ): TeamHubProps {
-  const pollDate = pollTables.find((poll) =>
-    /associated press|\bAP\b/i.test(`${poll.poll} ${poll.name}`),
-  )?.release_date;
-  const parsedPollDate = pollDate ? Date.parse(pollDate) : Number.NaN;
   const transfers = portalEvents
     .map(
       (event): HubTransfer & { fromSlug: string; toSlug: string | null } => ({
@@ -180,9 +176,7 @@ export function getTeamHubData(
     season: seasonRules.season,
     referenceDate,
     asOf: team.provenance.sourceAsOf,
-    pollDate: Number.isNaN(parsedPollDate)
-      ? null
-      : new Date(parsedPollDate).toISOString().slice(0, 10),
+    pollDate: apReleaseDate,
     schedule: getTeamSchedule(team.slug),
     portal: portalAsOf
       ? {

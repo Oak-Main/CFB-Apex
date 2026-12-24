@@ -14,6 +14,7 @@ import {
 	scheduleLink,
 	scheduleSources as sources,
 } from "@/lib/watch-postseason";
+import { currentPlayoffRound } from "@/lib/season-state";
 import { usePostseason } from "./postseason-schedule";
 
 export function NextKickoff({ now }: { now: number }) {
@@ -253,22 +254,29 @@ export function TeamPostseason({ slug }: { slug: string }) {
 	);
 }
 
+const availabilityRounds: Record<string, string> = {
+	R: "First-round", Q: "Quarterfinal", S: "Semifinal", F: "Championship game",
+};
+
+/** Report deadlines for the playoff round in progress. */
 export function Availability() {
+	const { schedule } = usePostseason();
+	const round = currentPlayoffRound(schedule).filter((game) => !game.result);
 	return (
 		<aside className="ps-results" id="cfp-availability">
-			<span className="ps-label">College Football Playoff · Dec 16, 2026</span>
-			<h2>First-round availability reports</h2>
+			<span className="ps-label">College Football Playoff · 2026–27</span>
+			<h2>{round[0] ? `${availabilityRounds[round[0].round]} availability reports` : "Playoff availability reports"}</h2>
 			<p>
 				Teams begin reporting three days before kickoff and update daily. The CFP requires the final update 90
 				minutes before each game. A missing player or team here means status unknown. The Week 8 research
 				below is historical.
 			</p>
 			<ul>
-				{firstRound.map((g) => {
+				{round.map((g) => {
 					const deadline = new Date(Date.parse(g.start) - 90 * 60000).toISOString();
 					return (
 						<li key={g.id}>
-							<a href={scheduleLink(g.id)}>{g.players}</a> · Final report due {eventDay(deadline)},{" "}
+							<a href={scheduleLink(g.id)}>{g.name}: {g.players}</a> · Final report due {eventDay(deadline)},{" "}
 							<time dateTime={deadline}>{eventTime(deadline)}</time>
 						</li>
 					);
