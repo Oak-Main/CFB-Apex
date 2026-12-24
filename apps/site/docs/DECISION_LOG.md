@@ -445,3 +445,7 @@ Publish later bowl and playoff finals from `data/postseason-finals.json` on prot
 ## 2026-12-23 · Poinsettia Bowl trolley service
 
 Add the [MTS event service](https://www.sdmts.com/rider-info/events/sdccu-poinsettia-bowl) times to the Poinsettia Bowl line on the Snapdragon Stadium guide. Drop the notice once the game has a final. MTS also lists a 3:30 PM gate time; it is left out because the bowl's own parking page does not confirm it.
+
+## 2026-12-24 · Finished bowls on stadium guides
+
+Once a hosted bowl has a verified final, its line on the stadium guide shows the date and the score, linked to the reviewed source. The kickoff time, channel, entry link and any transit notice drop off. Games without a final are unchanged.

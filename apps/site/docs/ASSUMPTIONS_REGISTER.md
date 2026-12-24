@@ -313,3 +313,7 @@ The repository is public, so the Worker reads the file from raw.githubuserconten
 ## 2026-12-23 · Poinsettia Bowl trolley service
 
 Trolley times are the MTS notice as read on December 23. MTS may change service on the day, so the line links to the notice.
+
+## 2026-12-24 · Finished bowls on stadium guides
+
+Scores come from the same reviewed finals as the Watch page, both compiled and from `data/postseason-finals.json`. A guide never shows a score that Watch does not.

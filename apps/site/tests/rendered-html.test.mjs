@@ -200,6 +200,8 @@ test("official host, availability and venue links cover this postseason",async()
   const rjHtml=await (await fetchRoute("/stadiums/south-florida")).text();
   const rj=visibleText(rjHtml);
   assert.ok(rj.includes("Gasparilla Bowl") && rj.includes("ReliaQuest Bowl"),"raymond james lists both bowls");
+  assert.ok(rj.includes("Fri, Dec 18 · Final · Alabama 37, Cincinnati 27"),"raymond james shows the finished bowl's score");
+  assert.ok(rj.includes("Thu, Dec 31 · 12:00 PM ET"),"raymond james keeps the next bowl's kickoff");
   assert.ok(rj.includes("Small bag limit · 4.5 × 6.5 inches"),"raymond james clutch");
   assert.ok(!rj.includes("Clear bag limit"),"raymond james has no clear-bag size (no-bag venue)");
 
