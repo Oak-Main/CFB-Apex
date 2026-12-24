@@ -4,6 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useMemo, useState } from "react";
 import { ArrowRight, Calculator, ChevronDown, ExternalLink, Filter, Scale, X } from "lucide-react";
 import { calculateBuyout } from "@/lib/contracts";
+import type { CoachingChange } from "@/lib/cfb-dataset";
 import type { Coach, Team } from "@/lib/types";
 import {
   DataBoardEmpty,
@@ -16,6 +17,8 @@ interface CoachingLedgerProps {
   coaches: readonly Coach[];
   teams: readonly Team[];
   initialCoachSlug?: string;
+  changes?: readonly CoachingChange[];
+  changesAsOf?: string;
 }
 
 const money = new Intl.NumberFormat("en-US", {
@@ -41,6 +44,87 @@ function sliderMaximum(value: number) {
   return Math.max(10_000_000, Math.ceil(baseline / 1_000_000) * 1_000_000);
 }
 
+function hiredLabel(value: string | null) {
+  if (!value) return "Search open";
+  return value.length === 7
+    ? new Date(`${value}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+    : formatDataDate(value);
+}
+
+function CoachingChanges({
+  changes,
+  asOf,
+  coaches,
+  teams,
+}: {
+  changes: readonly CoachingChange[];
+  asOf?: string;
+  coaches: readonly Coach[];
+  teams: ReadonlyMap<string, Team>;
+}) {
+  const rows = [...changes].sort((a, b) =>
+    (b.hired ?? "9999").localeCompare(a.hired ?? "9999"));
+  return (
+    <section className="apex-container db-section" aria-labelledby="coaching-changes-title">
+      <div className="db-section-heading">
+        <h2 id="coaching-changes-title" className="font-display">Head coaching changes, newest first</h2>
+        <p>Checked {formatDataDate(asOf)}</p>
+      </div>
+      <div className="db-table-wrap">
+        <table className="db-table">
+          <caption>Each change is confirmed by at least two sources. A month without a day means the sources differ on the exact date.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Team</th>
+              <th scope="col">Head coach</th>
+              <th scope="col">Hired</th>
+              <th scope="col">Replaces</th>
+              <th scope="col">Sources</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((change) => {
+              const team = teams.get(change.team_slug);
+              const coach = coaches.find((row) => row.teamId === change.team_slug);
+              const next = change.left_for ? teams.get(change.left_for) : undefined;
+              return (
+                <tr className="db-data-row" key={change.team_slug}>
+                  <td className="db-primary-cell" data-label="Team">
+                    <a className="db-player-link" href={`/teams/${change.team_slug}`}>{team?.shortName ?? change.team_slug}</a>
+                  </td>
+                  <td data-label="Head coach">
+                    <span>
+                      {coach ? <a className="underline" href={`/coaches/${coach.slug}`}>{change.current}</a> : change.current}
+                      {change.status === "interim" ? " (interim)" : ""}
+                    </span>
+                  </td>
+                  <td data-label="Hired">{hiredLabel(change.hired)}</td>
+                  <td data-label="Replaces">
+                    <span>
+                      {change.previous}
+                      {change.previous_interim ? " (interim)" : next ? `, now at ${next.shortName}` : ""}
+                    </span>
+                  </td>
+                  <td data-label="Sources">
+                    <span>
+                      {change.sources.map((source, index) => (
+                        <span key={source}>
+                          {index ? " · " : ""}
+                          <a className="underline" href={source} target="_blank" rel="nofollow noreferrer noopener">{sourceLabel(source)}</a>
+                        </span>
+                      ))}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 function CoachAvatar({ name, large = false }: { name: string; large?: boolean }) {
   return (
     <span className="db-coach-avatar font-display" data-size={large ? "large" : "index"} aria-hidden="true">
@@ -53,6 +137,8 @@ export function CoachingLedger({
   coaches,
   teams,
   initialCoachSlug,
+  changes,
+  changesAsOf,
 }: CoachingLedgerProps) {
   const sortedCoaches = useMemo(
     () => [...coaches].sort((a, b) => a.name.localeCompare(b.name)),
@@ -154,13 +240,17 @@ export function CoachingLedger({
   return (
     <div className="db-page db-page--coaching">
       <DataBoardHero
-        eyebrow="Data board · Contract economics"
+        eyebrow={changes ? "Data board · 2026–27 cycle" : "Data board · Contract economics"}
         title={
-          initialCoachSlug
+          changes
+            ? "College football coaching carousel"
+            : initialCoachSlug
             ? `${selectedCoach.name} contract ledger`
             : "Separate the contract from the carousel noise."
         }
-        description="Move from coach to coach without losing the financial context: verified terms, source links, and transparent buyout math only."
+        description={changes
+          ? `${changes.length} head coaching changes, with who left, who was hired and where each report came from. The contract ledger follows.`
+          : "Move from coach to coach without losing the financial context: verified terms, source links, and transparent buyout math only."}
         action={
           <a className="db-hero-link" href="/methodology#coaching">
             Calculation policy
@@ -168,6 +258,10 @@ export function CoachingLedger({
           </a>
         }
       />
+
+      {changes ? (
+        <CoachingChanges changes={changes} asOf={changesAsOf} coaches={sortedCoaches} teams={teamBySlug} />
+      ) : null}
 
       <section className="apex-container db-coaching-layout">
         <Dialog.Root open={pickerOpen} onOpenChange={setPickerOpen}>
@@ -317,8 +411,15 @@ export function CoachingLedger({
               </span>
               <h2 className="font-display">{selectedCoach.name}</h2>
               <p>
-                <strong>{selectedCoach.record}</strong> current-season record · {team?.conference ?? "Conference not published"}
+                <strong>{selectedCoach.record}</strong> {selectedCoach.recordIsTeamOnly ? "team record, 2026" : "current-season record"} · {team?.conference ?? "Conference not published"}
               </p>
+              {selectedCoach.successor ? (
+                <p>
+                  {team?.shortName ?? "The program"} is now led by{" "}
+                  <a className="underline" href={`/coaches/${selectedCoach.successor.slug}`}>{selectedCoach.successor.name}</a>
+                  {selectedCoach.successor.interim ? " on an interim basis" : ""}. The terms below are from the earlier contract.
+                </p>
+              ) : null}
             </div>
           </header>
 

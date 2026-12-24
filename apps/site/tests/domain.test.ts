@@ -5,6 +5,7 @@ import test from "node:test";
 import { calculateBuyout } from "../lib/contracts.ts";
 import {
   coaches,
+  formerCoaches,
   fantasyNotes,
   games,
   portalAsOf,
@@ -35,9 +36,10 @@ test("transfer portal ledger is complete, sourced, and slug-clean", () => {
 
 test("every team lists a head coach and contract data is never fabricated", () => {
   assert.equal(coaches.length, teams.length);
-  const withSalary = coaches.filter((coach) => coach.annualSalary > 0);
+  const contractRecords = [...coaches, ...formerCoaches];
+  const withSalary = contractRecords.filter((coach) => coach.annualSalary > 0);
   assert.ok(withSalary.length >= 60, `expected published salaries for most staffs, got ${withSalary.length}`);
-  for (const coach of coaches) {
+  for (const coach of contractRecords) {
     if (coach.annualSalary > 0) {
       assert.ok(coach.contractAsOf, `${coach.name}: salary without an as-of date`);
       assert.ok((coach.contractSources ?? []).length > 0, `${coach.name}: salary without sources`);
@@ -295,7 +297,7 @@ test("every targeted search page has a unique title and a bounded description", 
   ]);
   const routesByRoot = {
     stadiums: stadiums.map((stadium) => stadium.slug),
-    coaches: coaches.map((coach) => coach.slug),
+    coaches: [...coaches, ...formerCoaches].map((coach) => coach.slug),
     players: [...players],
     games: [...games.map((game) => game.id), ...decemberGuides.map((guide) => guide.id)],
     teams: teams.map((team) => team.slug),

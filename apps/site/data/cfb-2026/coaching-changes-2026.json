@@ -1,0 +1,301 @@
+{
+  "as_of": "2026-12-24",
+  "note": "Head coaching changes in the 2026-27 cycle. Each row needs two independent sources. A month without a day means the sources disagree on the day.",
+  "changes": [
+    {
+      "team_slug": "akron",
+      "previous": "Joe Moorhead",
+      "current": "Tim Tyrrell",
+      "status": "hired",
+      "hired": "2026-11-30",
+      "left_for": null,
+      "sources": [
+        "https://gozips.com/news/2026/11/30/championship-program-builder-tim-tyrrell-named-akron-football-head-coach",
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "arkansas-state",
+      "previous": "Butch Jones",
+      "current": "Colby Carthel",
+      "status": "hired",
+      "hired": "2026-12-03",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "baylor",
+      "previous": "Dave Aranda",
+      "current": "Jeff Traylor",
+      "status": "hired",
+      "hired": "2026-11-29",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "california",
+      "previous": "Tosh Lupoi",
+      "current": "Ron Rivera",
+      "status": "hired",
+      "hired": "2026-12-01",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "cincinnati",
+      "previous": "Scott Satterfield",
+      "current": "Jay Hill",
+      "status": "hired",
+      "hired": "2026-12-03",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "colorado-state",
+      "previous": "Jim Mora",
+      "current": "Brent Vigen",
+      "status": "hired",
+      "hired": "2026-12-13",
+      "left_for": null,
+      "sources": [
+        "https://www.cbsnews.com/colorado/news/colorado-state-university-names-next-head-football-coach/",
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "eastern-michigan",
+      "previous": "Chris Creighton",
+      "current": "Donte Williams",
+      "status": "hired",
+      "hired": "2026-12-08",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "florida-atlantic",
+      "previous": "Zach Kittley",
+      "current": "Shannon Dawson",
+      "status": "hired",
+      "hired": "2026-12-09",
+      "left_for": "utsa",
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "florida-state",
+      "previous": "Mike Norvell",
+      "current": "Glenn Schumann",
+      "status": "hired",
+      "hired": "2026-11-23",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "fresno-state",
+      "previous": "Matt Entz",
+      "current": "Nick Benedetto",
+      "status": "interim",
+      "hired": null,
+      "left_for": "wake-forest",
+      "sources": [
+        "https://sports.yahoo.com/college-football/articles/fresno-state-dc-nick-benedetto-193853699.html",
+        "https://kmph.com/sports/content/matt-entz-leaving-fresno-state-to-become-wake-forest-head-coach",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "louisiana-tech",
+      "previous": "Sonny Cumbie",
+      "current": "Luke Olson",
+      "status": "hired",
+      "hired": "2026-12-18",
+      "left_for": "new-mexico",
+      "sources": [
+        "https://latechsports.com/news/2026/12/18/luke-olson-named-35th-head-football-coach-at-louisiana-tech",
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "maryland",
+      "previous": "Mike Locksley",
+      "current": "Lance Taylor",
+      "status": "hired",
+      "hired": "2026-12-02",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "michigan",
+      "previous": "Kyle Whittingham",
+      "current": "Jake Dickert",
+      "status": "hired",
+      "hired": "2026-12-10",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "nc-state",
+      "previous": "Dave Doeren",
+      "current": "Philip Rivers",
+      "status": "hired",
+      "hired": "2026-11",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "new-mexico",
+      "previous": "Jason Eck",
+      "current": "Sonny Cumbie",
+      "status": "hired",
+      "hired": "2026-12-11",
+      "left_for": "tcu",
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "new-mexico-state",
+      "previous": "Tony Sanchez",
+      "current": "Philip Vigil",
+      "status": "hired",
+      "hired": "2026-12-02",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "northern-illinois",
+      "previous": "Rob Harley",
+      "current": "Pete Rossomando",
+      "status": "hired",
+      "hired": "2026-11",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ],
+      "previous_interim": true
+    },
+    {
+      "team_slug": "sam-houston",
+      "previous": "Phil Longo",
+      "current": "Matt Powledge",
+      "status": "hired",
+      "hired": "2026-12-09",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "tcu",
+      "previous": "Sonny Dykes",
+      "current": "Jason Eck",
+      "status": "hired",
+      "hired": "2026-12-01",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "ulm",
+      "previous": "Bryant Vincent",
+      "current": "Chip Lindsey",
+      "status": "hired",
+      "hired": "2026-12-18",
+      "left_for": null,
+      "sources": [
+        "https://www.myarklamiss.com/sports/ulm-warhawks/ulm-names-chip-lindsey-18th-head-football-coach/",
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "utep",
+      "previous": "Scotty Walden",
+      "current": "Bobby Petrino",
+      "status": "hired",
+      "hired": "2026-12-07",
+      "left_for": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "utsa",
+      "previous": "Jeff Traylor",
+      "current": "Zach Kittley",
+      "status": "hired",
+      "hired": "2026-12-06",
+      "left_for": "baylor",
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "wake-forest",
+      "previous": "Jake Dickert",
+      "current": "Matt Entz",
+      "status": "hired",
+      "hired": "2026-12-19",
+      "left_for": "michigan",
+      "sources": [
+        "https://www.wxii12.com/article/wake-forest-introduces-matt-entz-as-34th-head-football-coach/74763191",
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    },
+    {
+      "team_slug": "western-michigan",
+      "previous": "Lance Taylor",
+      "current": "Brian Kelly",
+      "status": "hired",
+      "hired": "2026-12-12",
+      "left_for": "maryland",
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
+        "https://www.collegefootballpoll.com/coaching-changes/"
+      ]
+    }
+  ]
+}

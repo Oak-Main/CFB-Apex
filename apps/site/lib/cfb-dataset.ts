@@ -17,6 +17,7 @@
 import bundle from "./cfb-2026.generated.ts";
 import { easternDate, easternKickoff, gameKey, seasonWeek, weekStart } from "./game-calendar.ts";
 import { correctedGameId } from "./retired-game-ids.ts";
+import { teamCodes } from "./team-codes.ts";
 import type {
   Coach,
   DfsPlayer,
@@ -298,17 +299,10 @@ const datasetTeams = bundle.teams as DatasetTeam[];
 
 const p4Conferences = new Set(["sec", "acc", "big-ten", "big12"]);
 
-function abbreviationFor(school: string) {
-  const words = school
-    .replace(/[^A-Za-z ]/g, "")
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
-  return words
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 3)
-    .toUpperCase();
+function abbreviationFor(slug: string) {
+  const code = teamCodes[slug];
+  if (!code) throw new Error(`Missing scoreboard code: ${slug}`);
+  return code;
 }
 
 /* AP preseason rank per team slug. */
@@ -490,7 +484,7 @@ export const teams: Team[] = datasetTeams.map((team) => {
     slug: team.slug,
     name: team.display_name,
     shortName: team.school,
-    abbreviation: abbreviationFor(team.school),
+    abbreviation: abbreviationFor(team.slug),
     monogram: team.school[0] ?? "?",
     conference: team.conference,
     subdivision: p4Conferences.has(team.conference_slug) ? "P4" : "G5",
@@ -804,8 +798,6 @@ for (const [teamSlug, doc] of Object.entries(bundle.coaching as Record<string, C
   if (!name) continue;
   if (contract) handledByContract.add(teamSlug);
   const slug = coachSlug(name);
-  const wins = winsBySlug.get(teamSlug) ?? 0;
-  const losses = lossesBySlug.get(teamSlug) ?? 0;
   coaches.push({
     id: `${slug}-${teamSlug}`,
     slug,
@@ -820,7 +812,7 @@ for (const [teamSlug, doc] of Object.entries(bundle.coaching as Record<string, C
     mitigationApplies: contract?.offset_mitigation === true,
     hotSeatIndex: 0,
     hotSeatCoverage: 0,
-    record: `${wins}–${losses}`,
+    record: recordFor(teamSlug),
     timeline: [],
     buyoutSummary: contract?.buyout ?? null,
     totalValue: contract?.total_value ?? null,
@@ -834,8 +826,6 @@ for (const [teamSlug, doc] of Object.entries(bundle.coaching as Record<string, C
 for (const [teamSlug, contract] of contractBySlug) {
   if (handledByContract.has(teamSlug) || !contract?.coach) continue;
   const slug = coachSlug(contract.coach);
-  const wins = winsBySlug.get(teamSlug) ?? 0;
-  const losses = lossesBySlug.get(teamSlug) ?? 0;
   coaches.push({
     id: `${slug}-${teamSlug}`,
     slug,
@@ -850,7 +840,7 @@ for (const [teamSlug, contract] of contractBySlug) {
     mitigationApplies: contract.offset_mitigation === true,
     hotSeatIndex: 0,
     hotSeatCoverage: 0,
-    record: `${wins}–${losses}`,
+    record: recordFor(teamSlug),
     timeline: [],
     buyoutSummary: contract.buyout ?? null,
     totalValue: contract.total_value ?? null,
@@ -860,7 +850,82 @@ for (const [teamSlug, contract] of contractBySlug) {
     provenance: derivedProvenance(`contract-${slug}`),
   });
 }
+
+/* Reviewed changes since those files were compiled. The new coach replaces the
+   listing; earlier contract terms stay with the coach who signed them. */
+export interface CoachingChange {
+  team_slug: string;
+  previous: string;
+  previous_interim?: boolean;
+  current: string;
+  status: "hired" | "interim";
+  /** YYYY-MM-DD, or YYYY-MM when sources disagree on the day. */
+  hired: string | null;
+  left_for: string | null;
+  sources: string[];
+}
+
+const coachingChangesDoc = bundle.coachingChanges as { as_of: string; changes: CoachingChange[] };
+export const coachingChanges = coachingChangesDoc.changes;
+export const coachingChangesAsOf = coachingChangesDoc.as_of;
+
+const replacedCoaches = coachingChanges.map((change) => {
+  const index = coaches.findIndex((coach) => coach.teamId === change.team_slug);
+  if (coaches[index]?.name !== change.previous) {
+    throw new Error(`Coaching change does not match the listed coach: ${change.team_slug}`);
+  }
+  return coaches.splice(index, 1)[0];
+});
+const hiredElsewhere = new Set(coachingChanges.map((change) => coachSlug(change.current)));
+const schoolName = (slug: string) => datasetTeams.find((team) => team.slug === slug)?.school ?? slug;
+
+/** Coaches no longer leading a program. Those hired by another FBS program appear in `coaches`. */
+export const formerCoaches: Coach[] = replacedCoaches
+  .filter((coach) => !hiredElsewhere.has(coach.slug))
+  .map((coach) => {
+    const change = coachingChanges.find((row) => row.team_slug === coach.teamId) as CoachingChange;
+    return {
+      ...coach,
+      former: true,
+      recordIsTeamOnly: true,
+      title: change.previous_interim ? "Former interim head coach" : "Former head coach",
+      successor: { name: change.current, slug: coachSlug(change.current), interim: change.status === "interim" },
+    };
+  });
+
+for (const change of coachingChanges) {
+  const slug = coachSlug(change.current);
+  const earlier = replacedCoaches.find((coach) => coach.slug === slug);
+  const earlierSalary = earlier && earlier.annualSalary > 0
+    ? ` The earlier ${schoolName(earlier.teamId)} contract listed $${earlier.annualSalary.toLocaleString("en-US")} a year.`
+    : "";
+  coaches.push({
+    id: `${slug}-${change.team_slug}`,
+    slug,
+    name: change.current,
+    teamId: change.team_slug,
+    title: change.status === "interim" ? "Interim head coach" : "Head coach",
+    contractStart: "",
+    contractEnd: "",
+    annualSalary: 0,
+    guaranteedRemaining: 0,
+    offsetEstimate: 0,
+    mitigationApplies: false,
+    hotSeatIndex: 0,
+    hotSeatCoverage: 0,
+    record: recordFor(change.team_slug),
+    recordIsTeamOnly: true,
+    timeline: [],
+    buyoutSummary: null,
+    totalValue: null,
+    contractAsOf: null,
+    contractNote: `${change.status === "interim" ? "Interim head coach during the search" : "New head coach"} at ${schoolName(change.team_slug)}, replacing ${change.previous}. New contract terms are not in the ledger yet.${earlierSalary}`,
+    contractSources: change.sources,
+    provenance: derivedProvenance(`coaching-change-${slug}`),
+  });
+}
 coaches.sort((a, b) => a.name.localeCompare(b.name));
+formerCoaches.sort((a, b) => a.name.localeCompare(b.name));
 
 /* -------------------------------------------------- stadiums & broadcasts */
 
@@ -1290,7 +1355,7 @@ export function getGame(gameId: string) {
 }
 
 export function getCoachBySlug(slug: string) {
-  return coaches.find((coach) => coach.slug === slug);
+  return coaches.find((coach) => coach.slug === slug) ?? formerCoaches.find((coach) => coach.slug === slug);
 }
 
 export function getStadiumBySlug(slug: string): Stadium | undefined {
