@@ -8,6 +8,27 @@
         "https://www.espn.com/college-football/game/_/gameId/401874412",
         "https://www.ncaa.com/game/6679724"
       ]
+    },
+    "armed-forces-bowl": {
+      "score": { "utsa": 7, "air-force": 31 },
+      "sources": [
+        "https://www.espn.com/college-football/game/_/gameId/401874413",
+        "https://www.ncaa.com/game/6679725"
+      ]
+    },
+    "poinsettia-bowl": {
+      "score": { "stanford": 50, "oregon-state": 35 },
+      "sources": [
+        "https://www.espn.com/college-football/game/_/gameId/401915245",
+        "https://www.ncaa.com/game/6679693"
+      ]
+    },
+    "frisco-bowl": {
+      "score": { "liberty": 20, "new-mexico": 34 },
+      "sources": [
+        "https://www.espn.com/college-football/game/_/gameId/401874414",
+        "https://www.ncaa.com/game/6679726"
+      ]
     }
   }
 }
