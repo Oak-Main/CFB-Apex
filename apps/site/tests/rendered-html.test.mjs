@@ -631,6 +631,11 @@ test("weekly release renders current data, truthful pending states and both arch
   const current = pages.get("/");
   // The regular season ended on December 13: no week is the current board.
   assert.doesNotMatch(current, /WEEK 15 · DEC 12|· Current\b|· Preview\b/);
+  // The production release check looks for the same week and snapshot dates on
+  // the homepage after publishing (tools/release/smoke.mjs).
+  const refresh = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/verified-refresh.json", import.meta.url), "utf8"));
+  const homeSource = await (await fetchRoute("/")).text();
+  for (const marker of [`WEEK ${clockWeek}`, refresh.reference_date, refresh.retrieved_at]) assert.ok(homeSource.includes(marker), marker);
   // Every Week 13 kickoff and network is published, and Week 12's are final,
   // so neither board shows a pending kickoff or "TV N/A".
   assert.doesNotMatch(current, /kickoff listings remain uncorroborated|TV N\/A/);
