@@ -78,6 +78,7 @@ function coachMetadata(coach: Coach) {
   const program = team ? `${team.shortName} football` : "college football";
   const hasSalary = coach.annualSalary > 0;
   const hasTerms = hasSalary || Boolean(coach.contractEnd) || (coach.totalValue ?? 0) > 0 || coach.guaranteedRemaining > 0;
+  const role = coach.former ? `is the former ${program} coach` : `coaches ${program}`;
   const contractTopic = hasTerms ? "Contract Details" : "Contract Status";
   return {
     name: coach.name,
@@ -85,10 +86,10 @@ function coachMetadata(coach: Coach) {
       ? title(`${coach.name} Salary & Contract`, `${coach.name} Contract`)
       : title(`${coach.name}: ${team ? `${team.shortName} ` : ""}Coach, ${contractTopic}`, `${coach.name}: ${contractTopic}`),
     description: hasTerms
-      ? description(`${coach.name} coaches ${program}.`,
+      ? description(`${coach.name} ${role}.`,
         "Find published contract terms, the team record, cited sources, and how the coaching ledger estimates buyouts.",
         "See published contract terms, the team record, source links, and how buyouts are estimated.")
-      : description(`${coach.name} coaches ${program}.`,
+      : description(`${coach.name} ${role}.`,
         "See the team record and the coaching ledger's contract status, with source links and notes where available.",
         "Review the team record, published contract status, and the source notes available in the coaching ledger.",
         "See the coaching ledger for contract status, the team record, and any available sources."),

@@ -74,7 +74,7 @@ export interface TeamHubProps {
   ratings: TeamRatingRow[] | null;
   seasons: TeamSeasonRow[] | null;
   leaders: TeamLeaderRow[] | null;
-  coach: { name: string; slug: string } | null;
+  coach: { name: string; slug: string; title: string } | null;
   injuries: TeamInjuries | null;
   injuriesAsOf: string | null;
   fantasy: FantasyNote[];

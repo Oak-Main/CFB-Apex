@@ -132,6 +132,9 @@ const depthCharts = perTeam("depth-charts", (doc) => ({
   })),
 }));
 
+/* A projection that names departed players is worse than no chart. */
+for (const slug of read("depth-charts-withheld.json").teams) delete depthCharts[slug];
+
 const injuriesDoc = read("injuries/latest.json");
 const injuries = {
   as_of_date: injuriesDoc.as_of_date ?? null,
@@ -408,6 +411,24 @@ const portalEvents = portalDoc.transfers.map((row, index) => ({
   confidence: row.confidence,
   sources: (row.sources ?? []).slice(0, 2),
 }));
+
+/* A published depth chart may not list a player who transferred out or was
+   drafted before the season. Fail the build instead of publishing the name. */
+const playerKey = (name) => name.normalize("NFKD").toLowerCase()
+  .replace(/\b(?:jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z]/g, "");
+const departedPlayers = new Set([
+  ...portalEvents.filter((event) => event.from !== event.to).map((event) => `${event.from}:${playerKey(event.player)}`),
+  ...read("nfl-draft-2026.json").picks.map((pick) => `${pick.from_team_slug}:${playerKey(pick.player)}`),
+]);
+const departedStarters = Object.entries(depthCharts).flatMap(([slug, chart]) =>
+  chart.units.flatMap((unit) => unit.positions.flatMap((position) => position.depth.flatMap((slot) =>
+    slot.players.filter((player) => player.name && departedPlayers.has(`${slug}:${playerKey(player.name)}`))
+      .map((player) => `${slug}: ${player.name}`)))));
+if (departedStarters.length) {
+  throw new Error(`Depth charts list departed players: ${departedStarters.join(", ")}`);
+}
+
+const coachingChanges = read("coaching-changes-2026.json");
 
 const contractsDoc = read("coaching/contracts-2026.json");
 const coachContracts = {};
@@ -922,7 +943,7 @@ if (officialAvailability) {
   }
 }
 
-const payload = { officialAvailability, teams, conferences, polls, pollsStatus: pollsNote, conferenceStandings, sos, sosAsOf: sosDoc.meta?.as_of ?? null, schedules, coaching, playedGames, rosters, depthCharts, injuries, historical, teamRatings, teamLeaders, playerIndex, logoSlugs, logoColors, portal: { asOf: portalDoc.meta.as_of, statusNote: portalDoc.meta.completeness, events: portalEvents }, coachContracts, stadiumGuides, broadcasts: { asOf: tvDoc.as_of, note: tvDoc.notes, byPair: tvByPair, games: tvGameCount, rows: tvRows }, preseasonRatings, radio: radioDoc, fantasy: { asOf: fantasyDoc.as_of, context: fantasyDoc.week_context, notes: fantasyNotes }, espnInjuries, injuryResearch, heismanWatch, nilWatch, athleteHighlight, panelBrief, upsetWatch, playoffAudit };
+const payload = { officialAvailability, teams, conferences, polls, pollsStatus: pollsNote, conferenceStandings, sos, sosAsOf: sosDoc.meta?.as_of ?? null, schedules, coaching, playedGames, rosters, depthCharts, injuries, historical, teamRatings, teamLeaders, playerIndex, logoSlugs, logoColors, portal: { asOf: portalDoc.meta.as_of, statusNote: portalDoc.meta.completeness, events: portalEvents }, coachContracts, stadiumGuides, broadcasts: { asOf: tvDoc.as_of, note: tvDoc.notes, byPair: tvByPair, games: tvGameCount, rows: tvRows }, preseasonRatings, coachingChanges, radio: radioDoc, fantasy: { asOf: fantasyDoc.as_of, context: fantasyDoc.week_context, notes: fantasyNotes }, espnInjuries, injuryResearch, heismanWatch, nilWatch, athleteHighlight, panelBrief, upsetWatch, playoffAudit };
 
 if (refreshSnapshot) {
   payload.polls = refreshSnapshot.polls;

@@ -155,6 +155,11 @@ export interface Coach {
   contractAsOf?: string | null;
   contractNote?: string | null;
   contractSources?: string[];
+  /** No longer leads the listed program. */
+  former?: boolean;
+  successor?: { name: string; slug: string; interim: boolean } | null;
+  /** The record is the team's; this coach was hired during or after the season. */
+  recordIsTeamOnly?: boolean;
   provenance: Provenance;
 }
 

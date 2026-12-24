@@ -2,7 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { HubApp } from "@/components/HubApp";
 import { AEO_GUIDES_BY_ROOT, buildFaqStructuredData } from "@/lib/aeo-content";
-import { boardWeeks, coaches, fantasyNotes, getGame, getConferenceHub, portalEvents, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
+import { boardWeeks, fantasyNotes, getCoachBySlug, getGame, getConferenceHub, portalEvents, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "@/lib/player-records";
 import { searchMetadataFor } from "@/lib/search-metadata";
 import { staticRootTitle } from "@/lib/seo-titles";
@@ -25,7 +25,7 @@ function isKnownPath(parts: string[]) {
   if (staticRoots.has(root)) {
     if (!id) return true;
     if (root === "teams" || root === "transfer-portal") return teams.some((team) => team.slug === id);
-    if (root === "coaches") return coaches.some((coach) => coach.slug === id);
+    if (root === "coaches") return getCoachBySlug(id) != null;
     if (root === "stadiums") return stadiums.some((stadium) => stadium.slug === id);
     if (root === "conferences") return getConferenceHub(id) != null;
     return false;

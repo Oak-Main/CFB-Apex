@@ -315,6 +315,12 @@
   vertical-align: top;
 }
 
+.db-table td a.underline {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .db-table tbody > tr:hover > td {
   background: color-mix(in srgb, var(--secondary) 52%, transparent);
 }

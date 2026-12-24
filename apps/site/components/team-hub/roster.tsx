@@ -98,7 +98,7 @@ export function RosterSection({
             <h3 className="font-display">
               {coach?.name ?? roster?.head_coach ?? "Coach not published"}
             </h3>
-            <p>Head coach</p>
+            <p>{coach?.title.startsWith("Interim") ? "Interim head coach" : "Head coach"}</p>
             {coach ? (
               <HubLink href={`/coaches/${coach.slug}`}>Coach profile</HubLink>
             ) : null}
@@ -119,8 +119,9 @@ export function RosterSection({
           <div>
             <strong>Inside the depth chart</strong>
             <span>
-              {depth?.status ? `${depth.status.replaceAll("_", " ")} · ` : ""}
-              First string by unit
+              {depth
+                ? `${depth.status ? `${depth.status.replaceAll("_", " ")} · ` : ""}First string by unit`
+                : "Not published"}
             </span>
           </div>
           <ChevronDown size={20} aria-hidden="true" />

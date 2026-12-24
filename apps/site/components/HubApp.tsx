@@ -16,6 +16,9 @@ import {
   broadcastFor,
   broadcastNote,
   coaches,
+  coachingChanges,
+  coachingChangesAsOf,
+  getCoachBySlug,
   fantasyNotes,
   fantasyNotesAsOf,
   fantasyNotesContext,
@@ -1846,10 +1849,11 @@ export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noP
   else if (root === "playoff-audit") content = <PlayoffAuditPage />;
   else if (root === "nil") content = <PageHeading eyebrow="NIL · UNAVAILABLE" title="Current NIL coverage is withheld." description="No new athlete deal, valuation or current policy interpretation has been verified for this release. The October 5 source compilation remains historical and is not presented as current legal guidance." />;
   else if (root === "panel") content = <AIPanelPage />;
-  else if (root === "coaching-carousel") content = <CoachingLedger coaches={coaches} teams={teams} />;
+  else if (root === "coaching-carousel") content = <CoachingLedger coaches={coaches} teams={teams} changes={coachingChanges} changesAsOf={coachingChangesAsOf} />;
   else if (root === "coaches") {
+    const requested = getCoachBySlug(parts[1] ?? "");
     content = parts[1] ? (
-      <CoachingLedger coaches={coaches} teams={teams} initialCoachSlug={parts[1]} />
+      <CoachingLedger coaches={requested?.former ? [...coaches, requested] : coaches} teams={teams} initialCoachSlug={parts[1]} />
     ) : (
       <GenericDirectory kind="coaches" />
     );
