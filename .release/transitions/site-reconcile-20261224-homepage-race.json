@@ -1,0 +1,21 @@
+{
+  "schema": "cfb-apex-transition/v1",
+  "mode": "reconcile",
+  "repositoryId": 1318732659,
+  "accountId": "820e7cee61fccc60d14c8e20bc686942",
+  "target": "site",
+  "worker": "cfb-apex",
+  "ledgerHead": "70b11e8663f0ca263e4b5b769c8aed6f8da5484c",
+  "predecessorSha256": "32e3d41c19be3bcda2c22c634da09d105ca0a7cab129dd20eefef173511281cf",
+  "previousProducerDrained": true,
+  "resolution": "completed-promotion",
+  "candidateInputSha256": "759709f2dd6d2f911cb629275e113b11b0b7347ea15c1627b189946476b3573f",
+  "expected": {
+    "deploymentId": "f39cd745-c705-447b-8577-f48e6ab16c26",
+    "versionId": "c1d68be4-04da-4943-b289-e7993841ca8c"
+  },
+  "predecessorSourceSha": "8124bf6ef24d7fe81cdcaaae446b91e0f2371873",
+  "expiresAt": "2026-12-27T20:00:00Z",
+  "operationId": "reconcile-site-20261224-51635066980",
+  "reason": "Reconciliation of terminal run 51635066980 attempt 1. Its promotion step succeeded and the live site serves its source, but the public check read the homepage about two seconds after promotion and stopped at 'Homepage snapshot identity'. The live homepage now shows the snapshot week and both dates."
+}
