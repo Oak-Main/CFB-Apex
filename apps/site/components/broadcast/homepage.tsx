@@ -133,6 +133,12 @@ export function BroadcastHomepage({
             <WeekSwitch weeks={weeks} selected={null} current={null} />
           </details>
           <AeoReferenceGuide guide={HOME_AEO_GUIDE} />
+          {/* The release check reads the snapshot's week and dates from this line. */}
+          {weeks.length > 0 && verifiedRefresh ? (
+            <p className="apex-data-note">
+              {`Regular-season snapshot: WEEK ${weeks[weeks.length - 1].week} · Reference date ${verifiedRefresh.reference_date} · Retrieved ${verifiedRefresh.retrieved_at}`}
+            </p>
+          ) : null}
           <p className="apex-data-note">
             Independent college football intelligence · Bowl and playoff results updated {updatedOn} · AP poll released{" "}
             {boardPolls.find((poll) => poll.poll === "ap")?.release_date} ·{" "}

@@ -467,3 +467,8 @@ Once a hosted bowl has a verified final, its line on the stadium guide shows the
 - The transfer portal page leads with the January 4–13, 2027 window and its exceptions. The 2026 ledger is labeled as an archive and shows 50 rows at a time.
 - The injuries page lists report deadlines for the playoff round in progress. Preseason playoff odds no longer appear as current figures.
 - The scoreboard feed includes postseason games and reports itself as degraded when every provider game was withheld.
+
+
+## 2026-12-24 · Release check on the postseason homepage
+
+The production check looks for the snapshot dates and the last board week on the homepage. The postseason homepage did not show them, so run 51632090613 published correctly and then failed its public check. The homepage now states the regular-season snapshot's week and dates, and a rendered test requires them. `site-reconcile-20261224-bowl-season.json` closes that run's promotion.
