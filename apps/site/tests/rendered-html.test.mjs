@@ -5,6 +5,8 @@ import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { parse } from "parse5";
+import { currentPortalCycle } from "../lib/cfb-dataset.ts";
+import { portalLastVerifiedChange } from "../lib/portal-view.ts";
 import { postseason } from "../lib/watch-postseason.ts";
 import { visibleText, withoutComments } from "./html-text.mjs";
 
@@ -285,9 +287,9 @@ test("sitemap serves unique canonical stadium and portal URLs as XML", async () 
   assert.equal(paths.has("/transfer-portal/2027"), false, "/transfer-portal/2027 is the tracker, which redirects");
   // A request timestamp says nothing about when a page changed, so no page
   // carries one. The portal pages alone carry lastmod, dated to the newest
-  // verification in their own records (data/cfb-2026/portal): the date the
-  // NCAA table was checked for the current board, the compilation date for the
-  // 2026 archive and for each program ledger that lists 2026 moves.
+  // verification in their own records (data/cfb-2026/portal): the newest record
+  // or check of the NCAA table for the current board, the compilation date for
+  // the 2026 archive, and the program's own newest record for its ledger.
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
   assert.equal(entries.length, links.length);
   const PORTAL_LOC = "<loc>https://cfbapex.com/transfer-portal";
@@ -297,9 +299,9 @@ test("sitemap serves unique canonical stadium and portal URLs as XML", async () 
   const portalEntries = entries.filter(isPortal);
   assert.ok(portalEntries.length > 100);
   assert.ok(portalEntries.every((entry) => /^\d{4}-\d{2}-\d{2}$/.test(lastmod(entry) ?? "")));
-  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}<`)) ?? ""), "2026-12-23");
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}<`)) ?? ""), currentPortalCycle.lastVerifiedChange);
   assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/2026<`)) ?? ""), "2026-09-07");
-  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/auburn<`)) ?? ""), "2026-09-07");
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/auburn<`)) ?? ""), portalLastVerifiedChange("auburn"));
 });
 
 test("stadium answers precede the hero and omit fields without a reviewed entry", async () => {

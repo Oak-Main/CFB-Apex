@@ -12,9 +12,8 @@ import {
   getTeamSchedule,
   getTeamSeasons,
   injuriesAsOf,
-  portalAsOf,
   portalEvents,
-  portalLedgerCycle,
+  portalLedgerCycleFor,
   radioAsOf,
   radioForTeam,
   seasonRules,
@@ -159,10 +158,11 @@ export function getTeamHubData(
   team: Team,
   referenceDate = new Date().toISOString().slice(0, 10),
 ): TeamHubProps {
-  // One cycle at a time: the newest that has published moves, named in the
-  // section so an earlier cycle's moves are never read as the current one's.
+  // One cycle at a time: the newest with a completed move for this program,
+  // named in the section so an earlier cycle is never read as the current one.
+  const cycle = portalLedgerCycleFor(team.slug) ?? portalLedgerCycleFor();
   const transfers = portalEvents
-    .filter((event) => event.cycleId === portalLedgerCycle?.id)
+    .filter((event) => event.cycleId === cycle?.id)
     .map(
       (event): HubTransfer & { fromSlug: string; toSlug: string | null } => ({
         id: event.id,
@@ -184,12 +184,12 @@ export function getTeamHubData(
     asOf: team.provenance.sourceAsOf,
     pollDate: apReleaseDate,
     schedule: getTeamSchedule(team.slug),
-    portal: portalAsOf && portalLedgerCycle
+    portal: cycle
       ? {
           incoming: transfers.filter((event) => event.toSlug === team.slug),
           outgoing: transfers.filter((event) => event.fromSlug === team.slug),
-          asOf: portalAsOf,
-          cycleLabel: portalLedgerCycle.label,
+          asOf: cycle.asOf,
+          cycleLabel: cycle.label,
         }
       : null,
     roster: rosterByPosition(getRoster(team.slug)),

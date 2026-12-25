@@ -30,6 +30,7 @@ import {
   portalCycles,
   portalEvents,
   portalLedgerCycle,
+  portalLedgerCycleFor,
   portalRecords,
   portalRecordsFor,
   teams,
@@ -83,18 +84,28 @@ test("portal cycles keep the 2026 compilation intact and make 2027 the current c
   assert.ok(archive);
   assert.equal(archive.recordCount, 694);
   assert.equal(archive.asOf, "2026-09-07");
-  assert.equal(portalAsOf, "2026-09-07");
-  assert.equal(portalLedgerCycle?.id, "2026", "the newest cycle that has rows labels the recorded moves");
+  const newestWithMoves = [...portalCycles].reverse().find((cycle) => portalEvents.some((event) => event.cycleId === cycle.id));
+  assert.equal(portalLedgerCycle?.id, newestWithMoves?.id, "stated plans and open entries never relabel the recorded moves");
+  assert.equal(portalAsOf, newestWithMoves?.asOf);
   assert.equal(portalRecordsFor("2026").length, 694);
-  assert.equal(portalRecordsFor("2027").length, 0, "nothing is published for 2027 until it is sourced");
+  // The 2027 file grows by promotion; whatever is in it met the source rule.
+  const published = portalRecordsFor("2027");
+  assert.equal(published.length, currentPortalCycle?.recordCount);
+  for (const record of published) {
+    assert.ok(
+      sourceVerdict({ sources: record.sources, source_kinds: record.sourceKinds, source_publishers: record.sourcePublishers }).ok,
+      record.player,
+    );
+    assert.match(record.verifiedAt ?? "", /^\d{4}-\d{2}-\d{2}$/, record.player);
+  }
 });
 
 test("every 2026 row is still a dated move to a dataset team with its original id", () => {
   assert.ok(portalEvents.length >= 600);
-  assert.equal(portalEvents.length, portalRecordsFor("2026").length);
+  const events2026 = portalEvents.filter((event) => event.cycleId === "2026");
+  assert.equal(events2026.length, 694);
   const datasetSlugs = new Set(teams.map((team) => team.slug));
-  portalEvents.forEach((event, index) => {
-    assert.equal(event.cycleId, "2026");
+  events2026.forEach((event, index) => {
     assert.equal(event.id, `portal-2026-${index + 1}`);
     assert.match(event.eventDate, /^\d{4}-\d{2}-\d{2}$/, event.player);
     assert.ok(event.toTeamId && datasetSlugs.has(event.toTeamId), `${event.player}: destination must be a dataset team`);
@@ -122,7 +133,7 @@ test("routes resolve to the current board, an archive, or a program ledger", () 
   const oldest = must(portalCycleFor("2026"), "the oldest cycle");
   assert.equal(previousPortalCycle(oldest), null, "the oldest cycle has no earlier one");
   const board = portalBoardData(current);
-  assert.equal(board.records.length, 0);
+  assert.equal(board.records.length, current.recordCount);
   assert.equal(board.previousCycle?.id, "2026");
   assert.equal(board.previousRecords.length, 694);
 });
@@ -191,19 +202,26 @@ test("plans to enter are listed apart and never counted as entered, incoming or 
 test("program counts are per cycle and never a sum of cycles", () => {
   const auburn2026 = portalCountsFor("auburn", "2026");
   assert.ok(auburn2026.incoming > 0 && auburn2026.outgoing > 0);
-  assert.deepEqual(portalCountsFor("auburn", "2027"), { incoming: 0, outgoing: 0, net: 0, announced: 0 });
+  assert.deepEqual(portalCountsFor("auburn", "2027"), portalTotalsFor(portalRecordsFor("2027"), "auburn"));
   assert.deepEqual(portalCountsFor("auburn", "1999"), { incoming: 0, outgoing: 0, net: 0, announced: 0 });
   // A stated plan is counted on its own wherever one is published.
   const synthetic = [{ from: "auburn", to: null, status: "announced" }];
   assert.equal(portalTotalsFor(synthetic, "auburn").outgoing, 0);
   assert.equal(portalTotalsFor(synthetic, "auburn").announced, 1);
 
-  // The team hub and the home page describe the newest cycle that has rows.
-  assert.equal(getTeamHubData(must(getTeamBySlug("auburn"), "Auburn")).portal?.cycleLabel, "2026 cycle");
-  const home = homepageData.portalCounts.find((row) => row.teamSlug === "auburn");
-  assert.equal(home?.incoming, auburn2026.incoming);
-  assert.equal(home?.outgoing, auburn2026.outgoing);
-  assert.equal(homepageData.portalCycleLabel, "2026 cycle", "the home lane names the cycle its moves come from");
+  // The team hub and the home page describe the newest cycle with completed
+  // moves: the program's own on its hub, any program's on the home page.
+  for (const slug of ["auburn", "michigan", "baylor"]) {
+    const hub = getTeamHubData(must(getTeamBySlug(slug), slug)).portal;
+    assert.equal(hub?.cycleLabel, portalLedgerCycleFor(slug)?.label);
+    assert.ok((hub?.incoming.length ?? 0) + (hub?.outgoing.length ?? 0) > 0, `${slug}: the hub keeps its last recorded moves`);
+  }
+  const ledger = must(portalLedgerCycle, "a cycle with moves");
+  assert.equal(homepageData.portalCycleLabel, ledger.label, "the home lane names the cycle its moves come from");
+  const lead = must(homepageData.portalCounts[0], "the busiest program");
+  const { incoming, outgoing } = portalCountsFor(lead.teamSlug, ledger.id);
+  // The lane prints an unrecorded side as unpublished, never as zero.
+  assert.deepEqual([lead.incoming, lead.outgoing], [incoming || null, outgoing || null]);
 });
 
 /* ------------------------------------------------------- publication rule */
@@ -348,14 +366,16 @@ test("titles, headings and descriptions name the cycle and the window state from
   assert.equal(portalBoardHeading(archive, current), "CFB Transfer Portal: 2026 Cycle Records");
   assert.equal(portalTeamHeading(auburn), "Auburn portal ledger");
 
-  const before = searchMetadataFor("transfer-portal");
+  const before = searchMetadataFor("transfer-portal", undefined, { today: "2026-12-23" });
   // Main's title; the year is read from the current cycle, not typed in.
   assert.equal(before?.title, "2027 CFB Transfer Portal Dates and Tracker | CFB Apex");
   assert.match(before?.description ?? "", /tracker for 2027\. The NCAA window opens Jan 4, 2027\./);
-  assert.match(before?.description ?? "", /Checked Dec 23, 2026\.$/, "the date comes from the data");
+  const [year, month, day] = current.lastVerifiedChange.split("-").map(Number);
+  const verified = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+  assert.ok(before?.description.endsWith(`${verified}.`), "the date comes from the data");
   assert.doesNotMatch(before?.description ?? "", /…/, "a description is never a truncated sentence");
   const during = searchMetadataFor("transfer-portal", undefined, { today: "2027-01-05" });
-  assert.match(during?.description ?? "", /The NCAA window closes Jan 13, 2027\./);
+  assert.match(during?.description ?? "", /The NCAA window (?:closes|is open through) Jan 13, 2027\./);
   const after = searchMetadataFor("transfer-portal", undefined, { today: "2027-02-01" });
   assert.match(after?.description ?? "", /The NCAA window closed Jan 13, 2027\./);
 
@@ -363,11 +383,24 @@ test("titles, headings and descriptions name the cycle and the window state from
   assert.equal(records?.title, "2026 College Football Transfer Portal Records | CFB Apex");
   assert.match(records?.description ?? "", /All 694 dated moves .* compiled Sep 7, 2026\./);
 
-  const team = searchMetadataFor("transfer-portal", "auburn", { today: "2026-12-23" });
-  const counts = portalCountsFor("auburn", "2026");
-  assert.equal(team?.title, "Auburn Transfer Portal Tracker | CFB Apex");
-  assert.match(team?.description ?? "", new RegExp(`No sourced 2027 records yet; the NCAA window opens Jan 4, 2027\\. The 2026 cycle lists ${counts.incoming} incoming and ${counts.outgoing} outgoing moves\\.`));
-  assert.match(searchMetadataFor("transfer-portal", "auburn", { today: "2027-01-20" })?.description ?? "", /the NCAA window closed Jan 13, 2027\./);
+  assert.equal(searchMetadataFor("transfer-portal", "auburn")?.title, "Auburn Transfer Portal Tracker | CFB Apex");
+  const window = { team: "Auburn", season: "2027", opens: "2027-01-04", closes: "2027-01-13", incoming: 0, outgoing: 0, earlier: { season: "2026", incoming: 33, outgoing: 17 }, lastChange: null, updated: "2026-12-23" };
+  assert.equal(
+    portalTeamDescription({ ...window, state: "before" }),
+    "Auburn transfer portal. No sourced 2027 records yet; the NCAA window opens Jan 4, 2027. The 2026 cycle lists 33 incoming and 17 outgoing moves.",
+  );
+  assert.match(portalTeamDescription({ ...window, state: "after" }), /the NCAA window closed Jan 13, 2027\./);
+  // A program with a stated plan has a record, so its page never says it has none.
+  const planned = portalTeamDescription({ ...window, state: "before", announced: 1 });
+  assert.match(planned, /1 stated plan to enter for 2027; the NCAA window/);
+  assert.doesNotMatch(planned, /No sourced/);
+});
+
+test("a count of one reads as one player", () => {
+  const input = { season: "2027", opens: "2027-01-04", closes: "2027-01-13", updated: "2027-01-04", state: "during" as const };
+  assert.match(portalBoardDescription({ ...input, entered: 1 }), / 1 player has entered\./);
+  assert.match(portalBoardDescription({ ...input, entered: 2 }), / 2 players have entered\./);
+  assert.match(portalBoardDescription({ ...input, entered: 0, announced: 1 }), / 1 player has said they plan to enter\./);
 });
 
 test("main's countdown and the cycle model state the same window on the same day", () => {
@@ -402,24 +435,29 @@ test("every program gets a whole description in every window state, whatever the
   const countPairs = [[0, 0], [1, 0], [0, 1], [3, 1], [12, 34], [41, 11], [148, 96]];
   const earlier = [null, { season: "2026", incoming: 0, outgoing: 0 }, { season: "2026", incoming: 33, outgoing: 17 }, { season: "2026", incoming: 148, outgoing: 96 }];
   const updates = ["2026-12-23", "2027-01-06", "2027-01-13"];
+  const plans = [0, 1, 12];
   let checked = 0;
   const bounded = (value: string) => value.length >= 120 && value.length <= 155 && !value.includes("…");
   for (const state of states) {
     for (const entered of [0, 1, 5, 312]) {
       for (const updated of updates) {
-        const board = portalBoardDescription({ season: "2027", state, opens: "2027-01-04", closes: "2027-01-13", entered, updated });
-        checked += 1;
-        assert.ok(bounded(board), `${state} ${entered} ${updated} (${board.length}): ${board}`);
-        assert.match(board, /for 2027\./, "the board description names the cycle");
+        for (const announced of [...plans, 312]) {
+          const board = portalBoardDescription({ season: "2027", state, opens: "2027-01-04", closes: "2027-01-13", entered, announced, updated });
+          checked += 1;
+          assert.ok(bounded(board), `${state} ${entered} ${updated} (${board.length}): ${board}`);
+          assert.match(board, /for 2027\./, "the board description names the cycle");
+        }
       }
     }
     for (const team of teams) {
       for (const [incoming, outgoing] of countPairs) {
         for (const previous of earlier) {
           for (const updated of updates) {
-            const text = portalTeamDescription({ team: team.shortName, season: "2027", state, opens: "2027-01-04", closes: "2027-01-13", incoming, outgoing, earlier: previous, lastChange: incoming || outgoing ? updated : null, updated });
-            checked += 1;
-            assert.ok(bounded(text), `${state} ${team.shortName} ${incoming}/${outgoing} (${text.length}): ${text}`);
+            for (const announced of plans) {
+              const text = portalTeamDescription({ team: team.shortName, season: "2027", state, opens: "2027-01-04", closes: "2027-01-13", incoming, outgoing, announced, earlier: previous, lastChange: incoming || outgoing ? updated : null, updated });
+              checked += 1;
+              assert.ok(bounded(text), `${state} ${team.shortName} ${incoming}/${outgoing} (${text.length}): ${text}`);
+            }
           }
         }
       }
@@ -429,11 +467,14 @@ test("every program gets a whole description in every window state, whatever the
 });
 
 test("a program's last verified change names the cycle it came from", () => {
-  const auburn = portalLastVerified("auburn");
-  assert.equal(auburn?.date, "2026-09-07");
-  assert.equal(auburn?.cycle.id, "2026");
-  assert.equal(portalLastVerifiedChange("auburn"), "2026-09-07");
+  for (const team of teams) {
+    const own = portalRecords.filter((record) => record.fromTeamId === team.slug || record.toTeamId === team.slug);
+    const dates = own.map((record) => record.verifiedAt ?? portalCycleFor(record.cycleId)?.asOf ?? "").sort();
+    const last = portalLastVerified(team.slug);
+    assert.equal(last?.date, dates.at(-1), team.slug);
+    assert.equal(portalLastVerifiedChange(team.slug), dates.at(-1) ?? null, team.slug);
+    if (last) assert.ok(own.some((record) => record.cycleId === last.cycle.id), team.slug);
+  }
   const withoutMoves = teams.find((team) => portalRecords.every((record) => record.fromTeamId !== team.slug && record.toTeamId !== team.slug));
-  assert.ok(withoutMoves, "the dataset has a program with no recorded moves");
-  assert.equal(portalLastVerified(withoutMoves.slug), null);
+  if (withoutMoves) assert.equal(portalLastVerified(withoutMoves.slug), null);
 });

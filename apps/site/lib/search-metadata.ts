@@ -9,7 +9,7 @@ import { easternDate } from "./game-calendar.ts";
 import { officialAvailability } from "./injury-report.ts";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "./player-records.ts";
 import { portalLastVerifiedChange, previousPortalCycle, resolvePortalRoute } from "./portal-view.ts";
-import { portalEnteredTotal, portalWindowState } from "./portal-status.mjs";
+import { portalEnteredTotal, portalStatusCounts, portalWindowState } from "./portal-status.mjs";
 import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "./seo-titles.ts";
 import { stadiumEntry } from "./stadium-entry.ts";
 import type { Coach, Game, PortalCycle, Stadium, Team } from "./types.ts";
@@ -172,6 +172,8 @@ export function portalBoardDescription(input: {
   opens: string;
   closes: string;
   entered: number;
+  /** Players who only said they plan to enter. */
+  announced?: number;
   /** ISO date of the newest verification in the cycle. */
   updated: string;
 }) {
@@ -183,9 +185,14 @@ export function portalBoardDescription(input: {
     input.entered
       ? [
           `${open} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Sourced entries by player and program. Updated ${checked}.`,
-          `${closes} ${input.entered} players have entered. Sourced entries by player and program. Updated ${checked}.`,
-          `${open} ${input.entered} players have entered. Updated ${checked}.`,
-          `${closes} ${input.entered} players have entered. Updated ${checked}.`,
+          `${closes} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Sourced entries by player and program. Updated ${checked}.`,
+          `${open} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Updated ${checked}.`,
+          `${closes} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Updated ${checked}.`,
+        ]
+      : input.announced
+      ? [
+          `${open} ${input.announced} ${input.announced === 1 ? "player has" : "players have"} said they plan to enter. Updated ${checked}.`,
+          `${closes} ${input.announced} ${input.announced === 1 ? "player has" : "players have"} said they plan to enter. Updated ${checked}.`,
         ]
       : [
           `${open} Nothing is listed until it is sourced. Checked ${checked}.`,
@@ -205,6 +212,8 @@ export function portalTeamDescription(input: {
   closes: string;
   incoming: number;
   outgoing: number;
+  /** Players from this program who only said they plan to enter. */
+  announced?: number;
   earlier: { season: string; incoming: number; outgoing: number } | null;
   /** ISO date of the newest verification for this program, when it has records. */
   lastChange: string | null;
@@ -234,7 +243,9 @@ export function portalTeamDescription(input: {
         : `the NCAA window closed ${closes}`;
   // Before and during the window the deadline alone is true, and shorter.
   const shorterClause = input.state === "after" ? clause : `the NCAA window closes ${closes}`;
-  const none = `No sourced ${input.season} records yet; `;
+  const none = input.announced
+    ? `${input.announced} stated ${input.announced === 1 ? "plan" : "plans"} to enter for ${input.season}; `
+    : `No sourced ${input.season} records yet; `;
   if (input.earlier && (input.earlier.incoming || input.earlier.outgoing)) {
     const { season, incoming, outgoing } = input.earlier;
     const earlier = `The ${season} cycle lists ${incoming} incoming and ${outgoing} outgoing moves.`;
@@ -284,11 +295,11 @@ function portalMetadata(target: { cycle: PortalCycle; team?: Team }, today: stri
   if (!team) {
     return {
       title: title(`${window.season} CFB Transfer Portal Dates and Tracker`),
-      description: portalBoardDescription({ ...window, entered }),
+      description: portalBoardDescription({ ...window, entered, announced: portalStatusCounts(portalRecordsFor(cycle.id)).announced }),
     };
   }
 
-  const { incoming, outgoing } = portalCountsFor(team.slug, cycle.id);
+  const { incoming, outgoing, announced } = portalCountsFor(team.slug, cycle.id);
   const earlier = previousPortalCycle(cycle);
   const earlierCounts = earlier ? portalCountsFor(team.slug, earlier.id) : null;
   return {
@@ -299,6 +310,7 @@ function portalMetadata(target: { cycle: PortalCycle; team?: Team }, today: stri
       ...window,
       incoming,
       outgoing,
+      announced,
       earlier: earlier && earlierCounts ? { season: String(earlier.season), incoming: earlierCounts.incoming, outgoing: earlierCounts.outgoing } : null,
       lastChange: portalLastVerifiedChange(team.slug),
     }),

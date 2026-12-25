@@ -12,6 +12,8 @@ import {
   games,
   getTeamSchedule,
   pollTables,
+  portalCycleFor,
+  portalLedgerCycle,
   teams,
   verifiedRefresh,
 } from "../lib/cfb-dataset.ts";
@@ -98,7 +100,9 @@ test("source dates and unknown records remain honest while Miami resolves to ACC
     teams.find((team) => team.slug === miami?.team_slug)?.conference,
     "Southeastern Conference",
   );
-  assert.equal(homepageData.portalAsOf, "2026-09-07");
+  // The lane is dated by the cycle whose moves it lists, not by the newest file.
+  assert.equal(homepageData.portalAsOf, portalLedgerCycle?.asOf);
+  assert.equal(portalCycleFor("2026")?.asOf, "2026-09-07");
   assert.match(verifiedRefresh?.metrics.through_games ?? "", /Through games Saturday, November 21, 2026/);
   assert.equal(
     verifiedRefresh?.metrics.categories[0].rows.find(

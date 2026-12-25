@@ -127,6 +127,19 @@ function matchesFilters(record: PortalRecord, filters: Filters, teamBySlug: Read
   return true;
 }
 
+/**
+ * What a stated plan does and does not mean on this date. Before the window
+ * nobody without an exception can have entered. Once it opens a player may be
+ * in the portal before a source confirms it, so the page claims only that.
+ */
+function announcedNote(count: number, state: ReturnType<typeof portalWindowState>, where: "as entered" | "above") {
+  const one = count === 1;
+  const lead = `${count} ${one ? "player has" : "players have"} said they plan to enter.`;
+  return state === "before"
+    ? `${lead} ${one ? "That player is" : "Those players are"} not in the portal and not counted ${where}.`
+    : `${lead} No entry is confirmed here yet, so ${one ? "that player is" : "those players are"} not counted ${where}.`;
+}
+
 /** An `announced` player has not entered, so there is no destination to speak of yet. */
 function destinationLabel(record: PortalRecord, teamBySlug: ReadonlyMap<string, Team>) {
   if (!record.toTeamId) return record.status === "announced" ? "None yet" : "No destination yet";
@@ -389,8 +402,7 @@ function TeamPortalLedger({
           </span>
           {announced.length ? (
             <span>
-              {" "}{announced.length} {announced.length === 1 ? "player has" : "players have"} said they plan to enter.{" "}
-              {announced.length === 1 ? "That player is" : "Those players are"} not in the portal and not counted above.
+              {" "}{announcedNote(announced.length, state, "above")}
             </span>
           ) : null}
           {previewDate ? <span> Previewing as of {longDate(previewDate)}.</span> : null}
@@ -426,7 +438,7 @@ function TeamPortalLedger({
         <section className="apex-container db-section" aria-labelledby="ledger-announced">
           <div className="db-section-heading">
             <div>
-              <span className="db-eyebrow">Not in the portal yet</span>
+              <span className="db-eyebrow">{state === "before" ? "Not in the portal yet" : "No confirmed entry"}</span>
               <h2 id="ledger-announced" className="font-display">
                 Plans to enter ({announced.length})
               </h2>
@@ -501,7 +513,7 @@ function heroCopy(cycle: PortalCycle, state: ReturnType<typeof portalWindowState
   }
   if (state === "during") {
     return {
-      description: `The NCAA transfer notification window for FBS football is open from ${opens} to ${closes}. Each record names the player's own step: entered the portal, committed, or enrolled.`,
+      description: `The NCAA transfer notification window for FBS football is open from ${opens} to ${closes}. Each record names the player's own step: plans to enter, entered the portal, committed, or enrolled.`,
       empty: {
         title: `No sourced ${cycle.season} records yet`,
         description:
@@ -989,8 +1001,7 @@ function WindowNotice({
       </p>
       {announced ? (
         <p>
-          {announced} {announced === 1 ? "player has" : "players have"} said they plan to enter.{" "}
-          {announced === 1 ? "That player is" : "Those players are"} not in the portal and not counted as entered.
+          {announcedNote(announced, state, "as entered")}
         </p>
       ) : null}
       {previewDate ? (

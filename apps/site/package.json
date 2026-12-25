@@ -7,6 +7,8 @@
   },
   "scripts": {
     "dataset:build": "node scripts/build-dataset.mjs",
+    "portal:fetch": "node scripts/fetch-portal.mjs",
+    "portal:promote": "node scripts/promote-portal.mjs",
     "gameday:source-gate": "node scripts/check-gameday-sources.mjs",
     "gameday:recapture-week14": "node scripts/recapture-week14-sources.mjs && npm run dataset:build && npm run gameday:source-gate",
     "predataset:check": "node scripts/build-dataset.mjs",
@@ -19,7 +21,7 @@
     "start": "vinext start",
     "typecheck": "tsc --noEmit",
     "check:security-floor": "node scripts/check-security-floor.mjs",
-    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/postseason.test.ts tests/portal-cycles.test.ts tests/postseason-finals.test.ts tests/live-data.test.ts tests/ncaaf-scoreboard.test.ts tests/site-helpers.test.ts tests/refresh.test.ts tests/injury-accuracy.test.ts tests/week7.test.ts tests/week8.test.ts tests/week9.test.ts tests/week12.test.ts tests/week13.test.ts tests/cfp-rankings.test.ts tests/gameday.test.ts tests/security-floor.test.ts tests/reader-utilities.test.ts tests/week15-ap.test.mjs tests/aeo-worker.test.ts tests/coaching-changes.test.ts tests/season-state.test.ts",
+    "test": "node --experimental-strip-types --test tests/domain.test.ts tests/postseason.test.ts tests/portal-cycles.test.ts tests/portal-intake.test.mjs tests/postseason-finals.test.ts tests/live-data.test.ts tests/ncaaf-scoreboard.test.ts tests/site-helpers.test.ts tests/refresh.test.ts tests/injury-accuracy.test.ts tests/week7.test.ts tests/week8.test.ts tests/week9.test.ts tests/week12.test.ts tests/week13.test.ts tests/cfp-rankings.test.ts tests/gameday.test.ts tests/security-floor.test.ts tests/reader-utilities.test.ts tests/week15-ap.test.mjs tests/aeo-worker.test.ts tests/coaching-changes.test.ts tests/season-state.test.ts",
     "test:integration": "node --test --test-concurrency=1 tests/rendered-html.test.mjs tests/portal-rendered.test.mjs tests/published-finals-rendered.test.mjs tests/affiliate-disclosure.test.mjs tests/aeo-integration.test.mjs",
     "test:e2e": "node --test --test-concurrency=1 tests/rendered-html.test.mjs tests/portal-rendered.test.mjs tests/published-finals-rendered.test.mjs tests/affiliate-disclosure.test.mjs tests/aeo-integration.test.mjs",
     "test:a11y": "node --test tests/a11y.test.mjs",

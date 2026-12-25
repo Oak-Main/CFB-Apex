@@ -410,11 +410,14 @@ const portal = loadPortalDataset({
 /* A published depth chart may not list a player who transferred out or was
    drafted before the season. Fail the build instead of publishing the name.
    A move counts once it has a destination other than the origin; a player who
-   only said they plan to enter, or has entered without one, has not left. */
+   only said they plan to enter, or has entered without one, has not left.
+   The charts are for one season, so a move in a later cycle is not a mistake:
+   a player who leaves in January 2027 did play on the 2026 chart. */
+const DEPTH_CHART_SEASON = 2026;
 const playerKey = (name) => name.normalize("NFKD").toLowerCase()
   .replace(/\b(?:jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z]/g, "");
 const departedPlayers = new Set([
-  ...portal.events.filter((event) => event.to && event.from !== event.to).map((event) => `${event.from}:${playerKey(event.player)}`),
+  ...portal.events.filter((event) => Number(event.cycle) <= DEPTH_CHART_SEASON && event.to && event.from !== event.to).map((event) => `${event.from}:${playerKey(event.player)}`),
   ...read("nfl-draft-2026.json").picks.map((pick) => `${pick.from_team_slug}:${playerKey(pick.player)}`),
 ]);
 const departedStarters = Object.entries(depthCharts).flatMap(([slug, chart]) =>

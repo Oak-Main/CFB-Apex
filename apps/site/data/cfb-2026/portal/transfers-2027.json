@@ -2,13 +2,281 @@
   "meta": {
     "title": "2027-cycle FBS transfer portal records",
     "cycle": "2027",
-    "as_of": "2026-12-23",
-    "season_note": "The NCAA Division I notification window for FBS football is January 4-13, 2027 (2026-27 transfer window dates, checked 2026-12-23). Limited exceptions may apply.",
+    "as_of": "2026-12-25",
+    "season_note": "The NCAA Division I notification window for FBS football is January 4-13, 2027 (2026-27 transfer window dates, checked 2026-12-24). Limited exceptions may apply.",
     "scope": "FBS players whose portal step is confirmed by two independent published sources or by one official school, conference or NCAA source. Four statuses are kept apart: announced (said they plan to enter), entered, committed, enrolled. A player who says they plan to enter has not entered.",
     "exclusion": "No rumor, no inferred destination, no rating or snap count that a cited source did not publish. A single data feed counts as one source and never publishes a row on its own. Nobody is listed as entered before the window opens unless a cited source documents an exception.",
     "completeness": "Each listed record meets the source rule: two independent published sources, or one official school, conference or NCAA source. A stated plan to enter is listed apart and is never counted as an entry.",
-    "record_count": 0,
+    "record_count": 10,
     "schema": "id, player, position, class_raw, from_team_slug, to_team_slug, status, event_date, snaps_prior_season, notes, sources, source_kinds, source_publishers, verified_at, exception, confidence"
   },
-  "transfers": []
+  "transfers": [
+    {
+      "id": "portal-2027-baylor-dj-lagway",
+      "player": "DJ Lagway",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "baylor",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-10",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://apnews.com/article/transfer-portal-baylor-lagway-cc2c1643283131210eb9302411b80099",
+        "https://www.kwtx.com/2026/12/10/baylor-quarterback-dj-lagway-plans-enter-transfer-portal-espn-reports/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "AP",
+        "KWTX"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-kansas-state-avery-johnson",
+      "player": "Avery Johnson",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "kansas-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-13",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50777109/kansas-state-qb-avery-johnson-enter-transfer-portal",
+        "https://www.ksn.com/sports/wildcats/k-state-qb-avery-johnson-enters-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "KSN"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-michigan-bryce-underwood",
+      "player": "Bryce Underwood",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "michigan",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-21",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://apnews.com/article/transfer-portal-bryce-underwood-86070d754dba39cc6628252f3abb8abb",
+        "https://www.cbsnews.com/detroit/news/michigan-quarterback-bryce-underwood-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "AP",
+        "CBS Detroit"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-notre-dame-blake-hebert",
+      "player": "Blake Hebert",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "notre-dame",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-21",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wndu.com/2026/12/21/notre-dame-quarterback-blake-hebert-announces-plans-enter-transfer-portal/",
+        "https://fightingirishwire.usatoday.com/story/sports/college/fighting-irish/football/2026/12/21/notre-dame-football-news-update-now-former-qb-blake-hebert-decision-future-transfer-portal/93333831007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "WNDU",
+        "Fighting Irish Wire"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-middle-tennessee-roman-gagliano",
+      "player": "Roman Gagliano",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "middle-tennessee",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-12",
+      "snaps_prior_season": null,
+      "notes": "Dated to the school's own release of December 12, 2026.",
+      "sources": [
+        "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"
+      ],
+      "source_kinds": [
+        "official"
+      ],
+      "source_publishers": [
+        "Middle Tennessee Athletics"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-lsu-harlem-berry",
+      "player": "Harlem Berry",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "lsu",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-15",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://tigerbait.com/s/9045/lsu-running-back-harlem-berry-announces-intention-to-enter-transfer-portal",
+        "https://lsutigerswire.usatoday.com/story/sports/college/lsu/football/2026/12/20/lsu-football-transfer-portal-harlem-berry-lane-kiffin/93324434007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "TigerBait",
+        "LSU Wire"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-lsu-landen-clark",
+      "player": "Landen Clark",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "lsu",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-14",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.saturdaydownsouth.com/news/college-football/landen-clark-announces-decision-on-future-at-lsu/",
+        "https://lsutigerswire.usatoday.com/story/sports/college/lsu/football/2026/12/20/lsu-football-transfer-portal-harlem-berry-lane-kiffin/93324434007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Saturday Down South",
+        "LSU Wire"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-oklahoma-state-kobi-foreman",
+      "player": "Kobi Foreman",
+      "position": "CB",
+      "class_raw": null,
+      "from_team_slug": "oklahoma-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-18",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://pistolsfiringblog.com/oklahoma-state-cornerback-kobi-foreman-announces-hell-enter-the-transfer-portal/",
+        "https://www.oklahoman.com/story/sports/college/cowboys/2026/12/15/osu-football-transfer-portal-tracker-whos-in-out-for-cowboys/93052256007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Pistols Firing",
+        "The Oklahoman"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-wyatt-simmons",
+      "player": "Wyatt Simmons",
+      "position": "LB",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-21",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.si.com/college/arkansas/football/arkansas-lb-wyatt-simmons-to-enter-transfer-portal-",
+        "https://www.on3.com/sites/hawg-beat/news/arkansas-linebacker-to-enter-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Arkansas Razorbacks on SI",
+        "HawgBeat"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-auburn-bryson-washington",
+      "player": "Bryson Washington",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "auburn",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-03",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://auburnundercover.com/s/1325/auburn-qb-locklan-hewlett-plans-to-enter-transfer-portal",
+        "https://www.si.com/college/auburn/football/auburn-tigers-transfer-portal-tracker-2027"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Auburn Undercover",
+        "Auburn Tigers on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    }
+  ]
 }

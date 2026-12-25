@@ -342,11 +342,17 @@ export const portalEvents: PortalEvent[] = portalRecords
     provenance: derivedProvenance(row.id),
   }));
 
-/** The newest cycle that has published rows. Its records are the moves the
- *  team hub and the home page describe, dated by `portalAsOf`. */
-const newestPopulatedCycle = [...portalCycles].reverse().find((cycle) => cycle.recordCount > 0) ?? null;
-export const portalLedgerCycle: PortalCycle | null = newestPopulatedCycle;
-export const portalAsOf = newestPopulatedCycle?.asOf ?? null;
+/** The newest cycle with a completed move, for the home page lane, or with one
+ *  into or out of `slug`, for that program's hub. Stated plans and open entries
+ *  are not moves, so a cycle that has only those does not replace the last one. */
+export function portalLedgerCycleFor(slug?: string): PortalCycle | null {
+  const cycleIds = new Set(
+    portalEvents.filter((event) => !slug || event.fromTeamId === slug || event.toTeamId === slug).map((event) => event.cycleId),
+  );
+  return [...portalCycles].reverse().find((cycle) => cycleIds.has(cycle.id)) ?? null;
+}
+export const portalLedgerCycle: PortalCycle | null = portalLedgerCycleFor();
+export const portalAsOf = portalLedgerCycle?.asOf ?? null;
 
 export interface PortalCounts {
   incoming: number;
@@ -577,7 +583,7 @@ export const teams: Team[] = datasetTeams.map((team) => {
     color: logoColorBySlug.get(team.slug) ?? "#64748B",
     strength: strength.value,
     returningProduction: 0,
-    portalImpact: newestPopulatedCycle ? portalCountsFor(team.slug, newestPopulatedCycle.id).net : 0,
+    portalImpact: portalLedgerCycle ? portalCountsFor(team.slug, portalLedgerCycle.id).net : 0,
     playoffProbability: rank ? Math.max(2, Math.round(140 / rank)) : 0,
     provenance: {
       ...derivedProvenance(`team-${team.slug}`),

@@ -114,6 +114,9 @@ export function PlayerRecordPage({
         : record,
     undefined,
   );
+  const earlierEvents = portalRecords
+    .filter((record) => record.playerSlug === slug && record !== portalEvent)
+    .sort((a, b) => `${b.cycleId}${b.eventDate}`.localeCompare(`${a.cycleId}${a.eventDate}`));
   const fantasyNote = fantasyNotes.find((note) => playerSlugForName(note.player) === slug);
   const playerName = profile?.displayName ?? portalEvent?.player ?? fantasyNote?.player ?? rosterPlayer?.name ?? slug.replaceAll("-", " ");
   const position = profile?.position ?? portalEvent?.position ?? fantasyNote?.position ?? rosterPlayer?.position ?? "Position not listed";
@@ -225,7 +228,7 @@ export function PlayerRecordPage({
                   {portalEvent.toTeamId ? (
                     <TeamLink team={destinationTeam} fallback={portalEvent.toTeamId.replaceAll("-", " ")} />
                   ) : (
-                    <span>{portalEvent.status === "announced" ? "Not entered" : "Available"}</span>
+                    <span>{portalEvent.status === "announced" ? "No confirmed entry" : "Available"}</span>
                   )}
                 </div>
               </section>
@@ -255,6 +258,27 @@ export function PlayerRecordPage({
                 </div>
               ) : null}
               <SourceLinks sources={portalEvent.sources} />
+              {earlierEvents.map((record) => (
+                <div className="lt-record-copy" key={record.id}>
+                  <h2 className="font-display">Earlier record · {record.cycleId} cycle</h2>
+                  <p>
+                    {PORTAL_STATUS_LABELS[record.status]}, {formatEventDate(record.eventDate)}:{" "}
+                    <a href={`/transfer-portal/${record.fromTeamId}`}>
+                      {teams.find((team) => team.id === record.fromTeamId)?.shortName ?? record.fromTeamId.replaceAll("-", " ")}
+                    </a>
+                    {record.toTeamId ? (
+                      <>
+                        {" "}to{" "}
+                        <a href={`/transfer-portal/${record.toTeamId}`}>
+                          {teams.find((team) => team.id === record.toTeamId)?.shortName ?? record.toTeamId.replaceAll("-", " ")}
+                        </a>
+                      </>
+                    ) : null}
+                    .{record.notes ? ` ${record.notes.replace(/\.$/, "")}.` : ""}
+                  </p>
+                  <SourceLinks sources={record.sources} />
+                </div>
+              ))}
             </article>
           ) : fantasyNote ? (
             <article className="lt-record-card">

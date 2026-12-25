@@ -4,7 +4,8 @@ import { join } from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
-import { portalRecords, portalRecordsFor, teams } from "../lib/cfb-dataset.ts";
+import { currentPortalCycle, portalRecords, portalRecordsFor, teams } from "../lib/cfb-dataset.ts";
+import { portalRowsFor, portalStatusCounts } from "../lib/portal-status.mjs";
 import { visibleText } from "./html-text.mjs";
 
 // The transfer portal keeps its records by cycle. /transfer-portal and
@@ -50,10 +51,16 @@ const playerLinks = (html) => [...html.matchAll(/href="\/players\/([^"]+)"/g)].m
 // joins nodes with a space, so "cycle ." there is "cycle." on the page.
 const pageText = (html) => visibleText(html).replace(/\s+([.,;:!?)])/g, "$1");
 
-const currentCycle = "2027";
+const currentCycle = currentPortalCycle.id;
 const earlierCycle = portalRecords.find((record) => record.cycleId !== currentCycle)?.cycleId;
 assert.ok(earlierCycle, "the dataset keeps an earlier cycle");
 const earlierRows = portalRecordsFor(earlierCycle);
+// Records are promoted into the current cycle over time, so these tests read
+// what is published instead of assuming how much there is. Assertions about one
+// side of the window name their date with ?on=: the suite runs on any day.
+const currentRows = portalRecordsFor(currentCycle);
+const plans = portalStatusCounts(currentRows).announced;
+const saidPlans = `${plans} ${plans === 1 ? "player has" : "players have"} said they plan to enter.`;
 const datasetSlugs = new Set(teams.map((team) => team.slug));
 const ledgers = new Map();
 for (const row of earlierRows) {
@@ -96,7 +103,7 @@ test("the tracker is under 300 KB and states the window from the NCAA table", as
     assert.ok(Buffer.byteLength(html) < 300 * 1024, `${path}: ${Buffer.byteLength(html)} bytes of HTML`);
     const text = pageText(html);
     assert.match(text, /CFB Transfer Portal: 2027 Window Dates/);
-    assert.match(text, /Not open yet\. Opens January 4, 2027\./);
+    if (path.includes("?on=")) assert.match(text, /Not open yet\. Opens January 4, 2027\./);
     // The dates are the NCAA's own table, cited on the page.
     assert.match(text, /The NCAA lists the Division I notification window for FBS football as January 4, 2027 to January 13, 2027\. Limited exceptions may apply\. Checked Dec 24, 2026\./);
     assert.match(html, /href="https:\/\/www\.ncaa\.org\/eligibility-center\/transfer-rules-and-eligibility\/"/);
@@ -106,20 +113,27 @@ test("the tracker is under 300 KB and states the window from the NCAA table", as
     for (const url of ["https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change", "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027", "https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/"]) {
       assert.ok(html.includes(`href="${url}"`), `${url} is linked`);
     }
-    assert.match(text, /No 2027 portal records yet/);
     assert.match(text, /two independent sources, or one official school, conference or NCAA source/);
     assert.match(text, /2026 cycle records/);
     assert.match(text, /694 dated moves/);
-    // Nothing is published for 2027 yet, so no 2026 row is passed off as a 2027 record.
-    assert.equal((html.match(/class="db-data-row"/g) ?? []).length, 0);
-    assert.doesNotMatch(html, /class="db-status db-status--/);
+    // Only 2027 records are rows here: no 2026 row is passed off as one.
+    assert.equal((html.match(/class="db-data-row"/g) ?? []).length, Math.min(50, currentRows.length));
+    if (currentRows.length === 0) assert.match(text, /No (?:sourced )?2027 (?:portal )?records/);
+    const linked = new Set(playerLinks(html));
+    const names = new Set(currentRows.map((row) => row.playerSlug));
+    for (const slug of linked) assert.ok(names.has(slug), `${slug} is a 2027 record`);
+    const listed = currentRows.filter((row) => linked.has(row.playerSlug));
+    assert.equal(listed.length, Math.min(50, currentRows.length));
+    for (const row of listed) {
+      for (const url of row.sources) assert.ok(html.includes(`href="${url}"`), `${row.player}: ${url} is linked`);
+    }
     // Nothing calls this data live. The one "live" phrase is the guide's denial.
     assert.doesNotMatch(text, /\bis live\b|\blive (tracker|data)\b|updated today/i);
     assert.match(text, /The board is not a live feed and does not list every player in the portal\./);
   }
   const live = await (await fetchRoute("/transfer-portal")).text();
   assert.match(robots(live), /index/);
-  assert.match(description(live), /tracker for 2027\. The NCAA window opens Jan 4, 2027\./);
+  assert.match(description(live), /tracker for 2027\. The NCAA window (?:opens|is open|closes|closed) /);
   const page = collectionPage(live);
   assert.equal(page?.["@type"], "CollectionPage");
   assert.equal(page?.url, "https://cfbapex.com/transfer-portal");
@@ -127,6 +141,33 @@ test("the tracker is under 300 KB and states the window from the NCAA table", as
   assert.match(page?.dateModified ?? "", /^\d{4}-\d{2}-\d{2}$/);
   const preview = await (await fetchRoute("/transfer-portal?on=2026-12-23")).text();
   assert.match(robots(preview), /noindex/, "a dated preview is not the live page");
+  assert.match(description(preview), /The NCAA window opens Jan 4, 2027\./);
+});
+
+test("a stated plan is shown as a plan, and the page never claims more than a source confirms", async () => {
+  if (!plans) return;
+  const before = pageText(await (await fetchRoute("/transfer-portal?on=2027-01-03")).text());
+  assert.ok(before.includes(`${saidPlans} ${plans === 1 ? "That player is" : "Those players are"} not in the portal and not counted as entered.`));
+  // Once the window opens a player may have entered before a source confirms it.
+  for (const day of ["2027-01-04", "2027-01-20"]) {
+    const later = pageText(await (await fetchRoute(`/transfer-portal?on=${day}`)).text());
+    assert.ok(later.includes(`${saidPlans} No entry is confirmed here yet, so ${plans === 1 ? "that player is" : "those players are"} not counted as entered.`), day);
+    assert.doesNotMatch(later, /not in the portal and not counted/);
+  }
+  const plan = currentRows.find((row) => row.status === "announced");
+  const ledger = pageText(await (await fetchRoute(`/transfer-portal/${plan.fromTeamId}?on=2027-01-03`)).text());
+  assert.match(ledger, /Not in the portal yet Plans to enter \( ?\d+ ?\)/);
+  assert.ok(ledger.includes(plan.player));
+  const { outgoing } = portalRowsFor(currentRows, plan.fromTeamId);
+  assert.ok(ledger.includes(`${outgoing.length} 2027 cycle outgoing`), "a plan is not an outgoing move");
+});
+
+test("a player with records in two cycles keeps the earlier one on the player page", async () => {
+  const earlier = new Map(earlierRows.map((row) => [row.playerSlug, row]));
+  const both = currentRows.find((row) => earlier.has(row.playerSlug));
+  if (!both) return;
+  const text = pageText(await (await fetchRoute(`/players/${both.playerSlug}`)).text());
+  assert.match(text, new RegExp(`Earlier record · ${earlierCycle} cycle Enrolled, `));
 });
 
 test("the page states before, during and after the window from the server date", async () => {
@@ -139,7 +180,7 @@ test("the page states before, during and after the window from the server date",
   const opening = await (await fetchRoute("/transfer-portal?on=2027-01-04")).text();
   assert.match(opening, /data-state="during"/);
   assert.match(pageText(opening), /Open now\. Closes January 13, 2027\./);
-  assert.match(pageText(opening), /The window is open\. Records appear as cited sources confirm each player's step\./);
+  assert.match(pageText(opening), /Each record names the player's own step: plans to enter, entered the portal, committed, or enrolled\./);
   assert.match(pageText(opening), /Previewing as of January 4, 2027\. The live page follows the server clock\./);
   assert.doesNotMatch(pageText(opening), /Opens tomorrow|Opens in \d+ days/);
 
@@ -200,26 +241,29 @@ test("every row of the earlier cycle is reachable without scripts through its pr
 });
 
 test("a program ledger answers in, out and the last verified change on its first screen", async () => {
-  const auburn = await (await fetchRoute("/transfer-portal/auburn")).text();
+  const rows = portalRowsFor(currentRows, "auburn");
+  const net = rows.incoming.length - rows.outgoing.length;
+  const auburn = await (await fetchRoute("/transfer-portal/auburn?on=2027-01-03")).text();
   const text = pageText(auburn);
   assert.match(text, /Transfer portal · Program ledger · 2027 cycle Auburn portal ledger/);
   // The totals sit directly under the heading: how many came, how many left, and when that was last checked.
   const summary = text.slice(text.indexOf("Auburn team page"), text.indexOf("Auburn team page") + 400);
-  assert.match(summary, /0 2027 cycle incoming 0 2027 cycle outgoing 0 net/);
+  assert.ok(summary.includes(`${rows.incoming.length} 2027 cycle incoming ${rows.outgoing.length} 2027 cycle outgoing ${net > 0 ? "+" : ""}${net} net`));
   assert.match(summary, /2026 cycle totals 33 incoming 17 outgoing \+16 net/);
-  assert.match(summary, /2027 cycle\. The window opens January 4, 2027\. Last verified change: Sep 7, 2026 in the 2026 cycle\./);
+  assert.match(summary, /2027 cycle\. The window opens January 4, 2027\. Last verified change: [A-Z][a-z]{2} \d{1,2}, 202[67]/);
   assert.match(auburn, /href="#ledger-2026-incoming"/);
   const page = collectionPage(auburn);
   assert.equal(page?.name, "Auburn portal ledger");
-  assert.equal(page?.dateModified, "2026-09-07");
+  const verified = portalRecords.filter((row) => row.fromTeamId === "auburn" || row.toTeamId === "auburn").map((row) => row.verifiedAt ?? "2026-09-07").sort();
+  assert.equal(page?.dateModified, verified.at(-1));
 
   const quiet = teams.find((team) => !portalRecords.some((row) => row.fromTeamId === team.slug || row.toTeamId === team.slug));
-  assert.ok(quiet, "the dataset has a program with no recorded moves");
-  const empty = await (await fetchRoute(`/transfer-portal/${quiet.slug}`)).text();
+  if (!quiet) return;
+  const empty = await (await fetchRoute(`/transfer-portal/${quiet.slug}?on=2027-01-03`)).text();
   assert.equal(canonical(empty), `https://cfbapex.com/transfer-portal/${quiet.slug}`);
   const emptyText = pageText(empty);
   assert.match(emptyText, /No verified change recorded yet\./);
-  assert.match(emptyText, /No 2027 incoming records yet\. The window opens January 4, 2027\./);
+  assert.match(emptyText, /No 2027 incoming records (?:yet\. The window opens January 4, 2027|are listed for .+?)\./);
   // The earlier cycle keeps its heading on every program page, so the totals above land somewhere.
   assert.match(emptyText, /Earlier cycle 2026 cycle/);
   assert.match(emptyText, /No 2026 cycle incoming moves are listed for /);

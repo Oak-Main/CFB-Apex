@@ -40,7 +40,8 @@ test("former coaches keep their contract page without being called current", () 
 test("published depth charts list no departed player, and unverified projections stay withheld", () => {
   const key = (name: string) => name.normalize("NFKD").toLowerCase().replace(/\b(?:jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z]/g, "");
   const departed = new Set([
-    ...portalEvents.map((event) => `${event.fromTeamId}:${key(event.player)}`),
+    // The charts are the 2026 season's: a player who leaves in a later cycle played it.
+    ...portalEvents.filter((event) => Number(event.cycleId) <= 2026).map((event) => `${event.fromTeamId}:${key(event.player)}`),
     ...read("nfl-draft-2026.json").picks.map((pick: { from_team_slug: string; player: string }) => `${pick.from_team_slug}:${key(pick.player)}`),
   ]);
   for (const slug of read("depth-charts-withheld.json").teams) assert.equal(getDepthChart(slug), undefined, slug);
