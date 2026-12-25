@@ -110,7 +110,10 @@ test("the tracker is under 300 KB and states the window from the NCAA table", as
     // The window and who gets different dates sit above the records, each with the page that states it.
     assert.ok(html.indexOf('id="portal-2027"') < html.indexOf('id="portal-table"'), "the window section comes before the records");
     assert.match(text, /2027 transfer window and exceptions Who When Most FBS players January 4 – 13, 2027/);
-    for (const url of ["https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change", "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027", "https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/"]) {
+    // The 2026-27 bylaws, revised October 7, 2026: a December hire gives nobody a second window.
+    assert.match(text, /Teams that play a postseason game after January 8 Five days, starting the day after their last game\./);
+    assert.match(text, /Teams that hire a new head coach on or after January 4 Up to fifteen days, starting five days after/);
+    for (const url of ["https://web3.ncaa.org/lsdbi/reports/getReport/90008", "https://web3.ncaa.org/lsdbi/bylaw?ruleId=106786&amp;refDate=20261225", "https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/"]) {
       assert.ok(html.includes(`href="${url}"`), `${url} is linked`);
     }
     assert.match(text, /two independent sources, or one official school, conference or NCAA source/);

@@ -34,24 +34,24 @@
         "checked": "2026-12-24",
         "exceptions": [
           {
-            "who": "Teams that play on or after January 12",
+            "who": "Teams that play a postseason game after January 8",
             "when": "Five days, starting the day after their last game. For the January 25 championship teams, that is January 26–30.",
-            "source": "https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change"
+            "source": "https://web3.ncaa.org/lsdbi/reports/getReport/90008"
           },
           {
-            "who": "Teams that change head coach",
-            "when": "Fifteen days, starting five days after the new coach is hired or announced. If nobody is named within 30 days, the window can open then.",
-            "source": "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027"
+            "who": "Teams that hire a new head coach on or after January 4",
+            "when": "Up to fifteen days, starting five days after the new coach is hired or announced. If a school still has no new coach 30 days after the old one left, and day 31 falls after January 4, the window starts on day 31.",
+            "source": "https://web3.ncaa.org/lsdbi/bylaw?ruleId=106786&refDate=20261225"
           }
         ],
         "exception_sources": [
           {
-            "title": "CBS Sports on the exceptions",
-            "url": "https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change"
+            "title": "NCAA Division I Manual, bylaw 13.1.1.4.3.1 on postseason teams",
+            "url": "https://web3.ncaa.org/lsdbi/reports/getReport/90008"
           },
           {
-            "title": "2027 dates with NCAA manual references",
-            "url": "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027"
+            "title": "NCAA bylaw 13.1.1.4.3.4 on head coach changes",
+            "url": "https://web3.ncaa.org/lsdbi/bylaw?ruleId=106786&refDate=20261225"
           }
         ]
       },

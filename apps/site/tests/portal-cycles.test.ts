@@ -71,7 +71,7 @@ test("portal cycles keep the 2026 compilation intact and make 2027 the current c
   // The NCAA's table only says that exceptions may apply, so each one shown
   // carries the page that states it, and 2026 claims none.
   const exceptions = currentPortalCycle?.windowExceptions ?? [];
-  assert.deepEqual(exceptions.map((row) => row.who), ["Teams that play on or after January 12", "Teams that change head coach"]);
+  assert.deepEqual(exceptions.map((row) => row.who), ["Teams that play a postseason game after January 8", "Teams that hire a new head coach on or after January 4"]);
   const exceptionPages = new Set((currentPortalCycle?.windowExceptionSources ?? []).map((page) => page.url));
   assert.ok(exceptionPages.size >= 2, "the guide links the pages that state the exceptions");
   exceptions.forEach((row) => {

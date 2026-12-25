@@ -279,7 +279,7 @@ export function TransferPortalGuide({
             </details>
             <details>
               <summary><strong>When does the {currentCycle.season} transfer portal open?</strong></summary>
-              <p>The standard FBS window is {longRange(currentCycle.opens, currentCycle.closes)}. Players on teams still playing in mid-January and teams that change coaches get other dates. <a href="/transfer-portal#portal-2027-title">See the exceptions</a>.</p>
+              <p>The standard FBS window is {longRange(currentCycle.opens, currentCycle.closes)}. Players on teams still playing in mid-January and teams that hire a head coach after it opens get other dates. <a href="/transfer-portal#portal-2027-title">See the exceptions</a>.</p>
             </details>
           </>
         ) : (
@@ -292,7 +292,7 @@ export function TransferPortalGuide({
               <summary><strong>When does the {cycle.season} transfer portal window open?</strong></summary>
               <p>
                 The NCAA lists {longRange(cycle.opens, cycle.closes)} as the Division I notification window for FBS football.
-                {" "}Players on teams still playing in mid-January and teams that change coaches get other dates.
+                {" "}Players on teams still playing in mid-January and teams that hire a head coach after it opens get other dates.
                 {" "}Limited exceptions may apply.{" "}
                 {official ? <><a href={official}>Official dates</a>.{" "}</> : null}
                 <a href="#portal-2027-title">See the exceptions</a>.
