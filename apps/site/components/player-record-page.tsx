@@ -7,14 +7,16 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { FantasyNote } from "@/lib/cfb-dataset";
+import { PORTAL_STATUS_LABELS } from "@/lib/portal-status.mjs";
 import { environment } from "@/lib/config";
 import { playerSlugForName, reviewedPlayerProfile, type RosterPlayerRecord } from "@/lib/player-records";
-import type { PortalEvent, Team } from "@/lib/types";
+import type { PortalRecord, Team } from "@/lib/types";
 import { TeamMark } from "./broadcast/primitives";
 
 interface PlayerRecordPageProps {
   slug: string;
-  portalEvents: readonly PortalEvent[];
+  /** Every published portal record, every status, so an open entry also has a page. */
+  portalRecords: readonly PortalRecord[];
   fantasyNotes: readonly FantasyNote[];
   rosterPlayer?: RosterPlayerRecord;
   teams: readonly Team[];
@@ -98,13 +100,23 @@ function playerPersonEntity({
 
 export function PlayerRecordPage({
   slug,
-  portalEvents,
+  portalRecords,
   fantasyNotes,
   rosterPlayer,
   teams,
 }: PlayerRecordPageProps) {
   const profile = reviewedPlayerProfile(slug);
-  const portalEvent = portalEvents.find((event) => event.playerSlug === slug);
+  // The newest record wins, so a later cycle supersedes an earlier move.
+  const portalEvent = portalRecords.reduce<PortalRecord | undefined>(
+    (latest, record) =>
+      record.playerSlug !== slug || (latest && `${latest.cycleId}${latest.eventDate}` >= `${record.cycleId}${record.eventDate}`)
+        ? latest
+        : record,
+    undefined,
+  );
+  const earlierEvents = portalRecords
+    .filter((record) => record.playerSlug === slug && record !== portalEvent)
+    .sort((a, b) => `${b.cycleId}${b.eventDate}`.localeCompare(`${a.cycleId}${a.eventDate}`));
   const fantasyNote = fantasyNotes.find((note) => playerSlugForName(note.player) === slug);
   const playerName = profile?.displayName ?? portalEvent?.player ?? fantasyNote?.player ?? rosterPlayer?.name ?? slug.replaceAll("-", " ");
   const position = profile?.position ?? portalEvent?.position ?? fantasyNote?.position ?? rosterPlayer?.position ?? "Position not listed";
@@ -187,7 +199,11 @@ export function PlayerRecordPage({
           {portalEvent ? (
             <article className="lt-record-card">
               <div className="lt-record-card__topline">
-                <span className="lt-eyebrow">{profile ? "HISTORICAL TRANSFER PORTAL EVENT" : "TRANSFER PORTAL EVENT"}</span>
+                <span className="lt-eyebrow">
+                  {portalEvent.status === "announced"
+                    ? (profile ? "HISTORICAL TRANSFER PORTAL ANNOUNCEMENT" : "TRANSFER PORTAL ANNOUNCEMENT")
+                    : profile ? "HISTORICAL TRANSFER PORTAL EVENT" : "TRANSFER PORTAL EVENT"}
+                </span>
                 <span className="lt-confidence" data-confidence={portalEvent.confidence}>
                   <ShieldCheck aria-hidden="true" />
                   {portalEvent.confidence} confidence
@@ -196,7 +212,11 @@ export function PlayerRecordPage({
 
               <section
                 className="lt-transfer-route"
-                aria-label={`${originTeam?.shortName ?? portalEvent.fromTeamId} to ${destinationTeam?.shortName ?? "available"}`}
+                aria-label={
+                  portalEvent.toTeamId
+                    ? `${originTeam?.shortName ?? portalEvent.fromTeamId} to ${destinationTeam?.shortName ?? "available"}`
+                    : `${originTeam?.shortName ?? portalEvent.fromTeamId}, no destination yet`
+                }
               >
                 <div>
                   <small>Origin</small>
@@ -208,14 +228,14 @@ export function PlayerRecordPage({
                   {portalEvent.toTeamId ? (
                     <TeamLink team={destinationTeam} fallback={portalEvent.toTeamId.replaceAll("-", " ")} />
                   ) : (
-                    <span>Available</span>
+                    <span>{portalEvent.status === "announced" ? "No confirmed entry" : "Available"}</span>
                   )}
                 </div>
               </section>
 
               <dl className="lt-record-facts">
                 <div>
-                  <dt>Event date</dt>
+                  <dt>{portalEvent.status === "announced" ? "Announcement date" : "Event date"}</dt>
                   <dd>
                     <CalendarDays aria-hidden="true" />
                     {formatEventDate(portalEvent.eventDate)}
@@ -223,7 +243,7 @@ export function PlayerRecordPage({
                 </div>
                 <div>
                   <dt>Status</dt>
-                  <dd>{portalEvent.status}</dd>
+                  <dd>{PORTAL_STATUS_LABELS[portalEvent.status]}</dd>
                 </div>
                 <div>
                   <dt>Position</dt>
@@ -238,6 +258,27 @@ export function PlayerRecordPage({
                 </div>
               ) : null}
               <SourceLinks sources={portalEvent.sources} />
+              {earlierEvents.map((record) => (
+                <div className="lt-record-copy" key={record.id}>
+                  <h2 className="font-display">Earlier record · {record.cycleId} cycle</h2>
+                  <p>
+                    {PORTAL_STATUS_LABELS[record.status]}, {formatEventDate(record.eventDate)}:{" "}
+                    <a href={`/transfer-portal/${record.fromTeamId}`}>
+                      {teams.find((team) => team.id === record.fromTeamId)?.shortName ?? record.fromTeamId.replaceAll("-", " ")}
+                    </a>
+                    {record.toTeamId ? (
+                      <>
+                        {" "}to{" "}
+                        <a href={`/transfer-portal/${record.toTeamId}`}>
+                          {teams.find((team) => team.id === record.toTeamId)?.shortName ?? record.toTeamId.replaceAll("-", " ")}
+                        </a>
+                      </>
+                    ) : null}
+                    .{record.notes ? ` ${record.notes.replace(/\.$/, "")}.` : ""}
+                  </p>
+                  <SourceLinks sources={record.sources} />
+                </div>
+              ))}
             </article>
           ) : fantasyNote ? (
             <article className="lt-record-card">

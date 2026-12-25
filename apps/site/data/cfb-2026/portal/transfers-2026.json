@@ -4,10 +4,10 @@
     "as_of": "2026-09-07",
     "season_note": "2026 season Week 1 began 2026-09-05",
     "scope": "Players who entered the portal in the 2025-26 winter window (Jan 2-16, 2026, plus championship extra window) and announced or completed an FBS destination, plus publicly reported graduate and summer/fall 2026 FBS-to-FBS completions.",
-    "exclusion": "FCS, D2, D3, NAIA, JUCO, and high-school origins excluded. Destinations never inferred; available/unsigned portal players omitted unless a destination was announced.",
-    "completeness": "NOT a full census. On3 listed 2,844 committed of 3,723 in-portal football players; The Athletic counted ~2,556 signed FBS scholarship transfers. This file is a verified working subset emphasizing Power 4 incoming classes plus selected Group of 5 and late-cycle adds, cross-checked against USA TODAY conference trackers, On3, 247Sports, and The Athletic.",
+    "exclusion": "FCS, D2, D3, NAIA, JUCO, and high-school origins excluded, apart from three rows whose previous school proved to be below FBS (Terence Roberson Jr., Tyran Chappell, Ari Patu). Destinations never inferred; available/unsigned portal players omitted unless a destination was announced.",
+    "completeness": "NOT a full census. On3 listed 2,844 committed of 3,723 in-portal football players; The Athletic counted ~2,556 signed FBS scholarship transfers. This file is a verified working subset emphasizing Power 4 incoming classes plus selected Group of 5 and late-cycle adds, cross-checked against USA TODAY conference trackers, On3, 247Sports, and The Athletic. In December 2026 the destinations were compared with 2026 school rosters and the errors found were corrected.",
     "record_count": 694,
-    "schema": "player, position, class_raw, from_team_slug, to_team_slug, status, event_date, snaps_prior_season, notes, sources, confidence"
+    "schema": "player, position, class_raw, from_team_slug, to_team_slug, status, event_date, snaps_prior_season, notes, sources, confidence, verified_at (rows corrected after the compilation date)"
   },
   "transfers": [
     {
@@ -1520,15 +1520,16 @@
       "class_raw": "",
       "from_team_slug": "west-virginia",
       "to_team_slug": "arkansas",
-      "status": "enrolled",
+      "status": "committed",
       "event_date": "2026-01-16",
       "snaps_prior_season": null,
-      "notes": null,
+      "notes": "Signed with Arkansas but left its transfer class two days later.",
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/sec/2026/01/24/sec-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394499007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://www.wholehogsports.com/news/2026/jan/18/offensive-lineman-ayden-bussell-no-longer-part-of-arkansas-football-transfer-class/",
+        "https://247sports.com/college/arkansas/article/arkansas-football-ayden-bussell-signs-transfer-portal-271231615/"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Trey Butkowski",
@@ -1838,17 +1839,18 @@
       "player": "Tyran Chappell",
       "position": "CB",
       "class_raw": "",
-      "from_team_slug": "uconn",
+      "from_team_slug": "houston-christian",
       "to_team_slug": "michigan-state",
       "status": "enrolled",
-      "event_date": "2026-01-16",
+      "event_date": "2026-01-04",
       "snaps_prior_season": null,
-      "notes": null,
+      "notes": "Houston Christian is an FCS program.",
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/bigten/2026/01/24/big-ten-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394505007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://msuspartans.com/sports/football/roster/tyran-chappell/17367",
+        "https://www.freep.com/story/sports/college/michigan-state/spartans/2026/01/02/michigan-state-football-transfer-portal-tracker-2026/87988169007/"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Aidan Chiles",
@@ -2511,16 +2513,17 @@
       "position": "DB",
       "class_raw": "",
       "from_team_slug": "arkansas",
-      "to_team_slug": "kansas-state",
+      "to_team_slug": "north-texas",
       "status": "enrolled",
       "event_date": "2026-01-16",
       "snaps_prior_season": null,
       "notes": null,
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/big12/2026/01/24/big-12-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394503007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://meangreensports.com/sports/football/roster/keshawn-davila/7750",
+        "https://meangreensports.com/news/2026/1/28/unt-football-2026-spring-roster-breakdown"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Keona Davis",
@@ -2843,7 +2846,7 @@
       "confidence": "high"
     },
     {
-      "player": "Alex Drag",
+      "player": "Max Drag",
       "position": "TE",
       "class_raw": "",
       "from_team_slug": "ucf",
@@ -3147,7 +3150,7 @@
       "confidence": "medium"
     },
     {
-      "player": "Donoavan Faupel",
+      "player": "Donovan Faupel",
       "position": "WR",
       "class_raw": "",
       "from_team_slug": "new-mexico-state",
@@ -3664,15 +3667,15 @@
       "class_raw": "",
       "from_team_slug": "kentucky",
       "to_team_slug": "baylor",
-      "status": "enrolled",
+      "status": "committed",
       "event_date": "2026-01-16",
       "snaps_prior_season": null,
-      "notes": null,
+      "notes": "Signed with Baylor in January but never left Kentucky.",
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/big12/2026/01/24/big-12-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394503007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://www.kentucky.com/sports/college/kentucky-sports/uk-football/article316793153.html"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Na'eem Abdul-Rahim Gladding",
@@ -4240,15 +4243,16 @@
       "class_raw": "SR",
       "from_team_slug": "ole-miss",
       "to_team_slug": "lsu",
-      "status": "enrolled",
+      "status": "committed",
       "event_date": "2026-08-24",
       "snaps_prior_season": null,
-      "notes": "Fifth-year; started 15 games for Ole Miss in 2025",
+      "notes": "Started 15 games for Ole Miss in 2025. LSU did not add him to its 2026 roster.",
       "sources": [
-        "https://247sports.com/college/lsu/article/lsu-tigers-football-former-ole-miss-defensive-lineman-zxavian-harris-set-to-join-lane-kiffin-on-2026-roster-289161617/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://www.cbssports.com/college-football/news/lsu-roster-ex-nfl-players-lane-kiffin-daequan-wright-zxavian-harris/",
+        "https://www.tsn.ca/ncaa/article/lsu-wont-roster-harris-wright-president-confirms-to-sec/"
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Christian Harrison",
@@ -4427,20 +4431,21 @@
       "confidence": "high"
     },
     {
-      "player": "Taren Hedrick",
+      "player": "TJ Hedrick",
       "position": "OT",
       "class_raw": "",
-      "from_team_slug": "south-florida",
+      "from_team_slug": "ole-miss",
       "to_team_slug": "auburn",
       "status": "enrolled",
       "event_date": "2026-01-16",
       "snaps_prior_season": null,
       "notes": null,
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/sec/2026/01/24/sec-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394499007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://auburntigers.com/sports/football/roster/player/tj-hedrick",
+        "https://auburntigers.com/news/2026/01/07/2026-transfer-portal-tracker"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Caleb Herring",
@@ -4571,7 +4576,7 @@
       "confidence": "medium"
     },
     {
-      "player": "Santana Hooper",
+      "player": "Santana Hopper",
       "position": "DL",
       "class_raw": "",
       "from_team_slug": "tulane",
@@ -5083,7 +5088,7 @@
       "confidence": "high"
     },
     {
-      "player": "Jaheim Johnson",
+      "player": "Jahiem Johnson",
       "position": "CB",
       "class_raw": "",
       "from_team_slug": "tulane",
@@ -5215,16 +5220,17 @@
       "position": "LB",
       "class_raw": "",
       "from_team_slug": "southern-miss",
-      "to_team_slug": "ole-miss",
+      "to_team_slug": "florida-state",
       "status": "enrolled",
       "event_date": "2026-01-16",
       "snaps_prior_season": null,
       "notes": null,
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/sec/2026/01/24/sec-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394499007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://seminoles.com/sports/football/roster/chris-jones/8444",
+        "https://www.si.com/college/olemiss/football/former-ole-miss-football-transfer-commit-reveals-why-he-flipped-to-florida-state-01kjb2a9dekx"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Dilin Jones",
@@ -5279,16 +5285,17 @@
       "position": "RB",
       "class_raw": "",
       "from_team_slug": "old-dominion",
-      "to_team_slug": "maryland",
+      "to_team_slug": "tulsa",
       "status": "enrolled",
       "event_date": "2026-01-16",
       "snaps_prior_season": null,
       "notes": null,
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/bigten/2026/01/24/big-ten-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394505007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://tulsahurricane.com/sports/football/roster/trequan-jones/12900",
+        "https://www.si.com/college/maryland/football/maryland-football-2026-transfer-portal-tracker-01kej75bngm4"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Devon Jordan",
@@ -5406,17 +5413,18 @@
       "player": "CJ Campbell Jr.",
       "position": "RB",
       "class_raw": "",
-      "from_team_slug": "fiu",
+      "from_team_slug": "rutgers",
       "to_team_slug": "duke",
       "status": "enrolled",
-      "event_date": "2026-01-16",
+      "event_date": "2026-01-09",
       "snaps_prior_season": null,
       "notes": null,
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/acc/2026/01/24/acc-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394504007/",
-        "https://ncsportsnetwork.com/updated-details-on-every-incoming-2026-acc-football-transfer-17-teams/"
+        "https://goduke.com/sports/football/roster/cj-campbell-jr/24470",
+        "https://goduke.com/news/2026/1/9/campbell-jr-joins-duke-football-program"
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Corey Platt Jr.",
@@ -5659,7 +5667,7 @@
       "confidence": "medium"
     },
     {
-      "player": "Houston Kaahaaina-Torres",
+      "player": "Houston Ka'aha'aina-Torres",
       "position": "OL",
       "class_raw": "",
       "from_team_slug": "nebraska",
@@ -6923,7 +6931,7 @@
       "confidence": "high"
     },
     {
-      "player": "Aiesa Moa",
+      "player": "Aisea Moa",
       "position": "LB",
       "class_raw": "",
       "from_team_slug": "michigan-state",
@@ -6987,7 +6995,7 @@
       "confidence": "high"
     },
     {
-      "player": "Neshaun Montgomery",
+      "player": "Naeshaun Montgomery",
       "position": "WR",
       "class_raw": "",
       "from_team_slug": "florida",
@@ -7323,7 +7331,7 @@
       "confidence": "high"
     },
     {
-      "player": "Jaheim Oatis",
+      "player": "Jehiem Oatis",
       "position": "DL",
       "class_raw": "",
       "from_team_slug": "colorado",
@@ -7598,17 +7606,18 @@
       "player": "Ari Patu",
       "position": "QB",
       "class_raw": "",
-      "from_team_slug": "stanford",
+      "from_team_slug": "north-alabama",
       "to_team_slug": "duke",
       "status": "enrolled",
-      "event_date": "2026-01-16",
+      "event_date": "2026-01-08",
       "snaps_prior_season": null,
-      "notes": null,
+      "notes": "North Alabama is an FCS program.",
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/acc/2026/01/24/acc-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394504007/",
-        "https://ncsportsnetwork.com/updated-details-on-every-incoming-2026-acc-football-transfer-17-teams/"
+        "https://goduke.com/sports/football/roster/ari-patu/24471",
+        "https://goduke.com/news/2026/1/8/patu-joins-duke-football-program"
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Gi'Bran Payne",
@@ -8524,7 +8533,7 @@
     },
     {
       "player": "Jayden Rowe",
-      "position": "WR",
+      "position": "CB",
       "class_raw": "",
       "from_team_slug": "kansas-state",
       "to_team_slug": "baylor",
@@ -9915,7 +9924,7 @@
       "confidence": "medium"
     },
     {
-      "player": "Emaeka Ugorji",
+      "player": "Emeka Ugorji",
       "position": "OT",
       "class_raw": "",
       "from_team_slug": "stanford",
@@ -10028,7 +10037,7 @@
     },
     {
       "player": "Owen Wafle",
-      "position": "OL",
+      "position": "DL",
       "class_raw": "",
       "from_team_slug": "penn-state",
       "to_team_slug": "duke",
@@ -10638,17 +10647,18 @@
       "player": "Kenneth Williams",
       "position": "RB",
       "class_raw": "",
-      "from_team_slug": "michigan-state",
-      "to_team_slug": "nebraska",
+      "from_team_slug": "nebraska",
+      "to_team_slug": "michigan-state",
       "status": "enrolled",
-      "event_date": "2026-01-16",
+      "event_date": "2026-01-17",
       "snaps_prior_season": null,
       "notes": null,
       "sources": [
-        "https://www.usatoday.com/story/sports/ncaaf/bigten/2026/01/24/big-ten-football-transfer-portal-news-players-roster-moves-updates-commitments-signings-college-ncaa/87394505007/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://msuspartans.com/sports/football/roster/kenneth-williams/17388",
+        "https://www.si.com/college/nebraska/football/where-every-nebraska-football-transfer-departure-ended-up-2026"
       ],
-      "confidence": "medium"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Marcus Williams",
@@ -10976,15 +10986,16 @@
       "class_raw": "SR",
       "from_team_slug": "ole-miss",
       "to_team_slug": "lsu",
-      "status": "enrolled",
+      "status": "committed",
       "event_date": "2026-08-23",
       "snaps_prior_season": null,
-      "notes": "Late fifth-year add; former Ole Miss TE",
+      "notes": "Former Ole Miss TE. LSU did not add him to its 2026 roster.",
       "sources": [
-        "https://247sports.com/college/lsu/article/lsu-tigers-football-former-ole-miss-defensive-lineman-zxavian-harris-set-to-join-lane-kiffin-on-2026-roster-289161617/",
-        "https://www.on3.com/transfer-portal/wire/football/"
+        "https://www.cbssports.com/college-football/news/lsu-roster-ex-nfl-players-lane-kiffin-daequan-wright-zxavian-harris/",
+        "https://www.tsn.ca/ncaa/article/lsu-wont-roster-harris-wright-president-confirms-to-sec/"
       ],
-      "confidence": "high"
+      "confidence": "high",
+      "verified_at": "2026-12-25"
     },
     {
       "player": "Hayden Wright",

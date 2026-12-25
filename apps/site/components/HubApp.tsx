@@ -34,10 +34,7 @@ import {
   pollTables,
   conferenceStandings,
   pollsStatusNote,
-  portalAsOf,
-  portalCountsFor,
-  portalEvents,
-  portalStatusNote,
+  portalRecords,
   providerHealth,
   radioAsOf,
   radioForTeam,
@@ -59,6 +56,7 @@ import { noPublishedFinals, type PublishedFinals } from "@/lib/postseason-finals
 import { postseasonFinals, recordWithPostseason, regularSeasonOver } from "@/lib/season-state";
 import { latestReview, scheduleWith } from "@/lib/watch-postseason";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
+import { portalBoardData, resolvePortalRoute, selectPortalView, type PortalViewSelection } from "@/lib/portal-view";
 import { WeekSwitch, clockWeek, useBoardWeekCutover } from "./broadcast/week-switch";
 import { getRosterPlayerBySlug } from "@/lib/player-records";
 import {
@@ -1203,7 +1201,7 @@ function CorrectionsPage() {
 function MethodologyPage() {
   const cards = [
     ["Matchup concept", "A future production model would combine play value, pace, continuity, context, and uncertainty; no such trained model or validation artifact ships here."],
-    ["Portal concept", "The 2026 portal ledger lists verified FBS-to-FBS transfers with dates, positions, and source confidence. Destinations are never inferred, impact scores are not modeled, and NIL estimates are excluded."],
+    ["Portal concept", "The portal ledger lists verified FBS-to-FBS transfers by cycle with dates, positions, and source confidence. Destinations are never inferred, impact scores are not modeled, and NIL estimates are excluded."],
     ["Playoff simulation", "Current public projections are withheld. Internal tests start with the confirmed field. More simulations reduce sampling error, but the model still needs validation against unseen results."],
     ["Coaching concept", "Contract terms come from the 2026 head-coach contract compilation (dual-sourced where possible; private-school gaps stay null). Hot-seat context is not published and is never treated as a firing probability; buyout math runs only on user-supplied guarantee inputs."],
     ["DFS concept", "Floor, median, ceiling, volume, and availability projections would power the gated interface; none ship in this release. No trained projection model or backtest ships in this preview."],
@@ -1757,7 +1755,7 @@ function NotFoundPage() {
   return <EmptyState title="That route is not in the field." copy="The URL may be old, incomplete, or intentionally unavailable." href="/scores" action="Return to scores" />;
 }
 
-export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noPublishedFinals }: { path?: string; boardWeek?: BoardWeekSelection; watchWeek?: number | null; publishedFinals?: PublishedFinals }) {
+export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noPublishedFinals, portalView }: { path?: string; boardWeek?: BoardWeekSelection; watchWeek?: number | null; publishedFinals?: PublishedFinals; portalView?: PortalViewSelection | null }) {
   // Resolved from the server's copy of the file, so hydration matches its HTML.
   const { postseasonState, teams, coaches } = useMemo(() => {
     const schedule = scheduleWith(publishedFinals.finals);
@@ -1822,17 +1820,21 @@ export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noP
   else if (root === "schedule") content = <SchedulePage {...common} />;
   else if (root === "games" && parts[1]) content = <GamePage gameId={parts[1]} {...common} />;
   else if (root === "transfer-portal") {
-    content = (
+    // /transfer-portal shows the current cycle, /transfer-portal/<cycle> an
+    // archive, /transfer-portal/<team> a program ledger. The date comes from
+    // the server, never the browser clock; the fallback only covers a render
+    // that arrives without the server prop.
+    const route = resolvePortalRoute(parts[1]);
+    const view = portalView ?? selectPortalView(Date.now());
+    content = route ? (
       <TransferPortalBoard
-        events={portalEvents}
+        {...portalBoardData(route.cycle)}
         teams={teams}
-        asOf={portalAsOf}
-        statusNote={portalStatusNote}
-        countsFor={portalCountsFor}
-        now={boardWeek?.serverNow ?? 0}
-        teamSlug={parts[1]}
+        today={view.today}
+        previewDate={view.previewDate}
+        teamSlug={route.kind === "team" ? route.team.slug : undefined}
       />
-    );
+    ) : null;
   }
   else if (root === "playoff-predictor") content = <PlayoffPage />;
   else if (root === "playoff-bracket") content = <CFPBracketPage />;
@@ -1872,7 +1874,7 @@ export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noP
     content = (
       <PlayerRecordPage
         slug={parts[1]}
-        portalEvents={portalEvents}
+        portalRecords={portalRecords}
         fantasyNotes={fantasyNotes}
         rosterPlayer={getRosterPlayerBySlug(parts[1])}
         teams={teams}

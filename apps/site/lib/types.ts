@@ -80,8 +80,79 @@ export interface Game {
   provenance: Provenance;
 }
 
+/** An exception to a cycle's standard window, with the page that states it. */
+export interface PortalWindowException {
+  who: string;
+  /** When that window runs. */
+  when: string;
+  /** The https page that states the exception. */
+  source: string;
+}
+
+/** A page that states a cycle's exceptions, shown as the guide's sources line. */
+export interface PortalWindowExceptionSource {
+  title: string;
+  url: string;
+}
+
+/** One transfer portal cycle and the notification window that opens it. */
+export interface PortalCycle {
+  id: string;
+  season: number;
+  label: string;
+  /** First and last day of the Division I notification window for FBS football. */
+  opens: string;
+  closes: string;
+  windowBasis: string | null;
+  windowSourceUrl: string | null;
+  windowSourceTitle: string | null;
+  /** Date the window dates were last opened and checked. */
+  windowChecked: string | null;
+  /** Published exceptions to the standard window. */
+  windowExceptions: readonly PortalWindowException[];
+  windowExceptionSources: readonly PortalWindowExceptionSource[];
+  /** Date the cycle file's facts were last verified. */
+  asOf: string;
+  /** Latest of asOf and every published row's verifiedAt. */
+  lastVerifiedChange: string;
+  statusNote: string | null;
+  recordCount: number;
+}
+
+/**
+ * Four portal statuses, kept apart because they are four different facts.
+ * `announced` is a stated plan to enter and is never shown or counted as entered.
+ */
+export type PortalRecordStatus = "announced" | "entered" | "committed" | "enrolled";
+/** official: a school, conference or NCAA page. independent: a news outlet. feed: a data provider. */
+export type PortalSourceKind = "official" | "independent" | "feed";
+
+/** A published transfer portal row in any status. */
+export interface PortalRecord {
+  id: string;
+  cycleId: string;
+  playerSlug: string;
+  player: string;
+  position: string;
+  fromTeamId: string;
+  toTeamId: string | null;
+  status: PortalRecordStatus;
+  /** Date of the step named by `status`. */
+  eventDate: string;
+  snaps: number | null;
+  confidence: "high" | "medium" | "low";
+  notes: string | null;
+  sources: string[];
+  sourceKinds: PortalSourceKind[];
+  sourcePublishers: string[];
+  /** Date the cited sources were opened. */
+  verifiedAt: string | null;
+  exception: { reason: string; source: string } | null;
+}
+
 export interface PortalEvent {
   id: string;
+  cycleId?: string;
   playerSlug: string;
   player: string;
   position: string;

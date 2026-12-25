@@ -1,0 +1,1389 @@
+{
+  "meta": {
+    "title": "2027-cycle FBS transfer portal records",
+    "cycle": "2027",
+    "as_of": "2026-12-25",
+    "season_note": "The NCAA Division I notification window for FBS football is January 4-13, 2027 (2026-27 transfer window dates, checked 2026-12-24). Limited exceptions may apply.",
+    "scope": "FBS players whose portal step is confirmed by two independent published sources or by one official school, conference or NCAA source. Four statuses are kept apart: announced (said they plan to enter), entered, committed, enrolled. A player who says they plan to enter has not entered.",
+    "exclusion": "No rumor, no inferred destination, no rating or snap count that a cited source did not publish. A single data feed counts as one source and never publishes a row on its own. Nobody is listed as entered before the window opens unless a cited source documents an exception.",
+    "completeness": "Each listed record meets the source rule: two independent published sources, or one official school, conference or NCAA source. A stated plan to enter is listed apart and is never counted as an entry.",
+    "record_count": 51,
+    "schema": "id, player, position, class_raw, from_team_slug, to_team_slug, status, event_date, snaps_prior_season, notes, sources, source_kinds, source_publishers, verified_at, exception, confidence"
+  },
+  "transfers": [
+    {
+      "id": "portal-2027-baylor-dj-lagway",
+      "player": "DJ Lagway",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "baylor",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-10",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://apnews.com/article/transfer-portal-baylor-lagway-cc2c1643283131210eb9302411b80099",
+        "https://www.upi.com/Sports_News/2026/12/10/Baylor-DJ-Lagway-transfer-skip-Texas-Bowl/3111796917841/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "AP",
+        "UPI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-kansas-state-avery-johnson",
+      "player": "Avery Johnson",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "kansas-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-13",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50777109/kansas-state-qb-avery-johnson-enter-transfer-portal",
+        "https://www.ksn.com/sports/wildcats/k-state-qb-avery-johnson-enters-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "KSN"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-michigan-bryce-underwood",
+      "player": "Bryce Underwood",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "michigan",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-21",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://apnews.com/article/transfer-portal-bryce-underwood-86070d754dba39cc6628252f3abb8abb",
+        "https://www.cbsnews.com/detroit/news/michigan-quarterback-bryce-underwood-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "AP",
+        "CBS Detroit"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-notre-dame-blake-hebert",
+      "player": "Blake Hebert",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "notre-dame",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-21",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wndu.com/2026/12/21/notre-dame-quarterback-blake-hebert-announces-plans-enter-transfer-portal/",
+        "https://fightingirishwire.usatoday.com/story/sports/college/fighting-irish/football/2026/12/21/notre-dame-football-news-update-now-former-qb-blake-hebert-decision-future-transfer-portal/93333831007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "WNDU",
+        "Fighting Irish Wire"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-middle-tennessee-roman-gagliano",
+      "player": "Roman Gagliano",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "middle-tennessee",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-12",
+      "snaps_prior_season": null,
+      "notes": "Dated to the school's own release of December 12, 2026.",
+      "sources": [
+        "https://goblueraiders.com/news/2026/12/12/football-gagliano-to-enter-transfer-portal-will-not-play-in-myrtle-beach-bowl"
+      ],
+      "source_kinds": [
+        "official"
+      ],
+      "source_publishers": [
+        "Middle Tennessee Athletics"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-lsu-harlem-berry",
+      "player": "Harlem Berry",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "lsu",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-15",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://tigerbait.com/s/9045/lsu-running-back-harlem-berry-announces-intention-to-enter-transfer-portal",
+        "https://lsutigerswire.usatoday.com/story/sports/college/lsu/football/2026/12/20/lsu-football-transfer-portal-harlem-berry-lane-kiffin/93324434007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "TigerBait",
+        "LSU Wire"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-lsu-landen-clark",
+      "player": "Landen Clark",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "lsu",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-14",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.saturdaydownsouth.com/news/college-football/landen-clark-announces-decision-on-future-at-lsu/",
+        "https://lsutigerswire.usatoday.com/story/sports/college/lsu/football/2026/12/20/lsu-football-transfer-portal-harlem-berry-lane-kiffin/93324434007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Saturday Down South",
+        "LSU Wire"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-oklahoma-state-kobi-foreman",
+      "player": "Kobi Foreman",
+      "position": "CB",
+      "class_raw": null,
+      "from_team_slug": "oklahoma-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-18",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://pistolsfiringblog.com/oklahoma-state-cornerback-kobi-foreman-announces-hell-enter-the-transfer-portal/",
+        "https://www.oklahoman.com/story/sports/college/cowboys/2026/12/15/osu-football-transfer-portal-tracker-whos-in-out-for-cowboys/93052256007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Pistols Firing",
+        "The Oklahoman"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-wyatt-simmons",
+      "player": "Wyatt Simmons",
+      "position": "LB",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-21",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.si.com/college/arkansas/football/arkansas-lb-wyatt-simmons-to-enter-transfer-portal-",
+        "https://www.on3.com/sites/hawg-beat/news/arkansas-linebacker-to-enter-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Arkansas Razorbacks on SI",
+        "HawgBeat"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-auburn-bryson-washington",
+      "player": "Bryson Washington",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "auburn",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-03",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://auburnundercover.com/s/1325/auburn-qb-locklan-hewlett-plans-to-enter-transfer-portal",
+        "https://www.si.com/college/auburn/football/auburn-tigers-transfer-portal-tracker-2027"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Auburn Undercover",
+        "Auburn Tigers on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-tulsa-baylor-hayes",
+      "player": "Baylor Hayes",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "tulsa",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.newson6.com/university-of-tulsa/tulsa-quarterback-baylor-hayes-plans-to-enter-ncaa-transfer-portal",
+        "https://tulsaworld.com/sports/college/tu/article_3d28e108-7cf9-45d9-9cac-584802c2b567.html"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "News On 6",
+        "Tulsa World"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-auburn-locklan-hewlett",
+      "player": "Locklan Hewlett",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "auburn",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-07",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://auburnundercover.com/s/1325/auburn-qb-locklan-hewlett-plans-to-enter-transfer-portal",
+        "https://www.si.com/college/auburn/football/auburn-tigers-transfer-portal-tracker-2027"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Auburn Undercover",
+        "Auburn Tigers on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-auburn-fred-gaskin-iii",
+      "player": "Fred Gaskin III",
+      "position": "S",
+      "class_raw": null,
+      "from_team_slug": "auburn",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://auburnundercover.com/s/1361/fred-gaskin-iii-announces-plans-to-enter-transfer-portal/1/last",
+        "https://www.si.com/college/auburn/football/auburn-tigers-transfer-portal-tracker-2027"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Auburn Undercover",
+        "Auburn Tigers on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-auburn-cole-skinner",
+      "player": "Cole Skinner",
+      "position": "OL",
+      "class_raw": null,
+      "from_team_slug": "auburn",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-12",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://auburnundercover.com/s/1381/cole-skinner-opting-out-of-bowl-game-for-auburn-plans-to-enter-portal",
+        "https://www.si.com/college/auburn/football/auburn-tigers-transfer-portal-tracker-2027"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Auburn Undercover",
+        "Auburn Tigers on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-auburn-connor-gibbs",
+      "player": "Connor Gibbs",
+      "position": "K",
+      "class_raw": null,
+      "from_team_slug": "auburn",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-12",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://auburnundercover.com/s/1380/auburn-kicker-connor-gibbs-intends-to-enter-portal-opting-out-of-bowl",
+        "https://www.si.com/college/auburn/football/auburn-tigers-transfer-portal-tracker-2027"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Auburn Undercover",
+        "Auburn Tigers on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-auburn-xavier-atkins",
+      "player": "Xavier Atkins",
+      "position": "LB",
+      "class_raw": null,
+      "from_team_slug": "auburn",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-10-20",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://apnews.com/article/xavier-atkins-auburn-5b4151ef1b8334b5271f6c88a4393e68",
+        "https://www.cbssports.com/college-football/news/auburn-dismisses-xavier-atkins-all-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "AP",
+        "CBS Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-oklahoma-state-jaleel-johnson",
+      "player": "Jaleel Johnson",
+      "position": "DE",
+      "class_raw": null,
+      "from_team_slug": "oklahoma-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-18",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.si.com/college/oklahomastate/football/oklahoma-state-transfer-portal-tracker-who-s-gone-who-s-coming-what-s-next",
+        "https://www.oklahoman.com/story/sports/college/cowboys/2026/12/15/osu-football-transfer-portal-tracker-whos-in-out-for-cowboys/93052256007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Oklahoma State on SI",
+        "The Oklahoman"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-oklahoma-state-kam-powell",
+      "player": "Kam Powell",
+      "position": "WR",
+      "class_raw": null,
+      "from_team_slug": "oklahoma-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-18",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.si.com/college/oklahomastate/football/oklahoma-state-transfer-portal-tracker-who-s-gone-who-s-coming-what-s-next",
+        "https://www.oklahoman.com/story/sports/college/cowboys/2026/12/15/osu-football-transfer-portal-tracker-whos-in-out-for-cowboys/93052256007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Oklahoma State on SI",
+        "The Oklahoman"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-oklahoma-state-nygel-farsee",
+      "player": "Nygel Farsee",
+      "position": "DT",
+      "class_raw": null,
+      "from_team_slug": "oklahoma-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-23",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.si.com/college/oklahomastate/football/oklahoma-state-transfer-portal-tracker-who-s-gone-who-s-coming-what-s-next",
+        "https://www.oklahoman.com/story/sports/college/cowboys/2026/12/15/osu-football-transfer-portal-tracker-whos-in-out-for-cowboys/93052256007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Oklahoma State on SI",
+        "The Oklahoman"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-oklahoma-state-rashod-bradley",
+      "player": "Rashod Bradley",
+      "position": "DE",
+      "class_raw": null,
+      "from_team_slug": "oklahoma-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-24",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.si.com/college/oklahomastate/football/oklahoma-state-transfer-portal-tracker-who-s-gone-who-s-coming-what-s-next",
+        "https://www.oklahoman.com/story/sports/college/cowboys/2026/12/15/osu-football-transfer-portal-tracker-whos-in-out-for-cowboys/93052256007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Oklahoma State on SI",
+        "The Oklahoman"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-kj-jackson",
+      "player": "KJ Jackson",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-15",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-braylen-russell",
+      "player": "Braylen Russell",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-aj-hill",
+      "player": "AJ Hill",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-07",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-emmanuel-flor",
+      "player": "Emmanuel Flor",
+      "position": "OL",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-04",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-connor-smith",
+      "player": "Connor Smith",
+      "position": "P",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-02",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-gavin-rush",
+      "player": "Gavin Rush",
+      "position": "P",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-01",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-max-schmidly",
+      "player": "Max Schmidly",
+      "position": "LS",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-01",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-gavin-garretson",
+      "player": "Gavin Garretson",
+      "position": "TE",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-11-29",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wholehogsports.com/transfer/football/",
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Whole Hog Sports",
+        "Best of Arkansas Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-arkansas-daishaun-thomas",
+      "player": "Dai'Shaun Thomas",
+      "position": "WR",
+      "class_raw": null,
+      "from_team_slug": "arkansas",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-16",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.bestofarkansassports.com/arkansas-football-2027-roster-tracker-leaving-staying/",
+        "https://www.toptierstate.net/articles/arkansas-transfer-portal-tracker-2027"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Best of Arkansas Sports",
+        "Top Tier"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-lsu-jayce-brown",
+      "player": "Jayce Brown",
+      "position": "WR",
+      "class_raw": null,
+      "from_team_slug": "lsu",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://247sports.com/college/lsu/article/lsu-tigers-football-wide-receiver-jayce-brown-enters-transfer-portal-lane-kiffin-dominoes-294157159/",
+        "https://www.on3.com/news/lsu-wr-jayce-brown-plans-to-enter-ncaa-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "247Sports",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-lsu-solomon-thomas",
+      "player": "Solomon Thomas",
+      "position": "OL",
+      "class_raw": null,
+      "from_team_slug": "lsu",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-14",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://247sports.com/college/lsu/article/lsu-tigers-football-lane-kiffin-offensive-lineman-solomon-thomas-enters-portal-jayce-brown-294392082/",
+        "https://www.on3.com/news/lsu-ot-solomon-thomas-plans-to-enter-ncaa-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "247Sports",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-lsu-jhase-thomas",
+      "player": "Jhase Thomas",
+      "position": "S",
+      "class_raw": null,
+      "from_team_slug": "lsu",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-24",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
+        "https://tigerbait.com/s/9083/lsu-safety-jhase-thomas-plans-to-enter-ncaa-transfer-portal"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "WAFB",
+        "TigerBait"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-minnesota-drake-lindsey",
+      "player": "Drake Lindsey",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "minnesota",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-11-30",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.startribune.com/minnesota-gophers-football-qb-drake-lindsey-transfer-portal-quarterbacks-2027-pj-fleck-recruiting/601925541",
+        "https://www.cbsnews.com/minnesota/news/drake-lindsey-transfer-portal-qb-gophers/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Minnesota Star Tribune",
+        "CBS Minnesota"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-california-jaronkeawe-sagapolutele",
+      "player": "Jaron-Keawe Sagapolutele",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "california",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-23",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50866927/sources-cal-qb-sagapolutele-plans-enter-transfer-portal",
+        "https://www.on3.com/news/cal-qb-jaron-keawe-sagapolutele-plans-to-enter-the-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-oregon-state-braden-atkinson",
+      "player": "Braden Atkinson",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "oregon-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-18",
+      "snaps_prior_season": null,
+      "notes": "His agent told ESPN that a return to Oregon State is still possible.",
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50822695/oregon-state-qb-braden-atkinson-plans-enter-college-football-transfer-portal",
+        "https://www.oregonlive.com/beavers/2026/12/maalik-murphy-braden-atkinson-both-start-in-what-could-be-final-game-of-their-oregon-state-careers.html"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "The Oregonian"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-alabama-austin-mack",
+      "player": "Austin Mack",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "alabama",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-07",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50716588/alabama-backup-qb-austin-mack-enter-transfer-portal",
+        "https://www.on3.com/news/alabama-qb-austin-mack-plans-to-enter-ncaa-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-ohio-state-tavien-st-clair",
+      "player": "Tavien St. Clair",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "ohio-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50734814/ohio-state-qb-tavien-st-clair-plans-enter-transfer-portal",
+        "https://www.on3.com/news/ohio-state-qb-tavien-st-clair-enters-ncaa-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-ohio-state-john-walker",
+      "player": "John Walker",
+      "position": "DT",
+      "class_raw": null,
+      "from_team_slug": "ohio-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-08",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.on3.com/teams/ohio-state-buckeyes/news/ohio-state-defensive-lineman-john-walker-will-enter-transfer-portal/",
+        "https://buckeyehuddle.com/2026/12/08/breaking-john-walker-intends-to-enter-the-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "On3",
+        "Buckeye Huddle"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-memphis-marcus-stokes",
+      "player": "Marcus Stokes",
+      "position": "QB",
+      "class_raw": null,
+      "from_team_slug": "memphis",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-01",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://dailymemphian.com/article/69091/memphis-marcus-stokes-enters-transfer-portal",
+        "https://www.on3.com/news/memphis-qb-marcus-stokes-plans-enter-ncaa-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "The Daily Memphian",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-maryland-zion-elee",
+      "player": "Zion Elee",
+      "position": "EDGE",
+      "class_raw": null,
+      "from_team_slug": "maryland",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-22",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50862867/maryland-defensive-end-zion-elee-enter-college-football-transfer-portal",
+        "https://dbknews.com/2026/12/22/maryland-football-zion-elee-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "The Diamondback"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-usc-kameryn-crawford",
+      "player": "Kameryn Crawford",
+      "position": "EDGE",
+      "class_raw": null,
+      "from_team_slug": "usc",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-12",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/contributor/pete-thamel/6e3b8023d43f0",
+        "https://www.on3.com/news/usc-de-kameryn-crawford-plans-to-enter-ncaa-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-usc-braylan-shelby",
+      "player": "Braylan Shelby",
+      "position": "EDGE",
+      "class_raw": null,
+      "from_team_slug": "usc",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-11",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://247sports.com/college/usc/article/usc-defensive-end-braylan-shelby-announces-intention-to-enter-transfer-portal-294263122/",
+        "https://www.on3.com/teams/usc-trojans/news/usc-football-trojan-de-braylan-shelby-entering-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "247Sports",
+        "On3"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-texas-am-mario-craver",
+      "player": "Mario Craver",
+      "position": "WR",
+      "class_raw": null,
+      "from_team_slug": "texas-am",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-22",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50859119/agents-texas-top-receiver-mario-craver-enter-portal",
+        "https://www.cbssports.com/college-football/news/texas-a-m-wr-mario-craver-transfer-portal/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "CBS Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-purdue-fame-ijeboi",
+      "player": "Fame Ijeboi",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "purdue",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-16",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50802953/purdue-rb-fame-ijeboi-enter-portal-breakout-season",
+        "https://www.si.com/college/purdue/football/purdue-running-back-fame-ijeboi-makes-decision-2027-season-transfer-portal"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "Purdue on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-miami-fl-jackson-cantwell",
+      "player": "Jackson Cantwell",
+      "position": "OT",
+      "class_raw": null,
+      "from_team_slug": "miami-fl",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-11",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50755922/miami-ol-jackson-cantwell-plans-enter-college-football-transfer-portal",
+        "https://www.news-leader.com/story/sports/high-school/2026/12/11/jackson-cantwell-transfer-portal-miami-football-2027/93200232007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "Springfield News-Leader"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-nebraska-jacory-barney-jr",
+      "player": "Jacory Barney Jr.",
+      "position": "WR",
+      "class_raw": null,
+      "from_team_slug": "nebraska",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-22",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.wowt.com/2026/12/22/nebraska-receiver-jacory-barney-jr-entering-transfer-portal/",
+        "https://www.si.com/college/nebraska/football/nebraska-wr-jacory-barney-jr-announces-intent-to-enter-transfer-portal-2026"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "WOWT",
+        "Nebraska on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-michigan-andrew-marsh",
+      "player": "Andrew Marsh",
+      "position": "WR",
+      "class_raw": null,
+      "from_team_slug": "michigan",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-04",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.espn.com/college-football/story/_/id/50685858/source-michigan-wr-andrew-marsh-enter-transfer-portal",
+        "https://www.freep.com/story/sports/college/university-michigan/wolverines/2026/12/04/michigan-wr-andrew-marsh-entering-transfer-portal-report/93087592007/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "ESPN",
+        "Detroit Free Press"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-syracuse-nissi-ogbebor",
+      "player": "Nissi Ogbebor",
+      "position": "DT",
+      "class_raw": null,
+      "from_team_slug": "syracuse",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-14",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://insidetheloudhouse.com/brutal-hit-as-one-of-syracuse-football-s-best-defensive-linemen-intends-to-transfer",
+        "https://www.newsweek.com/sports/ncaa/syracuse-set-to-lose-standout-defensive-lineman-to-transfer-portal-12823748"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Inside the Loud House",
+        "Newsweek"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-ole-miss-connor-howes",
+      "player": "Connor Howes",
+      "position": "OT",
+      "class_raw": null,
+      "from_team_slug": "ole-miss",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-16",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.si.com/college/olemiss/football/ole-miss-starting-ot-connor-howes-entering-portal-leaving-team-early",
+        "https://247sports.com/longformarticle/portal-fits-connor-howes-clemson-duke-virginia-tech-ohio-state-294777898/"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Ole Miss on SI",
+        "247Sports"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-iowa-state-braden-smith",
+      "player": "Braden Smith",
+      "position": "OL",
+      "class_raw": null,
+      "from_team_slug": "iowa-state",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://iowastatedaily.com/350230/sports/braden-smith-enters-the-transfer-portal/",
+        "https://clutchpoints.com/ncaa-football/iowa-state-football-news-cyclones-star-center-transfer-portal"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "Iowa State Daily",
+        "ClutchPoints"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-ole-miss-makhi-frazier",
+      "player": "Makhi Frazier",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "ole-miss",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.clarionledger.com/story/sports/college/ole-miss/2026/12/09/makhi-frazier-ole-miss-football-transfer-portal/93166723007/",
+        "https://www.si.com/college/olemiss/football/makhi-frazier-departure-raises-a-bigger-question-about-the-ole-miss-backfield"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "The Clarion-Ledger",
+        "Ole Miss on SI"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    }
+  ]
+}

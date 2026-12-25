@@ -1,0 +1,74 @@
+[
+  {
+    "season": 2027,
+    "firstName": "Fixture",
+    "lastName": "Alpha",
+    "position": "QB",
+    "origin": "Auburn",
+    "destination": null,
+    "transferDate": "2027-01-05T14:00:00.000Z",
+    "rating": 0.85,
+    "stars": 3,
+    "eligibility": "Immediate"
+  },
+  {
+    "season": 2027,
+    "firstName": "Fixture",
+    "lastName": "Bravo",
+    "position": "WR",
+    "origin": "San José State",
+    "destination": "Hawai'i",
+    "transferDate": "2027-01-06T14:00:00.000Z",
+    "rating": 0.85,
+    "stars": 3,
+    "eligibility": "Immediate"
+  },
+  {
+    "season": 2027,
+    "firstName": "Fixture",
+    "lastName": "Charlie Jr.",
+    "position": "CB",
+    "origin": "Miami",
+    "destination": "Miami (OH)",
+    "transferDate": "2027-01-06T15:00:00.000Z",
+    "rating": 0.85,
+    "stars": 3,
+    "eligibility": "Immediate"
+  },
+  {
+    "season": 2027,
+    "firstName": "Fixture",
+    "lastName": "Delta",
+    "position": "OT",
+    "origin": "UL Monroe",
+    "destination": null,
+    "transferDate": "2027-01-07T15:00:00.000Z",
+    "rating": 0.85,
+    "stars": 3,
+    "eligibility": "TBD"
+  },
+  {
+    "season": 2027,
+    "firstName": "Fixture",
+    "lastName": "Echo",
+    "position": "LB",
+    "origin": "Montana",
+    "destination": null,
+    "transferDate": "2027-01-07T15:00:00.000Z",
+    "rating": 0.85,
+    "stars": 3,
+    "eligibility": "Immediate"
+  },
+  {
+    "season": 2027,
+    "firstName": "Fixture",
+    "lastName": "Foxtrot",
+    "position": "S",
+    "origin": "LSU",
+    "destination": "Montana",
+    "transferDate": "2027-01-08T15:00:00.000Z",
+    "rating": 0.85,
+    "stars": 3,
+    "eligibility": "Immediate"
+  }
+]

@@ -82,7 +82,8 @@ export function PortalLane({
   portalCounts,
   teams,
   portalAsOf,
-}: Pick<HomepageData, "portalCounts" | "teams" | "portalAsOf">) {
+  portalCycleLabel,
+}: Pick<HomepageData, "portalCounts" | "teams" | "portalAsOf" | "portalCycleLabel">) {
   const bySlug = new Map(teams.map((team) => [team.slug, team]));
   const rows = portalCounts
     .filter((row) => bySlug.has(row.teamSlug))
@@ -142,7 +143,7 @@ export function PortalLane({
         })}
       </div>
       <p className="apex-data-note">
-        Recorded moves, not complete team totals · As of{" "}
+        Recorded moves{portalCycleLabel ? ` in the ${portalCycleLabel}` : ""}, not complete team totals · As of{" "}
         {portalAsOf ?? "Not published"}.
       </p>
     </section>
