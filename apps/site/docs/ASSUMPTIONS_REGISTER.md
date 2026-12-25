@@ -317,10 +317,3 @@ Trolley times are the MTS notice as read on December 23. MTS may change service 
 ## 2026-12-24 · Finished bowls on stadium guides
 
 Scores come from the same reviewed finals as the Watch page, both compiled and from `data/postseason-finals.json`. A guide never shows a score that Watch does not.
-
-## 2026-12-25 · 2027 transfer portal
-
-- The window is the NCAA table's January 4 to 13, 2027, read on December 25. The NCAA can change it; the date sits in `cycles.json` and `lib/portal-window.ts`, and a test keeps the two equal.
-- No live CollegeFootballData portal response has been read. The field names come from the published client documentation. That `year=2027` means the January 2027 cycle is unconfirmed until the first run with a key.
-- The ten published plans are what the cited articles said when opened on December 25. A player can change course before or during the window, so each needs another look once it opens.
-- The script compares publisher names. It cannot tell when two outlets repeat one report; the reviewer has to.

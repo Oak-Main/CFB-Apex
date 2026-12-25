@@ -472,13 +472,3 @@ Once a hosted bowl has a verified final, its line on the stadium guide shows the
 ## 2026-12-24 · Release check on the postseason homepage
 
 The production check looks for the snapshot dates and the last board week on the homepage. The postseason homepage did not show them, so run 51632090613 published correctly and then failed its public check. The homepage now states the regular-season snapshot's week and dates, and a rendered test requires them. `site-reconcile-20261224-bowl-season.json` closes that run's promotion.
-
-
-## 2026-12-25 · 2027 transfer portal
-
-- `/transfer-portal` shows the current cycle and `/transfer-portal/2026` keeps the 2026 compilation. The next cycle is a change to `cycles.json` and a new data file, not to code.
-- Four statuses stay apart: announced, entered, committed, enrolled. Only the last three count as movement.
-- Feed candidates stay in the git-ignored `work/portal/`. The repository is public and the feed's terms (<https://collegefootballdata.com/terms>) do not allow republishing its data as a dataset. Its ratings and stars are dropped.
-- The home page lane and team hubs describe the newest cycle with completed moves, so a stated plan does not blank last season's counts.
-- The 2026 depth charts are checked against departures up to the 2026 cycle only. A player who leaves in January 2027 still played that season.
-- `lastmod` in the sitemap appears on portal addresses only, dated to the newest verified record.

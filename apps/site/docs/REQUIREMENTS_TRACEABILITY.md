@@ -385,13 +385,3 @@ The three reviewed finals in `lib/watch-postseason.ts` feed Watch and the existi
 ## 2026-12-24 · Finished bowls on stadium guides
 
 `StadiumDetail` in `components/stadium-pages.tsx` renders the final. `tests/rendered-html.test.mjs` checks a finished and an upcoming bowl on the Raymond James Stadium guide.
-
-## 2026-12-25 · 2027 transfer portal
-
-| Requirement | Implementation | Verification |
-|---|---|---|
-| One tracker address that changes cycle by data, with every earlier address answering | `data/cfb-2026/portal/cycles.json`, `lib/portal-cycles.mjs`, `lib/portal-view.ts` | `tests/portal-cycles.test.ts`, `tests/portal-rendered.test.mjs` |
-| A stated plan is never counted as an entry | `lib/portal-status.mjs`, `components/transfer-portal-board.tsx` | Both files above, before, during and after the window |
-| Two independent sources or one official source for each record | `lib/portal-cycles.mjs` at build, `lib/portal-intake.mjs` at promotion | `tests/portal-cycles.test.ts`, `tests/portal-intake.test.mjs` |
-| Daily intake without publishing, two calls at most, clear message without a key | `scripts/fetch-portal.mjs`, `scripts/promote-portal.mjs`, `docs/PORTAL_INTAKE_RUNBOOK.md` | `tests/portal-intake.test.mjs` |
-| Tracker HTML under 300 KB; all 694 records of 2026 reachable without scripts | First 50 rows in HTML, the rest through program ledgers | `tests/portal-rendered.test.mjs` |
