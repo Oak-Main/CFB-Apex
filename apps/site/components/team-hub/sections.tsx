@@ -359,7 +359,7 @@ export function NumbersSection({
               </div>
               <div>
                 <dt>
-                  Playoff probability{" "}
+                  Preseason playoff probability{" "}
                   <span>
                     {preseason?.playoff?.outlet ?? "Outlet not published"}
                   </span>

@@ -19,7 +19,7 @@ import {
   portalStatusCounts,
   portalTotalsFor,
   portalWindowState,
-} from "../lib/portal-window.mjs";
+} from "../lib/portal-status.mjs";
 import {
   currentPortalCycle,
   getTeamBySlug,
@@ -34,7 +34,9 @@ import {
   portalRecordsFor,
   teams,
 } from "../lib/cfb-dataset.ts";
+import { easternDate } from "../lib/game-calendar.ts";
 import { homepageData } from "../lib/homepage-data.ts";
+import { portalWindow, portalWindowStatus } from "../lib/portal-window.ts";
 import { portalBoardDescription, portalTeamDescription, searchMetadataFor } from "../lib/search-metadata.ts";
 import { portalBoardHeading, portalTeamHeading } from "../lib/portal-titles.ts";
 import {
@@ -65,6 +67,17 @@ test("portal cycles keep the 2026 compilation intact and make 2027 the current c
   assert.equal(currentPortalCycle?.closes, "2027-01-13");
   assert.match(currentPortalCycle?.windowSourceUrl ?? "", /^https:\/\/www\.ncaa\.org\//);
   assert.match(currentPortalCycle?.windowChecked ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  // The NCAA's table only says that exceptions may apply, so each one shown
+  // carries the page that states it, and 2026 claims none.
+  const exceptions = currentPortalCycle?.windowExceptions ?? [];
+  assert.deepEqual(exceptions.map((row) => row.who), ["Teams that play on or after January 12", "Teams that change head coach"]);
+  const exceptionPages = new Set((currentPortalCycle?.windowExceptionSources ?? []).map((page) => page.url));
+  assert.ok(exceptionPages.size >= 2, "the guide links the pages that state the exceptions");
+  exceptions.forEach((row) => {
+    assert.match(row.source, /^https:\/\//, row.who);
+    assert.ok(exceptionPages.has(row.source), `${row.source} is among the linked pages`);
+  });
+  assert.deepEqual(portalCycleFor("2026")?.windowExceptions, []);
 
   const archive = portalCycleFor("2026");
   assert.ok(archive);
@@ -336,7 +349,8 @@ test("titles, headings and descriptions name the cycle and the window state from
   assert.equal(portalTeamHeading(auburn), "Auburn portal ledger");
 
   const before = searchMetadataFor("transfer-portal");
-  assert.equal(before?.title, "College Football Transfer Portal Tracker | CFB Apex");
+  // Main's title; the year is read from the current cycle, not typed in.
+  assert.equal(before?.title, "2027 CFB Transfer Portal Dates and Tracker | CFB Apex");
   assert.match(before?.description ?? "", /tracker for 2027\. The NCAA window opens Jan 4, 2027\./);
   assert.match(before?.description ?? "", /Checked Dec 23, 2026\.$/, "the date comes from the data");
   assert.doesNotMatch(before?.description ?? "", /…/, "a description is never a truncated sentence");
@@ -354,6 +368,33 @@ test("titles, headings and descriptions name the cycle and the window state from
   assert.equal(team?.title, "Auburn Transfer Portal Tracker | CFB Apex");
   assert.match(team?.description ?? "", new RegExp(`No sourced 2027 records yet; the NCAA window opens Jan 4, 2027\\. The 2026 cycle lists ${counts.incoming} incoming and ${counts.outgoing} outgoing moves\\.`));
   assert.match(searchMetadataFor("transfer-portal", "auburn", { today: "2027-01-20" })?.description ?? "", /the NCAA window closed Jan 13, 2027\./);
+});
+
+test("main's countdown and the cycle model state the same window on the same day", () => {
+  const current = must(currentPortalCycle, "the current cycle");
+  // lib/portal-window.ts is typed by hand for the home page card. The tracker
+  // is driven by cycles.json, so the two may never disagree.
+  assert.equal(portalWindow.opens, current.opens);
+  assert.equal(portalWindow.closes, current.closes);
+  assert.equal(portalWindow.checkedOn, current.windowChecked);
+  assert.equal(portalWindow.official, current.windowSourceUrl);
+
+  const instants = [
+    ["2026-12-24T18:00:00Z", "before"],
+    ["2027-01-03T23:30:00Z", "before"],
+    ["2027-01-04T05:00:00Z", "during"],
+    ["2027-01-13T18:00:00Z", "during"],
+    ["2027-01-14T05:00:00Z", "after"],
+  ] as const;
+  for (const [instant, state] of instants) {
+    const today = easternDate(new Date(instant).toISOString());
+    assert.equal(portalWindowState(current, today), state, instant);
+    const countdown = portalWindowStatus(Date.parse(instant));
+    const expected = state === "before" ? /^Opens (in \d+ days|tomorrow)$/ : state === "during" ? /^(Open now|Last day)/ : /^Closed/;
+    assert.match(countdown, expected, `${instant}: ${countdown}`);
+  }
+  assert.equal(portalWindowStatus(Date.parse("2027-01-03T23:30:00Z")), "Opens tomorrow");
+  assert.equal(portalWindowStatus(Date.parse("2027-01-13T18:00:00Z")), "Last day · closes today");
 });
 
 test("every program gets a whole description in every window state, whatever the counts", () => {

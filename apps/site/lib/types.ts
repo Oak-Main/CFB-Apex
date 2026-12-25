@@ -80,6 +80,21 @@ export interface Game {
   provenance: Provenance;
 }
 
+/** An exception to a cycle's standard window, with the page that states it. */
+export interface PortalWindowException {
+  who: string;
+  /** When that window runs. */
+  when: string;
+  /** The https page that states the exception. */
+  source: string;
+}
+
+/** A page that states a cycle's exceptions, shown as the guide's sources line. */
+export interface PortalWindowExceptionSource {
+  title: string;
+  url: string;
+}
+
 /** One transfer portal cycle and the notification window that opens it. */
 export interface PortalCycle {
   id: string;
@@ -93,6 +108,9 @@ export interface PortalCycle {
   windowSourceTitle: string | null;
   /** Date the window dates were last opened and checked. */
   windowChecked: string | null;
+  /** Published exceptions to the standard window. */
+  windowExceptions: readonly PortalWindowException[];
+  windowExceptionSources: readonly PortalWindowExceptionSource[];
   /** Date the cycle file's facts were last verified. */
   asOf: string;
   /** Latest of asOf and every published row's verifiedAt. */
@@ -208,6 +226,11 @@ export interface Coach {
   contractAsOf?: string | null;
   contractNote?: string | null;
   contractSources?: string[];
+  /** No longer leads the listed program. */
+  former?: boolean;
+  successor?: { name: string; slug: string; interim: boolean } | null;
+  /** The record is the team's; this coach was hired during or after the season. */
+  recordIsTeamOnly?: boolean;
   provenance: Provenance;
 }
 

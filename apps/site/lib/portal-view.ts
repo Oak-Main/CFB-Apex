@@ -12,7 +12,7 @@ import {
   portalRecordsFor,
 } from "./cfb-dataset.ts";
 import { easternDate } from "./game-calendar.ts";
-import { isCalendarDate } from "./portal-window.mjs";
+import { isCalendarDate } from "./portal-status.mjs";
 import type { PortalCycle, Team } from "./types";
 
 export interface PortalViewSelection {

@@ -1,6 +1,6 @@
 {
   "schema": "cfb-apex/portal-cycles@1",
-  "note": "Transfer portal cycles, oldest first. /transfer-portal and /transfer-portal/<team> show the cycle named in `current`; every other cycle is an archive at /transfer-portal/<id>. `current` must be the last entry. Window dates are the Division I notification window for FBS football.",
+  "note": "Transfer portal cycles, oldest first. /transfer-portal and /transfer-portal/<team> show the cycle named in `current`; every other cycle is an archive at /transfer-portal/<id>. `current` must be the last entry. Window dates are the Division I notification window for FBS football. `window.exceptions` lists the published exceptions to the standard window, each with the page that states it.",
   "current": "2027",
   "cycles": [
     {
@@ -14,7 +14,9 @@
         "basis": "Winter entry window recorded in the compilation's scope note (January 2-16, 2026, plus a championship extra window that the note does not date)",
         "source_url": null,
         "source_title": null,
-        "checked": null
+        "checked": null,
+        "exceptions": [],
+        "exception_sources": []
       },
       "source_rule": "compiled-2026-09-07"
     },
@@ -29,7 +31,29 @@
         "basis": "NCAA Division I transfer window dates, 2026-27: Fall, Football (FBS). Limited exceptions may apply.",
         "source_url": "https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/",
         "source_title": "NCAA: Transfer rules and eligibility, 2026-27 Division I Transfer Window Dates",
-        "checked": "2026-12-23"
+        "checked": "2026-12-24",
+        "exceptions": [
+          {
+            "who": "Teams that play on or after January 12",
+            "when": "Five days, starting the day after their last game. For the January 25 championship teams, that is January 26–30.",
+            "source": "https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change"
+          },
+          {
+            "who": "Teams that change head coach",
+            "when": "Fifteen days, starting five days after the new coach is hired or announced. If nobody is named within 30 days, the window can open then.",
+            "source": "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027"
+          }
+        ],
+        "exception_sources": [
+          {
+            "title": "CBS Sports on the exceptions",
+            "url": "https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change"
+          },
+          {
+            "title": "2027 dates with NCAA manual references",
+            "url": "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027"
+          }
+        ]
       },
       "source_rule": "two-independent-or-one-official"
     }

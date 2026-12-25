@@ -2,7 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { HubApp } from "@/components/HubApp";
 import { AEO_GUIDES_BY_ROOT, buildFaqStructuredData } from "@/lib/aeo-content";
-import { boardWeeks, coaches, currentPortalCycle, fantasyNotes, getGame, getConferenceHub, portalCycleFor, portalRecords, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
+import { boardWeeks, currentPortalCycle, fantasyNotes, getCoachBySlug, getGame, getConferenceHub, portalCycleFor, portalRecords, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "@/lib/player-records";
 import { searchMetadataFor } from "@/lib/search-metadata";
 import { portalLastVerifiedChange, resolvePortalRoute, selectPortalView } from "@/lib/portal-view";
@@ -29,7 +29,7 @@ function isKnownPath(parts: string[]) {
     if (root === "teams") return teams.some((team) => team.slug === id);
     // /transfer-portal/<program> and /transfer-portal/<cycle archive>
     if (root === "transfer-portal") return portalCycleFor(id) != null || teams.some((team) => team.slug === id);
-    if (root === "coaches") return coaches.some((coach) => coach.slug === id);
+    if (root === "coaches") return getCoachBySlug(id) != null;
     if (root === "stadiums") return stadiums.some((stadium) => stadium.slug === id);
     if (root === "conferences") return getConferenceHub(id) != null;
     return false;
@@ -135,14 +135,14 @@ export async function generateMetadata({
       return {
         title: "Upset Watch — Historical Week 8 Board",
         description:
-          "Historical October 20 editorial board. Current Week 13 picks and market lines are unavailable.",
+          "Historical October 20 editorial board. Bowl and playoff picks are unavailable.",
       };
     }
     if (root === "playoff-audit") {
       return {
         title: "Road to the Playoff — 12-Team Resume Audit",
         description:
-          "The weekly 12-team College Football Playoff resume audit: composite ranks, remaining strength of schedule, best wins, closest calls, and what ends each contender's case.",
+          "An October 20 archive of 12-team College Football Playoff resumes: composite ranks, strength of schedule, best wins, and closest calls.",
       };
     }
     if (root === "dfs") {
@@ -154,9 +154,11 @@ export async function generateMetadata({
     }
     if (root === "coaching-carousel" || root === "coaches") {
       return {
-        title: "College Football Coaching Ledger",
+        title: root === "coaching-carousel" ? "College Football Coaching Changes 2026" : "College Football Coaching Ledger",
         description:
-          "Compare verified college football coaching contracts, source notes, and explainable buyout estimates.",
+          root === "coaching-carousel"
+            ? "See every 2026 FBS head coaching change with the new coach, the coach replaced and at least two sources for each move."
+            : "Compare verified college football coaching contracts, source notes, and explainable buyout estimates.",
       };
     }
     if (root === "stadiums") {

@@ -84,6 +84,8 @@ function tickerFinal(row: ReviewedTickerRow): TickerGame | undefined {
   const winnerIsAway = row.slugs[0] === row.winnerSlug;
   return {
     id: row.id,
+    // Postseason cards use the December 6 AP poll, the last before the bowls.
+    week: 15,
     date: new Date(row.start).toISOString(),
     status: "final",
     statusDetail: match[5] ? "final · " + match[5] : "final",

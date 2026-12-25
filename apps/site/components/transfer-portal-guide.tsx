@@ -1,7 +1,6 @@
 import type { PortalCycle } from "@/lib/types";
 import { formatDataDate } from "./data-board-primitives";
 
-const NCAA_TRANSFER_URL = "https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/";
 const NCAA_UTEP_URL = "https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/";
 
 function dateParts(value: string) {
@@ -26,13 +25,24 @@ function longRange(opens: string, closes: string) {
 
 /**
  * Explanatory copy under the transfer board. `current` describes the cycle at
- * /transfer-portal; `archive` describes an earlier cycle at /transfer-portal/<id>
- * and keeps that compilation's own window table.
+ * /transfer-portal and states its window and exceptions; `archive` describes
+ * an earlier cycle at /transfer-portal/<id> and keeps that compilation's own
+ * window table.
  */
-export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; variant: "current" | "archive" }) {
+export function TransferPortalGuide({
+  cycle,
+  currentCycle,
+  variant,
+}: {
+  cycle: PortalCycle;
+  /** The cycle at /transfer-portal, which an archive's FAQ points to. */
+  currentCycle: PortalCycle;
+  variant: "current" | "archive";
+}) {
   const archive = variant === "archive";
   const opens = dateParts(cycle.opens);
   const closes = dateParts(cycle.closes);
+  const official = cycle.windowSourceUrl;
   return (
     <>
       <section className="apex-container db-section" id="portal-guide" aria-labelledby="portal-guide-title">
@@ -57,12 +67,12 @@ export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; va
         <section className="apex-container db-section db-section--table" aria-labelledby="portal-window-title">
           <div className="db-section-heading">
             <div>
-              <span className="db-eyebrow">This dataset cycle</span>
+              <span className="db-eyebrow">{cycle.season} archive</span>
               <h2 id="portal-window-title" className="font-display">
                 {cycle.season} transfer portal window dates
               </h2>
             </div>
-            <p>Dates stated by the existing {cycle.season}-cycle transfer compilation.</p>
+            <p>Dates stated by the {cycle.season}-cycle compilation.</p>
           </div>
           <section className="db-table-wrap" tabIndex={0} aria-label={`${cycle.season} transfer portal cycle dates`}>
             <table className="db-table">
@@ -78,9 +88,9 @@ export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; va
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">This dataset cycle</th>
+                  <th scope="row">Dataset cycle</th>
                   <td>{cycle.label}</td>
-                  <td>This archive is the site’s {cycle.season}-cycle FBS-to-FBS compilation.</td>
+                  <td>The ledger is the site’s {cycle.season}-cycle FBS-to-FBS compilation.</td>
                 </tr>
                 <tr>
                   <th scope="row">Winter entry window</th>
@@ -100,36 +110,51 @@ export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; va
                 <tr>
                   <th scope="row">Dataset compiled</th>
                   <td><time dateTime={cycle.asOf}>{formatDataDate(cycle.asOf)}</time></td>
-                  <td>The compilation date attached to these records.</td>
+                  <td>The compilation date attached to the transfer records.</td>
                 </tr>
               </tbody>
             </table>
           </section>
-          <p>
-            These dates describe the CFB Apex ledger compiled on {formatDataDate(cycle.asOf)}. The NCAA publishes a
-            separate entry window for FBS football, stated on the <a href="/transfer-portal">current tracker</a>.
-          </p>
         </section>
       ) : (
-        <section className="apex-container db-section" aria-labelledby="portal-2027-title">
+        <section className="apex-container db-section db-section--table" aria-labelledby="portal-2027-title" id="portal-2027">
           <div className="db-section-heading">
             <div>
               <span className="db-eyebrow">
-                Official NCAA guidance{cycle.windowChecked ? ` · Checked ${formatDataDate(cycle.windowChecked)}` : ""}
+                Next window{cycle.windowChecked ? ` · Checked ${formatDataDate(cycle.windowChecked)}` : ""}
               </span>
-              <h2 id="portal-2027-title" className="font-display">{cycle.season} FBS transfer window and recruiting contact</h2>
+              <h2 id="portal-2027-title" className="font-display">{cycle.season} transfer window and exceptions</h2>
             </div>
           </div>
+          <section className="db-table-wrap" tabIndex={0} aria-label={`${cycle.season} transfer window dates`}>
+            <table className="db-table">
+              <thead>
+                <tr><th scope="col">Who</th><th scope="col">When</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Most FBS players</th>
+                  <td><span><time dateTime={cycle.opens}>{opens.month} {opens.day}</time>–<time dateTime={cycle.closes}>{closes.day}, {closes.year}</time></span></td>
+                </tr>
+                {cycle.windowExceptions.map((exception) => (
+                  <tr key={exception.who}>
+                    <th scope="row">{exception.who}</th>
+                    <td>{exception.when}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
           <p>
-            The NCAA lists the standard FBS transfer notification window as{" "}
-            <time dateTime={cycle.opens}>{opens.month} {opens.day}</time>–
-            <time dateTime={cycle.closes}>{closes.day}, {closes.year}</time>.
-            Limited exceptions may apply. Players should confirm individual eligibility and timing with their school compliance office.
-            {" "}<a href={NCAA_TRANSFER_URL}>Official NCAA transfer window</a>.
+            Players enter by notifying their school. Each player should confirm their own dates with the school’s compliance office.
+            {" "}Sources: {official ? <a href={official}>NCAA transfer rules</a> : null}
+            {cycle.windowExceptionSources.map((source) => (
+              <span key={source.url}> · <a href={source.url}>{source.title}</a></span>
+            ))}.
           </p>
           <p>
-            In its December 18 UTEP football decision, the NCAA found impermissible recruiting conversations with a prospective transfer and the player’s agent before the player entered the portal.
-            Portal entry and permissible recruiting contact are distinct requirements. The decision concerns prior contact and does not change the published FBS entry dates.
+            Schools may not recruit a player before the player enters the portal. In its December 18 UTEP football decision, the NCAA found
+            impermissible conversations with a prospective transfer and the player’s agent before entry.
             {" "}<a href={NCAA_UTEP_URL}>NCAA infractions decision</a>.
           </p>
         </section>
@@ -233,7 +258,7 @@ export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; va
               <p>Verified FBS-to-FBS player movement included in the CFB Apex {cycle.season}-cycle compilation.</p>
             </details>
             <details>
-              <summary><strong>What were this dataset’s winter portal dates?</strong></summary>
+              <summary><strong>What were the {cycle.season} winter portal dates?</strong></summary>
               <p>{longRange(cycle.opens, cycle.closes)}. The dataset also notes a championship extra window without giving separate dates.</p>
             </details>
             <details>
@@ -241,8 +266,8 @@ export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; va
               <p>No. It is a verified working subset, and available or unsigned players are omitted unless a destination was announced.</p>
             </details>
             <details>
-              <summary><strong>Are 2027 transfer portal dates published here?</strong></summary>
-              <p>The NCAA lists January 4–13, 2027 as the standard FBS entry window. Limited exceptions may apply. <a href={NCAA_TRANSFER_URL}>Official dates</a>.</p>
+              <summary><strong>When does the {currentCycle.season} transfer portal open?</strong></summary>
+              <p>The standard FBS window is {longRange(currentCycle.opens, currentCycle.closes)}. Players on teams still playing in mid-January and teams that change coaches get other dates. <a href="/transfer-portal#portal-2027-title">See the exceptions</a>.</p>
             </details>
           </>
         ) : (
@@ -253,7 +278,13 @@ export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; va
             </details>
             <details>
               <summary><strong>When does the {cycle.season} transfer portal window open?</strong></summary>
-              <p>The NCAA lists {longRange(cycle.opens, cycle.closes)} as the Division I notification window for FBS football. Limited exceptions may apply. <a href={NCAA_TRANSFER_URL}>Official dates</a>.</p>
+              <p>
+                The NCAA lists {longRange(cycle.opens, cycle.closes)} as the Division I notification window for FBS football.
+                {" "}Players on teams still playing in mid-January and teams that change coaches get other dates.
+                {" "}Limited exceptions may apply.{" "}
+                {official ? <><a href={official}>Official dates</a>.{" "}</> : null}
+                <a href="#portal-2027-title">See the exceptions</a>.
+              </p>
             </details>
             <details>
               <summary><strong>What is the difference between “Plans to enter” and “Entered portal”?</strong></summary>
@@ -263,17 +294,15 @@ export function TransferPortalGuide({ cycle, variant }: { cycle: PortalCycle; va
               <summary><strong>Does the board list every player in the portal?</strong></summary>
               <p>No. A record appears only when two independent sources, or one official school, conference or NCAA source, confirm it. One data feed counts as one source.</p>
             </details>
+            <details>
+              <summary><strong>Are commitments after the window recorded?</strong></summary>
+              <p>Yes. A player may commit or enroll after the notification window closes. Those steps are recorded with their own dates.</p>
+            </details>
+            <details>
+              <summary><strong>Where are the earlier transfers?</strong></summary>
+              <p>Each earlier cycle keeps its own archive, and every program ledger lists its records from that cycle below the current one.</p>
+            </details>
           </>
-        )}
-        <details>
-          <summary><strong>Are commitments after the window recorded?</strong></summary>
-          <p>Yes. A player may commit or enroll after the notification window closes. Those steps are recorded with their own dates.</p>
-        </details>
-        {archive ? null : (
-          <details>
-            <summary><strong>Where are the earlier transfers?</strong></summary>
-            <p>Each earlier cycle keeps its own archive, and every program ledger lists its records from that cycle below the current one.</p>
-          </details>
         )}
       </section>
     </>

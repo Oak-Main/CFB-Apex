@@ -2,14 +2,14 @@
  * Transfer portal cycle model shared by the dataset build, the intake and
  * promote scripts, and the tests. Pure functions over the vendored files in
  * data/cfb-2026/portal: no network and no clock (callers pass `today`).
- * Statuses and window state live in lib/portal-window.mjs, which the browser
+ * Statuses and window state live in lib/portal-status.mjs, which the browser
  * bundle can also import; this module reads files and is Node only.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { PORTAL_ENTRY_STATUSES, PORTAL_STATUSES, isCalendarDate } from "./portal-window.mjs";
+import { PORTAL_ENTRY_STATUSES, PORTAL_STATUSES, isCalendarDate } from "./portal-status.mjs";
 
-export { PORTAL_ENTRY_STATUSES, PORTAL_STATUSES, isCalendarDate } from "./portal-window.mjs";
+export { PORTAL_ENTRY_STATUSES, PORTAL_STATUSES, isCalendarDate } from "./portal-status.mjs";
 
 /** Official: a school, conference or NCAA page. Independent: a news outlet. Feed: a data provider. */
 export const PORTAL_SOURCE_KINDS = Object.freeze(["official", "independent", "feed"]);
@@ -211,6 +211,8 @@ export function loadPortalDataset({ portalDir, slugs, mapSlug }) {
       windowSourceUrl: cycle.window.source_url ?? null,
       windowSourceTitle: cycle.window.source_title ?? null,
       windowChecked: cycle.window.checked ?? null,
+      windowExceptions: readWindowExceptions(cycle),
+      windowExceptionSources: readWindowExceptionSources(cycle),
       asOf: doc.meta.as_of,
       statusNote: doc.meta.completeness ?? null,
       recordCount,
@@ -220,5 +222,41 @@ export function loadPortalDataset({ portalDir, slugs, mapSlug }) {
   return { cycles, current, events };
 }
 
+const isHttpsUrl = (value) => typeof value === "string" && /^https:\/\//.test(value);
+
+/**
+ * The published exceptions to a cycle's standard window: who they apply to,
+ * when that window runs, and the page that states it. The NCAA's own table
+ * only says that exceptions may apply, so an exception row is never shown
+ * without the source that states it.
+ * @param {{ id: string, window: { exceptions?: unknown } }} cycle
+ */
+function readWindowExceptions(cycle) {
+  const rows = cycle.window.exceptions ?? [];
+  if (!Array.isArray(rows)) throw new Error(`portal/cycles.json: cycle ${cycle.id} window.exceptions must be an array`);
+  return rows.map((row) => {
+    const who = row && typeof row.who === "string" ? row.who.trim() : "";
+    const when = row && typeof row.when === "string" ? row.when.trim() : "";
+    if (!who || !when || !isHttpsUrl(row.source)) {
+      throw new Error(
+        `portal/cycles.json: cycle ${cycle.id} window.exceptions: every row needs who, when and the https page that states it ("${who || "?"}")`,
+      );
+    }
+    return { who, when, source: row.source };
+  });
+}
+
+/** The pages that state a cycle's exceptions, shown as the guide's sources line. */
+function readWindowExceptionSources(cycle) {
+  const rows = cycle.window.exception_sources ?? [];
+  if (!Array.isArray(rows)) throw new Error(`portal/cycles.json: cycle ${cycle.id} window.exception_sources must be an array`);
+  return rows.map((row) => {
+    if (!row || typeof row.title !== "string" || !row.title.trim() || !isHttpsUrl(row.url)) {
+      throw new Error(`portal/cycles.json: cycle ${cycle.id} window.exception_sources: every row needs a title and an https url`);
+    }
+    return { title: row.title.trim(), url: row.url };
+  });
+}
+
 // The counting rules live with the calendar facts, where the site bundle can use them.
-export { portalEnteredTotal, portalRowsFor, portalStatusCounts, portalTotalsFor } from "./portal-window.mjs";
+export { portalEnteredTotal, portalRowsFor, portalStatusCounts, portalTotalsFor } from "./portal-status.mjs";

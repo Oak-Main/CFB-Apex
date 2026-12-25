@@ -445,3 +445,30 @@ Publish later bowl and playoff finals from `data/postseason-finals.json` on prot
 ## 2026-12-23 · Poinsettia Bowl trolley service
 
 Add the [MTS event service](https://www.sdmts.com/rider-info/events/sdccu-poinsettia-bowl) times to the Poinsettia Bowl line on the Snapdragon Stadium guide. Drop the notice once the game has a final. MTS also lists a 3:30 PM gate time; it is left out because the bowl's own parking page does not confirm it.
+
+## 2026-12-24 · Finished bowls on stadium guides
+
+Once a hosted bowl has a verified final, its line on the stadium guide shows the date and the score, linked to the reviewed source. The kickoff time, channel, entry link and any transit notice drop off. Games without a final are unchanged.
+
+
+## 2026-12-24 · Coaching changes, depth charts and ticker
+
+- Head coaching changes live in `data/cfb-2026/coaching-changes-2026.json` and need two independent sources each. The build fails when a change does not match the coach it replaces. A former coach keeps a labeled contract page; a new coach never inherits contract figures.
+- The 16 charts from the September 6 SEC research export and the James Madison projection are withheld (`depth-charts-withheld.json`). They named players who had transferred or been drafted. The build now fails when a published chart lists a player from the outgoing transfer ledger or the 2026 draft.
+- Postseason ticker cards use the December 6 AP poll. Replace that edition when the final poll is reviewed after the national championship.
+- `lib/team-codes.ts` gives each school one unique scoreboard code.
+
+
+## 2026-12-24 · Pages follow the bowls and the playoff
+
+- After the December 13 cutover the homepage and Command Center lead with the current playoff round, the next kickoffs and the latest finals from the Watch schedule. Every board week becomes an archive under `?week=`.
+- Team records add reviewed postseason finals to the regular-season record, so the finals file updates them without a release. Conference tables include the last regular-season week. The Pac-12 keeps its November 23 table, because its last conference games were scheduled separately.
+- Team ranks use the December 6 AP poll. Replace it when the final poll is reviewed after the national championship.
+- The transfer portal page leads with the January 4–13, 2027 window and its exceptions. The 2026 ledger is labeled as an archive and shows 50 rows at a time.
+- The injuries page lists report deadlines for the playoff round in progress. Preseason playoff odds no longer appear as current figures.
+- The scoreboard feed includes postseason games and reports itself as degraded when every provider game was withheld.
+
+
+## 2026-12-24 · Release check on the postseason homepage
+
+The production check looks for the snapshot dates and the last board week on the homepage. The postseason homepage did not show them, so run 51632090613 published correctly and then failed its public check. The homepage now states the regular-season snapshot's week and dates, and a rendered test requires them. `site-reconcile-20261224-bowl-season.json` closes that run's promotion.

@@ -98,7 +98,7 @@ test("the tracker is under 300 KB and states the window from the NCAA table", as
     assert.match(text, /CFB Transfer Portal: 2027 Window Dates/);
     assert.match(text, /Not open yet\. Opens January 4, 2027\./);
     // The dates are the NCAA's own table, cited on the page.
-    assert.match(text, /The NCAA lists the Division I notification window for FBS football as January 4, 2027 to January 13, 2027\. Limited exceptions may apply\. Checked Dec 23, 2026\./);
+    assert.match(text, /The NCAA lists the Division I notification window for FBS football as January 4, 2027 to January 13, 2027\. Limited exceptions may apply\. Checked Dec 24, 2026\./);
     assert.match(html, /href="https:\/\/www\.ncaa\.org\/eligibility-center\/transfer-rules-and-eligibility\/"/);
     assert.match(text, /No 2027 portal records yet/);
     assert.match(text, /two independent sources, or one official school, conference or NCAA source/);
@@ -127,12 +127,15 @@ test("the page states before, during and after the window from the server date",
   const before = await (await fetchRoute("/transfer-portal?on=2027-01-03")).text();
   assert.match(before, /data-state="before"/);
   assert.match(pageText(before), /Not open yet\. Opens January 4, 2027\./);
+  // Main's countdown (the home page card's wording) sits in the notice only while the window is shut.
+  assert.match(pageText(before), /Opens tomorrow Players must give notice in this window unless an exception applies\. See the exceptions/);
 
   const opening = await (await fetchRoute("/transfer-portal?on=2027-01-04")).text();
   assert.match(opening, /data-state="during"/);
   assert.match(pageText(opening), /Open now\. Closes January 13, 2027\./);
   assert.match(pageText(opening), /The window is open\. Records appear as cited sources confirm each player's step\./);
   assert.match(pageText(opening), /Previewing as of January 4, 2027\. The live page follows the server clock\./);
+  assert.doesNotMatch(pageText(opening), /Opens tomorrow|Opens in \d+ days/);
 
   const during = await (await fetchRoute("/transfer-portal?on=2027-01-13")).text();
   assert.match(during, /data-state="during"/);
@@ -140,6 +143,7 @@ test("the page states before, during and after the window from the server date",
   const after = await (await fetchRoute("/transfer-portal?on=2027-01-14")).text();
   assert.match(after, /data-state="after"/);
   assert.match(pageText(after), /Closed\. The window ended January 13, 2027\./);
+  assert.doesNotMatch(pageText(after), /Opens tomorrow|Opens in \d+ days/);
   assert.match(description(after), /The NCAA window closed Jan 13, 2027\./);
 
   const team = await (await fetchRoute("/transfer-portal/auburn?on=2027-02-01")).text();

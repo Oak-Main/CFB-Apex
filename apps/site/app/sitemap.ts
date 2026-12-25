@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { coaches, conferenceHubSlugs, currentPortalCycle, portalCountsFor, portalCycleFor, portalCycles, stadiums, teams } from "@/lib/cfb-dataset";
+import { coaches, conferenceHubSlugs, currentPortalCycle, formerCoaches, portalCountsFor, portalCycleFor, portalCycles, stadiums, teams } from "@/lib/cfb-dataset";
 import { environment } from "@/lib/config";
 import { decemberGuides } from "@/lib/december-guides";
 import { portalLastVerifiedChange } from "@/lib/portal-view";
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...teams.map(({ slug }) => `/teams/${encodeURIComponent(slug)}`),
     ...portalRoutes,
     ...portalArchives,
-    ...coaches.map(({ slug }) => `/coaches/${encodeURIComponent(slug)}`),
+    ...[...coaches, ...formerCoaches].map(({ slug }) => `/coaches/${encodeURIComponent(slug)}`),
     ...Array.from(reviewedPlayerSlugs(), (slug) => `/players/${encodeURIComponent(slug)}`),
     ...conferenceHubSlugs().map((slug) => `/conferences/${encodeURIComponent(slug)}`),
     ...stadiums.map(({ slug }) => `/stadiums/${encodeURIComponent(slug)}`),

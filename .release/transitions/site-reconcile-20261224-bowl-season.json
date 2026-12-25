@@ -1,0 +1,21 @@
+{
+  "schema": "cfb-apex-transition/v1",
+  "mode": "reconcile",
+  "repositoryId": 1318732659,
+  "accountId": "820e7cee61fccc60d14c8e20bc686942",
+  "target": "site",
+  "worker": "cfb-apex",
+  "ledgerHead": "2230c5a77adb6032c71641fc5740b86f1719905c",
+  "predecessorSha256": "ea4483339b2fe3f1eb969ae899f05e771e378ff08c7a745ef57b048e2a8dd14a",
+  "previousProducerDrained": true,
+  "resolution": "completed-promotion",
+  "candidateInputSha256": "759709f2dd6d2f911cb629275e113b11b0b7347ea15c1627b189946476b3573f",
+  "expected": {
+    "deploymentId": "bf15c595-04a9-4818-a7f7-2bbf41410bd6",
+    "versionId": "1b38c6e9-dc3b-4cb0-baac-cedc5104b39e"
+  },
+  "predecessorSourceSha": "5c657980780fb9972bcb9074dafd29fd39da390c",
+  "expiresAt": "2026-12-25T17:30:00Z",
+  "operationId": "reconcile-site-20261224-51632090613",
+  "reason": "Reconciliation of terminal run 51632090613 attempt 1. Its promotion step succeeded and the live site serves its source, but the public check stopped at 'Homepage snapshot identity' because the bowl homepage did not show the snapshot dates and board week. The candidate restores them and passes the same check locally."
+}

@@ -15,7 +15,8 @@ import {
   portalStatusCounts,
   portalTotalsFor,
   portalWindowState,
-} from "@/lib/portal-window.mjs";
+} from "@/lib/portal-status.mjs";
+import { portalWindowStatus } from "@/lib/portal-window";
 import { portalLastVerified } from "@/lib/portal-view";
 import { portalBoardHeading, portalTeamHeading } from "@/lib/portal-titles";
 import { sourceHref } from "@/lib/source-display";
@@ -930,7 +931,7 @@ function CycleBoard({
         </section>
       ) : null}
 
-      <TransferPortalGuide cycle={cycle} variant={archive ? "archive" : "current"} />
+      <TransferPortalGuide cycle={cycle} currentCycle={currentCycle} variant={archive ? "archive" : "current"} />
     </div>
   );
 }
@@ -948,6 +949,10 @@ function WindowNotice({
 }) {
   const state = portalWindowState(cycle, today);
   const source = sourceHref(cycle.windowSourceUrl);
+  // The countdown is main's wording, judged on the same Eastern date as the
+  // state above so the two cannot disagree. Noon UTC of a calendar date is
+  // still that date in America/New_York.
+  const countdown = state === "before" ? portalWindowStatus(Date.parse(`${today}T12:00:00Z`)) : null;
   return (
     <section className="apex-container db-window-notice" aria-label={`${cycle.label} window status`} data-state={state}>
       <p className="db-window-notice__status">
@@ -971,6 +976,13 @@ function WindowNotice({
               </a>
             </>
           ) : null}
+        </span>
+      </p>
+      <p>
+        {countdown ? <strong>{countdown}</strong> : null}
+        <span>
+          Players must give notice in this window unless an exception applies.{" "}
+          {cycle.windowExceptions.length ? <a href="#portal-2027-title">See the exceptions</a> : null}
         </span>
       </p>
       {announced ? (

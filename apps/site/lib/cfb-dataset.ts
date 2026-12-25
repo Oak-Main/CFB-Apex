@@ -16,8 +16,10 @@
  */
 import bundle from "./cfb-2026.generated.ts";
 import { easternDate, easternKickoff, gameKey, seasonWeek, weekStart } from "./game-calendar.ts";
-import { portalTotalsFor } from "./portal-window.mjs";
+import { portalTotalsFor } from "./portal-status.mjs";
 import { correctedGameId } from "./retired-game-ids.ts";
+import { teamCodes } from "./team-codes.ts";
+import { december6Ap as latestAp } from "./week14-ap.ts";
 import type {
   Coach,
   DfsPlayer,
@@ -145,6 +147,8 @@ const validFollowUpRecords = followUpRecords && fullRecordsVerifiedAt &&
 const resultRecords = verifiedRefresh?.team_records_review?.result_update;
 const validResultRecords = resultRecords && fullRecordsVerifiedAt &&
   Date.parse(resultRecords.as_of) > Date.parse(validFollowUpRecords?.as_of ?? validPartialRecords?.as_of ?? fullRecordsVerifiedAt) ? resultRecords : null;
+/** Records include every final through this instant. Later bowl and playoff finals are added from the reviewed schedule. */
+export const recordsReviewedAt = (validResultRecords ?? validFollowUpRecords ?? validPartialRecords)?.as_of ?? fullRecordsVerifiedAt;
 export const partialRecordsReview = validResultRecords ?? validFollowUpRecords ?? validPartialRecords;
 /** Board weeks in calendar order; a snapshot without them covers only its own week. */
 export const boardWeeks: BoardWeekRow[] = verifiedRefresh
@@ -233,6 +237,8 @@ interface PortalCycleRow {
   windowSourceUrl: string | null;
   windowSourceTitle: string | null;
   windowChecked: string | null;
+  windowExceptions: PortalCycle["windowExceptions"];
+  windowExceptionSources: PortalCycle["windowExceptionSources"];
   asOf: string;
   lastVerifiedChange: string;
   statusNote: string | null;
@@ -351,7 +357,7 @@ export interface PortalCounts {
 }
 
 /* Per-program counts for one cycle, both sides restricted to teams the
-   dataset lists, by the shared rule in portal-window.mjs: a player who is in
+   dataset lists, by the shared rule in portal-status.mjs: a player who is in
    the portal counts as outgoing for their origin; a player with a destination
    counts as incoming there and outgoing at the origin; a stated plan to enter
    is counted on its own. Cycles are never added together, so every caller
@@ -392,25 +398,15 @@ const datasetTeams = bundle.teams as DatasetTeam[];
 
 const p4Conferences = new Set(["sec", "acc", "big-ten", "big12"]);
 
-function abbreviationFor(school: string) {
-  const words = school
-    .replace(/[^A-Za-z ]/g, "")
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
-  return words
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 3)
-    .toUpperCase();
+function abbreviationFor(slug: string) {
+  const code = teamCodes[slug];
+  if (!code) throw new Error(`Missing scoreboard code: ${slug}`);
+  return code;
 }
 
-/* AP preseason rank per team slug. */
-const apRankBySlug = new Map<string, number>();
-const apPollTable = (bundle.polls as PollTable[]).find((poll) => poll.poll === "ap");
-for (const entry of apPollTable?.rankings ?? []) {
-  if (entry.team_slug) apRankBySlug.set(entry.team_slug, entry.rank);
-}
+/* Latest AP rank per team slug. Archived boards swap in their own edition (lib/week14-ap.ts). */
+const apRankBySlug = new Map(latestAp.rankings.map((entry) => [entry.team_slug, entry.rank]));
+export const apReleaseDate = latestAp.release_date;
 
 /* Played 2026 games → per-team records and the displayable scoreboard. */
 interface PlayedGame {
@@ -495,7 +491,6 @@ export interface ConferenceHub {
   teams: Team[];
   scheduledGames: Game[];
   topSPPlus: Array<{ team: Team; rank: number; overall: number }>;
-  playoffContenders: Array<{ team: Team; odds: string; outlet: string }>;
   tvGamesThisWeek: Array<{ game: Game; network: string }>;
 }
 
@@ -525,17 +520,6 @@ export function getConferenceHub(slug: string): ConferenceHub | null {
     .sort((a, b) => a.rank - b.rank)
     .slice(0, 5);
 
-  const playoffContenders = conferenceTeams
-    .map((team) => {
-      const rating = preseasonRatings[team.slug];
-      return rating?.playoff?.value
-        ? { team, odds: rating.playoff.value, outlet: rating.playoff.outlet }
-        : null;
-    })
-    .filter((row): row is { team: Team; odds: string; outlet: string } => row !== null)
-    .sort((a, b) => parseFloat(b.odds) - parseFloat(a.odds))
-    .slice(0, 5);
-
   const now = Date.now();
   const tvGamesThisWeek = scheduledGames
     .filter(
@@ -561,7 +545,6 @@ export function getConferenceHub(slug: string): ConferenceHub | null {
     teams: conferenceTeams.sort((a, b) => a.shortName.localeCompare(b.shortName)),
     scheduledGames,
     topSPPlus,
-    playoffContenders,
     tvGamesThisWeek,
   };
   conferenceHubCache.set(slug, hub);
@@ -584,7 +567,7 @@ export const teams: Team[] = datasetTeams.map((team) => {
     slug: team.slug,
     name: team.display_name,
     shortName: team.school,
-    abbreviation: abbreviationFor(team.school),
+    abbreviation: abbreviationFor(team.slug),
     monogram: team.school[0] ?? "?",
     conference: team.conference,
     subdivision: p4Conferences.has(team.conference_slug) ? "P4" : "G5",
@@ -898,8 +881,6 @@ for (const [teamSlug, doc] of Object.entries(bundle.coaching as Record<string, C
   if (!name) continue;
   if (contract) handledByContract.add(teamSlug);
   const slug = coachSlug(name);
-  const wins = winsBySlug.get(teamSlug) ?? 0;
-  const losses = lossesBySlug.get(teamSlug) ?? 0;
   coaches.push({
     id: `${slug}-${teamSlug}`,
     slug,
@@ -914,7 +895,7 @@ for (const [teamSlug, doc] of Object.entries(bundle.coaching as Record<string, C
     mitigationApplies: contract?.offset_mitigation === true,
     hotSeatIndex: 0,
     hotSeatCoverage: 0,
-    record: `${wins}–${losses}`,
+    record: recordFor(teamSlug),
     timeline: [],
     buyoutSummary: contract?.buyout ?? null,
     totalValue: contract?.total_value ?? null,
@@ -928,8 +909,6 @@ for (const [teamSlug, doc] of Object.entries(bundle.coaching as Record<string, C
 for (const [teamSlug, contract] of contractBySlug) {
   if (handledByContract.has(teamSlug) || !contract?.coach) continue;
   const slug = coachSlug(contract.coach);
-  const wins = winsBySlug.get(teamSlug) ?? 0;
-  const losses = lossesBySlug.get(teamSlug) ?? 0;
   coaches.push({
     id: `${slug}-${teamSlug}`,
     slug,
@@ -944,7 +923,7 @@ for (const [teamSlug, contract] of contractBySlug) {
     mitigationApplies: contract.offset_mitigation === true,
     hotSeatIndex: 0,
     hotSeatCoverage: 0,
-    record: `${wins}–${losses}`,
+    record: recordFor(teamSlug),
     timeline: [],
     buyoutSummary: contract.buyout ?? null,
     totalValue: contract.total_value ?? null,
@@ -954,7 +933,82 @@ for (const [teamSlug, contract] of contractBySlug) {
     provenance: derivedProvenance(`contract-${slug}`),
   });
 }
+
+/* Reviewed changes since those files were compiled. The new coach replaces the
+   listing; earlier contract terms stay with the coach who signed them. */
+export interface CoachingChange {
+  team_slug: string;
+  previous: string;
+  previous_interim?: boolean;
+  current: string;
+  status: "hired" | "interim";
+  /** YYYY-MM-DD, or YYYY-MM when sources disagree on the day. */
+  hired: string | null;
+  left_for: string | null;
+  sources: string[];
+}
+
+const coachingChangesDoc = bundle.coachingChanges as { as_of: string; changes: CoachingChange[] };
+export const coachingChanges = coachingChangesDoc.changes;
+export const coachingChangesAsOf = coachingChangesDoc.as_of;
+
+const replacedCoaches = coachingChanges.map((change) => {
+  const index = coaches.findIndex((coach) => coach.teamId === change.team_slug);
+  if (coaches[index]?.name !== change.previous) {
+    throw new Error(`Coaching change does not match the listed coach: ${change.team_slug}`);
+  }
+  return coaches.splice(index, 1)[0];
+});
+const hiredElsewhere = new Set(coachingChanges.map((change) => coachSlug(change.current)));
+const schoolName = (slug: string) => datasetTeams.find((team) => team.slug === slug)?.school ?? slug;
+
+/** Coaches no longer leading a program. Those hired by another FBS program appear in `coaches`. */
+export const formerCoaches: Coach[] = replacedCoaches
+  .filter((coach) => !hiredElsewhere.has(coach.slug))
+  .map((coach) => {
+    const change = coachingChanges.find((row) => row.team_slug === coach.teamId) as CoachingChange;
+    return {
+      ...coach,
+      former: true,
+      recordIsTeamOnly: true,
+      title: change.previous_interim ? "Former interim head coach" : "Former head coach",
+      successor: { name: change.current, slug: coachSlug(change.current), interim: change.status === "interim" },
+    };
+  });
+
+for (const change of coachingChanges) {
+  const slug = coachSlug(change.current);
+  const earlier = replacedCoaches.find((coach) => coach.slug === slug);
+  const earlierSalary = earlier && earlier.annualSalary > 0
+    ? ` The earlier ${schoolName(earlier.teamId)} contract listed $${earlier.annualSalary.toLocaleString("en-US")} a year.`
+    : "";
+  coaches.push({
+    id: `${slug}-${change.team_slug}`,
+    slug,
+    name: change.current,
+    teamId: change.team_slug,
+    title: change.status === "interim" ? "Interim head coach" : "Head coach",
+    contractStart: "",
+    contractEnd: "",
+    annualSalary: 0,
+    guaranteedRemaining: 0,
+    offsetEstimate: 0,
+    mitigationApplies: false,
+    hotSeatIndex: 0,
+    hotSeatCoverage: 0,
+    record: recordFor(change.team_slug),
+    recordIsTeamOnly: true,
+    timeline: [],
+    buyoutSummary: null,
+    totalValue: null,
+    contractAsOf: null,
+    contractNote: `${change.status === "interim" ? "Interim head coach during the search" : "New head coach"} at ${schoolName(change.team_slug)}, replacing ${change.previous}. New contract terms are not in the ledger yet.${earlierSalary}`,
+    contractSources: change.sources,
+    provenance: derivedProvenance(`coaching-change-${slug}`),
+  });
+}
 coaches.sort((a, b) => a.name.localeCompare(b.name));
+formerCoaches.sort((a, b) => a.name.localeCompare(b.name));
 
 /* -------------------------------------------------- stadiums & broadcasts */
 
@@ -1273,7 +1327,31 @@ export interface ConferenceStanding {
   short: string;
   rows: ConferenceStandingRow[];
 }
-export const conferenceStandings = (bundle.conferenceStandings ?? []) as ConferenceStanding[];
+/* The dataset's standings stop at Week 12. The reviewed Week 13 conference finals finish them.
+   Pac-12 flex games that week did not count in its standings. */
+const countsInStandings = (game: Game) => {
+  if (game.week !== 13 || game.status !== "final") return false;
+  const [away, home] = [game.awayTeamId, game.homeTeamId].map((slug) => datasetTeams.find((team) => team.slug === slug)?.conference_slug);
+  return away === home && away !== "pac12" && away !== "independents";
+};
+export const conferenceStandings = ((bundle.conferenceStandings ?? []) as ConferenceStanding[]).map((conference) => ({
+  ...conference,
+  rows: conference.rows.map((row) => {
+    let [wins, losses] = [Number(row.w), Number(row.l)];
+    for (const game of games.filter(countsInStandings)) {
+      if (row.team_slug !== game.awayTeamId && row.team_slug !== game.homeTeamId) continue;
+      const homeWon = (game.homeScore ?? 0) > (game.awayScore ?? 0);
+      if (homeWon === (row.team_slug === game.homeTeamId)) wins += 1;
+      else losses += 1;
+    }
+    const played = wins + losses + Number(row.t);
+    return {
+      ...row, w: String(wins), l: String(losses),
+      pct: played ? ((wins + Number(row.t) / 2) / played).toFixed(3) : row.pct,
+      overall: row.team_slug ? recordFor(row.team_slug) : row.overall,
+    };
+  }),
+}));
 export const pollsStatusNote = (bundle.pollsStatus as string | null) ?? null;
 export const sosAsOf = (bundle.sosAsOf as string | null) ?? null;
 
@@ -1384,7 +1462,7 @@ export function getGame(gameId: string) {
 }
 
 export function getCoachBySlug(slug: string) {
-  return coaches.find((coach) => coach.slug === slug);
+  return coaches.find((coach) => coach.slug === slug) ?? formerCoaches.find((coach) => coach.slug === slug);
 }
 
 export function getStadiumBySlug(slug: string): Stadium | undefined {

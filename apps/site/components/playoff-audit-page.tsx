@@ -66,10 +66,10 @@ export function PlayoffAuditPage() {
         <div className="apex-home-intro">
           <div>
             <span className="apex-eyebrow">ROAD TO THE PLAYOFF</span>
-            <h1>The weekly 12-team resume audit</h1>
+            <h1>The October 12-team resume audit</h1>
             <p>
               {has
-                ? `Week ${playoffAudit.week ?? "?"} resume check — ${playoffAudit.contenders.length} teams with verified records and an editorial AP/Coaches composite. Remaining schedule strength and at-large loss thresholds are not projected. Compiled ${playoffAudit.as_of ?? ""}. First CFP rankings: November 3.`
+                ? `Archived Week ${playoffAudit.week ?? "?"} resume check — ${playoffAudit.contenders.length} teams with verified records and an editorial AP/Coaches composite. Remaining schedule strength and at-large loss thresholds are not projected. Compiled ${playoffAudit.as_of ?? ""}.`
                 : "The Sunday audit ranks the realistic 12-team field: record, composite rank, remaining SOS, and resume state with every number sourced. Publishes Sundays once Week 3 begins."}
             </p>
           </div>

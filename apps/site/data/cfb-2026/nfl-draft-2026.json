@@ -1,0 +1,1277 @@
+{
+ "as_of": "2026-12-24",
+ "source": "https://en.wikipedia.org/wiki/2026_NFL_draft",
+ "note": "2026 NFL draft picks from FBS programs. Used only to stop a drafted player from being published on a 2026 depth chart.",
+ "picks": [
+  {
+   "pick": 1,
+   "player": "Fernando Mendoza",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 2,
+   "player": "David Bailey",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 3,
+   "player": "Jeremiyah Love",
+   "from_team_slug": "notre-dame"
+  },
+  {
+   "pick": 4,
+   "player": "Carnell Tate",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 5,
+   "player": "Arvell Reese",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 6,
+   "player": "Mansoor Delane",
+   "from_team_slug": "lsu"
+  },
+  {
+   "pick": 7,
+   "player": "Sonny Styles",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 8,
+   "player": "Jordyn Tyson",
+   "from_team_slug": "arizona-state"
+  },
+  {
+   "pick": 9,
+   "player": "Spencer Fano",
+   "from_team_slug": "utah"
+  },
+  {
+   "pick": 10,
+   "player": "Francis Mauigoa",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 11,
+   "player": "Caleb Downs",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 12,
+   "player": "Kadyn Proctor",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 13,
+   "player": "Ty Simpson",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 14,
+   "player": "Vega Ioane",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 15,
+   "player": "Rueben Bain Jr.",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 16,
+   "player": "Kenyon Sadiq",
+   "from_team_slug": "oregon"
+  },
+  {
+   "pick": 17,
+   "player": "Blake Miller",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 18,
+   "player": "Caleb Banks",
+   "from_team_slug": "florida"
+  },
+  {
+   "pick": 19,
+   "player": "Monroe Freeling",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 20,
+   "player": "Makai Lemon",
+   "from_team_slug": "usc"
+  },
+  {
+   "pick": 21,
+   "player": "Max Iheanachor",
+   "from_team_slug": "arizona-state"
+  },
+  {
+   "pick": 22,
+   "player": "Akheem Mesidor",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 23,
+   "player": "Malachi Lawrence",
+   "from_team_slug": "ucf"
+  },
+  {
+   "pick": 24,
+   "player": "KC Concepcion",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 25,
+   "player": "Dillon Thieneman",
+   "from_team_slug": "oregon"
+  },
+  {
+   "pick": 26,
+   "player": "Keylan Rutledge",
+   "from_team_slug": "georgia-tech"
+  },
+  {
+   "pick": 27,
+   "player": "Chris Johnson",
+   "from_team_slug": "san-diego-state"
+  },
+  {
+   "pick": 28,
+   "player": "Caleb Lomu",
+   "from_team_slug": "utah"
+  },
+  {
+   "pick": 29,
+   "player": "Peter Woods",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 30,
+   "player": "Omar Cooper Jr.",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 31,
+   "player": "Keldric Faulk",
+   "from_team_slug": "auburn"
+  },
+  {
+   "pick": 32,
+   "player": "Jadarian Price",
+   "from_team_slug": "notre-dame"
+  },
+  {
+   "pick": 33,
+   "player": "De'Zhaun Stribling",
+   "from_team_slug": "ole-miss"
+  },
+  {
+   "pick": 34,
+   "player": "Chase Bisontis",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 35,
+   "player": "T. J. Parker",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 36,
+   "player": "Kayden McDonald",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 37,
+   "player": "Colton Hood",
+   "from_team_slug": "tennessee"
+  },
+  {
+   "pick": 38,
+   "player": "Treydan Stukes",
+   "from_team_slug": "arizona"
+  },
+  {
+   "pick": 39,
+   "player": "Denzel Boston",
+   "from_team_slug": "washington"
+  },
+  {
+   "pick": 40,
+   "player": "R Mason Thomas",
+   "from_team_slug": "oklahoma"
+  },
+  {
+   "pick": 41,
+   "player": "Cashius Howell",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 42,
+   "player": "Christen Miller",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 43,
+   "player": "Jacob Rodriguez",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 44,
+   "player": "Derrick Moore",
+   "from_team_slug": "michigan"
+  },
+  {
+   "pick": 45,
+   "player": "Zion Young",
+   "from_team_slug": "missouri"
+  },
+  {
+   "pick": 46,
+   "player": "Josiah Trotter",
+   "from_team_slug": "missouri"
+  },
+  {
+   "pick": 47,
+   "player": "Germie Bernard",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 48,
+   "player": "Avieon Terrell",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 49,
+   "player": "Lee Hunter",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 50,
+   "player": "D'Angelo Ponds",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 51,
+   "player": "Jake Golday",
+   "from_team_slug": "cincinnati"
+  },
+  {
+   "pick": 52,
+   "player": "Brandon Cisse",
+   "from_team_slug": "south-carolina"
+  },
+  {
+   "pick": 53,
+   "player": "CJ Allen",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 54,
+   "player": "Eli Stowers",
+   "from_team_slug": "vanderbilt"
+  },
+  {
+   "pick": 55,
+   "player": "Gabe Jacas",
+   "from_team_slug": "illinois"
+  },
+  {
+   "pick": 56,
+   "player": "Nate Boerkircher",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 57,
+   "player": "Logan Jones",
+   "from_team_slug": "iowa"
+  },
+  {
+   "pick": 58,
+   "player": "Emmanuel McNeil-Warren",
+   "from_team_slug": "toledo"
+  },
+  {
+   "pick": 59,
+   "player": "Marlin Klein",
+   "from_team_slug": "michigan"
+  },
+  {
+   "pick": 60,
+   "player": "Anthony Hill Jr.",
+   "from_team_slug": "texas"
+  },
+  {
+   "pick": 61,
+   "player": "Max Klare",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 62,
+   "player": "Davison Igbinosun",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 63,
+   "player": "Jake Slaughter",
+   "from_team_slug": "florida"
+  },
+  {
+   "pick": 64,
+   "player": "Bud Clark",
+   "from_team_slug": "tcu"
+  },
+  {
+   "pick": 65,
+   "player": "Carson Beck",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 66,
+   "player": "Tyler Onyedim",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 67,
+   "player": "Keyron Crawford",
+   "from_team_slug": "auburn"
+  },
+  {
+   "pick": 68,
+   "player": "Markel Bell",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 69,
+   "player": "Sam Roush",
+   "from_team_slug": "stanford"
+  },
+  {
+   "pick": 70,
+   "player": "Romello Height",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 71,
+   "player": "Antonio Williams",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 72,
+   "player": "Tacario Davis",
+   "from_team_slug": "washington"
+  },
+  {
+   "pick": 73,
+   "player": "Oscar Delp",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 74,
+   "player": "Malachi Fields",
+   "from_team_slug": "notre-dame"
+  },
+  {
+   "pick": 75,
+   "player": "Caleb Douglas",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 76,
+   "player": "Drew Allar",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 77,
+   "player": "Chris McClellan",
+   "from_team_slug": "missouri"
+  },
+  {
+   "pick": 78,
+   "player": "A. J. Haulcy",
+   "from_team_slug": "lsu"
+  },
+  {
+   "pick": 79,
+   "player": "Zachariah Branch",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 80,
+   "player": "Ja'Kobi Lane",
+   "from_team_slug": "usc"
+  },
+  {
+   "pick": 81,
+   "player": "Albert Regis",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 82,
+   "player": "Domonique Orange",
+   "from_team_slug": "iowa-state"
+  },
+  {
+   "pick": 83,
+   "player": "Chris Brazzell II",
+   "from_team_slug": "tennessee"
+  },
+  {
+   "pick": 84,
+   "player": "Ted Hurst",
+   "from_team_slug": "georgia-state"
+  },
+  {
+   "pick": 85,
+   "player": "Daylen Everette",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 86,
+   "player": "Austin Barber",
+   "from_team_slug": "florida"
+  },
+  {
+   "pick": 87,
+   "player": "Will Kacmarek",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 88,
+   "player": "Emmanuel Pregnon",
+   "from_team_slug": "oregon"
+  },
+  {
+   "pick": 89,
+   "player": "Zavion Thomas",
+   "from_team_slug": "lsu"
+  },
+  {
+   "pick": 90,
+   "player": "Kaelon Black",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 91,
+   "player": "Trey Zuhn III",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 92,
+   "player": "Jaishawn Barham",
+   "from_team_slug": "michigan"
+  },
+  {
+   "pick": 93,
+   "player": "Keagen Trost",
+   "from_team_slug": "missouri"
+  },
+  {
+   "pick": 94,
+   "player": "Chris Bell",
+   "from_team_slug": "louisville"
+  },
+  {
+   "pick": 95,
+   "player": "Eli Raridon",
+   "from_team_slug": "notre-dame"
+  },
+  {
+   "pick": 96,
+   "player": "Gennings Dunker",
+   "from_team_slug": "iowa"
+  },
+  {
+   "pick": 97,
+   "player": "Caleb Tiernan",
+   "from_team_slug": "northwestern"
+  },
+  {
+   "pick": 98,
+   "player": "Jakobe Thomas",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 99,
+   "player": "Julian Neal",
+   "from_team_slug": "arkansas"
+  },
+  {
+   "pick": 100,
+   "player": "Jalen Huskey",
+   "from_team_slug": "maryland"
+  },
+  {
+   "pick": 101,
+   "player": "Jermod McCoy",
+   "from_team_slug": "tennessee"
+  },
+  {
+   "pick": 102,
+   "player": "Jude Bowry",
+   "from_team_slug": "boston-college"
+  },
+  {
+   "pick": 103,
+   "player": "Darrell Jackson Jr.",
+   "from_team_slug": "florida-state"
+  },
+  {
+   "pick": 105,
+   "player": "Brenen Thompson",
+   "from_team_slug": "mississippi-state"
+  },
+  {
+   "pick": 106,
+   "player": "Febechi Nwaiwu",
+   "from_team_slug": "oklahoma"
+  },
+  {
+   "pick": 107,
+   "player": "Gracen Halton",
+   "from_team_slug": "oklahoma"
+  },
+  {
+   "pick": 108,
+   "player": "Jonah Coleman",
+   "from_team_slug": "washington"
+  },
+  {
+   "pick": 109,
+   "player": "Jadon Canady",
+   "from_team_slug": "oregon"
+  },
+  {
+   "pick": 110,
+   "player": "Cade Klubnik",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 111,
+   "player": "Kage Casey",
+   "from_team_slug": "boise-state"
+  },
+  {
+   "pick": 112,
+   "player": "Drew Shelton",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 113,
+   "player": "Jalen Farmer",
+   "from_team_slug": "kentucky"
+  },
+  {
+   "pick": 114,
+   "player": "Devin Moore",
+   "from_team_slug": "florida"
+  },
+  {
+   "pick": 115,
+   "player": "Elijah Sarratt",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 116,
+   "player": "Keionte Scott",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 117,
+   "player": "Travis Burke",
+   "from_team_slug": "memphis"
+  },
+  {
+   "pick": 118,
+   "player": "Jimmy Rolder",
+   "from_team_slug": "michigan"
+  },
+  {
+   "pick": 119,
+   "player": "Wesley Williams",
+   "from_team_slug": "duke"
+  },
+  {
+   "pick": 120,
+   "player": "Dani Dennis-Sutton",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 121,
+   "player": "Kaden Wetjen",
+   "from_team_slug": "iowa"
+  },
+  {
+   "pick": 122,
+   "player": "Mike Washington Jr.",
+   "from_team_slug": "arkansas"
+  },
+  {
+   "pick": 123,
+   "player": "Wade Woodaz",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 124,
+   "player": "Malik Muhammad",
+   "from_team_slug": "texas"
+  },
+  {
+   "pick": 125,
+   "player": "Skyler Bell",
+   "from_team_slug": "uconn"
+  },
+  {
+   "pick": 126,
+   "player": "Kaleb Elarms-Orr",
+   "from_team_slug": "tcu"
+  },
+  {
+   "pick": 127,
+   "player": "Carver Willis",
+   "from_team_slug": "washington"
+  },
+  {
+   "pick": 128,
+   "player": "Connor Lew",
+   "from_team_slug": "auburn"
+  },
+  {
+   "pick": 129,
+   "player": "Will Lee III",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 130,
+   "player": "Trey Moore",
+   "from_team_slug": "texas"
+  },
+  {
+   "pick": 131,
+   "player": "Genesis Smith",
+   "from_team_slug": "arizona"
+  },
+  {
+   "pick": 132,
+   "player": "Jeremiah Wright",
+   "from_team_slug": "auburn"
+  },
+  {
+   "pick": 133,
+   "player": "Matthew Hibner",
+   "from_team_slug": "smu"
+  },
+  {
+   "pick": 134,
+   "player": "Kendal Daniels",
+   "from_team_slug": "oklahoma"
+  },
+  {
+   "pick": 135,
+   "player": "Bryce Boettcher",
+   "from_team_slug": "oregon"
+  },
+  {
+   "pick": 136,
+   "player": "Bryce Lance",
+   "from_team_slug": "north-dakota-state"
+  },
+  {
+   "pick": 137,
+   "player": "LT Overton",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 138,
+   "player": "Kyle Louis",
+   "from_team_slug": "pittsburgh"
+  },
+  {
+   "pick": 139,
+   "player": "Ephesians Prysock",
+   "from_team_slug": "washington"
+  },
+  {
+   "pick": 140,
+   "player": "Colbie Young",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 141,
+   "player": "Kamari Ramsey",
+   "from_team_slug": "usc"
+  },
+  {
+   "pick": 142,
+   "player": "Fernando Carmona",
+   "from_team_slug": "arkansas"
+  },
+  {
+   "pick": 143,
+   "player": "Reggie Virgil",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 144,
+   "player": "Sam Hecht",
+   "from_team_slug": "kansas-state"
+  },
+  {
+   "pick": 145,
+   "player": "Nick Barrett",
+   "from_team_slug": "south-carolina"
+  },
+  {
+   "pick": 146,
+   "player": "Parker Brailsford",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 147,
+   "player": "Joshua Josephs",
+   "from_team_slug": "tennessee"
+  },
+  {
+   "pick": 148,
+   "player": "Beau Stephens",
+   "from_team_slug": "iowa"
+  },
+  {
+   "pick": 149,
+   "player": "Justin Jefferson",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 150,
+   "player": "Dalton Johnson",
+   "from_team_slug": "arizona"
+  },
+  {
+   "pick": 151,
+   "player": "Zakee Wheatley",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 152,
+   "player": "Justin Joly",
+   "from_team_slug": "nc-state"
+  },
+  {
+   "pick": 153,
+   "player": "Jager Burton",
+   "from_team_slug": "kentucky"
+  },
+  {
+   "pick": 154,
+   "player": "Jaden Dugger",
+   "from_team_slug": "louisiana"
+  },
+  {
+   "pick": 155,
+   "player": "DeMonte Capehart",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 156,
+   "player": "George Gumbs Jr.",
+   "from_team_slug": "florida"
+  },
+  {
+   "pick": 157,
+   "player": "Keith Abney II",
+   "from_team_slug": "arizona-state"
+  },
+  {
+   "pick": 158,
+   "player": "Michael Taaffe",
+   "from_team_slug": "texas"
+  },
+  {
+   "pick": 159,
+   "player": "Max Bredeson",
+   "from_team_slug": "michigan"
+  },
+  {
+   "pick": 160,
+   "player": "Billy Schrauth",
+   "from_team_slug": "notre-dame"
+  },
+  {
+   "pick": 161,
+   "player": "Emmett Johnson",
+   "from_team_slug": "nebraska"
+  },
+  {
+   "pick": 162,
+   "player": "Chandler Rivers",
+   "from_team_slug": "duke"
+  },
+  {
+   "pick": 164,
+   "player": "Tanner Koziol",
+   "from_team_slug": "houston"
+  },
+  {
+   "pick": 165,
+   "player": "Nicholas Singleton",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 166,
+   "player": "Keyshaun Elliott",
+   "from_team_slug": "arizona-state"
+  },
+  {
+   "pick": 167,
+   "player": "Jalon Kilgore",
+   "from_team_slug": "south-carolina"
+  },
+  {
+   "pick": 168,
+   "player": "Kendrick Law",
+   "from_team_slug": "kentucky"
+  },
+  {
+   "pick": 169,
+   "player": "Riley Nowakowski",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 170,
+   "player": "Joe Royer",
+   "from_team_slug": "cincinnati"
+  },
+  {
+   "pick": 171,
+   "player": "Karon Prunty",
+   "from_team_slug": "wake-forest"
+  },
+  {
+   "pick": 172,
+   "player": "Lorenzo Styles Jr.",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 173,
+   "player": "Josh Cuevas",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 174,
+   "player": "Adam Randall",
+   "from_team_slug": "clemson"
+  },
+  {
+   "pick": 175,
+   "player": "Hezekiah Masses",
+   "from_team_slug": "california"
+  },
+  {
+   "pick": 176,
+   "player": "Cyrus Allen",
+   "from_team_slug": "cincinnati"
+  },
+  {
+   "pick": 177,
+   "player": "Kevin Coleman Jr.",
+   "from_team_slug": "missouri"
+  },
+  {
+   "pick": 178,
+   "player": "Cole Payton",
+   "from_team_slug": "north-dakota-state"
+  },
+  {
+   "pick": 179,
+   "player": "Enrique Cruz Jr.",
+   "from_team_slug": "kansas"
+  },
+  {
+   "pick": 180,
+   "player": "Seydou Traore",
+   "from_team_slug": "mississippi-state"
+  },
+  {
+   "pick": 181,
+   "player": "Zane Durant",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 182,
+   "player": "Taylen Green",
+   "from_team_slug": "arkansas"
+  },
+  {
+   "pick": 183,
+   "player": "Karson Sharar",
+   "from_team_slug": "iowa"
+  },
+  {
+   "pick": 184,
+   "player": "Jackie Marshall",
+   "from_team_slug": "baylor"
+  },
+  {
+   "pick": 185,
+   "player": "Bauer Sharp",
+   "from_team_slug": "lsu"
+  },
+  {
+   "pick": 186,
+   "player": "Bobby Jamison-Travis",
+   "from_team_slug": "auburn"
+  },
+  {
+   "pick": 187,
+   "player": "Kaytron Allen",
+   "from_team_slug": "penn-state"
+  },
+  {
+   "pick": 188,
+   "player": "Anez Cooper",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 189,
+   "player": "Brian Parker II",
+   "from_team_slug": "duke"
+  },
+  {
+   "pick": 190,
+   "player": "Barion Brown",
+   "from_team_slug": "lsu"
+  },
+  {
+   "pick": 191,
+   "player": "Josh Cameron",
+   "from_team_slug": "baylor"
+  },
+  {
+   "pick": 192,
+   "player": "J. C. Davis",
+   "from_team_slug": "illinois"
+  },
+  {
+   "pick": 193,
+   "player": "Jack Kelly",
+   "from_team_slug": "byu"
+  },
+  {
+   "pick": 194,
+   "player": "Pat Coogan",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 195,
+   "player": "Malik Benson",
+   "from_team_slug": "oregon"
+  },
+  {
+   "pick": 196,
+   "player": "Dametrious Crownover",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 197,
+   "player": "CJ Daniels",
+   "from_team_slug": "miami-fl"
+  },
+  {
+   "pick": 198,
+   "player": "Demond Claiborne",
+   "from_team_slug": "wake-forest"
+  },
+  {
+   "pick": 199,
+   "player": "Emmanuel Henderson",
+   "from_team_slug": "kansas"
+  },
+  {
+   "pick": 200,
+   "player": "DJ Campbell",
+   "from_team_slug": "texas"
+  },
+  {
+   "pick": 201,
+   "player": "Domani Jackson",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 202,
+   "player": "Logan Taylor",
+   "from_team_slug": "boston-college"
+  },
+  {
+   "pick": 203,
+   "player": "CJ Williams",
+   "from_team_slug": "stanford"
+  },
+  {
+   "pick": 204,
+   "player": "Lewis Bond",
+   "from_team_slug": "boston-college"
+  },
+  {
+   "pick": 205,
+   "player": "Skyler Gill-Howard",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 206,
+   "player": "Alex Harkey",
+   "from_team_slug": "oregon"
+  },
+  {
+   "pick": 207,
+   "player": "Micah Morris",
+   "from_team_slug": "georgia"
+  },
+  {
+   "pick": 208,
+   "player": "Anterio Thompson",
+   "from_team_slug": "washington"
+  },
+  {
+   "pick": 209,
+   "player": "Matt Gulbin",
+   "from_team_slug": "michigan-state"
+  },
+  {
+   "pick": 210,
+   "player": "Gabriel Rubio",
+   "from_team_slug": "notre-dame"
+  },
+  {
+   "pick": 211,
+   "player": "Ryan Eckley",
+   "from_team_slug": "michigan-state"
+  },
+  {
+   "pick": 212,
+   "player": "Namdi Obiazor",
+   "from_team_slug": "tcu"
+  },
+  {
+   "pick": 213,
+   "player": "Jordan van den Berg",
+   "from_team_slug": "georgia-tech"
+  },
+  {
+   "pick": 214,
+   "player": "Caden Curry",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 215,
+   "player": "Harold Perkins Jr.",
+   "from_team_slug": "lsu"
+  },
+  {
+   "pick": 216,
+   "player": "Trey Smack",
+   "from_team_slug": "florida"
+  },
+  {
+   "pick": 217,
+   "player": "Jayden Williams",
+   "from_team_slug": "ole-miss"
+  },
+  {
+   "pick": 218,
+   "player": "Anthony Smith",
+   "from_team_slug": "east-carolina"
+  },
+  {
+   "pick": 219,
+   "player": "TJ Hall",
+   "from_team_slug": "iowa"
+  },
+  {
+   "pick": 220,
+   "player": "Toriano Pride Jr.",
+   "from_team_slug": "missouri"
+  },
+  {
+   "pick": 221,
+   "player": "Jack Endries",
+   "from_team_slug": "texas"
+  },
+  {
+   "pick": 222,
+   "player": "Tyre West",
+   "from_team_slug": "tennessee"
+  },
+  {
+   "pick": 223,
+   "player": "Athan Kaliakmanis",
+   "from_team_slug": "rutgers"
+  },
+  {
+   "pick": 224,
+   "player": "Robert Spears-Jennings",
+   "from_team_slug": "oklahoma"
+  },
+  {
+   "pick": 225,
+   "player": "Jaren Kanak",
+   "from_team_slug": "oklahoma"
+  },
+  {
+   "pick": 226,
+   "player": "Landon Robinson",
+   "from_team_slug": "navy"
+  },
+  {
+   "pick": 227,
+   "player": "Jackson Kuwatch",
+   "from_team_slug": "miami-oh"
+  },
+  {
+   "pick": 228,
+   "player": "VJ Payne",
+   "from_team_slug": "kansas-state"
+  },
+  {
+   "pick": 229,
+   "player": "Brandon Cleveland",
+   "from_team_slug": "nc-state"
+  },
+  {
+   "pick": 230,
+   "player": "Eli Heidenreich",
+   "from_team_slug": "navy"
+  },
+  {
+   "pick": 231,
+   "player": "Ethan Onianwa",
+   "from_team_slug": "ohio-state"
+  },
+  {
+   "pick": 232,
+   "player": "Tim Keenan III",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 233,
+   "player": "Zach Durfee",
+   "from_team_slug": "washington"
+  },
+  {
+   "pick": 234,
+   "player": "Behren Morton",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 235,
+   "player": "Gavin Gerhardt",
+   "from_team_slug": "cincinnati"
+  },
+  {
+   "pick": 236,
+   "player": "Andre Fuller",
+   "from_team_slug": "toledo"
+  },
+  {
+   "pick": 237,
+   "player": "Seth McGowan",
+   "from_team_slug": "kentucky"
+  },
+  {
+   "pick": 238,
+   "player": "Max Llewellyn",
+   "from_team_slug": "iowa"
+  },
+  {
+   "pick": 239,
+   "player": "Tommy Doman",
+   "from_team_slug": "florida"
+  },
+  {
+   "pick": 240,
+   "player": "Parker Hughes",
+   "from_team_slug": "middle-tennessee"
+  },
+  {
+   "pick": 241,
+   "player": "Ar'maj Reed-Adams",
+   "from_team_slug": "texas-am"
+  },
+  {
+   "pick": 242,
+   "player": "Deven Eastern",
+   "from_team_slug": "minnesota"
+  },
+  {
+   "pick": 243,
+   "player": "Aiden Fisher",
+   "from_team_slug": "indiana"
+  },
+  {
+   "pick": 244,
+   "player": "Cole Wisniewski",
+   "from_team_slug": "texas-tech"
+  },
+  {
+   "pick": 245,
+   "player": "Jam Miller",
+   "from_team_slug": "alabama"
+  },
+  {
+   "pick": 246,
+   "player": "Miles Scott",
+   "from_team_slug": "illinois"
+  },
+  {
+   "pick": 247,
+   "player": "Quintayvious Hutchins",
+   "from_team_slug": "boston-college"
+  },
+  {
+   "pick": 248,
+   "player": "Carsen Ryan",
+   "from_team_slug": "byu"
+  },
+  {
+   "pick": 249,
+   "player": "Garrett Nussmeier",
+   "from_team_slug": "lsu"
+  },
+  {
+   "pick": 250,
+   "player": "Rayshaun Benny",
+   "from_team_slug": "michigan"
+  },
+  {
+   "pick": 252,
+   "player": "Keyshawn James-Newby",
+   "from_team_slug": "new-mexico"
+  },
+  {
+   "pick": 253,
+   "player": "Evan Beerntsen",
+   "from_team_slug": "northwestern"
+  },
+  {
+   "pick": 254,
+   "player": "Deion Burks",
+   "from_team_slug": "oklahoma"
+  },
+  {
+   "pick": 255,
+   "player": "Michael Dansby",
+   "from_team_slug": "arizona"
+  },
+  {
+   "pick": 256,
+   "player": "Dallen Bentley",
+   "from_team_slug": "utah"
+  },
+  {
+   "pick": 257,
+   "player": "Red Murdock",
+   "from_team_slug": "buffalo"
+  }
+ ]
+}

@@ -9,7 +9,7 @@ import { easternDate } from "./game-calendar.ts";
 import { officialAvailability } from "./injury-report.ts";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "./player-records.ts";
 import { portalLastVerifiedChange, previousPortalCycle, resolvePortalRoute } from "./portal-view.ts";
-import { portalEnteredTotal, portalWindowState } from "./portal-window.mjs";
+import { portalEnteredTotal, portalWindowState } from "./portal-status.mjs";
 import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "./seo-titles.ts";
 import { stadiumEntry } from "./stadium-entry.ts";
 import type { Coach, Game, PortalCycle, Stadium, Team } from "./types.ts";
@@ -85,6 +85,7 @@ function coachMetadata(coach: Coach) {
   const program = team ? `${team.shortName} football` : "college football";
   const hasSalary = coach.annualSalary > 0;
   const hasTerms = hasSalary || Boolean(coach.contractEnd) || (coach.totalValue ?? 0) > 0 || coach.guaranteedRemaining > 0;
+  const role = coach.former ? `is the former ${program} coach` : `coaches ${program}`;
   const contractTopic = hasTerms ? "Contract Details" : "Contract Status";
   return {
     name: coach.name,
@@ -92,10 +93,10 @@ function coachMetadata(coach: Coach) {
       ? title(`${coach.name} Salary & Contract`, `${coach.name} Contract`)
       : title(`${coach.name}: ${team ? `${team.shortName} ` : ""}Coach, ${contractTopic}`, `${coach.name}: ${contractTopic}`),
     description: hasTerms
-      ? description(`${coach.name} coaches ${program}.`,
+      ? description(`${coach.name} ${role}.`,
         "Find published contract terms, the team record, cited sources, and how the coaching ledger estimates buyouts.",
         "See published contract terms, the team record, source links, and how buyouts are estimated.")
-      : description(`${coach.name} coaches ${program}.`,
+      : description(`${coach.name} ${role}.`,
         "See the team record and the coaching ledger's contract status, with source links and notes where available.",
         "Review the team record, published contract status, and the source notes available in the coaching ledger.",
         "See the coaching ledger for contract status, the team record, and any available sources."),
@@ -257,8 +258,9 @@ export function portalTeamDescription(input: {
 
 /**
  * /transfer-portal, /transfer-portal/<cycle> and /transfer-portal/<team>. The
- * title stays the approved tracker wording; the description names the cycle,
- * the window state on `today`, and a date that comes from the data.
+ * tracker title is main's wording with the year taken from the current cycle;
+ * the description names the cycle, the window state on `today`, and a date
+ * that comes from the data.
  */
 function portalMetadata(target: { cycle: PortalCycle; team?: Team }, today: string) {
   const { cycle, team } = target;
@@ -281,7 +283,7 @@ function portalMetadata(target: { cycle: PortalCycle; team?: Team }, today: stri
 
   if (!team) {
     return {
-      title: title("College Football Transfer Portal Tracker"),
+      title: title(`${window.season} CFB Transfer Portal Dates and Tracker`),
       description: portalBoardDescription({ ...window, entered }),
     };
   }

@@ -1,4 +1,5 @@
 import {
+  apReleaseDate,
   coaches,
   fantasyNotesForTeam,
   getDepthChart,
@@ -11,7 +12,6 @@ import {
   getTeamSchedule,
   getTeamSeasons,
   injuriesAsOf,
-  pollTables,
   portalAsOf,
   portalEvents,
   portalLedgerCycle,
@@ -77,7 +77,7 @@ export interface TeamHubProps {
   ratings: TeamRatingRow[] | null;
   seasons: TeamSeasonRow[] | null;
   leaders: TeamLeaderRow[] | null;
-  coach: { name: string; slug: string } | null;
+  coach: { name: string; slug: string; title: string } | null;
   injuries: TeamInjuries | null;
   injuriesAsOf: string | null;
   fantasy: FantasyNote[];
@@ -159,10 +159,6 @@ export function getTeamHubData(
   team: Team,
   referenceDate = new Date().toISOString().slice(0, 10),
 ): TeamHubProps {
-  const pollDate = pollTables.find((poll) =>
-    /associated press|\bAP\b/i.test(`${poll.poll} ${poll.name}`),
-  )?.release_date;
-  const parsedPollDate = pollDate ? Date.parse(pollDate) : Number.NaN;
   // One cycle at a time: the newest that has published moves, named in the
   // section so an earlier cycle's moves are never read as the current one's.
   const transfers = portalEvents
@@ -186,9 +182,7 @@ export function getTeamHubData(
     season: seasonRules.season,
     referenceDate,
     asOf: team.provenance.sourceAsOf,
-    pollDate: Number.isNaN(parsedPollDate)
-      ? null
-      : new Date(parsedPollDate).toISOString().slice(0, 10),
+    pollDate: apReleaseDate,
     schedule: getTeamSchedule(team.slug),
     portal: portalAsOf && portalLedgerCycle
       ? {

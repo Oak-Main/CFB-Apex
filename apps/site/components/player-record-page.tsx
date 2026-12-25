@@ -7,7 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { FantasyNote } from "@/lib/cfb-dataset";
-import { PORTAL_STATUS_LABELS } from "@/lib/portal-window.mjs";
+import { PORTAL_STATUS_LABELS } from "@/lib/portal-status.mjs";
 import { environment } from "@/lib/config";
 import { playerSlugForName, reviewedPlayerProfile, type RosterPlayerRecord } from "@/lib/player-records";
 import type { PortalRecord, Team } from "@/lib/types";
