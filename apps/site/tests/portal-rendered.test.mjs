@@ -250,6 +250,8 @@ test("a program ledger answers in, out and the last verified change on its first
   const summary = text.slice(text.indexOf("Auburn team page"), text.indexOf("Auburn team page") + 400);
   assert.ok(summary.includes(`${rows.incoming.length} 2027 cycle incoming ${rows.outgoing.length} 2027 cycle outgoing ${net > 0 ? "+" : ""}${net} net`));
   assert.match(summary, /2026 cycle totals 33 incoming 17 outgoing \+16 net/);
+  // The same answer opens the page, above the fold on a phone.
+  assert.ok(pageText(auburn).includes(`${rows.incoming.length} in and ${rows.outgoing.length} out in the 2027 cycle`));
   assert.match(summary, /2027 cycle\. The window opens January 4, 2027\. Last verified change: [A-Z][a-z]{2} \d{1,2}, 202[67]/);
   assert.match(auburn, /href="#ledger-2026-incoming"/);
   const page = collectionPage(auburn);

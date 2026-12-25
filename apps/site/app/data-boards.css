@@ -581,6 +581,7 @@
 }
 
 .db-team-ledger-summary > div {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -2621,5 +2622,33 @@
   .db-source-link,
   .db-program-index a {
     transition: none;
+  }
+}
+
+/* Portal figures are dates and program names: they wrap, never end in "…". */
+.db-page--portal .db-summary dd,
+.db-page--portal .mobile-data-card__summary b {
+  overflow: visible;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .db-page--portal .db-summary dd {
+    font-size: clamp(1.05rem, 5vw, 1.45rem);
+  }
+}
+
+@media (min-width: 680px) {
+  .db-page--portal .db-summary:has(> div:nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .db-page--portal .db-summary > div:nth-child(-n + 3):nth-last-child(n + 4) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .db-page--portal .db-summary > div:nth-child(3):nth-last-child(4) {
+    border-right: 0;
   }
 }

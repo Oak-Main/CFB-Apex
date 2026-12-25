@@ -357,11 +357,9 @@ function TeamPortalLedger({
       <DataBoardHero
         eyebrow={`Transfer portal · Program ledger · ${cycle.label}`}
         title={portalTeamHeading(team)}
-        description={
-          previousCycle
-            ? `Every sourced record into and out of ${team.shortName} in the ${cycle.label}, with the ${previousCycle.label} kept below it.`
-            : `Every sourced record into and out of ${team.shortName} in the ${cycle.label}.`
-        }
+        description={`${incoming.length} in and ${outgoing.length} out in the ${cycle.label}${
+          announced.length ? `, plus ${announced.length} stated ${announced.length === 1 ? "plan" : "plans"} to enter` : ""
+        }. ${lastVerified ? `Last verified change: ${formatDataDate(lastVerified.date)}.` : "No verified change recorded yet."}`}
         action={
           <div className="db-net-score" data-positive={net >= 0}>
             <span>Net movement · {cycle.label}</span>
