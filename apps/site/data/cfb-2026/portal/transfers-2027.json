@@ -7,7 +7,7 @@
     "scope": "FBS players whose portal step is confirmed by two independent published sources or by one official school, conference or NCAA source. Four statuses are kept apart: announced (said they plan to enter), entered, committed, enrolled. A player who says they plan to enter has not entered.",
     "exclusion": "No rumor, no inferred destination, no rating or snap count that a cited source did not publish. A single data feed counts as one source and never publishes a row on its own. Nobody is listed as entered before the window opens unless a cited source documents an exception.",
     "completeness": "Each listed record meets the source rule: two independent published sources, or one official school, conference or NCAA source. A stated plan to enter is listed apart and is never counted as an entry.",
-    "record_count": 50,
+    "record_count": 51,
     "schema": "id, player, position, class_raw, from_team_slug, to_team_slug, status, event_date, snaps_prior_season, notes, sources, source_kinds, source_publishers, verified_at, exception, confidence"
   },
   "transfers": [
@@ -1353,6 +1353,33 @@
       "source_publishers": [
         "Iowa State Daily",
         "ClutchPoints"
+      ],
+      "verified_at": "2026-12-25",
+      "exception": null,
+      "confidence": "high"
+    },
+    {
+      "id": "portal-2027-ole-miss-makhi-frazier",
+      "player": "Makhi Frazier",
+      "position": "RB",
+      "class_raw": null,
+      "from_team_slug": "ole-miss",
+      "to_team_slug": null,
+      "status": "announced",
+      "event_date": "2026-12-09",
+      "snaps_prior_season": null,
+      "notes": null,
+      "sources": [
+        "https://www.clarionledger.com/story/sports/college/ole-miss/2026/12/09/makhi-frazier-ole-miss-football-transfer-portal/93166723007/",
+        "https://www.si.com/college/olemiss/football/makhi-frazier-departure-raises-a-bigger-question-about-the-ole-miss-backfield"
+      ],
+      "source_kinds": [
+        "independent",
+        "independent"
+      ],
+      "source_publishers": [
+        "The Clarion-Ledger",
+        "Ole Miss on SI"
       ],
       "verified_at": "2026-12-25",
       "exception": null,

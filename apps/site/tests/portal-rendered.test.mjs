@@ -217,7 +217,8 @@ test("the earlier cycle renders its first 50 rows newest first and offers the re
   const ledgerLinks = new Set([...html.matchAll(/href="\/transfer-portal\/([^"?#]+)"/g)].map((match) => match[1]));
   for (const slug of ledgers.keys()) assert.ok(ledgerLinks.has(slug), `${slug} ledger is linked from the archive`);
   const page = collectionPage(html);
-  assert.equal(page?.dateModified, "2026-09-07");
+  // Compiled September 7; rows corrected against school rosters on December 25.
+  assert.equal(page?.dateModified, "2026-12-25");
 });
 
 test("every row of the earlier cycle is reachable without scripts through its program ledger", async () => {
@@ -241,6 +242,15 @@ test("every row of the earlier cycle is reachable without scripts through its pr
   }
   assert.deepEqual([...reached].sort(), earlierRows.map((row) => row.id).sort());
   assert.equal(reached.size, 694);
+});
+
+test("a misspelled 2026 player address redirects to the corrected one", async () => {
+  const retired = await fetchRoute("/players/santana-hooper");
+  assert.equal(retired.status, 308);
+  assert.equal(new URL(retired.headers.get("location"), "https://cfbapex.com").pathname, "/players/santana-hopper");
+  const corrected = await fetchRoute("/players/max-drag");
+  assert.equal(corrected.status, 200);
+  assert.match(pageText(await corrected.text()), /Max Drag/);
 });
 
 test("a program ledger answers in, out and the last verified change on its first screen", async () => {

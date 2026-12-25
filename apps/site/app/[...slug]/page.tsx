@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { HubApp } from "@/components/HubApp";
 import { AEO_GUIDES_BY_ROOT, buildFaqStructuredData } from "@/lib/aeo-content";
 import { boardWeeks, currentPortalCycle, fantasyNotes, getCoachBySlug, getGame, getConferenceHub, portalCycleFor, portalRecords, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
+import { correctedPlayerSlug } from "@/lib/corrected-player-slugs";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "@/lib/player-records";
 import { searchMetadataFor } from "@/lib/search-metadata";
 import { portalLastVerifiedChange, resolvePortalRoute, selectPortalView } from "@/lib/portal-view";
@@ -175,6 +176,9 @@ export async function generateMetadata({
 
 export default async function RoutePage({ params, searchParams }: RoutePageProps) {
   const { slug } = await params;
+  // A player address retired by a spelling correction keeps working.
+  const correctedSlug = slug[0] === "players" && slug.length === 2 ? correctedPlayerSlug(slug[1]) : undefined;
+  if (correctedSlug) permanentRedirect(`/players/${correctedSlug}`);
   if (!isKnownPath(slug)) notFound();
   const [root, detail] = slug;
   // /transfer-portal/<current cycle> is the tracker itself.

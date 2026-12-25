@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const verifiedOn = new Map<string, string>([
     ["/transfer-portal", currentPortalCycle?.lastVerifiedChange ?? ""],
     ...portalArchives.map(
-      (path) => [path, portalCycleFor(path.slice(PORTAL_PREFIX.length))?.asOf ?? ""] as const,
+      (path) => [path, portalCycleFor(path.slice(PORTAL_PREFIX.length))?.lastVerifiedChange ?? ""] as const,
     ),
     ...portalRoutes.map(
       (path) => [path, portalLastVerifiedChange(decodeURIComponent(path.slice(PORTAL_PREFIX.length))) ?? ""] as const,

@@ -35,6 +35,7 @@ import {
   portalRecordsFor,
   teams,
 } from "../lib/cfb-dataset.ts";
+import { retiredPlayerSlugs } from "../lib/corrected-player-slugs.ts";
 import { easternDate } from "../lib/game-calendar.ts";
 import { homepageData } from "../lib/homepage-data.ts";
 import { portalWindow, portalWindowStatus } from "../lib/portal-window.ts";
@@ -109,8 +110,16 @@ test("every 2026 row is still a dated move to a dataset team with its original i
     assert.equal(event.id, `portal-2026-${index + 1}`);
     assert.match(event.eventDate, /^\d{4}-\d{2}-\d{2}$/, event.player);
     assert.ok(event.toTeamId && datasetSlugs.has(event.toTeamId), `${event.player}: destination must be a dataset team`);
-    assert.equal(event.status, "enrolled", "the 2026 compilation records completed moves");
   });
+  // Four players agreed to a move and never joined the new team; every other row is a completed move.
+  assert.deepEqual(
+    events2026.filter((event) => event.status !== "enrolled").map((event) => [event.player, event.status]).sort(),
+    [["Ayden Bussell", "committed"], ["Dae'Quan Wright", "committed"], ["Hardley Gilmore", "committed"], ["Zxavian Harris", "committed"]],
+  );
+  for (const [retired, corrected] of retiredPlayerSlugs()) {
+    assert.equal(latestPortalRecordFor(retired), undefined, `${retired} has no record of its own`);
+    assert.ok(latestPortalRecordFor(corrected), `${retired} redirects to a player with a record`);
+  }
   const ids = new Set(portalRecords.map((record) => record.id));
   assert.equal(ids.size, portalRecords.length, "record ids are unique across cycles");
   assert.ok(latestPortalRecordFor("cole-adams"), "a player page still finds its record");

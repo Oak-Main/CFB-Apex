@@ -300,7 +300,7 @@ test("sitemap serves unique canonical stadium and portal URLs as XML", async () 
   assert.ok(portalEntries.length > 100);
   assert.ok(portalEntries.every((entry) => /^\d{4}-\d{2}-\d{2}$/.test(lastmod(entry) ?? "")));
   assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}<`)) ?? ""), currentPortalCycle.lastVerifiedChange);
-  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/2026<`)) ?? ""), "2026-09-07");
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/2026<`)) ?? ""), "2026-12-25");
   assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/auburn<`)) ?? ""), portalLastVerifiedChange("auburn"));
 });
 
