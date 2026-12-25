@@ -29,7 +29,7 @@ import {
   formatDataDate,
 } from "./data-board-primitives";
 import { MobileDataCard, MobileDataCardStack } from "./polish/mobile-data-card";
-import { TransferPortalGuide } from "./transfer-portal-guide";
+import { PortalWindowSection, TransferPortalGuide } from "./transfer-portal-guide";
 
 /** Records rendered into the HTML before "Show more" takes over. */
 export const PORTAL_PAGE_SIZE = 50;
@@ -648,7 +648,12 @@ function CycleBoard({
         }
       />
       {archive ? null : (
-        <WindowNotice cycle={cycle} today={today} previewDate={previewDate} announced={counts.announced} />
+        <>
+          <WindowNotice cycle={cycle} today={today} previewDate={previewDate} announced={counts.announced} />
+          {/* The dates and who gets different ones sit above the records, where a
+              reader who came for the window finds them without scrolling. */}
+          <PortalWindowSection cycle={cycle} />
+        </>
       )}
       {archive && movers.length ? (
         <section className="apex-container db-section" aria-labelledby="busiest-movers-title">
@@ -980,10 +985,7 @@ function WindowNotice({
       </p>
       <p>
         {countdown ? <strong>{countdown}</strong> : null}
-        <span>
-          Players must give notice in this window unless an exception applies.{" "}
-          {cycle.windowExceptions.length ? <a href="#portal-2027-title">See the exceptions</a> : null}
-        </span>
+        <span>Players must give notice in this window unless an exception applies.</span>
       </p>
       {announced ? (
         <p>

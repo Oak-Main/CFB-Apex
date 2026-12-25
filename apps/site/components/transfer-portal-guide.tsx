@@ -24,10 +24,64 @@ function longRange(opens: string, closes: string) {
 }
 
 /**
- * Explanatory copy under the transfer board. `current` describes the cycle at
- * /transfer-portal and states its window and exceptions; `archive` describes
- * an earlier cycle at /transfer-portal/<id> and keeps that compilation's own
- * window table.
+ * The current cycle's window and its exceptions, at the top of /transfer-portal.
+ * The NCAA's table gives the two dates and says only that exceptions may
+ * apply, so each exception is shown with the page that states it.
+ */
+export function PortalWindowSection({ cycle }: { cycle: PortalCycle }) {
+  const opens = dateParts(cycle.opens);
+  const closes = dateParts(cycle.closes);
+  const official = cycle.windowSourceUrl;
+  return (
+    <section className="apex-container db-section db-section--table" aria-labelledby="portal-2027-title" id="portal-2027">
+      <div className="db-section-heading">
+        <div>
+          <span className="db-eyebrow">
+            Next window{cycle.windowChecked ? ` · Checked ${formatDataDate(cycle.windowChecked)}` : ""}
+          </span>
+          <h2 id="portal-2027-title" className="font-display">{cycle.season} transfer window and exceptions</h2>
+        </div>
+      </div>
+      <section className="db-table-wrap" tabIndex={0} aria-label={`${cycle.season} transfer window dates`}>
+        <table className="db-table">
+          <thead>
+            <tr><th scope="col">Who</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Most FBS players</th>
+              <td><span><time dateTime={cycle.opens}>{opens.month} {opens.day}</time>–<time dateTime={cycle.closes}>{closes.day}, {closes.year}</time></span></td>
+            </tr>
+            {cycle.windowExceptions.map((exception) => (
+              <tr key={exception.who}>
+                <th scope="row">{exception.who}</th>
+                <td>{exception.when}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <p>
+        Players enter by notifying their school. Each player should confirm their own dates with the school’s compliance office.
+        {" "}Sources: {official ? <a href={official}>NCAA transfer rules</a> : null}
+        {cycle.windowExceptionSources.map((source) => (
+          <span key={source.url}> · <a href={source.url}>{source.title}</a></span>
+        ))}.
+      </p>
+      <p>
+        Schools may not recruit a player before the player enters the portal. In its December 18 UTEP football decision, the NCAA found
+        impermissible conversations with a prospective transfer and the player’s agent before entry.
+        {" "}<a href={NCAA_UTEP_URL}>NCAA infractions decision</a>.
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Explanatory copy under the transfer board. On /transfer-portal it explains
+ * the current cycle's records; the window and its exceptions are rendered
+ * above the records by PortalWindowSection. `archive` describes an earlier
+ * cycle at /transfer-portal/<id> and keeps that compilation's own window table.
  */
 export function TransferPortalGuide({
   cycle,
@@ -116,49 +170,7 @@ export function TransferPortalGuide({
             </table>
           </section>
         </section>
-      ) : (
-        <section className="apex-container db-section db-section--table" aria-labelledby="portal-2027-title" id="portal-2027">
-          <div className="db-section-heading">
-            <div>
-              <span className="db-eyebrow">
-                Next window{cycle.windowChecked ? ` · Checked ${formatDataDate(cycle.windowChecked)}` : ""}
-              </span>
-              <h2 id="portal-2027-title" className="font-display">{cycle.season} transfer window and exceptions</h2>
-            </div>
-          </div>
-          <section className="db-table-wrap" tabIndex={0} aria-label={`${cycle.season} transfer window dates`}>
-            <table className="db-table">
-              <thead>
-                <tr><th scope="col">Who</th><th scope="col">When</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Most FBS players</th>
-                  <td><span><time dateTime={cycle.opens}>{opens.month} {opens.day}</time>–<time dateTime={cycle.closes}>{closes.day}, {closes.year}</time></span></td>
-                </tr>
-                {cycle.windowExceptions.map((exception) => (
-                  <tr key={exception.who}>
-                    <th scope="row">{exception.who}</th>
-                    <td>{exception.when}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-          <p>
-            Players enter by notifying their school. Each player should confirm their own dates with the school’s compliance office.
-            {" "}Sources: {official ? <a href={official}>NCAA transfer rules</a> : null}
-            {cycle.windowExceptionSources.map((source) => (
-              <span key={source.url}> · <a href={source.url}>{source.title}</a></span>
-            ))}.
-          </p>
-          <p>
-            Schools may not recruit a player before the player enters the portal. In its December 18 UTEP football decision, the NCAA found
-            impermissible conversations with a prospective transfer and the player’s agent before entry.
-            {" "}<a href={NCAA_UTEP_URL}>NCAA infractions decision</a>.
-          </p>
-        </section>
-      )}
+      ) : null}
 
       <section className="apex-container db-section" aria-labelledby="portal-inclusion-title">
         <div className="db-section-heading">

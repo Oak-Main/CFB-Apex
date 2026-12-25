@@ -100,6 +100,12 @@ test("the tracker is under 300 KB and states the window from the NCAA table", as
     // The dates are the NCAA's own table, cited on the page.
     assert.match(text, /The NCAA lists the Division I notification window for FBS football as January 4, 2027 to January 13, 2027\. Limited exceptions may apply\. Checked Dec 24, 2026\./);
     assert.match(html, /href="https:\/\/www\.ncaa\.org\/eligibility-center\/transfer-rules-and-eligibility\/"/);
+    // The window and who gets different dates sit above the records, each with the page that states it.
+    assert.ok(html.indexOf('id="portal-2027"') < html.indexOf('id="portal-table"'), "the window section comes before the records");
+    assert.match(text, /2027 transfer window and exceptions Who When Most FBS players January 4 – 13, 2027/);
+    for (const url of ["https://www.cbssports.com/college-football/news/ncaa-officially-adopts-new-transfer-portal-rules-including-major-adjustment-for-players-after-coaching-change", "https://www.collegefootballschedule.net/blog/college-football-transfer-portal-window-2027", "https://www.ncaa.org/news/tampering-violations-occurred-in-utep-football-program/"]) {
+      assert.ok(html.includes(`href="${url}"`), `${url} is linked`);
+    }
     assert.match(text, /No 2027 portal records yet/);
     assert.match(text, /two independent sources, or one official school, conference or NCAA source/);
     assert.match(text, /2026 cycle records/);
@@ -128,7 +134,7 @@ test("the page states before, during and after the window from the server date",
   assert.match(before, /data-state="before"/);
   assert.match(pageText(before), /Not open yet\. Opens January 4, 2027\./);
   // Main's countdown (the home page card's wording) sits in the notice only while the window is shut.
-  assert.match(pageText(before), /Opens tomorrow Players must give notice in this window unless an exception applies\. See the exceptions/);
+  assert.match(pageText(before), /Opens tomorrow Players must give notice in this window unless an exception applies\./);
 
   const opening = await (await fetchRoute("/transfer-portal?on=2027-01-04")).text();
   assert.match(opening, /data-state="during"/);
