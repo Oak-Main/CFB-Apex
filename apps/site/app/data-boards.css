@@ -2312,3 +2312,308 @@
     content: none;
   }
 }
+
+/* ================================================== Transfer portal cycles */
+
+/* Window status, the four status badges, the record filters, paging and the
+   program index for /transfer-portal and its program ledgers. */
+
+.db-window-notice {
+  display: grid;
+  gap: 8px;
+  margin-block: 26px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--muted-foreground);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.db-window-notice[data-state="before"] {
+  border-left-color: var(--blue);
+}
+
+.db-window-notice[data-state="during"] {
+  border-left-color: var(--green);
+}
+
+.db-window-notice p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.db-window-notice__status strong {
+  color: var(--foreground);
+  font-family: var(--display-family);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.db-window-notice a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  text-underline-offset: 3px;
+}
+
+.db-window-notice__preview {
+  color: var(--orange);
+}
+
+/* A stated plan is not an entry, so it carries no movement colour. */
+.db-status--announced {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--border));
+  background: color-mix(in srgb, var(--blue) 10%, var(--card));
+  color: var(--blue);
+}
+
+.db-status--entered {
+  border-color: color-mix(in srgb, var(--orange) 50%, var(--border));
+  background: color-mix(in srgb, var(--orange) 10%, var(--card));
+  color: var(--orange);
+}
+
+/* Five controls need the full toolbar row, so they sit under the heading. */
+.db-table-toolbar:has(.db-filters--portal) {
+  flex-wrap: wrap;
+}
+
+.db-filters--portal {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  margin: 0;
+  align-items: end;
+}
+
+/* The search field and the reset button each take the whole row. */
+.db-filters--portal :where(.db-filter-search, .db-filter-reset) {
+  grid-column: 1 / -1;
+}
+
+.db-filter-search__field {
+  position: relative;
+  display: block;
+}
+
+.db-filter-search__field svg {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  translate: 0 -50%;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.db-filter-search__field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px 8px 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--foreground);
+  /* 16px keeps iOS from zooming into the field. */
+  font-size: 16px;
+}
+
+.db-filter-reset,
+.db-show-more__button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--primary);
+  font-family: var(--display-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.db-filter-reset:hover:not(:disabled),
+.db-show-more__button:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+
+.db-filter-reset:focus-visible,
+.db-show-more__button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.db-source-cell {
+  white-space: nowrap;
+}
+
+.db-source-link {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  margin: 2px 6px 2px 0;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+  border-radius: var(--radius-sm);
+  color: var(--primary);
+  font-family: var(--display-family);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.db-source-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.db-show-more {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.db-show-more .db-quiet-caption {
+  max-width: 62ch;
+}
+
+.db-program-index {
+  margin-top: 26px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+}
+
+.db-program-index p {
+  margin: 4px 0 12px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.db-program-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.db-program-index a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.db-program-index a:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  color: var(--primary);
+}
+
+.db-ledger__header h3 {
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.db-announced-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  list-style: none;
+  overflow: hidden;
+}
+
+.db-announced-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+}
+
+.db-announced-list li:last-child {
+  border-bottom: 0;
+}
+
+.db-announced-list li > span:last-child {
+  grid-column: 2;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.db-announced-list a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.db-section--archive .db-ledger-grid {
+  padding-block: 0;
+}
+
+@media (min-width: 680px) {
+  .db-filters--portal {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .db-filters--portal .db-filter-search,
+  .db-filters--portal .db-filter-reset {
+    grid-column: auto;
+  }
+
+  .db-announced-list li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .db-announced-list li > span:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 960px) {
+  .db-filters--portal {
+    grid-template-columns:
+      minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr)
+      minmax(0, 1.5fr) auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-filter-reset,
+  .db-show-more__button,
+  .db-source-link,
+  .db-program-index a {
+    transition: none;
+  }
+}

@@ -7,7 +7,7 @@ export const moduleCoverage: Record<string, string> = {
   teams: "Coverage limits: 92 of 138 programs have roster/depth files; 136 have coaching files in the October 3 inventory. Those files have not received a complete Week 13 audit. Detailed season statistics remain an early-season sample dated September 5; national leader cards have their own through-games date.",
   conferences: "Conference membership and whole-team records use the reviewed release. SP+ and reported playoff odds retain the September 27 edition; current values are unavailable. Later-week schedule listings retain baseline dates. No new rating or probability is inferred.",
   players: "Roster, portal and fantasy evidence retain independent dates. Current participation, recruiting history and complete season totals are unavailable unless individually sourced.",
-  "transfer-portal": "Dated transfer ledger: a complete Week 13 portal audit is unavailable. A missing event does not establish that no change occurred.",
+  "transfer-portal": "Sourced records, kept by cycle: a player who has not met the source rule is not listed, and a missing record does not establish that no change occurred.",
   coaches: "Dated coaching and contract coverage: a complete Week 13 coaching audit is unavailable. Calculations using supplied contract inputs are estimates.",
   "coaching-carousel": "Dated coaching and contract coverage: a complete Week 13 coaching audit is unavailable. No new hiring, firing or portal claim is inferred.",
   dfs: "Historical fantasy notes: Week 1, September 7. Current contests, scoring rules, salaries, usage and lock times are unavailable; operator actions remain disabled.",

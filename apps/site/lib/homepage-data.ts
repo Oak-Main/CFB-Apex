@@ -7,6 +7,7 @@ import {
   pollTables,
   portalAsOf,
   portalCountsFor,
+  portalLedgerCycle,
   preseasonRatings,
   stadiums,
   teams,
@@ -35,12 +36,13 @@ export const homepageData: HomepageData = {
   pollTables,
   portalCounts: teams
     .map((team) => {
-      const counts = portalCountsFor(team.slug);
+      // The lane is dated by portalAsOf, so it shows that cycle's records and never a sum of cycles.
+      const counts = portalLedgerCycle ? portalCountsFor(team.slug, portalLedgerCycle.id) : null;
       return {
         teamSlug: team.slug,
         // No recorded events is not evidence that a team's total is zero.
-        incoming: counts.incoming > 0 ? counts.incoming : null,
-        outgoing: counts.outgoing > 0 ? counts.outgoing : null,
+        incoming: counts && counts.incoming > 0 ? counts.incoming : null,
+        outgoing: counts && counts.outgoing > 0 ? counts.outgoing : null,
       };
     })
     .sort((a, b) => (b.incoming ?? -1) - (a.incoming ?? -1)),
@@ -55,6 +57,7 @@ export const homepageData: HomepageData = {
   boardWeeks,
   datasetAsOf,
   portalAsOf,
+  portalCycleLabel: portalLedgerCycle?.label ?? null,
   fantasyAsOf: fantasyNotesAsOf,
   metrics: verifiedRefresh?.metrics ?? null,
   verifiedAt: verifiedRefresh?.retrieved_at ?? null,

@@ -14,6 +14,7 @@ import {
   pollTables,
   portalAsOf,
   portalEvents,
+  portalLedgerCycle,
   radioAsOf,
   radioForTeam,
   seasonRules,
@@ -64,6 +65,8 @@ export interface TeamHubProps {
     incoming: HubTransfer[];
     outgoing: HubTransfer[];
     asOf: string | null;
+    /** The one cycle these moves belong to, e.g. "2026 cycle". */
+    cycleLabel: string;
   } | null;
   roster: TeamRoster | null;
   depth: TeamDepthChart | null;
@@ -160,7 +163,10 @@ export function getTeamHubData(
     /associated press|\bAP\b/i.test(`${poll.poll} ${poll.name}`),
   )?.release_date;
   const parsedPollDate = pollDate ? Date.parse(pollDate) : Number.NaN;
+  // One cycle at a time: the newest that has published moves, named in the
+  // section so an earlier cycle's moves are never read as the current one's.
   const transfers = portalEvents
+    .filter((event) => event.cycleId === portalLedgerCycle?.id)
     .map(
       (event): HubTransfer & { fromSlug: string; toSlug: string | null } => ({
         id: event.id,
@@ -184,11 +190,12 @@ export function getTeamHubData(
       ? null
       : new Date(parsedPollDate).toISOString().slice(0, 10),
     schedule: getTeamSchedule(team.slug),
-    portal: portalAsOf
+    portal: portalAsOf && portalLedgerCycle
       ? {
           incoming: transfers.filter((event) => event.toSlug === team.slug),
           outgoing: transfers.filter((event) => event.fromSlug === team.slug),
           asOf: portalAsOf,
+          cycleLabel: portalLedgerCycle.label,
         }
       : null,
     roster: rosterByPosition(getRoster(team.slug)),

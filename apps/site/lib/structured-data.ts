@@ -63,3 +63,33 @@ export function buildSportsEvent(guide: DecemberGuide) {
 export function jsonLd(data: object) {
   return JSON.stringify(data).replaceAll("<", "\\u003c");
 }
+
+/**
+ * A transfer portal page as a CollectionPage. Every value is one the page
+ * already shows: the h1 as name, the search description, and the newest date
+ * on which a source was opened for the page's records. Nothing is timed to the
+ * request.
+ */
+export function buildCollectionPage({
+  path,
+  name,
+  description,
+  dateModified,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  dateModified: string;
+}) {
+  const url = new URL(path, environment.siteUrl).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name,
+    description,
+    dateModified,
+    isPartOf: { "@type": "WebSite", name: brand.name, url: environment.siteUrl },
+  };
+}

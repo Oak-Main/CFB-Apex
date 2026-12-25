@@ -65,6 +65,8 @@ export interface HomepageData {
   boardWeeks?: readonly BoardWeekRow[];
   datasetAsOf: string;
   portalAsOf: string | null;
+  /** The one cycle the portal lane's moves belong to, e.g. "2026 cycle". */
+  portalCycleLabel?: string | null;
   fantasyAsOf: string | null;
   metrics?: CurrentMetrics | null;
   verifiedAt?: string | null;

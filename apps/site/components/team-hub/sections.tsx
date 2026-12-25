@@ -108,7 +108,7 @@ export function PortalSection({
           <span className="hub-portal-total">
             {portal.incoming.length} in / {portal.outgoing.length} out{" "}
             <span>
-              · net {net != null && net > 0 ? "+" : ""}
+              · {portal.cycleLabel} · net {net != null && net > 0 ? "+" : ""}
               {net}
             </span>
           </span>
@@ -121,7 +121,7 @@ export function PortalSection({
             <TransferLedger rows={portal.outgoing} incoming={false} />
           </div>
           <div className="hub-section-foot">
-            <span>Verified moves · As of {dateLabel(portal.asOf)}</span>
+            <span>Verified moves in the {portal.cycleLabel} · As of {dateLabel(portal.asOf)}</span>
             <HubLink href={`/transfer-portal/${team.slug}`}>
               Full transfer ledger
             </HubLink>

@@ -187,6 +187,7 @@ export function BroadcastHomepage({
           portalCounts={data.portalCounts}
           teams={data.teams}
           portalAsOf={data.portalAsOf}
+          portalCycleLabel={data.portalCycleLabel}
         />
       </div>
       <PollsVsMachines

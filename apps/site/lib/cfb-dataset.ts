@@ -16,12 +16,17 @@
  */
 import bundle from "./cfb-2026.generated.ts";
 import { easternDate, easternKickoff, gameKey, seasonWeek, weekStart } from "./game-calendar.ts";
+import { portalTotalsFor } from "./portal-window.mjs";
 import { correctedGameId } from "./retired-game-ids.ts";
 import type {
   Coach,
   DfsPlayer,
   Game,
+  PortalCycle,
   PortalEvent,
+  PortalRecord,
+  PortalRecordStatus,
+  PortalSourceKind,
   ProviderHealth,
   ScenarioGame,
   SeasonRules,
@@ -200,24 +205,49 @@ function unavailableProvenance(id: string) {
 
 interface PortalRow {
   id: string;
+  cycle: string;
   player: string;
   position: string | null;
   class: string | null;
   from: string;
-  to: string;
+  to: string | null;
   status: string;
   date: string;
   snaps: number | null;
   notes: string | null;
   confidence: string;
   sources: string[];
+  sourceKinds: string[];
+  sourcePublishers: string[];
+  verifiedAt: string | null;
+  exception: { reason: string; source: string } | null;
 }
 
-const portalDoc = (bundle.portal ?? { asOf: null, statusNote: null, events: [] }) as {
-  asOf: string | null;
+interface PortalCycleRow {
+  id: string;
+  season: number;
+  label: string;
+  opens: string;
+  closes: string;
+  windowBasis: string | null;
+  windowSourceUrl: string | null;
+  windowSourceTitle: string | null;
+  windowChecked: string | null;
+  asOf: string;
+  lastVerifiedChange: string;
   statusNote: string | null;
+  recordCount: number;
+}
+
+const portalDoc = (bundle.portal ?? { cycles: [], currentCycleId: null, events: [] }) as {
+  cycles: PortalCycleRow[];
+  currentCycleId: string | null;
   events: PortalRow[];
 };
+
+const datasetSlugSet = new Set(
+  ((bundle.teams ?? []) as Array<{ slug: string }>).map((team) => team.slug),
+);
 
 function playerSlugFor(name: string) {
   return name
@@ -228,56 +258,120 @@ function playerSlugFor(name: string) {
     .replaceAll(" ", "-");
 }
 
-export const portalEvents: PortalEvent[] = portalDoc.events.map((row) => ({
+function confidenceFor(value: string): PortalRecord["confidence"] {
+  return value === "high" ? "high" : value === "low" ? "low" : "medium";
+}
+
+/** Every transfer portal cycle, oldest first (data/cfb-2026/portal/cycles.json). */
+export const portalCycles: readonly PortalCycle[] = portalDoc.cycles.map((row) => ({ ...row }));
+
+/** The cycle /transfer-portal and /transfer-portal/<team> show. */
+export const currentPortalCycle: PortalCycle | null =
+  portalCycles.find((cycle) => cycle.id === portalDoc.currentCycleId) ?? null;
+
+/** Any cycle by id, including archived ones. */
+export function portalCycleFor(id: string | null | undefined): PortalCycle | null {
+  return portalCycles.find((cycle) => cycle.id === id) ?? null;
+}
+
+/** Every published row from every cycle, in dataset order. */
+export const portalRecords: readonly PortalRecord[] = portalDoc.events.map((row) => ({
   id: row.id,
+  cycleId: row.cycle,
   playerSlug: playerSlugFor(row.player),
   player: row.player,
   position: row.position ?? "—",
   fromTeamId: row.from,
   toTeamId: row.to || null,
-  status: (row.status === "enrolled" ? "enrolled" : "committed") as PortalEvent["status"],
+  status: row.status as PortalRecordStatus,
   eventDate: row.date,
   snaps: row.snaps,
-  usage: null,
-  impact: null,
-  confidence: (row.confidence === "high" ? "high" : row.confidence === "low" ? "low" : "medium") as PortalEvent["confidence"],
+  confidence: confidenceFor(row.confidence),
   notes: row.notes,
   sources: row.sources,
-  provenance: derivedProvenance(row.id),
+  sourceKinds: row.sourceKinds as PortalSourceKind[],
+  sourcePublishers: row.sourcePublishers,
+  verifiedAt: row.verifiedAt,
+  exception: row.exception,
 }));
 
-export const portalAsOf = portalDoc.asOf;
-export const portalStatusNote = portalDoc.statusNote;
+/** Rows of one cycle, or of every cycle when no cycle is named. */
+export function portalRecordsFor(cycleId?: string | null): PortalRecord[] {
+  return cycleId ? portalRecords.filter((record) => record.cycleId === cycleId) : [...portalRecords];
+}
 
-/* Net transfer intake per dataset team (incoming minus outgoing, both sides
-   restricted to teams the dataset lists). */
-const portalNetBySlug = new Map<string, number>();
-const portalInBySlug = new Map<string, number>();
-const portalOutBySlug = new Map<string, number>();
-const datasetSlugSet = new Set(
-  ((bundle.teams ?? []) as Array<{ slug: string }>).map((team) => team.slug),
+/** A player's newest record, so a later cycle supersedes an earlier one. */
+export function latestPortalRecordFor(playerSlug: string): PortalRecord | undefined {
+  let latest: PortalRecord | undefined;
+  for (const record of portalRecords) {
+    if (record.playerSlug !== playerSlug) continue;
+    if (!latest || `${record.cycleId}${record.eventDate}` > `${latest.cycleId}${latest.eventDate}`) latest = record;
+  }
+  return latest;
+}
+
+const portalCompletedStatuses = new Set<PortalRecordStatus>(["committed", "enrolled"]);
+
+/** Completed moves with a dataset destination and a date: the ledger shape the
+ *  player records and program pages read. Open entries and announced plans are
+ *  in `portalRecords` only, so this list never claims an entry as a move. */
+export const portalEvents: PortalEvent[] = portalRecords
+  .filter((row) => row.toTeamId && datasetSlugSet.has(row.toTeamId) && portalCompletedStatuses.has(row.status))
+  .map((row) => ({
+    id: row.id,
+    cycleId: row.cycleId,
+    playerSlug: row.playerSlug,
+    player: row.player,
+    position: row.position,
+    fromTeamId: row.fromTeamId,
+    toTeamId: row.toTeamId,
+    status: (row.status === "enrolled" ? "enrolled" : "committed") as PortalEvent["status"],
+    eventDate: row.eventDate,
+    snaps: row.snaps,
+    usage: null,
+    impact: null,
+    confidence: row.confidence,
+    notes: row.notes,
+    sources: row.sources,
+    provenance: derivedProvenance(row.id),
+  }));
+
+/** The newest cycle that has published rows. Its records are the moves the
+ *  team hub and the home page describe, dated by `portalAsOf`. */
+const newestPopulatedCycle = [...portalCycles].reverse().find((cycle) => cycle.recordCount > 0) ?? null;
+export const portalLedgerCycle: PortalCycle | null = newestPopulatedCycle;
+export const portalAsOf = newestPopulatedCycle?.asOf ?? null;
+
+export interface PortalCounts {
+  incoming: number;
+  outgoing: number;
+  net: number;
+  /** Players from this program who said they plan to enter. Never part of `outgoing`. */
+  announced: number;
+}
+
+/* Per-program counts for one cycle, both sides restricted to teams the
+   dataset lists, by the shared rule in portal-window.mjs: a player who is in
+   the portal counts as outgoing for their origin; a player with a destination
+   counts as incoming there and outgoing at the origin; a stated plan to enter
+   is counted on its own. Cycles are never added together, so every caller
+   names the cycle it describes. */
+const emptyCounts = (): PortalCounts => ({ incoming: 0, outgoing: 0, net: 0, announced: 0 });
+const portalTotalsByCycle = new Map(
+  portalCycles.map((cycle) => {
+    const rows = portalRecords.filter((record) => record.cycleId === cycle.id);
+    const totals = new Map<string, PortalCounts>();
+    for (const slug of datasetSlugSet) {
+      const counts = portalTotalsFor(rows, slug);
+      if (counts.incoming || counts.outgoing || counts.announced) totals.set(slug, counts);
+    }
+    return [cycle.id, totals] as const;
+  }),
 );
-for (const event of portalEvents) {
-  if (datasetSlugSet.has(event.fromTeamId)) {
-    portalOutBySlug.set(event.fromTeamId, (portalOutBySlug.get(event.fromTeamId) ?? 0) + 1);
-  }
-  if (event.toTeamId && datasetSlugSet.has(event.toTeamId)) {
-    portalInBySlug.set(event.toTeamId, (portalInBySlug.get(event.toTeamId) ?? 0) + 1);
-  }
-}
-for (const team of [...datasetSlugSet]) {
-  portalNetBySlug.set(
-    team,
-    (portalInBySlug.get(team) ?? 0) - (portalOutBySlug.get(team) ?? 0),
-  );
-}
 
-export function portalCountsFor(slug: string) {
-  return {
-    incoming: portalInBySlug.get(slug) ?? 0,
-    outgoing: portalOutBySlug.get(slug) ?? 0,
-    net: portalNetBySlug.get(slug) ?? 0,
-  };
+/** Counts for one program in one named cycle. An unknown cycle counts nothing. */
+export function portalCountsFor(slug: string, cycleId: string): PortalCounts {
+  return portalTotalsByCycle.get(cycleId)?.get(slug) ?? emptyCounts();
 }
 
 /* ---------------------------------------------------------------- teams */
@@ -500,7 +594,7 @@ export const teams: Team[] = datasetTeams.map((team) => {
     color: logoColorBySlug.get(team.slug) ?? "#64748B",
     strength: strength.value,
     returningProduction: 0,
-    portalImpact: portalNetBySlug.get(team.slug) ?? 0,
+    portalImpact: newestPopulatedCycle ? portalCountsFor(team.slug, newestPopulatedCycle.id).net : 0,
     playoffProbability: rank ? Math.max(2, Math.round(140 / rank)) : 0,
     provenance: {
       ...derivedProvenance(`team-${team.slug}`),

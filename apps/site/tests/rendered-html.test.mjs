@@ -279,7 +279,25 @@ test("sitemap serves unique canonical stadium and portal URLs as XML", async () 
     assert.ok(paths.has(path), path);
   }
   assert.equal(paths.has("/search"), false);
-  assert.doesNotMatch(xml, /<lastmod>/);
+  assert.equal(paths.has("/transfer-portal/2026"), true, "the 2026 cycle keeps its own address");
+  assert.equal(paths.has("/transfer-portal/2027"), false, "/transfer-portal/2027 is the tracker, which redirects");
+  // A request timestamp says nothing about when a page changed, so no page
+  // carries one. The portal pages alone carry lastmod, dated to the newest
+  // verification in their own records (data/cfb-2026/portal): the date the
+  // NCAA table was checked for the current board, the compilation date for the
+  // 2026 archive and for each program ledger that lists 2026 moves.
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  assert.equal(entries.length, links.length);
+  const PORTAL_LOC = "<loc>https://cfbapex.com/transfer-portal";
+  const isPortal = (entry) => entry.includes(`${PORTAL_LOC}<`) || entry.includes(`${PORTAL_LOC}/`);
+  const lastmod = (entry) => entry.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? null;
+  assert.ok(entries.filter((entry) => !isPortal(entry)).every((entry) => lastmod(entry) === null));
+  const portalEntries = entries.filter(isPortal);
+  assert.ok(portalEntries.length > 100);
+  assert.ok(portalEntries.every((entry) => /^\d{4}-\d{2}-\d{2}$/.test(lastmod(entry) ?? "")));
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}<`)) ?? ""), "2026-12-23");
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/2026<`)) ?? ""), "2026-09-07");
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/auburn<`)) ?? ""), "2026-09-07");
 });
 
 test("stadium answers precede the hero and omit fields without a reviewed entry", async () => {
@@ -487,9 +505,13 @@ test("critical product routes render dataset-backed content", async () => {
     ["/scores", /College football scores/],
     ["/scores", /Select scoreboard week/],
     ["/rankings", /AP and Coaches, straight from the release/],
-    ["/transfer-portal", /Cole Adams/],
-    ["/transfer-portal", /CFB Transfer Portal: 2026 Window Dates/],
-    ["/transfer-portal", /January 2/],
+    ["/transfer-portal", /CFB Transfer Portal: 2027 Window Dates/],
+    ["/transfer-portal", /January 4, 2027/],
+    // The archive renders its first 50 rows; a named player renders on his program's ledger.
+    ["/transfer-portal/2026", /Showing <strong>50<\/strong> of <strong>694<\/strong> records/],
+    ["/transfer-portal/2026", /CFB Transfer Portal: 2026 Cycle Records/],
+    ["/transfer-portal/2026", /January 2/],
+    ["/transfer-portal/alabama", /Cole Adams/],
     ["/transfer-portal/alabama", /portal ledger/],
     ["/transfer-portal/alabama", /vanderbilt/i],
     ["/coaches/kalen-deboer", /\$12,500,000/],

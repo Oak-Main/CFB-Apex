@@ -1,0 +1,37 @@
+{
+  "schema": "cfb-apex/portal-cycles@1",
+  "note": "Transfer portal cycles, oldest first. /transfer-portal and /transfer-portal/<team> show the cycle named in `current`; every other cycle is an archive at /transfer-portal/<id>. `current` must be the last entry. Window dates are the Division I notification window for FBS football.",
+  "current": "2027",
+  "cycles": [
+    {
+      "id": "2026",
+      "season": 2026,
+      "label": "2026 cycle",
+      "file": "transfers-2026.json",
+      "window": {
+        "opens": "2026-01-02",
+        "closes": "2026-01-16",
+        "basis": "Winter entry window recorded in the compilation's scope note (January 2-16, 2026, plus a championship extra window that the note does not date)",
+        "source_url": null,
+        "source_title": null,
+        "checked": null
+      },
+      "source_rule": "compiled-2026-09-07"
+    },
+    {
+      "id": "2027",
+      "season": 2027,
+      "label": "2027 cycle",
+      "file": "transfers-2027.json",
+      "window": {
+        "opens": "2027-01-04",
+        "closes": "2027-01-13",
+        "basis": "NCAA Division I transfer window dates, 2026-27: Fall, Football (FBS). Limited exceptions may apply.",
+        "source_url": "https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/",
+        "source_title": "NCAA: Transfer rules and eligibility, 2026-27 Division I Transfer Window Dates",
+        "checked": "2026-12-23"
+      },
+      "source_rule": "two-independent-or-one-official"
+    }
+  ]
+}

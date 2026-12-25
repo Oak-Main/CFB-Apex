@@ -31,7 +31,8 @@ test("metadata is centralized on the brand", () => {
 });
 
 test("portal entries follow recorded moves, including balanced ledgers", () => {
-  assert.ok(sitemap.includes("portalCountsFor(slug)"));
+  // One cycle at a time: a ledger is listed once it has recorded moves in any cycle.
+  assert.ok(sitemap.includes("portalCountsFor(slug, cycle.id)"));
   assert.ok(sitemap.includes("incoming > 0 || outgoing > 0"));
   assert.ok(sitemap.includes('`/transfer-portal/${encodeURIComponent(slug)}`'));
   assert.ok(sitemap.includes("...portalRoutes,"));

@@ -1,13 +1,15 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { HubApp } from "@/components/HubApp";
 import { AEO_GUIDES_BY_ROOT, buildFaqStructuredData } from "@/lib/aeo-content";
-import { boardWeeks, coaches, fantasyNotes, getGame, getConferenceHub, portalEvents, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
+import { boardWeeks, coaches, currentPortalCycle, fantasyNotes, getGame, getConferenceHub, portalCycleFor, portalRecords, stadiums, teams, tvWeeks } from "@/lib/cfb-dataset";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "@/lib/player-records";
 import { searchMetadataFor } from "@/lib/search-metadata";
+import { portalLastVerifiedChange, resolvePortalRoute, selectPortalView } from "@/lib/portal-view";
+import { portalBoardHeading, portalTeamHeading } from "@/lib/portal-titles";
 import { staticRootTitle } from "@/lib/seo-titles";
 import { STATIC_ROOTS } from "@/lib/static-roots";
-import { buildBreadcrumb, buildSportsEvent, jsonLd } from "@/lib/structured-data";
+import { buildBreadcrumb, buildCollectionPage, buildSportsEvent, jsonLd } from "@/lib/structured-data";
 import { parseWeekParam, selectBoardWeek } from "@/lib/week-cutover";
 import { loadPublishedFinals } from "@/lib/published-finals";
 import { brand, environment } from "@/lib/config";
@@ -24,7 +26,9 @@ function isKnownPath(parts: string[]) {
   const [root, id] = parts;
   if (staticRoots.has(root)) {
     if (!id) return true;
-    if (root === "teams" || root === "transfer-portal") return teams.some((team) => team.slug === id);
+    if (root === "teams") return teams.some((team) => team.slug === id);
+    // /transfer-portal/<program> and /transfer-portal/<cycle archive>
+    if (root === "transfer-portal") return portalCycleFor(id) != null || teams.some((team) => team.slug === id);
     if (root === "coaches") return coaches.some((coach) => coach.slug === id);
     if (root === "stadiums") return stadiums.some((stadium) => stadium.slug === id);
     if (root === "conferences") return getConferenceHub(id) != null;
@@ -33,7 +37,7 @@ function isKnownPath(parts: string[]) {
   if (root === "games") return getGame(id) != null || (parts.length === 2 && decemberGuide(id) != null);
   if (root === "players") {
     return (
-      portalEvents.some((event) => event.playerSlug === id) ||
+      portalRecords.some((record) => record.playerSlug === id) ||
       fantasyNotes.some((note) => playerSlugForName(note.player) === id) ||
       Boolean(reviewedPlayerProfile(id) ?? getRosterPlayerBySlug(id))
     );
@@ -48,6 +52,7 @@ interface RoutePageProps {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: RoutePageProps, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   // Self-canonical on every catch-all page (2026-09-22): GSC was carrying
@@ -57,7 +62,9 @@ export async function generateMetadata({
   const canonicalGame = slug[0] === "games" && slug[1] ? getGame(slug[1]) : null;
   const selfCanonical = { alternates: { canonical: canonicalGame ? `/games/${canonicalGame.id}` : `/${slug.join("/")}` } };
   const [root, detail] = slug;
-  const search = searchMetadataFor(root, detail);
+  // The transfer portal pages state the window relative to the server date; ?on= previews one date.
+  const portalView = root === "transfer-portal" ? selectPortalView(Date.now(), (await searchParams)?.on) : null;
+  const search = searchMetadataFor(root, detail, portalView ? { today: portalView.today } : {});
   const buildMeta = async (): Promise<Metadata> => {
     const feature = root === "heisman" ? heismanFeature : root === "games" ? decemberGuide(detail) : null;
     if (feature) {
@@ -76,6 +83,8 @@ export async function generateMetadata({
     if (search) {
       const { title, description } = search;
       const metadata = { title: { absolute: title }, description };
+      // A dated preview is not the live page, so it stays out of the index.
+      if (portalView?.previewDate) return { ...metadata, robots: { index: false, follow: true } };
       if (root !== "players" || !detail || !reviewedPlayerProfile(detail)) return metadata;
       const inherited = await parent;
       return {
@@ -166,16 +175,39 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
   const { slug } = await params;
   if (!isKnownPath(slug)) notFound();
   const [root, detail] = slug;
+  // /transfer-portal/<current cycle> is the tracker itself.
+  if (root === "transfer-portal" && resolvePortalRoute(detail)?.kind === "current-alias") permanentRedirect("/transfer-portal");
   const guide = root === "games" ? decemberGuide(detail) : undefined;
   const aeoGuide = slug.length === 1 ? AEO_GUIDES_BY_ROOT[root] : undefined;
   const game = root === "games" && detail ? getGame(detail) : null;
   const path = `/${slug.join("/")}`;
-  const breadcrumb = detail && buildBreadcrumb(root, game ? `/games/${game.id}` : path, searchMetadataFor(root, detail)?.name, guide);
+  const search = searchMetadataFor(root, detail);
+  const breadcrumb = detail && buildBreadcrumb(root, game ? `/games/${game.id}` : path, search?.name, guide);
   // Reviewed board archives share the same explicit week selection.
   const week = ["scores", "watch", "gameday"].includes(slug[0]) ? (await searchParams)?.week : undefined;
   // Broadcast archives include early-season weeks absent from the reviewed
   // GameDay board. Keep their explicit selection local to the watch board.
   const watchWeek = slug[0] === "watch" ? parseWeekParam(week, tvWeeks().map((week) => ({ week }))) : null;
+  // The server clock decides which side of the window the portal pages show;
+  // ?on= previews one date. The browser clock never chooses.
+  const portalView = root === "transfer-portal" ? selectPortalView(Date.now(), (await searchParams)?.on) : null;
+  const portalRoute = portalView ? resolvePortalRoute(detail) : null;
+  // The route and the date are both known whenever a portal page is built.
+  const portalPage = portalRoute && portalView
+    ? buildCollectionPage({
+        path,
+        name:
+          portalRoute.kind === "team"
+            ? portalTeamHeading(portalRoute.team)
+            : portalBoardHeading(portalRoute.cycle, currentPortalCycle),
+        description:
+          searchMetadataFor("transfer-portal", detail, { today: portalView.today })?.description ?? "",
+        dateModified:
+          portalRoute.kind === "team"
+            ? (portalLastVerifiedChange(portalRoute.team.slug) ?? portalRoute.cycle.lastVerifiedChange)
+            : portalRoute.cycle.lastVerifiedChange,
+      })
+    : null;
   const publishedFinals = await loadPublishedFinals();
   return (
     <>
@@ -185,6 +217,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
         </script>
       )}
       {breadcrumb && <script type="application/ld+json">{jsonLd(breadcrumb)}</script>}
+      {portalPage && <script type="application/ld+json">{jsonLd(portalPage)}</script>}
       {guide && <script type="application/ld+json">{jsonLd(buildSportsEvent(guide))}</script>}
       {slug[0] === "watch" && (
         <script type="application/ld+json">
@@ -200,7 +233,7 @@ export default async function RoutePage({ params, searchParams }: RoutePageProps
           })}
         </script>
       )}
-      <HubApp path={path} boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} watchWeek={watchWeek} publishedFinals={publishedFinals} />
+      <HubApp path={path} boardWeek={selectBoardWeek(boardWeeks, Date.now(), week)} watchWeek={watchWeek} publishedFinals={publishedFinals} portalView={portalView} />
     </>
   );
 }

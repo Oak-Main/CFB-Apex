@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "title": "2027-cycle FBS transfer portal records",
+    "cycle": "2027",
+    "as_of": "2026-12-23",
+    "season_note": "The NCAA Division I notification window for FBS football is January 4-13, 2027 (2026-27 transfer window dates, checked 2026-12-23). Limited exceptions may apply.",
+    "scope": "FBS players whose portal step is confirmed by two independent published sources or by one official school, conference or NCAA source. Four statuses are kept apart: announced (said they plan to enter), entered, committed, enrolled. A player who says they plan to enter has not entered.",
+    "exclusion": "No rumor, no inferred destination, no rating or snap count that a cited source did not publish. A single data feed counts as one source and never publishes a row on its own. Nobody is listed as entered before the window opens unless a cited source documents an exception.",
+    "completeness": "Each listed record meets the source rule: two independent published sources, or one official school, conference or NCAA source. A stated plan to enter is listed apart and is never counted as an entry.",
+    "record_count": 0,
+    "schema": "id, player, position, class_raw, from_team_slug, to_team_slug, status, event_date, snaps_prior_season, notes, sources, source_kinds, source_publishers, verified_at, exception, confidence"
+  },
+  "transfers": []
+}
