@@ -321,3 +321,7 @@ Trolley times are the MTS notice as read on December 23. MTS may change service 
 ## 2026-12-24 · Finished bowls on stadium guides
 
 Scores come from the same reviewed finals as the Watch page, both compiled and from `data/postseason-finals.json`. A guide never shows a score that Watch does not.
+
+## 2026-12-25 · Holiday Bowl game-day transit
+
+MTS's event page was checked December 25. Transit operations may change; the direct link is authoritative for game-day details. No gate-opening time is inferred.
