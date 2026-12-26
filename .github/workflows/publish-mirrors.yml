@@ -78,11 +78,15 @@ jobs:
           python -m pip install --quiet beautifulsoup4 httpx
           python main/scripts/compile_md_mirrors.py --config site/aeo.config.json --dist-dir site/apps/site/dist/_aeo_html
           node main/scripts/md-mirrors-kv.mjs check cfbapex.com site/apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json
+          mkdir mirrors
+          cp site/apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json mirrors/
+          git -C site rev-parse HEAD > mirrors/source-sha.txt
+          sha256sum < main/apps/site/data/postseason-finals.json > mirrors/finals-sha256.txt
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cfb-apex-mirrors
-          path: site/apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json
+          path: mirrors/
           if-no-files-found: error
           retention-days: 30
 
@@ -110,6 +114,22 @@ jobs:
       # AEO_MD_KV is shared by about 70 hostnames.
       - name: Refuse any key outside cfbapex.com/
         run: node scripts/md-mirrors-kv.mjs check cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json"
+
+      # Approval can come long after the build. A release that goes live but fails its
+      # public check starts no newer run to replace this one, so check again here.
+      - name: Refuse a build that is no longer what is live
+        run: |
+          built=$(cat "$RUNNER_TEMP/mirrors/source-sha.txt")
+          live=$(curl -fsS --max-time 20 https://cfbapex.com/api/release | jq -r .sourceSha)
+          if [ "$live" != "$built" ]; then
+            echo "::error::These mirrors were built from $built but $live is live now. Nothing was published. Run this workflow again."
+            exit 1
+          fi
+          git fetch --quiet --depth=1 origin main
+          if ! git show FETCH_HEAD:apps/site/data/postseason-finals.json | sha256sum | cmp -s - "$RUNNER_TEMP/mirrors/finals-sha256.txt"; then
+            echo "::error::postseason-finals.json changed on main after this build. Nothing was published. Run this workflow again."
+            exit 1
+          fi
 
       - name: Publish Markdown mirrors to KV
         working-directory: tools/release

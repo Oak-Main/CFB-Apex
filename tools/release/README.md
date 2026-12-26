@@ -36,7 +36,7 @@ PRs and relevant main pushes run credential-free verification. Production public
 
 Both callers pin controller commit `b82d16dccbb441d6360c5c8255430f6bceb40756`. This controller carries the previously reviewed AEO KV and D1 bindings from PR #121 and the dependency-only parse5 8.1.1 security fix from PR #144. Previous controllers `eeca4942b4e2846c105f092b3e368741b10afa9f` and `a38e5b608cc38b65dc4036b43af4a8710a31066b` remain in `CFB_PREDECESSOR_CONTROLLERS` so existing signed receipts can verify. Updating the publisher requires a separately reviewed controller anchor and caller update. Never substitute a moving branch reference.
 
-The Markdown mirrors are published separately. After a successful site dispatch, and after a merged `postseason-finals.json`, `publish-mirrors.yml` rebuilds the mirrors from the live commit and waits for its own approval of the same protected environment. It writes only `cfbapex.com/` keys to the shared `AEO_MD_KV` namespace. It uses no writer lease and appends no receipt, because it changes no Worker version, deployment or traffic.
+The Markdown mirrors are published separately. After a successful site dispatch, and after a merged `postseason-finals.json`, `publish-mirrors.yml` rebuilds the mirrors from the live commit and waits for its own approval of the same protected environment. After approval it stops without publishing if the live release or the finals file has changed since the build. It writes only `cfbapex.com/` keys to the shared `AEO_MD_KV` namespace. It uses no writer lease and appends no receipt, because it changes no Worker version, deployment or traffic.
 
 ## Owner lease
 

@@ -51,6 +51,7 @@ async function fetchRoute(path, init) {
 }
 
 test("2026 CFP qualification uses the current official rules on the home and conferences pages", async () => {
+  const rules = 'href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format"';
   for (const path of ["/", "/conferences"]) {
     const res = await fetchRoute(path);
     assert.equal(res.status, 200);
@@ -60,7 +61,7 @@ test("2026 CFP qualification uses the current official rules on the home and con
     assert.match(text, /highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt/);
     assert.match(text, /six if Notre Dame earns an automatic bid by ranking in the Selection Day top 12/);
     assert.doesNotMatch(text, /five highest-ranked conference champions/i);
-    assert.ok(html.includes("https://collegefootballplayoff.com/sports/2024/5/29/12-team-format"));
+    assert.ok(html.includes(rules));
   }
 });
 
