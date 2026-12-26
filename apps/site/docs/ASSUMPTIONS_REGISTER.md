@@ -1,5 +1,9 @@
 # Assumptions register
 
+## 2026-12-26 · Shared Markdown publisher safety
+
+The site and data publishers share the mirror publisher's protected production concurrency group. GitHub concurrency prevents simultaneous job execution, not independent manual direct KV writes or finals merges, so keep those writers paused for an exact release window. A finals merge between the last freshness check and write must fail the post-write readback and requires the latest candidate, never automatic stale rollback. Prior KV entries must already exist as metadata-free, nonexpiring text for automated backup/restore; anything else needs separate review.
+
 ## 2026-12-25 · CFP qualification correction
 
 The official CFP 12-team format page describes the 2026 Selection Day field and Notre Dame condition; checked December 25. No change to the existing bracket, historical archive, simulator assumptions or future seasons inferred.

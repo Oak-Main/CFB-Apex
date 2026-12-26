@@ -1,5 +1,13 @@
 # Requirements traceability
 
+## 2026-12-26 · Shared Markdown publisher safety
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Exact scope and immutable approved inputs | `.github/workflows/publish-mirrors.yml`, `scripts/md-mirrors-kv.mjs` | `scripts/test-md-mirrors-kv.mjs` rejects incomplete/foreign/duplicate keys, altered bundles, changed live release and current finals, and checks workflow guard order. |
+| Recoverable prior KV state | Production group, protected environment, strict backup and artifact | Backup must cover all 13 expected existing plain-text entries, compare individual GET bytes, reject TTL or metadata, and save approved restore digest before the write. |
+| No stale successful publication | Receipt checks after approval, before and after write; every live mirror comparison | Fails closed when current inputs change or live bytes disagree. |
+
 ## 2026-12-25 · CFP qualification correction
 
 | Requirement | Implementation | Verification |

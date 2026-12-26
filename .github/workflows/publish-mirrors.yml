@@ -22,25 +22,26 @@ on:
 permissions:
   contents: read
 
-# A newer release or final replaces a run still waiting for approval. Pull request and
-# build-only runs of the release workflow get their own group so they replace nothing.
+# A new run may replace a pending run, but never interrupt an active write.
+# Pull request and build-only releases get their own group so they replace nothing.
 concurrency:
   group: >-
     ${{ (github.event_name != 'workflow_run' ||
-    (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success'))
+    (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
     && 'cfb-apex-mirrors' || format('cfb-apex-mirrors-ignored-{0}', github.run_id) }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     if: >-
       github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success'))
+      (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: main
+          ref: ${{ github.sha }}
           path: main
           fetch-depth: 0
           persist-credentials: false
@@ -54,7 +55,9 @@ jobs:
       - name: Check out the commit that is live
         working-directory: main
         run: |
-          sha=$(curl -fsS --max-time 20 https://cfbapex.com/api/release | jq -r .sourceSha)
+          set -euo pipefail
+          curl -fsS --max-time 20 -H 'Cache-Control: no-cache' "https://cfbapex.com/api/release?mirror_run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/mirror-release.json"
+          sha=$(jq -er .sourceSha "$RUNNER_TEMP/mirror-release.json")
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::cfbapex.com did not report a release commit"; exit 1; }
           git merge-base --is-ancestor "$sha" HEAD || { echo "::error::Live commit $sha is not on main"; exit 1; }
           git worktree add "$GITHUB_WORKSPACE/site" "$sha"
@@ -78,61 +81,121 @@ jobs:
           python -m pip install --quiet beautifulsoup4 httpx
           python main/scripts/compile_md_mirrors.py --config site/aeo.config.json --dist-dir site/apps/site/dist/_aeo_html
           node main/scripts/md-mirrors-kv.mjs check cfbapex.com site/apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json
-          mkdir mirrors
-          cp site/apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json mirrors/
-          git -C site rev-parse HEAD > mirrors/source-sha.txt
-          sha256sum < main/apps/site/data/postseason-finals.json > mirrors/finals-sha256.txt
+
+      - name: Bind the candidate bundle to exact live and finals inputs
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/mirror-bundle"
+          cp site/apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json "$RUNNER_TEMP/mirror-bundle/kv_upload.json"
+          node main/scripts/md-mirrors-kv.mjs capture cfbapex.com "$RUNNER_TEMP/mirror-bundle/kv_upload.json" "$RUNNER_TEMP/mirror-bundle/receipt.json" main/apps/site/data/postseason-finals.json "$RUNNER_TEMP/mirror-release.json"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: cfb-apex-mirrors
-          path: mirrors/
+          name: cfb-apex-mirrors-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mirror-bundle/
           if-no-files-found: error
+          overwrite: false
           retention-days: 30
 
   publish:
     needs: build
+    if: github.repository == 'Oak-Main/CFB-Apex' && github.repository_id == '1318732659' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    # Holds CLOUDFLARE_API_TOKEN and requires the owner's approval.
+    timeout-minutes: 20
+    # Same protected environment and serialized production group as the trusted site/data publisher.
+    # Do not cancel an in-flight write in this shared namespace.
     environment: cfb-apex-production
+    concurrency:
+      group: cfb-apex-production-820e7cee61fccc60d14c8e20bc686942-cfb-apex
+      cancel-in-progress: false
     steps:
+      - name: Validate the independently anchored controller
+        env:
+          CFB_CONTROLLER_SHA: ${{ vars.CFB_CONTROLLER_SHA }}
+        run: |
+          [[ "$CFB_CONTROLLER_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: main
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ vars.CFB_CONTROLLER_SHA }}
+          path: controller
           persist-credentials: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: "22"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: cfb-apex-mirrors
+          name: cfb-apex-mirrors-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/mirrors
-      - name: Install the pinned publisher toolchain
-        working-directory: tools/release
-        run: npm ci --ignore-scripts
-
-      # AEO_MD_KV is shared by about 70 hostnames.
-      - name: Refuse any key outside cfbapex.com/
-        run: node scripts/md-mirrors-kv.mjs check cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json"
-
-      # Approval can come long after the build. A release that goes live but fails its
-      # public check starts no newer run to replace this one, so check again here.
-      - name: Refuse a build that is no longer what is live
+      - name: Install and audit the independently pinned publisher toolchain
+        working-directory: controller/tools/release
         run: |
-          built=$(cat "$RUNNER_TEMP/mirrors/source-sha.txt")
-          live=$(curl -fsS --max-time 20 https://cfbapex.com/api/release | jq -r .sourceSha)
-          if [ "$live" != "$built" ]; then
-            echo "::error::These mirrors were built from $built but $live is live now. Nothing was published. Run this workflow again."
-            exit 1
-          fi
-          git fetch --quiet --depth=1 origin main
-          if ! git show FETCH_HEAD:apps/site/data/postseason-finals.json | sha256sum | cmp -s - "$RUNNER_TEMP/mirrors/finals-sha256.txt"; then
-            echo "::error::postseason-finals.json changed on main after this build. Nothing was published. Run this workflow again."
-            exit 1
-          fi
+          npm ci --ignore-scripts
+          npm audit --audit-level=moderate --fetch-retries=0 --fetch-timeout=20000
+
+      - name: Validate exact input receipt and all 13 allowed keys after approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/md-mirrors-kv.mjs fresh cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json" "$RUNNER_TEMP/mirrors/receipt.json"
+          jq -e -c '{keys: map(.key), type: "text", withMetadata: true}' "$RUNNER_TEMP/mirrors/kv_upload.json" > "$RUNNER_TEMP/mirror-keys.json"
+
+      # Backup only the validated 13 keys; abort if any value is absent or has metadata/TTL
+      # requiring a separate migration. Never enumerate or alter other hostnames.
+      - name: Save a read-only backup of the exact current KV keys
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          base="https://api.cloudflare.com/client/v4/accounts/820e7cee61fccc60d14c8e20bc686942/storage/kv/namespaces/acdfe3e449874e9482758b647bac0559"
+          mkdir "$RUNNER_TEMP/mirror-backup"
+          cp "$RUNNER_TEMP/mirrors/receipt.json" "$RUNNER_TEMP/mirror-backup/receipt.json"
+          curl -fsS --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' \
+            --data-binary @"$RUNNER_TEMP/mirror-keys.json" "$base/bulk/get" > "$RUNNER_TEMP/mirror-backup/bulk.json"
+          jq -e --slurpfile requested "$RUNNER_TEMP/mirror-keys.json" '
+            .success == true and
+            ((.result.values | keys | sort) == ($requested[0].keys | sort)) and
+            ([.result.values[] | type == "object" and (.value | type == "string") and (.metadata == null or .metadata == {})] | all)
+          ' "$RUNNER_TEMP/mirror-backup/bulk.json" > /dev/null
+          while IFS= read -r key; do
+            encoded=$(jq -rn --arg key "$key" '$key | @uri')
+            curl -fsS --max-time 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -D "$RUNNER_TEMP/mirror-key.headers" "$base/values/$encoded" > "$RUNNER_TEMP/mirror-key.value"
+            if grep -iq '^expiration:' "$RUNNER_TEMP/mirror-key.headers"; then
+              echo "::error::An existing mirror expires; refusing to overwrite it"; exit 1
+            fi
+            jq -e --arg key "$key" --rawfile value "$RUNNER_TEMP/mirror-key.value" '.result.values[$key].value == $value' "$RUNNER_TEMP/mirror-backup/bulk.json" > /dev/null
+          done < <(jq -r '.keys[]' "$RUNNER_TEMP/mirror-keys.json")
+          jq '[.result.values | to_entries[] | {key: .key, value: .value.value}]' "$RUNNER_TEMP/mirror-backup/bulk.json" > "$RUNNER_TEMP/mirror-backup/restore-kv.json"
+
+      - name: Validate the recoverable backup without production credentials
+        run: |
+          set -euo pipefail
+          node scripts/md-mirrors-kv.mjs backup cfbapex.com "$RUNNER_TEMP/mirror-backup/restore-kv.json" "$RUNNER_TEMP/mirror-backup/bulk.json"
+          sha256sum "$RUNNER_TEMP/mirror-backup/restore-kv.json" > "$RUNNER_TEMP/mirror-backup/restore-sha256.txt"
+
+      - name: Retain verified pre-write backup
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cfb-apex-mirrors-backup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mirror-backup/
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 30
+
+      # Re-read after backup and immediately before the only write. No repository code
+      # runs inside the token-bearing write step; Wrangler comes from the pinned controller.
+      - name: Refuse a stale candidate immediately before the write
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/md-mirrors-kv.mjs fresh cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json" "$RUNNER_TEMP/mirrors/receipt.json"
 
       - name: Publish Markdown mirrors to KV
-        working-directory: tools/release
+        working-directory: controller/tools/release
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 820e7cee61fccc60d14c8e20bc686942
@@ -141,5 +204,11 @@ jobs:
           ./node_modules/.bin/wrangler kv bulk put "$RUNNER_TEMP/mirrors/kv_upload.json"
           --namespace-id acdfe3e449874e9482758b647bac0559 --remote
 
-      - name: Verify live Markdown matches this build
-        run: node scripts/md-mirrors-kv.mjs verify cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json"
+      - name: Verify source identity and every public mirror after the write
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/md-mirrors-kv.mjs fresh cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json" "$RUNNER_TEMP/mirrors/receipt.json"
+          node scripts/md-mirrors-kv.mjs verify cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json"
+          node scripts/md-mirrors-kv.mjs fresh cfbapex.com "$RUNNER_TEMP/mirrors/kv_upload.json" "$RUNNER_TEMP/mirrors/receipt.json"

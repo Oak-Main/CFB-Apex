@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-26 · Shared Markdown publisher pre-write safety
+
+Pin the exact candidate and protected controller; serialize with the site/data publisher, make writes noncancellable by a newer queued run, require the full 13-key allowlist and hash-bound build receipt. Preserve the exact current values with no unhandled metadata/TTL and verify current live identity and finals bytes after approval, immediately before write, and after. Keep the backup artifact; refuse stale or missing evidence. No Worker traffic or namespace-wide operation is added.
+
 ## 2026-12-25 · CFP qualification correction
 
 Use the official 2026–27 four named champion bids, one highest-ranked team from the six other FBS conferences and the Notre Dame automatic-bid qualification. Do not change the published bracket, results or historical Week 3 commentary. [Official format](https://collegefootballplayoff.com/sports/2024/5/29/12-team-format).
