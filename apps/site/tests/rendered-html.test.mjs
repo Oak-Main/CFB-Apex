@@ -157,6 +157,8 @@ test("official host, availability and venue links cover this postseason",async()
   }
   const snapdragon=await (await fetchRoute("/stadiums/san-diego-state")).text();
   assert.equal(snapdragon.includes("sdmts.com/rider-info/events/sdccu-poinsettia-bowl"),!postseason.find((game)=>game.id==="poinsettia-bowl").result,"trolley notice shows until the final");
+  assert.equal(snapdragon.includes("sdmts.com/rider-info/events/onion-holiday-bowl"),!postseason.find((game)=>game.id==="holiday-bowl").result,"Holiday Bowl transit notice shows until the final");
+  assert.doesNotMatch(await (await fetchRoute("/stadiums/miami-fl")).text(), /sdmts\.com\/rider-info\/events\/onion-holiday-bowl/);
   const miami=visibleText(await (await fetchRoute("/stadiums/miami-fl")).text());
   assert.ok(miami.includes("Not published") && !miami.includes("Official capacity ·"));
   assert.ok(miami.includes("Orange Bowl") && miami.includes("Thu, Jan 14"),"miami-fl lists the Orange Bowl semifinal");
