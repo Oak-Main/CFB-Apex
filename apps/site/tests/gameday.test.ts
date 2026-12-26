@@ -202,7 +202,9 @@ test("dataset build rejects a directly edited malformed official row before gene
   const scratch = mkdtempSync(join(tmpdir(),"cfb-invalid-build-"));
   try {
     for (const dir of ["scripts","lib","data/cfb-2026/refresh","data/injury-research"]) mkdirSync(join(scratch,dir),{recursive:true});
-    for (const path of ["scripts/build-dataset.mjs","lib/injury-freshness.mjs","lib/official-availability-validation.mjs","data/cfb-2026/teams.json","data/cfb-2026/refresh/verified-refresh.json"]) copyFileSync(new URL(path,source),join(scratch,path));
+    // Every module the build script imports, so the staged copy reaches the
+    // report validation instead of failing on an unresolved import.
+    for (const path of ["scripts/build-dataset.mjs","lib/injury-freshness.mjs","lib/official-availability-validation.mjs","lib/portal-cycles.mjs","lib/portal-status.mjs","data/cfb-2026/teams.json","data/cfb-2026/refresh/verified-refresh.json"]) copyFileSync(new URL(path,source),join(scratch,path));
     const doc=JSON.parse(readFileSync(new URL("data/injury-research/current.json",source),"utf8"));
     doc.official_reports[0].status="Fabricated cleared";
     writeFileSync(join(scratch,"data/injury-research/current.json"),JSON.stringify(doc));

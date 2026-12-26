@@ -1,0 +1,61 @@
+{
+  "schema": "cfb-apex/portal-cycles@1",
+  "note": "Transfer portal cycles, oldest first. /transfer-portal and /transfer-portal/<team> show the cycle named in `current`; every other cycle is an archive at /transfer-portal/<id>. `current` must be the last entry. Window dates are the Division I notification window for FBS football. `window.exceptions` lists the published exceptions to the standard window, each with the page that states it.",
+  "current": "2027",
+  "cycles": [
+    {
+      "id": "2026",
+      "season": 2026,
+      "label": "2026 cycle",
+      "file": "transfers-2026.json",
+      "window": {
+        "opens": "2026-01-02",
+        "closes": "2026-01-16",
+        "basis": "Winter entry window recorded in the compilation's scope note (January 2-16, 2026, plus a championship extra window that the note does not date)",
+        "source_url": null,
+        "source_title": null,
+        "checked": null,
+        "exceptions": [],
+        "exception_sources": []
+      },
+      "source_rule": "compiled-2026-09-07"
+    },
+    {
+      "id": "2027",
+      "season": 2027,
+      "label": "2027 cycle",
+      "file": "transfers-2027.json",
+      "window": {
+        "opens": "2027-01-04",
+        "closes": "2027-01-13",
+        "basis": "NCAA Division I transfer window dates, 2026-27: Fall, Football (FBS). Limited exceptions may apply.",
+        "source_url": "https://www.ncaa.org/eligibility-center/transfer-rules-and-eligibility/",
+        "source_title": "NCAA: Transfer rules and eligibility, 2026-27 Division I Transfer Window Dates",
+        "checked": "2026-12-24",
+        "exceptions": [
+          {
+            "who": "Teams that play a postseason game after January 8",
+            "when": "Five days, starting the day after their last game. For the January 25 championship teams, that is January 26–30.",
+            "source": "https://web3.ncaa.org/lsdbi/reports/getReport/90008"
+          },
+          {
+            "who": "Teams that hire a new head coach on or after January 4",
+            "when": "Up to fifteen days, starting five days after the new coach is hired or announced. If a school still has no new coach 30 days after the old one left, and day 31 falls after January 4, the window starts on day 31.",
+            "source": "https://web3.ncaa.org/lsdbi/bylaw?ruleId=106786&refDate=20261225"
+          }
+        ],
+        "exception_sources": [
+          {
+            "title": "NCAA Division I Manual, bylaw 13.1.1.4.3.1 on postseason teams",
+            "url": "https://web3.ncaa.org/lsdbi/reports/getReport/90008"
+          },
+          {
+            "title": "NCAA bylaw 13.1.1.4.3.4 on head coach changes",
+            "url": "https://web3.ncaa.org/lsdbi/bylaw?ruleId=106786&refDate=20261225"
+          }
+        ]
+      },
+      "source_rule": "two-independent-or-one-official"
+    }
+  ]
+}

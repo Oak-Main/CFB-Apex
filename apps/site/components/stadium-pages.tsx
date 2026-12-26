@@ -401,20 +401,29 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
           {hostedGames.map((game) => (
             <p key={game.id}>
               <a href={scheduleLink(game.id)}>{game.name}{game.players ? ` · ${game.players}` : ""}</a>
-              {" · "}{eventDay(game.start)}{" · "}{eventTime(game.start)}{" · "}{game.network}
-              {bowlEventLinks[game.id] ? (
+              {" · "}{eventDay(game.start)}
+              {game.result ? (
                 <>
-                  {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
+                  {" · "}<a href={game.result.source}>{`Final · ${game.result.score}`}</a>
                 </>
-              ) : null}
-              {bowlTransit[game.id] && !game.result ? (
+              ) : (
                 <>
-                  <br />
-                  {bowlTransit[game.id].copy}{" "}
-                  <a href={bowlTransit[game.id].url}>{bowlTransit[game.id].label}</a>
-                  {" · Checked "}{formatVerifiedDate(bowlTransit[game.id].checkedOn)}
+                  {" · "}{eventTime(game.start)}{" · "}{game.network}
+                  {bowlEventLinks[game.id] ? (
+                    <>
+                      {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
+                    </>
+                  ) : null}
+                  {bowlTransit[game.id] ? (
+                    <>
+                      <br />
+                      {bowlTransit[game.id].copy}{" "}
+                      <a href={bowlTransit[game.id].url}>{bowlTransit[game.id].label}</a>
+                      {" · Checked "}{formatVerifiedDate(bowlTransit[game.id].checkedOn)}
+                    </>
+                  ) : null}
                 </>
-              ) : null}
+              )}
             </p>
           ))}
           {completedHosted.map((game) => (

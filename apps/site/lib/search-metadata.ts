@@ -1,6 +1,6 @@
 import {
   games, getCoachBySlug, getGame, getStadiumBySlug, getTeamBySlug,
-  fantasyNotes, pollTables, portalCountsFor, portalEvents,
+  currentPortalCycle, fantasyNotes, latestPortalRecordFor, pollTables, portalCountsFor, portalRecordsFor,
 } from "./cfb-dataset.ts";
 import { cfpPollTable } from "./cfp-rankings.ts";
 import { brand } from "./config.ts";
@@ -8,9 +8,11 @@ import { decemberGuide, type DecemberGuide } from "./december-guides.ts";
 import { easternDate } from "./game-calendar.ts";
 import { officialAvailability } from "./injury-report.ts";
 import { getRosterPlayerBySlug, playerSlugForName, reviewedPlayerProfile } from "./player-records.ts";
+import { portalLastVerifiedChange, previousPortalCycle, resolvePortalRoute } from "./portal-view.ts";
+import { portalEnteredTotal, portalStatusCounts, portalWindowState } from "./portal-status.mjs";
 import { stadiumPageTitle, staticRootTitle, teamPageTitle } from "./seo-titles.ts";
 import { stadiumEntry } from "./stadium-entry.ts";
-import type { Coach, Game, Stadium, Team } from "./types.ts";
+import type { Coach, Game, PortalCycle, Stadium, Team } from "./types.ts";
 
 const TITLE_LIMIT = 60;
 const DESCRIPTION_MIN = 120;
@@ -38,6 +40,11 @@ function description(lead: string, ...details: [string, ...string[]]) {
   const choices = details.map((detail) => `${lead} ${detail}`);
   return choices.find((value) => value.length >= DESCRIPTION_MIN && value.length <= DESCRIPTION_LIMIT)
     ?? shorten(choices[0], DESCRIPTION_LIMIT);
+}
+
+/** The same fitter for a list of complete candidates, richest first. */
+function descriptionOf(lead: string, details: readonly string[]) {
+  return description(lead, details[0], ...details.slice(1));
 }
 
 function fitted(lead: string, ...details: string[]) {
@@ -78,6 +85,7 @@ function coachMetadata(coach: Coach) {
   const program = team ? `${team.shortName} football` : "college football";
   const hasSalary = coach.annualSalary > 0;
   const hasTerms = hasSalary || Boolean(coach.contractEnd) || (coach.totalValue ?? 0) > 0 || coach.guaranteedRemaining > 0;
+  const role = coach.former ? `is the former ${program} coach` : `coaches ${program}`;
   const contractTopic = hasTerms ? "Contract Details" : "Contract Status";
   return {
     name: coach.name,
@@ -85,10 +93,10 @@ function coachMetadata(coach: Coach) {
       ? title(`${coach.name} Salary & Contract`, `${coach.name} Contract`)
       : title(`${coach.name}: ${team ? `${team.shortName} ` : ""}Coach, ${contractTopic}`, `${coach.name}: ${contractTopic}`),
     description: hasTerms
-      ? description(`${coach.name} coaches ${program}.`,
+      ? description(`${coach.name} ${role}.`,
         "Find published contract terms, the team record, cited sources, and how the coaching ledger estimates buyouts.",
         "See published contract terms, the team record, source links, and how buyouts are estimated.")
-      : description(`${coach.name} coaches ${program}.`,
+      : description(`${coach.name} ${role}.`,
         "See the team record and the coaching ledger's contract status, with source links and notes where available.",
         "Review the team record, published contract status, and the source notes available in the coaching ledger.",
         "See the coaching ledger for contract status, the team record, and any available sources."),
@@ -97,7 +105,7 @@ function coachMetadata(coach: Coach) {
 
 function playerMetadata(slug: string) {
   const profile = reviewedPlayerProfile(slug);
-  const portal = portalEvents.find((event) => event.playerSlug === slug);
+  const portal = latestPortalRecordFor(slug);
   const fantasy = fantasyNotes.find((note) => playerSlugForName(note.player) === slug);
   const roster = getRosterPlayerBySlug(slug);
   const name = profile?.displayName ?? portal?.player ?? fantasy?.player ?? roster?.name;
@@ -111,34 +119,201 @@ function playerMetadata(slug: string) {
     name,
     title: title(`${name}${role ? `: ${role} Profile` : " Player Profile"}`, `${name} Player Profile`),
     description: portal
-      ? description(`${name}${role ? ` (${role})` : ""}.`,
-        "See the recorded transfer history, previous and destination programs, and source links for published roster moves.",
-        "See the recorded transfer history, the programs involved, and source links for published roster moves.")
+      ? portal.toTeamId
+        ? description(`${name}${role ? ` (${role})` : ""}.`,
+          "See the recorded transfer history, previous and destination programs, and source links for published roster moves.",
+          "See the recorded transfer history, the programs involved, and source links for published roster moves.")
+        : description(`${name}${role ? ` (${role})` : ""}.`,
+          "See the recorded portal step and its date, the program involved, and the source links that confirm the record.",
+          "See the recorded portal step, its date, and the source links for this record.")
       : description(`${name}${role ? ` (${role})` : ""}.`,
         "See the player record and team page, with published roster details and links to supporting sources where available.",
         "See the player record, program link, and published roster details where available."),
   };
 }
 
-function portalMetadata(team?: Team) {
-  if (!team) return {
-    title: title("College Football Transfer Portal Tracker"),
-    description: portalEvents.length
-      ? "Track college football transfers by player or program. See recorded commitments, the schools involved, and team ledgers for incoming and outgoing moves."
-      : "Browse the college football transfer portal by program. Team ledgers show incoming and outgoing moves as sourced roster records become available.",
-  };
+/** "Jan 4, 2027" for search descriptions, which are length-bound. */
+const shortDates = new Map<string, string>();
+function shortDate(value: string) {
+  // Formatting is expensive and the same handful of dates recur on every request.
+  let text = shortDates.get(value);
+  if (!text) {
+    text = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(
+      new Date(`${value}T00:00:00Z`),
+    );
+    shortDates.set(value, text);
+  }
+  return text;
+}
 
-  const { incoming, outgoing } = portalCountsFor(team.slug);
+type PortalWindowState = ReturnType<typeof portalWindowState>;
+
+/**
+ * Two search-description sentences about the window. `open` states where the
+ * window stands on the page's date; `closes` only names the deadline, which is
+ * true before and during the window and fits a shorter line.
+ */
+function windowSentences(state: PortalWindowState, opens: string, closes: string) {
+  return {
+    open:
+      state === "before"
+        ? `The NCAA window opens ${opens}.`
+        : state === "during"
+          ? `The NCAA window is open through ${closes}.`
+          : `The NCAA window closed ${closes}.`,
+    closes: state === "after" ? `The NCAA window closed ${closes}.` : `The NCAA window closes ${closes}.`,
+  };
+}
+
+/** The description of /transfer-portal. `entered` never includes a stated plan to enter. */
+export function portalBoardDescription(input: {
+  season: string;
+  state: PortalWindowState;
+  opens: string;
+  closes: string;
+  entered: number;
+  /** Players who only said they plan to enter. */
+  announced?: number;
+  /** ISO date of the newest verification in the cycle. */
+  updated: string;
+}) {
+  const { open, closes } = windowSentences(input.state, shortDate(input.opens), shortDate(input.closes));
+  const checked = shortDate(input.updated);
+  // Each candidate is a complete sentence; the first that fits 120-155 characters wins.
+  return descriptionOf(
+    `College football transfer portal tracker for ${input.season}.`,
+    input.entered
+      ? [
+          `${open} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Sourced entries by player and program. Updated ${checked}.`,
+          `${closes} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Sourced entries by player and program. Updated ${checked}.`,
+          `${open} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Updated ${checked}.`,
+          `${closes} ${input.entered} ${input.entered === 1 ? "player has" : "players have"} entered. Updated ${checked}.`,
+        ]
+      : input.announced
+      ? [
+          `${open} ${input.announced} ${input.announced === 1 ? "player has" : "players have"} said they plan to enter. Updated ${checked}.`,
+          `${closes} ${input.announced} ${input.announced === 1 ? "player has" : "players have"} said they plan to enter. Updated ${checked}.`,
+        ]
+      : [
+          `${open} Nothing is listed until it is sourced. Checked ${checked}.`,
+          `${closes} Nothing is listed until it is sourced. Checked ${checked}.`,
+          `${open} Nothing is listed until it is sourced.`,
+          `${closes} Nothing is listed until it is sourced.`,
+        ],
+  );
+}
+
+/** The description of /transfer-portal/<team> for the current cycle. */
+export function portalTeamDescription(input: {
+  team: string;
+  season: string;
+  state: PortalWindowState;
+  opens: string;
+  closes: string;
+  incoming: number;
+  outgoing: number;
+  /** Players from this program who only said they plan to enter. */
+  announced?: number;
+  earlier: { season: string; incoming: number; outgoing: number } | null;
+  /** ISO date of the newest verification for this program, when it has records. */
+  lastChange: string | null;
+  updated: string;
+}) {
+  const opens = shortDate(input.opens);
+  const closes = shortDate(input.closes);
+  const { open, closes: deadline } = windowSentences(input.state, opens, closes);
+  const lead = `${input.team} transfer portal.`;
+  const counts = `${input.incoming} incoming and ${input.outgoing} outgoing in the ${input.season} cycle.`;
+  const verified = shortDate(input.lastChange ?? input.updated);
+  if (input.incoming || input.outgoing) {
+    return descriptionOf(lead, [
+      `${counts} ${open} Last verified change ${verified}.`,
+      `${counts} ${deadline} Last verified change ${verified}.`,
+      `${counts} ${open} Updated ${shortDate(input.updated)}.`,
+      `${counts} ${deadline} Updated ${shortDate(input.updated)}.`,
+      `${counts} ${open}`,
+      `${counts} ${deadline}`,
+    ]);
+  }
+  const clause =
+    input.state === "before"
+      ? `the NCAA window opens ${opens}`
+      : input.state === "during"
+        ? `the NCAA window is open through ${closes}`
+        : `the NCAA window closed ${closes}`;
+  // Before and during the window the deadline alone is true, and shorter.
+  const shorterClause = input.state === "after" ? clause : `the NCAA window closes ${closes}`;
+  const none = input.announced
+    ? `${input.announced} stated ${input.announced === 1 ? "plan" : "plans"} to enter for ${input.season}; `
+    : `No sourced ${input.season} records yet; `;
+  if (input.earlier && (input.earlier.incoming || input.earlier.outgoing)) {
+    const { season, incoming, outgoing } = input.earlier;
+    const earlier = `The ${season} cycle lists ${incoming} incoming and ${outgoing} outgoing moves.`;
+    const earlierShort = `The ${season} cycle lists ${incoming} in and ${outgoing} out.`;
+    return descriptionOf(lead, [
+      `${none}${clause}. ${earlier}`,
+      `${none}${shorterClause}. ${earlier}`,
+      `${earlier} ${none}${clause}.`,
+      `${earlier} ${none}${shorterClause}.`,
+      `${earlierShort} ${none}${shorterClause}.`,
+      `${none}${shorterClause}. ${earlierShort}`,
+    ]);
+  }
+  return descriptionOf(lead, [
+    `${none}${clause}. This program has no recorded moves in an earlier cycle either.`,
+    `${none}${shorterClause}. This program has no recorded moves in an earlier cycle either.`,
+    `${none}${clause}. No recorded moves in an earlier cycle either.`,
+    `${none}${shorterClause}. No recorded moves in an earlier cycle either.`,
+  ]);
+}
+
+/**
+ * /transfer-portal, /transfer-portal/<cycle> and /transfer-portal/<team>. The
+ * tracker title is main's wording with the year taken from the current cycle;
+ * the description names the cycle, the window state on `today`, and a date
+ * that comes from the data.
+ */
+function portalMetadata(target: { cycle: PortalCycle; team?: Team }, today: string) {
+  const { cycle, team } = target;
+  const state = portalWindowState(cycle, today);
+  const current = currentPortalCycle?.id === cycle.id;
+  const entered = portalEnteredTotal(portalRecordsFor(cycle.id));
+  const window = { season: String(cycle.season), state, opens: cycle.opens, closes: cycle.closes, updated: cycle.lastVerifiedChange };
+
+  if (!current) {
+    const compiled = shortDate(cycle.asOf);
+    return {
+      name: cycle.label,
+      title: title(`${cycle.season} College Football Transfer Portal Records`, `${cycle.season} Transfer Portal Records`),
+      description: description(`${cycle.season} college football transfer portal records.`,
+        `All ${cycle.recordCount} dated moves by player, origin and destination, compiled ${compiled}. Browse the ledger by program.`,
+        `All ${cycle.recordCount} dated moves by player, origin and destination, compiled ${compiled}.`,
+        `The dated move ledger, compiled ${compiled}.`),
+    };
+  }
+
+  if (!team) {
+    return {
+      title: title(`${window.season} CFB Transfer Portal Dates and Tracker`),
+      description: portalBoardDescription({ ...window, entered, announced: portalStatusCounts(portalRecordsFor(cycle.id)).announced }),
+    };
+  }
+
+  const { incoming, outgoing, announced } = portalCountsFor(team.slug, cycle.id);
+  const earlier = previousPortalCycle(cycle);
+  const earlierCounts = earlier ? portalCountsFor(team.slug, earlier.id) : null;
   return {
     name: team.shortName,
     title: title(`${team.shortName} Transfer Portal Tracker`, `${team.shortName} Transfer Portal`),
-    description: incoming || outgoing
-      ? description(`${team.shortName} transfer portal.`,
-        "See incoming and outgoing players, the programs they moved between, and the net change in this published roster ledger.",
-        "See incoming and outgoing players, their previous and destination programs, and the ledger's net roster movement.")
-      : description(`${team.shortName} transfer portal.`,
-        "Check the team ledger for incoming and outgoing moves. The current dataset has no recorded moves for this program.",
-        "See the team ledger for incoming and outgoing moves. The dataset has no recorded moves for this program."),
+    description: portalTeamDescription({
+      team: team.shortName,
+      ...window,
+      incoming,
+      outgoing,
+      announced,
+      earlier: earlier && earlierCounts ? { season: String(earlier.season), incoming: earlierCounts.incoming, outgoing: earlierCounts.outgoing } : null,
+      lastChange: portalLastVerifiedChange(team.slug),
+    }),
   };
 }
 
@@ -223,9 +398,21 @@ function teamMetadata(team: Team) {
   };
 }
 
-export function searchMetadataFor(root: string, detail?: string): SearchMetadata | undefined {
+export interface SearchMetadataOptions {
+  /** Calendar date the transfer portal pages are judged on. Defaults to the server clock. */
+  today?: string;
+}
+
+export function searchMetadataFor(root: string, detail?: string, options: SearchMetadataOptions = {}): SearchMetadata | undefined {
+  if (root === "transfer-portal") {
+    const route = resolvePortalRoute(detail);
+    if (!route) return;
+    return portalMetadata(
+      { cycle: route.cycle, team: route.kind === "team" ? route.team : undefined },
+      options.today ?? easternDate(new Date().toISOString()),
+    );
+  }
   if (!detail) {
-    if (root === "transfer-portal") return portalMetadata();
     if (root === "scores") return scoresMetadata();
     if (root === "rankings") return rankingsMetadata();
     if (root === "injuries") return injuriesMetadata();
@@ -242,8 +429,8 @@ export function searchMetadataFor(root: string, detail?: string): SearchMetadata
   }
   if (root === "players") return playerMetadata(detail);
   if (root === "games") return gameMetadata(getGame(detail), decemberGuide(detail));
-  if (root === "teams" || root === "transfer-portal") {
+  if (root === "teams") {
     const team = getTeamBySlug(detail);
-    if (team) return root === "teams" ? teamMetadata(team) : portalMetadata(team);
+    if (team) return teamMetadata(team);
   }
 }

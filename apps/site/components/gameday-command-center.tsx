@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { gameDaySnapshot, isReviewedGameDayRefresh, type GameDaySnapshot } from "@/lib/gameday-shared";
 import { tvRowsForWeek } from "@/lib/cfb-dataset";
 import { pacificFromEastern } from "@/lib/kickoff-zones";
 import { easternDate, sourceDateLabel } from "@/lib/game-calendar";
 import { dateLabel } from "@/lib/homepage";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
+import { regularSeasonOver, showsPostseason } from "@/lib/season-state";
+import { PostseasonDesk } from "@/components/broadcast/postseason-desk";
+import { useSeasonRecord } from "@/components/postseason-schedule";
 import { useBoardWeekCutover } from "@/components/broadcast/week-switch";
 
 type SnapshotTeam = GameDaySnapshot["teams"][number];
@@ -48,7 +51,8 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
     if (link.right > bounds.right) rail.scrollLeft += link.right - bounds.right + 3;
     if (link.left < bounds.left) rail.scrollLeft -= bounds.left - link.left + 3;
   }, [snapshot.selectedWeek, snapshot.explicit]);
-  useBoardWeekCutover(snapshot.weeks, { week: snapshot.selectedWeek, explicit: snapshot.explicit, serverNow: snapshot.serverNow }, true);
+  const snapshotSelection = { week: snapshot.selectedWeek, explicit: snapshot.explicit, serverNow: snapshot.serverNow };
+  useBoardWeekCutover(snapshot.weeks, snapshotSelection, true);
 
   useEffect(() => {
     let active = true;
@@ -74,9 +78,11 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
     return () => { active = false; controller.abort(); window.clearInterval(interval); window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
   }, [explicitWeek]);
 
-  const bySlug = useMemo(() => new Map(snapshot.teams.map(team => [team.slug, team])), [snapshot.teams]);
+  const withRecord = useSeasonRecord();
+  const bySlug = new Map(snapshot.teams.map(team => [team.slug, team.record ? withRecord({ ...team, record: team.record }) : team]));
   const ap = snapshot.polls.find(poll => poll.poll === "ap");
   const ranks = new Map(ap?.rankings.map(row => [row.team_slug, row.rank]));
+  const postseason = showsPostseason(snapshotSelection);
   const week = snapshot.weeks.find(row => row.week === snapshot.selectedWeek);
   const marquee = snapshot.games.find(game => game.id === week?.marquee_game_id);
   const championship = marquee && tvRowsForWeek(marquee.week).find(row =>
@@ -105,14 +111,15 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
   };
 
   return <div className="gd-command apex-container">
-    <header className="gd-intro"><span className="apex-eyebrow">CFB APEX · {snapshot.season} · WEEK {snapshot.selectedWeek} · {week?.label}</span><h1>GameDay Command Center</h1></header>
+    <header className="gd-intro"><span className="apex-eyebrow">CFB APEX · {snapshot.season} · {postseason ? "BOWLS AND PLAYOFF" : <>WEEK {snapshot.selectedWeek} · {week?.label}</>}</span><h1>GameDay Command Center</h1></header>
     <nav ref={weekRail} className="gd-weeks" aria-label="Command Center weeks">
-      <a href="/gameday" aria-current={!snapshot.explicit ? "page" : undefined}>Current week</a>
+      <a href="/gameday" aria-current={!snapshot.explicit ? "page" : undefined}>{regularSeasonOver(snapshotSelection) ? "Bowls and playoff" : "Current week"}</a>
       {snapshot.weeks.map(row => <a key={row.week} href={`/gameday?week=${row.week}`}
-        aria-label={`Week ${row.week}${row.week < latestWeek ? " archive" : ""}`}
+        aria-label={`Week ${row.week}${regularSeasonOver(snapshotSelection) || row.week < latestWeek ? " archive" : ""}`}
         aria-current={snapshot.explicit && row.week === snapshot.selectedWeek ? "page" : undefined}>Week {row.week}</a>)}
     </nav>
     {refreshFailed ? <p className="gd-notice" role="status">Refresh unavailable. Showing the last verified snapshot with its original source dates.</p> : null}
+    {postseason ? <PostseasonDesk now={snapshot.serverNow} teams={[...bySlug.values()].map(team => ({ ...team, record: team.record ?? "", logo: team.logo ?? undefined }))} /> : <>
     {marquee && <section className="gd-hero" style={{ "--gd-away": bySlug.get(marquee.awayTeamId)?.color, "--gd-home": bySlug.get(marquee.homeTeamId)?.color } as CSSProperties} aria-labelledby="gd-marquee-title">
       <div className="gd-hero-header">
         <div><span className="apex-eyebrow">Game of the Week</span>
@@ -146,6 +153,7 @@ export function GameDayCommandCenter({ selection }: { selection?: BoardWeekSelec
     </section>
     <section className="gd-panel" aria-labelledby="gd-injuries"><div className="gd-section-head"><div><span className="apex-eyebrow">SOURCE DATE · {snapshot.injuries.asOf ?? "UNKNOWN"}</span><h2 id="gd-injuries">Player availability desk</h2></div><a href="/injuries">Full injury report →</a></div><p>{snapshot.injuries.coverageNote}</p><div className="gd-notes">{snapshot.injuries.watch.map(row => <article key={`${row.player}-${row.teamSlug}`}><h3>{row.player} <small>· {bySlug.get(row.teamSlug)?.shortName}</small></h3><strong>{row.reportedStatus ?? "Return unconfirmed"}</strong><p>Source date {row.sourceAsOf ?? "unknown"}. {row.note}</p>{row.sources[0] ? <a href={row.sources[0]} target="_blank" rel="noopener noreferrer">Source report</a> : null}</article>)}{snapshot.injuries.contextNotes.map(row => <article key={row.player}><h3>{row.player}</h3><strong>{row.title}</strong><p>Source date {row.source_as_of}. {row.note}</p><a href={row.sources[0]} target="_blank" rel="noopener noreferrer">Source report</a></article>)}</div></section>
     <section className="gd-panel" aria-labelledby="gd-finals"><div className="gd-section-head"><h2 id="gd-finals">Previous reviewed week · verified finals</h2><a href={`/scores?week=${snapshot.previousFinals[0]?.week ?? snapshot.selectedWeek}`}>Full results →</a></div><p>Previous results checked {snapshot.sourceDates.previousResults ?? "unknown"}; this date is separate from the selected board.</p><div className="gd-finals">{snapshot.previousFinals.map(game => <a key={game.id} href={`/games/${game.id}`}>{bySlug.get(game.awayTeamId)?.shortName} {game.awayScore} · {bySlug.get(game.homeTeamId)?.shortName} {game.homeScore} <small>FINAL</small></a>)}</div>{!snapshot.previousFinals.length ? <p>No earlier reviewed finals in this release.</p> : null}</section>
-    <section className="gd-panel" aria-labelledby="gd-polls"><div className="gd-section-head"><h2 id="gd-polls">Polls on the record</h2><a href="/rankings">All rankings →</a></div><p>Poll editions retain their publication dates independently of the selected schedule. SP+ and FPI are unavailable pending permitted, current source verification.</p><div className="gd-polls">{snapshot.polls.map(poll => <div key={poll.poll}><h3>{poll.name} · {poll.release_date ? <time dateTime={poll.release_date}>{sourceDateLabel(poll.release_date)}</time> : "Unknown date"}</h3><ol>{poll.rankings.slice(0,10).map(row => <li key={`${row.rank}-${row.team_slug}`}><b>{row.rank}</b> {row.team_slug ? bySlug.get(row.team_slug)?.shortName ?? row.team : row.team}</li>)}</ol></div>)}</div></section>
+    </>}
+    <section className="gd-panel" aria-labelledby="gd-polls"><div className="gd-section-head"><h2 id="gd-polls">Polls on the record</h2><a href="/rankings">All rankings →</a></div><p>Poll editions retain their publication dates independently of the selected schedule. SP+ and FPI are unavailable pending permitted, current source verification.{postseason ? <> The next AP poll comes after the championship game. Playoff teams file <a href="/injuries#cfp-availability">availability reports</a> before each game.</> : null}</p><div className="gd-polls">{snapshot.polls.map(poll => <div key={poll.poll}><h3>{poll.name} · {poll.release_date ? <time dateTime={poll.release_date}>{sourceDateLabel(poll.release_date)}</time> : "Unknown date"}</h3><ol>{poll.rankings.slice(0,10).map(row => <li key={`${row.rank}-${row.team_slug}`}><b>{row.rank}</b> {row.team_slug ? bySlug.get(row.team_slug)?.shortName ?? row.team : row.team}</li>)}</ol></div>)}</div></section>
   </div>;
 }

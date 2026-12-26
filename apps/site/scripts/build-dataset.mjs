@@ -13,6 +13,7 @@ import { inflateSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { isCurrentEspnInjury } from "../lib/injury-freshness.mjs";
 import { validateOfficialReports } from "../lib/official-availability-validation.mjs";
+import { loadPortalDataset } from "../lib/portal-cycles.mjs";
 
 const root = fileURLToPath(new URL("../data/cfb-2026", import.meta.url));
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -131,6 +132,9 @@ const depthCharts = perTeam("depth-charts", (doc) => ({
     })),
   })),
 }));
+
+/* A projection that names departed players is worse than no chart. */
+for (const slug of read("depth-charts-withheld.json").teams) delete depthCharts[slug];
 
 const injuriesDoc = read("injuries/latest.json");
 const injuries = {
@@ -385,7 +389,11 @@ for (const slug of logoSlugs) {
 /* Transfer portal (research prompt 4) and head-coach contracts (prompt 5).
    Both use research-package slugs; a small alias table maps display variants
    onto dataset slugs. FCS origins (e.g. chattanooga) are kept verbatim — the
-   site renders them as external, unlinked labels. */
+   site renders them as external, unlinked labels.
+   The portal is a list of cycles (portal/cycles.json): the current cycle is
+   served at /transfer-portal and earlier ones are archives. lib/portal-cycles.mjs
+   validates every row and fails this build on a row that should not have been
+   published. */
 const SLUG_ALIASES = {
   "louisiana-monroe": "ulm",
   pitt: "pittsburgh",
@@ -393,21 +401,34 @@ const SLUG_ALIASES = {
   miami: "miami-fl",
 };
 
-const portalDoc = read("portal/transfers-2026.json");
-const portalEvents = portalDoc.transfers.map((row, index) => ({
-  id: `portal-2026-${index + 1}`,
-  player: row.player,
-  position: row.position ?? null,
-  class: row.class_raw || null,
-  from: SLUG_ALIASES[row.from_team_slug] ?? row.from_team_slug,
-  to: SLUG_ALIASES[row.to_team_slug] ?? row.to_team_slug,
-  status: row.status,
-  date: row.event_date,
-  snaps: row.snaps_prior_season,
-  notes: row.notes ?? null,
-  confidence: row.confidence,
-  sources: (row.sources ?? []).slice(0, 2),
-}));
+const portal = loadPortalDataset({
+  portalDir: join(root, "portal"),
+  slugs: new Set(teams.map((team) => team.slug)),
+  mapSlug: (slug) => SLUG_ALIASES[slug] ?? slug,
+});
+
+/* A published depth chart may not list a player who transferred out or was
+   drafted before the season. Fail the build instead of publishing the name.
+   A move counts once it has a destination other than the origin; a player who
+   only said they plan to enter, or has entered without one, has not left.
+   The charts are for one season, so a move in a later cycle is not a mistake:
+   a player who leaves in January 2027 did play on the 2026 chart. */
+const DEPTH_CHART_SEASON = 2026;
+const playerKey = (name) => name.normalize("NFKD").toLowerCase()
+  .replace(/\b(?:jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z]/g, "");
+const departedPlayers = new Set([
+  ...portal.events.filter((event) => Number(event.cycle) <= DEPTH_CHART_SEASON && event.to && event.from !== event.to).map((event) => `${event.from}:${playerKey(event.player)}`),
+  ...read("nfl-draft-2026.json").picks.map((pick) => `${pick.from_team_slug}:${playerKey(pick.player)}`),
+]);
+const departedStarters = Object.entries(depthCharts).flatMap(([slug, chart]) =>
+  chart.units.flatMap((unit) => unit.positions.flatMap((position) => position.depth.flatMap((slot) =>
+    slot.players.filter((player) => player.name && departedPlayers.has(`${slug}:${playerKey(player.name)}`))
+      .map((player) => `${slug}: ${player.name}`)))));
+if (departedStarters.length) {
+  throw new Error(`Depth charts list departed players: ${departedStarters.join(", ")}`);
+}
+
+const coachingChanges = read("coaching-changes-2026.json");
 
 const contractsDoc = read("coaching/contracts-2026.json");
 const coachContracts = {};
@@ -922,7 +943,7 @@ if (officialAvailability) {
   }
 }
 
-const payload = { officialAvailability, teams, conferences, polls, pollsStatus: pollsNote, conferenceStandings, sos, sosAsOf: sosDoc.meta?.as_of ?? null, schedules, coaching, playedGames, rosters, depthCharts, injuries, historical, teamRatings, teamLeaders, playerIndex, logoSlugs, logoColors, portal: { asOf: portalDoc.meta.as_of, statusNote: portalDoc.meta.completeness, events: portalEvents }, coachContracts, stadiumGuides, broadcasts: { asOf: tvDoc.as_of, note: tvDoc.notes, byPair: tvByPair, games: tvGameCount, rows: tvRows }, preseasonRatings, radio: radioDoc, fantasy: { asOf: fantasyDoc.as_of, context: fantasyDoc.week_context, notes: fantasyNotes }, espnInjuries, injuryResearch, heismanWatch, nilWatch, athleteHighlight, panelBrief, upsetWatch, playoffAudit };
+const payload = { officialAvailability, teams, conferences, polls, pollsStatus: pollsNote, conferenceStandings, sos, sosAsOf: sosDoc.meta?.as_of ?? null, schedules, coaching, playedGames, rosters, depthCharts, injuries, historical, teamRatings, teamLeaders, playerIndex, logoSlugs, logoColors, portal: { cycles: portal.cycles, currentCycleId: portal.current.id, events: portal.events }, coachContracts, stadiumGuides, broadcasts: { asOf: tvDoc.as_of, note: tvDoc.notes, byPair: tvByPair, games: tvGameCount, rows: tvRows }, preseasonRatings, coachingChanges, radio: radioDoc, fantasy: { asOf: fantasyDoc.as_of, context: fantasyDoc.week_context, notes: fantasyNotes }, espnInjuries, injuryResearch, heismanWatch, nilWatch, athleteHighlight, panelBrief, upsetWatch, playoffAudit };
 
 if (refreshSnapshot) {
   payload.polls = refreshSnapshot.polls;

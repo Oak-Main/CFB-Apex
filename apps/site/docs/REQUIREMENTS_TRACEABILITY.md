@@ -382,3 +382,7 @@ The three reviewed finals in `lib/watch-postseason.ts` feed Watch and the existi
 ## 2026-12-23 · Poinsettia Bowl trolley service
 
 `bowlTransit` in `components/stadium-pages.tsx` supplies the notice. `tests/rendered-html.test.mjs` checks that it shows until the bowl has a final.
+
+## 2026-12-24 · Finished bowls on stadium guides
+
+`StadiumDetail` in `components/stadium-pages.tsx` renders the final. `tests/rendered-html.test.mjs` checks a finished and an upcoming bowl on the Raymond James Stadium guide.

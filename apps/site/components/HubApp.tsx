@@ -1,6 +1,6 @@
 "use client";
 
-import { PostseasonContext } from "./postseason-schedule";
+import { PostseasonContext, useSeasonRecord } from "./postseason-schedule";
 import { FutureFormat, KnockoutTimes, PostseasonBoard, TeamPostseason } from "./postseason";
 import { displayStandings } from "@/lib/standings";
 import { sourceHref } from "@/lib/source-display";
@@ -15,7 +15,11 @@ import {
   broadcastEventForGame,
   broadcastFor,
   broadcastNote,
-  coaches,
+  apReleaseDate,
+  coaches as datasetCoaches,
+  coachingChanges,
+  coachingChangesAsOf,
+  getCoachBySlug,
   fantasyNotes,
   fantasyNotesAsOf,
   fantasyNotesContext,
@@ -30,17 +34,15 @@ import {
   pollTables,
   conferenceStandings,
   pollsStatusNote,
-  portalAsOf,
-  portalCountsFor,
-  portalEvents,
-  portalStatusNote,
+  portalRecords,
   providerHealth,
   radioAsOf,
   radioForTeam,
   searchPlayers,
   sosAsOf,
   stadiums,
-  teams,
+  recordsReviewedAt,
+  teams as datasetTeams,
   tvRows,
   tvWeeks,
   verifiedRefresh,
@@ -51,8 +53,10 @@ import { december6Ap, december6Coaches, november29Ap, november29Coaches, pollsFo
 import { brand, disclosureVersion } from "@/lib/config";
 import { homepageData, tickerGamesFor } from "@/lib/homepage-data";
 import { noPublishedFinals, type PublishedFinals } from "@/lib/postseason-finals";
+import { postseasonFinals, recordWithPostseason, regularSeasonOver } from "@/lib/season-state";
 import { latestReview, scheduleWith } from "@/lib/watch-postseason";
 import type { BoardWeekSelection } from "@/lib/week-cutover";
+import { portalBoardData, resolvePortalRoute, selectPortalView, type PortalViewSelection } from "@/lib/portal-view";
 import { WeekSwitch, clockWeek, useBoardWeekCutover } from "./broadcast/week-switch";
 import { getRosterPlayerBySlug } from "@/lib/player-records";
 import {
@@ -232,8 +236,9 @@ function GameCard({
   favoriteIds: Set<string>;
   onFavorite: (teamId: string) => void;
 }) {
-  const away = teamFor(game.awayTeamId, game.week);
-  const home = teamFor(game.homeTeamId, game.week);
+  const withRecord = useSeasonRecord();
+  const away = withRecord(teamFor(game.awayTeamId, game.week));
+  const home = withRecord(teamFor(game.homeTeamId, game.week));
   const isFavorite = favoriteIds.has(away.id) || favoriteIds.has(home.id);
   const actions = useGameActionSheet();
   const gameLabel = `${away.shortName} ${game.neutralSite ? "vs." : "at"} ${home.shortName}`;
@@ -436,7 +441,7 @@ function ScoresPage({ mode, favorites, onFavorite, selection }: HomeProps & { se
       <h2 className="font-display" id="regular-scores">Regular season · Weekly archive</h2>
       {!selection?.explicit && <p className="panel-note">{sourceLabel.detail}</p>}
       {selection ? (
-        <WeekSwitch weeks={boardWeeks} selected={week} current={clockWeek(boardWeeks, selection)} basePath="/scores" />
+        <WeekSwitch weeks={boardWeeks} selected={week} current={regularSeasonOver(selection) ? null : clockWeek(boardWeeks, selection)} basePath="/scores" />
       ) : null}
       <div className="sticky-tools scoreboard-tools">
         <div className="scoreboard-week-tools">
@@ -508,7 +513,7 @@ function ScoresPage({ mode, favorites, onFavorite, selection }: HomeProps & { se
           <div><span>{weekGames.length}</span><small>WEEK {week} GAME{weekGames.length === 1 ? "" : "S"}</small></div>
           <div><span>{weekGames.filter((game) => game.status === "final").length}</span><small>FINAL</small></div>
           <div><span>{weekGames.filter((game) => game.status === "scheduled").length}</span><small>SCHEDULED</small></div>
-          <div><span>{teams.length}</span><small>PROGRAMS</small></div>
+          <div><span>{datasetTeams.length}</span><small>PROGRAMS</small></div>
           <a href="/schedule">Full schedule →</a>
         </div>
         {isPending ? (
@@ -565,11 +570,12 @@ function SchedulePage(props: HomeProps) {
 }
 
 function GamePage({ gameId, mode, favorites, onFavorite }: HomeProps & { gameId: string }) {
+  const withRecord = useSeasonRecord();
   const guide = decemberGuide(gameId);
   if (guide && guide.id !== armyNavyId) return <DecemberGame guide={guide} />;
   const game = getGame(gameId) ?? games[0];
-  const away = teamFor(game.awayTeamId, game.week);
-  const home = teamFor(game.homeTeamId, game.week);
+  const away = withRecord(teamFor(game.awayTeamId, game.week));
+  const home = withRecord(teamFor(game.homeTeamId, game.week));
   const gameday = broadcastEventForGame(game);
   const broadcastWeek = broadcastFor(easternDate(game.date), game.awayTeamId, game.homeTeamId)?.week;
   const GameHeading = guide ? "p" : "h1";
@@ -789,8 +795,8 @@ function PlayoffPage() {
   return <><PageHeading eyebrow="PLAYOFF MODEL · UNAVAILABLE" title="Current playoff projections are withheld." description={playoffUnavailable} /><section className="content-section"><a href="/playoff-bracket">View the confirmed bracket and paths</a> · <a href="/watch#postseason">TV schedule</a> · <a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder">Official 2026 CFP qualification and seeding rules</a></section></>;
 }
 
-function TeamsPage({ teamSlug }: { teamSlug?: string }) {
-  const team = teamSlug ? getTeamBySlug(teamSlug) : undefined;
+function TeamsPage({ teams, teamSlug }: { teams: readonly Team[]; teamSlug?: string }) {
+  const team = teamSlug ? teams.find((item) => item.slug === teamSlug) : undefined;
   if (team) return <TeamDetail team={team} />;
 
   return (
@@ -798,7 +804,7 @@ function TeamsPage({ teamSlug }: { teamSlug?: string }) {
       <PageHeading
         eyebrow="SEASON-AWARE MEMBERSHIP"
         title="All 138 FBS programs for 2026."
-        description={`Conference affiliation, whole-team records and published AP ranks${verifiedRefresh?.polls?.find(p => p.poll === "ap")?.release_date ? ` from ${verifiedRefresh.polls.find(p => p.poll === "ap")?.release_date}` : ""}. Missing rating inputs are not assigned a public strength value.`}
+        description={`Conference affiliation, whole-team records and AP ranks from ${sourceDateLabel(apReleaseDate)}. Records include bowl and playoff finals. Missing rating inputs are not assigned a public strength value.`}
       />
       <section className="team-directory content-section">
         {teams.map((item) => (
@@ -818,6 +824,7 @@ function TeamDetail({ team }: { team: Team }) {
 }
 
 function RankingsPage() {
+  const withRecord = useSeasonRecord();
   const [pollId, setPollId] = useState("ap");
   const [isPending, startTransition] = useTransition();
   // The committee's rankings sit beside the polls on this page only; they
@@ -835,7 +842,7 @@ function RankingsPage() {
     <p className="panel-note"><a href="/methodology#polls">How to read these boards</a></p>
   </div>;
   const table = rankingTables.find((poll) => poll.poll === pollId) ?? rankingTables[0];
-  const ratingsRows = [...teams]
+  const ratingsRows = [...datasetTeams]
     .map((team) => ({ team, rating: getPreseasonRating(team.slug) }))
     .filter((row) => row.rating?.sp)
     .sort((a, b) => (a.rating?.sp?.rank ?? 999) - (b.rating?.sp?.rank ?? 999));
@@ -940,7 +947,7 @@ function RankingsPage() {
             {cfpRankings.games_through && <> · Games through <time dateTime={cfpRankings.games_through}>{sourceDateLabel(cfpRankings.games_through)}</time></>}
           </>
         ) : table.poll === "composite"
-          ? `Reviewed editorial average from AP ${pollTables.find(poll => poll.poll === "ap")?.release_date ?? "date unavailable"} and Coaches ${pollTables.find(poll => poll.poll === "coaches")?.release_date ?? "date unavailable"}. Unranked teams count as 26; equal averages are ordered by AP rank.`
+          ? `Reviewed editorial average from AP ${december6Ap.release_date} and Coaches ${december6Coaches.release_date}. Unranked teams count as 26; equal averages are ordered by AP rank.`
           : `${table.name}${table.release_date ? ` · released ${table.release_date}` : ""}. Records belong to this ballot's release date.`}
       />
       {boardControls}
@@ -1097,14 +1104,14 @@ function RankingsPage() {
           <p className="panel-note"><a href={december6Coaches.source_urls[0]}>Read the December 6 Coaches Poll from the AFCA</a>.</p>
         ) : table === november29Coaches ? (
           <p className="panel-note"><a href={november29Coaches.source_urls[0]}>Read the November 29 Coaches Poll from the AFCA</a>.</p>
-        ) : table !== december6Ap && table.poll !== "cfp" && pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
+        ) : table !== december6Ap && table.poll !== "cfp" && table.poll !== "composite" && pollsStatusNote ? <p className="panel-note">{pollsStatusNote}</p> : null}
       </section>
       <section className="content-section">
       {conferenceStandings.length ? (
         <section className="content-section">
-          <SectionHeading eyebrow="CONFERENCE RACES" title="Who leads every league" />
+          <SectionHeading eyebrow="2026 REGULAR SEASON" title="Final conference standings" />
           <p className="panel-note">
-            Conference records from ESPN{verifiedRefresh?.retainedBaseline?.as_of ? `, as of ${verifiedRefresh.retainedBaseline.as_of}` : ""} — the overall record sits beside each league mark. Ordered by published conference winning percentage. T marks a tied percentage standing; names order tied rows. Championship tiebreak procedures are not applied. Rows link to team hubs.
+            Final 2026 conference records, with each team’s overall record including bowl and playoff finals. Ordered by conference winning percentage. T marks a tied percentage standing; names order tied rows. Conference championship games and the Pac-12’s Week 13 flex games do not count toward conference records. Championship tiebreak procedures are not applied. Rows link to team hubs.
           </p>
           <div className="conf-race-grid">
             {conferenceStandings.map((conf) => (
@@ -1123,7 +1130,7 @@ function RankingsPage() {
                           {place !== null ? <small><span className="sr-only">{tied ? `Tied for ${place} by conference winning percentage` : `${place} by conference winning percentage`}</span><span aria-hidden="true">{tied ? `T${place}` : place}{" "}</span></small> : null}
                           {row.team_slug ? <a href={`/teams/${row.team_slug}`}>{row.team}</a> : row.team}
                         </td>
-                        <td>{row.w}</td><td>{row.l}</td><td>{row.t}</td><td>{row.pct}</td><td>{row.overall ?? "—"}</td>
+                        <td>{row.w}</td><td>{row.l}</td><td>{row.t}</td><td>{row.pct}</td><td>{row.team_slug && row.overall ? withRecord({ slug: row.team_slug, record: row.overall }).record : row.overall ?? "—"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1194,7 +1201,7 @@ function CorrectionsPage() {
 function MethodologyPage() {
   const cards = [
     ["Matchup concept", "A future production model would combine play value, pace, continuity, context, and uncertainty; no such trained model or validation artifact ships here."],
-    ["Portal concept", "The 2026 portal ledger lists verified FBS-to-FBS transfers with dates, positions, and source confidence. Destinations are never inferred, impact scores are not modeled, and NIL estimates are excluded."],
+    ["Portal concept", "The portal ledger lists verified FBS-to-FBS transfers by cycle with dates, positions, and source confidence. Destinations are never inferred, impact scores are not modeled, and NIL estimates are excluded."],
     ["Playoff simulation", "Current public projections are withheld. Internal tests start with the confirmed field. More simulations reduce sampling error, but the model still needs validation against unseen results."],
     ["Coaching concept", "Contract terms come from the 2026 head-coach contract compilation (dual-sourced where possible; private-school gaps stay null). Hot-seat context is not published and is never treated as a firing probability; buyout math runs only on user-supplied guarantee inputs."],
     ["DFS concept", "Floor, median, ceiling, volume, and availability projections would power the gated interface; none ship in this release. No trained projection model or backtest ships in this preview."],
@@ -1578,6 +1585,7 @@ function CFPBracketPage() {
 
 function ConferenceHubPage({ slug }: { slug: string }) {
   const hub = getConferenceHub(slug);
+  const withRecord = useSeasonRecord();
   if (!hub) return <NotFoundPage />;
   return (
     <div className="apex-home" style={{ paddingTop: 32 }}>
@@ -1606,19 +1614,6 @@ function ConferenceHubPage({ slug }: { slug: string }) {
             </div>
           </div>
         ) : null}
-        {hub.playoffContenders.length > 0 ? (
-          <div className="apex-lane">
-            <div className="apex-lane-heading"><div><span className="apex-eyebrow">PLAYOFF OUTLOOK</span><h2>Reported playoff odds</h2></div></div>
-            <div className="apex-portal-grid" style={{ gridTemplateColumns: `repeat(${Math.min(hub.playoffContenders.length, 5)}, minmax(0, 1fr))` }}>
-              {hub.playoffContenders.map(({ team, odds, outlet }) => (
-                <a key={team.id} href={`/teams/${team.slug}`} className="apex-portal-card">
-                  <div className="apex-portal-top"><Monogram team={team} /><div><h3>{team.shortName}</h3><span>{outlet}</span></div></div>
-                  <div className="apex-portal-counts"><div><strong>{odds}</strong><span>playoff odds</span></div></div>
-                </a>
-              ))}
-            </div>
-          </div>
-        ) : null}
         {hub.tvGamesThisWeek.length > 0 ? (
           <div className="apex-lane">
             <div className="apex-lane-heading">
@@ -1641,7 +1636,7 @@ function ConferenceHubPage({ slug }: { slug: string }) {
         <div className="apex-lane">
           <div className="apex-lane-heading"><div><span className="apex-eyebrow">MEMBER PROGRAMS</span><h2>All {hub.teams.length} teams</h2></div></div>
           <div className="apex-portal-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
-            {hub.teams.map((team) => (
+            {hub.teams.map(withRecord).map((team) => (
               <a key={team.id} href={`/teams/${team.slug}`} className="apex-portal-card">
                 <div className="apex-portal-top"><Monogram team={team} /><div><h3>{team.shortName}</h3><span>{team.record}</span></div></div>
               </a>
@@ -1653,12 +1648,8 @@ function ConferenceHubPage({ slug }: { slug: string }) {
   );
 }
 
-function GenericDirectory({ kind, conferenceSlug }: { kind: "coaches" | "conferences"; conferenceSlug?: string }) {
-  if (kind === "coaches") return <CoachingLedger coaches={coaches} teams={teams} />;
-  const conferences = [...new Set(teams.map((team) => team.conference))].filter(
-    (conference) =>
-      !conferenceSlug || conference.toLowerCase().replaceAll(" ", "-") === conferenceSlug,
-  );
+function ConferenceDirectory({ teams }: { teams: readonly Team[] }) {
+  const conferences = [...new Set(teams.map((team) => team.conference))];
   const countIn = (name: string) => teams.filter((team) => team.conference === name).length;
   const alignmentSummaryRows = [
     ["Big Ten Conference", "Power Four", String(countIn("Big Ten Conference"))],
@@ -1764,12 +1755,18 @@ function NotFoundPage() {
   return <EmptyState title="That route is not in the field." copy="The URL may be old, incomplete, or intentionally unavailable." href="/scores" action="Return to scores" />;
 }
 
-export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noPublishedFinals }: { path?: string; boardWeek?: BoardWeekSelection; watchWeek?: number | null; publishedFinals?: PublishedFinals }) {
+export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noPublishedFinals, portalView }: { path?: string; boardWeek?: BoardWeekSelection; watchWeek?: number | null; publishedFinals?: PublishedFinals; portalView?: PortalViewSelection | null }) {
   // Resolved from the server's copy of the file, so hydration matches its HTML.
-  const postseasonState = useMemo(() => ({
-    schedule: scheduleWith(publishedFinals.finals),
-    updatedOn: latestReview(publishedFinals.updatedOn),
-  }), [publishedFinals]);
+  const { postseasonState, teams, coaches } = useMemo(() => {
+    const schedule = scheduleWith(publishedFinals.finals);
+    const finals = postseasonFinals(schedule);
+    const record = (value: string, slug: string) => recordWithPostseason(value, slug, finals, recordsReviewedAt);
+    return {
+      postseasonState: { schedule, finals, recordsReviewedAt, updatedOn: latestReview(publishedFinals.updatedOn) },
+      teams: datasetTeams.map((team) => ({ ...team, record: record(team.record, team.slug) })),
+      coaches: datasetCoaches.map((coach) => ({ ...coach, record: record(coach.record, coach.teamId) })),
+    };
+  }, [publishedFinals]);
   const [mode, setMode] = useState<Mode>("clean");
   const [modeDialogOpen, setModeDialogOpen] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -1818,21 +1815,26 @@ export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noP
   let content: React.ReactNode;
   const common = { mode, favorites, onFavorite: toggleFavorite };
 
-  if (!root) content = <BroadcastHomepage data={homepageData} cleanMode={mode === "clean"} onModeRequest={() => setModeDialogOpen(true)} selection={boardWeek} />;
+  if (!root) content = <BroadcastHomepage data={{ ...homepageData, teams }} cleanMode={mode === "clean"} onModeRequest={() => setModeDialogOpen(true)} selection={boardWeek} />;
   else if (root === "scores") content = <ScoresPage {...common} selection={boardWeek} />;
   else if (root === "schedule") content = <SchedulePage {...common} />;
   else if (root === "games" && parts[1]) content = <GamePage gameId={parts[1]} {...common} />;
   else if (root === "transfer-portal") {
-    content = (
+    // /transfer-portal shows the current cycle, /transfer-portal/<cycle> an
+    // archive, /transfer-portal/<team> a program ledger. The date comes from
+    // the server, never the browser clock; the fallback only covers a render
+    // that arrives without the server prop.
+    const route = resolvePortalRoute(parts[1]);
+    const view = portalView ?? selectPortalView(Date.now());
+    content = route ? (
       <TransferPortalBoard
-        events={portalEvents}
+        {...portalBoardData(route.cycle)}
         teams={teams}
-        asOf={portalAsOf}
-        statusNote={portalStatusNote}
-        countsFor={portalCountsFor}
-        teamSlug={parts[1]}
+        today={view.today}
+        previewDate={view.previewDate}
+        teamSlug={route.kind === "team" ? route.team.slug : undefined}
       />
-    );
+    ) : null;
   }
   else if (root === "playoff-predictor") content = <PlayoffPage />;
   else if (root === "playoff-bracket") content = <CFPBracketPage />;
@@ -1846,12 +1848,13 @@ export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noP
   else if (root === "playoff-audit") content = <PlayoffAuditPage />;
   else if (root === "nil") content = <PageHeading eyebrow="NIL · UNAVAILABLE" title="Current NIL coverage is withheld." description="No new athlete deal, valuation or current policy interpretation has been verified for this release. The October 5 source compilation remains historical and is not presented as current legal guidance." />;
   else if (root === "panel") content = <AIPanelPage />;
-  else if (root === "coaching-carousel") content = <CoachingLedger coaches={coaches} teams={teams} />;
+  else if (root === "coaching-carousel") content = <CoachingLedger coaches={coaches} teams={teams} changes={coachingChanges} changesAsOf={coachingChangesAsOf} />;
   else if (root === "coaches") {
+    const requested = getCoachBySlug(parts[1] ?? "");
     content = parts[1] ? (
-      <CoachingLedger coaches={coaches} teams={teams} initialCoachSlug={parts[1]} />
+      <CoachingLedger coaches={requested?.former ? [...coaches, { ...requested, record: recordWithPostseason(requested.record, requested.teamId, postseasonState.finals, recordsReviewedAt) }] : coaches} teams={teams} initialCoachSlug={parts[1]} />
     ) : (
-      <GenericDirectory kind="coaches" />
+      <CoachingLedger coaches={coaches} teams={teams} />
     );
   }
   else if (root === "dfs") {
@@ -1866,12 +1869,12 @@ export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noP
       />
     );
   }
-  else if (root === "teams") content = <TeamsPage teamSlug={parts[1]} />;
+  else if (root === "teams") content = <TeamsPage teams={teams} teamSlug={parts[1]} />;
   else if (root === "players" && parts[1]) {
     content = (
       <PlayerRecordPage
         slug={parts[1]}
-        portalEvents={portalEvents}
+        portalRecords={portalRecords}
         fantasyNotes={fantasyNotes}
         rosterPlayer={getRosterPlayerBySlug(parts[1])}
         teams={teams}
@@ -1879,7 +1882,7 @@ export function HubApp({ path = "/", boardWeek, watchWeek, publishedFinals = noP
     );
   }
   else if (root === "conferences" && parts[1]) content = <ConferenceHubPage slug={parts[1]} />;
-  else if (root === "conferences") content = <GenericDirectory kind="conferences" />;
+  else if (root === "conferences") content = <ConferenceDirectory teams={teams} />;
   else if (root === "stadiums") {
     const stadium = parts[1] ? getStadiumBySlug(parts[1]) : undefined;
     content = stadium ? (

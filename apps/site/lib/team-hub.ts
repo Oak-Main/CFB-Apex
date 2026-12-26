@@ -1,4 +1,5 @@
 import {
+  apReleaseDate,
   coaches,
   fantasyNotesForTeam,
   getDepthChart,
@@ -11,9 +12,8 @@ import {
   getTeamSchedule,
   getTeamSeasons,
   injuriesAsOf,
-  pollTables,
-  portalAsOf,
   portalEvents,
+  portalLedgerCycleFor,
   radioAsOf,
   radioForTeam,
   seasonRules,
@@ -64,6 +64,8 @@ export interface TeamHubProps {
     incoming: HubTransfer[];
     outgoing: HubTransfer[];
     asOf: string | null;
+    /** The one cycle these moves belong to, e.g. "2026 cycle". */
+    cycleLabel: string;
   } | null;
   roster: TeamRoster | null;
   depth: TeamDepthChart | null;
@@ -74,7 +76,7 @@ export interface TeamHubProps {
   ratings: TeamRatingRow[] | null;
   seasons: TeamSeasonRow[] | null;
   leaders: TeamLeaderRow[] | null;
-  coach: { name: string; slug: string } | null;
+  coach: { name: string; slug: string; title: string } | null;
   injuries: TeamInjuries | null;
   injuriesAsOf: string | null;
   fantasy: FantasyNote[];
@@ -156,11 +158,11 @@ export function getTeamHubData(
   team: Team,
   referenceDate = new Date().toISOString().slice(0, 10),
 ): TeamHubProps {
-  const pollDate = pollTables.find((poll) =>
-    /associated press|\bAP\b/i.test(`${poll.poll} ${poll.name}`),
-  )?.release_date;
-  const parsedPollDate = pollDate ? Date.parse(pollDate) : Number.NaN;
+  // One cycle at a time: the newest with a completed move for this program,
+  // named in the section so an earlier cycle is never read as the current one.
+  const cycle = portalLedgerCycleFor(team.slug) ?? portalLedgerCycleFor();
   const transfers = portalEvents
+    .filter((event) => event.cycleId === cycle?.id)
     .map(
       (event): HubTransfer & { fromSlug: string; toSlug: string | null } => ({
         id: event.id,
@@ -180,15 +182,14 @@ export function getTeamHubData(
     season: seasonRules.season,
     referenceDate,
     asOf: team.provenance.sourceAsOf,
-    pollDate: Number.isNaN(parsedPollDate)
-      ? null
-      : new Date(parsedPollDate).toISOString().slice(0, 10),
+    pollDate: apReleaseDate,
     schedule: getTeamSchedule(team.slug),
-    portal: portalAsOf
+    portal: cycle
       ? {
           incoming: transfers.filter((event) => event.toSlug === team.slug),
           outgoing: transfers.filter((event) => event.fromSlug === team.slug),
-          asOf: portalAsOf,
+          asOf: cycle.asOf,
+          cycleLabel: cycle.label,
         }
       : null,
     roster: rosterByPosition(getRoster(team.slug)),

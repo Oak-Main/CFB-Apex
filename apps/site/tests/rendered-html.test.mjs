@@ -5,6 +5,8 @@ import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { parse } from "parse5";
+import { currentPortalCycle } from "../lib/cfb-dataset.ts";
+import { portalLastVerifiedChange } from "../lib/portal-view.ts";
 import { postseason } from "../lib/watch-postseason.ts";
 import { visibleText, withoutComments } from "./html-text.mjs";
 
@@ -200,6 +202,8 @@ test("official host, availability and venue links cover this postseason",async()
   const rjHtml=await (await fetchRoute("/stadiums/south-florida")).text();
   const rj=visibleText(rjHtml);
   assert.ok(rj.includes("Gasparilla Bowl") && rj.includes("ReliaQuest Bowl"),"raymond james lists both bowls");
+  assert.ok(rj.includes("Fri, Dec 18 · Final · Alabama 37, Cincinnati 27"),"raymond james shows the finished bowl's score");
+  assert.ok(rj.includes("Thu, Dec 31 · 12:00 PM ET"),"raymond james keeps the next bowl's kickoff");
   assert.ok(rj.includes("Small bag limit · 4.5 × 6.5 inches"),"raymond james clutch");
   assert.ok(!rj.includes("Clear bag limit"),"raymond james has no clear-bag size (no-bag venue)");
 
@@ -279,7 +283,25 @@ test("sitemap serves unique canonical stadium and portal URLs as XML", async () 
     assert.ok(paths.has(path), path);
   }
   assert.equal(paths.has("/search"), false);
-  assert.doesNotMatch(xml, /<lastmod>/);
+  assert.equal(paths.has("/transfer-portal/2026"), true, "the 2026 cycle keeps its own address");
+  assert.equal(paths.has("/transfer-portal/2027"), false, "/transfer-portal/2027 is the tracker, which redirects");
+  // A request timestamp says nothing about when a page changed, so no page
+  // carries one. The portal pages alone carry lastmod, dated to the newest
+  // verification in their own records (data/cfb-2026/portal): the newest record
+  // or check of the NCAA table for the current board, the compilation date for
+  // the 2026 archive, and the program's own newest record for its ledger.
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  assert.equal(entries.length, links.length);
+  const PORTAL_LOC = "<loc>https://cfbapex.com/transfer-portal";
+  const isPortal = (entry) => entry.includes(`${PORTAL_LOC}<`) || entry.includes(`${PORTAL_LOC}/`);
+  const lastmod = (entry) => entry.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? null;
+  assert.ok(entries.filter((entry) => !isPortal(entry)).every((entry) => lastmod(entry) === null));
+  const portalEntries = entries.filter(isPortal);
+  assert.ok(portalEntries.length > 100);
+  assert.ok(portalEntries.every((entry) => /^\d{4}-\d{2}-\d{2}$/.test(lastmod(entry) ?? "")));
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}<`)) ?? ""), currentPortalCycle.lastVerifiedChange);
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/2026<`)) ?? ""), "2026-12-25");
+  assert.equal(lastmod(entries.find((entry) => entry.includes(`${PORTAL_LOC}/auburn<`)) ?? ""), portalLastVerifiedChange("auburn"));
 });
 
 test("stadium answers precede the hero and omit fields without a reviewed entry", async () => {
@@ -381,7 +403,10 @@ test("server-renders the finished home utility", async () => {
 
   const html = await response.text();
   assert.match(html, /Every Saturday/);
-  assert.match(html, /GAME OF THE WEEK|MARQUEE MATCHUP/);
+  // After the December 13 cutover the bare route leads with bowls and the playoff.
+  assert.match(html, /ROAD TO LAS VEGAS|Latest finals/i);
+  assert.doesNotMatch(html, /GAME OF THE WEEK|MARQUEE MATCHUP/);
+  assert.match(html, /January 4<\/time>/);
   assert.match(html, /138/);
   assert.match(html, /FBS programs/);
   assert.match(html, /Clean Mode/);
@@ -487,9 +512,13 @@ test("critical product routes render dataset-backed content", async () => {
     ["/scores", /College football scores/],
     ["/scores", /Select scoreboard week/],
     ["/rankings", /AP and Coaches, straight from the release/],
-    ["/transfer-portal", /Cole Adams/],
-    ["/transfer-portal", /CFB Transfer Portal: 2026 Window Dates/],
-    ["/transfer-portal", /January 2/],
+    ["/transfer-portal", /CFB Transfer Portal: 2027 Window Dates/],
+    ["/transfer-portal", /January 4, 2027/],
+    // The archive renders its first 50 rows; a named player renders on his program's ledger.
+    ["/transfer-portal/2026", /Showing <strong>50<\/strong> of <strong>694<\/strong> records/],
+    ["/transfer-portal/2026", /CFB Transfer Portal: 2026 Cycle Records/],
+    ["/transfer-portal/2026", /January 2/],
+    ["/transfer-portal/alabama", /Cole Adams/],
     ["/transfer-portal/alabama", /portal ledger/],
     ["/transfer-portal/alabama", /vanderbilt/i],
     ["/coaches/kalen-deboer", /\$12,500,000/],
@@ -508,7 +537,11 @@ test("critical product routes render dataset-backed content", async () => {
     ["/teams/alabama", /SP\+/],
     ["/teams/alabama", /23\.0/],
     ["/playoff-predictor", /Current playoff projections are withheld/],
-    ["/coaching-carousel", /Separate the contract/],
+    ["/coaching-carousel", /College football coaching carousel/],
+    ["/coaching-carousel", /Glenn Schumann/],
+    ["/teams/florida-state", /Glenn Schumann/],
+    ["/coaches/mike-norvell", /Former head coach/],
+    ["/teams/georgia", /Depth chart not available for this team/],
     ["/dfs", /Fantasy context, when you ask for it/],
     ["/injuries", /injury/i],
     ["/highlight", /DeSean Bishop/i],
@@ -620,8 +653,13 @@ test("weekly release renders current data, truthful pending states and both arch
   const clockWeek = board.weeks.filter((row) => Date.parse(row.cutover_utc) <= Date.now()).at(-1)?.week ?? board.weeks[0].week;
   assert.equal(board.selectedWeek, clockWeek);
   const current = pages.get("/");
-  assert.match(current, new RegExp(`WEEK ${clockWeek} · ${board.weeks.find(row => row.week === clockWeek).label.toUpperCase()}`));
-  if (clockWeek === 12) assert.match(current, /all 66 FBS-vs-FBS games are verified finals/);
+  // The regular season ended on December 13: no week is the current board.
+  assert.doesNotMatch(current, /WEEK 15 · DEC 12|· Current\b|· Preview\b/);
+  // The production release check looks for the same week and snapshot dates on
+  // the homepage after publishing (tools/release/smoke.mjs).
+  const refresh = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/verified-refresh.json", import.meta.url), "utf8"));
+  const homeSource = await (await fetchRoute("/")).text();
+  for (const marker of [`WEEK ${clockWeek}`, refresh.reference_date, refresh.retrieved_at]) assert.ok(homeSource.includes(marker), marker);
   // Every Week 13 kickoff and network is published, and Week 12's are final,
   // so neither board shows a pending kickoff or "TV N/A".
   assert.doesNotMatch(current, /kickoff listings remain uncorroborated|TV N\/A/);
@@ -633,17 +671,14 @@ test("weekly release renders current data, truthful pending states and both arch
   const week11Archive = visibleText(await (await fetchRoute("/?week=11")).text());
   assert.match(week11Archive, /WEEK 11 · NOV 10–14/);
   assert.match(week11Archive, /all 67 FBS-vs-FBS games are verified finals/);
-  // Reset/default and manual switching in the board-week nav: the clock week's
-  // own link is the bare route (reset to the default), other weeks carry
-  // ?week=, and an explicit archive marks aria-current while the reset link
-  // stays on the clock week.
+  // Every week carries ?week= and is an archive. An explicit archive marks
+  // aria-current and links back to the bare bowls and playoff page.
   const resetHtml = withoutComments(await (await fetchRoute("/")).text());
-  assert.match(resetHtml, new RegExp(`href="/"[^>]*>\\s*<strong>Week ${clockWeek}</strong>`), "clock-week reset link");
-  const archiveWeek = clockWeek - 1;
+  const archiveWeek = clockWeek;
   assert.match(resetHtml, new RegExp(`href="/\\?week=${archiveWeek}"[^>]*>\\s*<strong>Week ${archiveWeek}</strong>`), "archive switch link");
   const archiveNav = withoutComments(await (await fetchRoute(`/?week=${archiveWeek}`)).text());
   assert.match(archiveNav, new RegExp(`<a [^>]*href="/\\?week=${archiveWeek}"[^>]*aria-current="page"[^>]*>\\s*<strong>Week ${archiveWeek}</strong>`), "explicit archive selection");
-  assert.match(archiveNav, new RegExp(`href="/"[^>]*>\\s*<strong>Week ${clockWeek}</strong>`), "reset link survives an explicit archive");
+  assert.match(archiveNav, /href="\/"[^>]*>\s*<strong>Bowls and playoff<\/strong>/, "link back to the current page");
   assert.doesNotMatch(current, /College GameDay · Salt Lake City/);
   assert.doesNotMatch(current, /network remains pending school confirmation/);
   assert.match(visibleText(await (await fetchRoute("/?week=8")).text()), /College GameDay · Salt Lake City/);
@@ -652,7 +687,7 @@ test("weekly release renders current data, truthful pending states and both arch
   const championshipHome = visibleText(await (await fetchRoute("/?week=14")).text());
   assert.match(championshipHome, /AP TOP 25 2026-11-29/);
   assert.match(championshipHome, /AP released 2026-11-29 · Coaches released 2026-11-29/);
-  assert.match(current, /3,533/);
+  assert.match(championshipHome, /3,533/);
   assert.match(pages.get("/?week=6"), /MARQUEE MATCHUP Georgia at Alabama Sat, Oct 10 ABC · FINAL · Georgia 20, Alabama 17/);
   const week7 = pages.get("/?week=7");
   assert.match(week7, /WEEK 7 · OCT 13–17 · ARCHIVE/);
@@ -670,7 +705,7 @@ test("weekly release renders current data, truthful pending states and both arch
   assert.match(pages.get("/highlight"), /WEEK 7 CHAMPION/);
   assert.doesNotMatch(pages.get("/highlight"), /WEEK 1 CHAMPION/);
   assert.match(pages.get("/panel"), /WEEK 8 DEBATE BRIEF/);
-  assert.match(pages.get("/playoff-audit"), /First CFP rankings: November 3/);
+  assert.match(pages.get("/playoff-audit"), /Archived Week 8 resume check/);
   assert.doesNotMatch(pages.get("/playoff-audit"), /null losses|Five highest-ranked conference champions/);
   assert.match(pages.get("/data-sources"), /VERIFIED SNAPSHOT/);
   const resolvedGame = await fetchRoute("/games/2026-10-24-sacramento-state-at-ball-state");
@@ -739,7 +774,8 @@ test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", as
   // Saturday's late game is a verified final on its own Eastern date.
   const hawaii = await visible("/games/2026-10-10-hawaii-at-arizona-state");
   assert.match(hawaii, /Arizona State Sun Devils final Sat · 2026-10-10 · 10:30 PM ET FS1/);
-  assert.match(hawaii, /Arizona State Sun Devils 6–6 30/);
+  // The record is the current one, so it includes the December 22 bowl loss.
+  assert.match(hawaii, /Arizona State Sun Devils 6–7 30/);
   const game = await visible("/games/2026-10-08-south-florida-at-utsa");
   assert.match(game, /South Florida Bulls at UTSA Roadrunners final/);
   assert.doesNotMatch(game, /South Florida Bulls at UTSA Roadrunners game preview/);
@@ -756,13 +792,11 @@ test("Oct 9 refresh: midweek finals render as finals, not as upcoming games", as
   assert.doesNotMatch(rankings, /WEEK MOVEMENT · AP, 2026-11-22/);
   // The committee's rankings are offered beside the polls, under their own name.
   assert.match(rankings, /AP Top 25[\s\S]{0,400}CFP Selection Committee Rankings[\s\S]{0,200}SP\+ \/ FPI board/);
-  // The conference tables carry the date their records were last reconciled.
-  const reconciledOn = JSON.parse(readFileSync(new URL("../data/cfb-2026/refresh/verified-refresh.json", import.meta.url), "utf8")).retainedBaseline.as_of;
-  assert.match(reconciledOn, /^2026-11-\d\d$/);
-  assert.ok(rankings.includes(`as of ${reconciledOn}`));
+  // The conference tables are final and include the November 24-28 games.
+  assert.match(rankings, /Final conference standings/);
   assert.doesNotMatch(rankings, /as of 2026-10-28/);
-  assert.match(rankings, /UTSA 6 1 0 0\.857 9[-–]2/);
-  assert.match(rankings, /South Florida 2 5 0 0\.286 6-5/);
+  assert.match(rankings, /UTSA 7 1 0 0\.875 11–2/);
+  assert.match(rankings, /South Florida 3 5 0 0\.375 7–5/);
 });
 
 test("October 10 pregame corrections and partial availability caveat render", async () => {
@@ -1181,7 +1215,7 @@ test("conference tables render the published percentage order", async () => {
   const text = visibleText(acc);
   assert.ok(text.indexOf("Louisville") < text.indexOf("SMU"));
   assert.ok(text.indexOf("Louisville") < text.indexOf("Virginia Tech"));
-  assert.match(text, /Tied for 4 by conference winning percentage/);
+  assert.match(text, /Tied for 5 by conference winning percentage/);
 });
 test("correction page prepares a draft without claiming delivery", async () => {
   const text = visibleText(await (await fetchRoute("/corrections")).text());
