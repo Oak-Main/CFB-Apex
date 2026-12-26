@@ -10,6 +10,7 @@
 2. Add a row keyed by the event id in `lib/watch-postseason.ts`, with one score per team slug, and set `updatedOn` to today's Pacific date.
 3. Run `node --test tools/release/tests/postseason-finals.test.mjs` from the repository root. The required `release-validation` check runs it too.
 4. Merge after the check passes, then read the row on `/watch`.
+5. Approve the "Publish Markdown mirrors" run so `/playoff-bracket.md` gets the result too. Verify its exact 13-key backup, input receipts and live comparison; a changed finals file or live release fails closed. Do not start an independent mirror write while the approved publisher runs.
 
 ```json
 {

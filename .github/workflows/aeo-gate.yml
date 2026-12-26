@@ -50,6 +50,11 @@ jobs:
             --config aeo.config.json \
             --dist-dir apps/site/dist/_aeo_html
 
+      - name: Check the KV bundle only holds cfbapex.com keys
+        run: |
+          node --test scripts/test-md-mirrors-kv.mjs
+          node scripts/md-mirrors-kv.mjs check cfbapex.com apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json
+
       - name: Run Deterministic Master AEO Build Linter
         run: |
           python scripts/aeo_build_linter.py \

@@ -1,5 +1,19 @@
 # Requirements traceability
 
+## 2026-12-26 · Shared Markdown publisher safety
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Exact scope and immutable approved inputs | `.github/workflows/publish-mirrors.yml`, `scripts/md-mirrors-kv.mjs` | `scripts/test-md-mirrors-kv.mjs` rejects incomplete/foreign/duplicate keys, altered bundles, changed live release and current finals, and checks workflow guard order. |
+| Recoverable prior KV state | Production group, protected environment, strict backup and artifact | Backup must cover all 13 expected existing plain-text entries, compare individual GET bytes, reject TTL or metadata, and save approved restore digest before the write. |
+| No stale successful publication | Receipt checks after approval, before and after write; every live mirror comparison | Fails closed when current inputs change or live bytes disagree. |
+
+## 2026-12-25 · CFP qualification correction
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Current 2026–27 official CFP selection rules | `lib/aeo-content.ts`, root `aeo.config.json` | `tests/rendered-html.test.mjs` validates home and conferences route statements and official link; AEO gate checks canonical facts. |
+
 ## 2026-12-16 — Maryland bike-share map
 
 | Requirement | Implementation | Verification |
@@ -376,6 +390,7 @@ The three reviewed finals in `lib/watch-postseason.ts` feed Watch and the existi
 |---|---|---|
 | Publish a reviewed final on every postseason surface by merging one data row | `lib/postseason-finals.ts` validates, `lib/published-finals.ts` loads, `components/postseason-schedule.tsx` supplies one schedule to the server HTML and hydration | `tests/postseason-finals.test.ts`, `tests/published-finals-rendered.test.mjs` |
 | Stop an invalid row before merge | `tools/release/tests/postseason-finals.test.mjs` | Runs in the required `release-validation` check |
+| Refresh the Markdown mirrors after a release or a published final | `.github/workflows/publish-mirrors.yml`, `scripts/md-mirrors-kv.mjs`, `apps/site/scripts/render-aeo-html.mjs` | `scripts/test-md-mirrors-kv.mjs` in the AEO gate; the run fails if any live mirror differs |
 
 
 ## 2026-12-23 · Poinsettia Bowl trolley service

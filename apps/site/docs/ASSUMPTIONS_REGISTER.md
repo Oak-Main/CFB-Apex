@@ -1,5 +1,13 @@
 # Assumptions register
 
+## 2026-12-26 · Shared Markdown publisher safety
+
+The site and data publishers share the mirror publisher's protected production concurrency group. GitHub concurrency prevents simultaneous job execution, not independent manual direct KV writes or finals merges, so keep those writers paused for an exact release window. A finals merge between the last freshness check and write must fail the post-write readback and requires the latest candidate, never automatic stale rollback. Prior KV entries must already exist as metadata-free, nonexpiring text for automated backup/restore; anything else needs separate review.
+
+## 2026-12-25 · CFP qualification correction
+
+The official CFP 12-team format page describes the 2026 Selection Day field and Notre Dame condition; checked December 25. No change to the existing bracket, historical archive, simulator assumptions or future seasons inferred.
+
 ## 2026-12-16 — Maryland bike-share map
 
 UMD Transportation Services lists docks at College Park Metro and on campus. Riders can check current bikes and return docks in the operator's map. Availability for a particular game is unverified. [UMD station locations](https://transportation.umd.edu/micromobility-rentals) · [Operator station map](https://capitalbikeshare.com/map)
@@ -248,7 +256,7 @@ The AP ballot released December 6 covers games through December 5. The November 
 ## 2026-12-14 — Master AEO, Worker AX & Telemetry Assumptions
 
 - **Telemetry & Privacy Basis:** `/privacy` discloses active Google Analytics 4 (`G-JBM2K5GD33` / `G-CRGEH5DN9E`) and Cloudflare Web Analytics, so `cfb-apex` binds shared `AEO_DB` (`master-aeo-db`) for asynchronous, query-string-stripped AI crawler/referrer and stateless `/_aeo/attribution` event counts. Zero personal identifiers, cookies, or query parameters are written to `AEO_DB`, and `NO_TELEMETRY_HOSTS` remains supported for instant zero-telemetry isolation if analytics are ever paused.
-- **KV Mirror Publication Ownership:** `.github/workflows/aeo-gate.yml` compiles `apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json` and uploads it as workflow artifact `aeo-kv-upload`. Production `AEO_MD_KV` (`acdfe3e449874e9482758b647bac0559`) population is executed by the central Oak & Main AEO publisher (`wrangler kv bulk put`) independently of `production-publisher.yml` so the site's protected release-evidence pipeline remains untouched; `worker/aeo.ts` also supports optional `ASSETS` fallback when static `.md` files are bundled.
+- **KV Mirror Publication Ownership:** `.github/workflows/aeo-gate.yml` compiles `apps/site/dist/_aeo_html/_aeo_kv/kv_upload.json` and uploads it as workflow artifact `aeo-kv-upload`. Production `AEO_MD_KV` (`acdfe3e449874e9482758b647bac0559`) population is executed by `.github/workflows/publish-mirrors.yml` (since 2026-12-23; previously by hand from the central Oak & Main AEO publisher). It rebuilds the mirrors from the commit `/api/release` reports as live plus the finals file on `main`, needs its own approval of the `cfb-apex-production` environment, and stays independent of `production-publisher.yml` so the site's protected release-evidence pipeline remains untouched; `worker/aeo.ts` also supports optional `ASSETS` fallback when static `.md` files are bundled.
 - **Non-Affiliation & Layout Freeze:** Additive CITABLE blocks and synchronized JSON-LD use existing CSS design tokens only and explicitly disclaim affiliation with the NCAA, CFP, FBS conferences, and member schools without altering existing visual layouts, verified datasets, or `apps/data-api` (`cfb-apex-data`).
 
 ## 2026-12-16 — Markdown index routing

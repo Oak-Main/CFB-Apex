@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-26 · Shared Markdown publisher pre-write safety
+
+Pin the exact candidate and protected controller; serialize with the site/data publisher, make writes noncancellable by a newer queued run, require the full 13-key allowlist and hash-bound build receipt. Preserve the exact current values with no unhandled metadata/TTL and verify current live identity and finals bytes after approval, immediately before write, and after. Keep the backup artifact; refuse stale or missing evidence. No Worker traffic or namespace-wide operation is added.
+
+## 2026-12-25 · CFP qualification correction
+
+Use the official 2026–27 four named champion bids, one highest-ranked team from the six other FBS conferences and the Notre Dame automatic-bid qualification. Do not change the published bracket, results or historical Week 3 commentary. [Official format](https://collegefootballplayoff.com/sports/2024/5/29/12-team-format).
+
 ## 2026-12-16 — Maryland bike-share map
 
 Add the operator's station map as a standard outbound link in the Maryland transit card after the rail and shuttle guidance. The map handles station search, bikes, and open docks. [Operator station map](https://capitalbikeshare.com/map)
@@ -445,6 +453,12 @@ Publish later bowl and playoff finals from `data/postseason-finals.json` on prot
 ## 2026-12-23 · Poinsettia Bowl trolley service
 
 Add the [MTS event service](https://www.sdmts.com/rider-info/events/sdccu-poinsettia-bowl) times to the Poinsettia Bowl line on the Snapdragon Stadium guide. Drop the notice once the game has a final. MTS also lists a 3:30 PM gate time; it is left out because the bowl's own parking page does not confirm it.
+
+
+## 2026-12-23 · Markdown mirrors after each release
+
+Publish `/*.md` and `/llms.txt` to the shared `AEO_MD_KV` namespace from a separate `publish-mirrors.yml` run, because a Worker release never writes KV. Keep it out of `deploy-site.yml`: a receipt needs its whole run to succeed, so a KV failure there would block the next release. Build from the commit `/api/release` reports, plus the finals file on `main`, and keep the protected environment's approval.
+
 
 ## 2026-12-24 · Finished bowls on stadium guides
 

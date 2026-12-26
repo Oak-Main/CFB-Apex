@@ -56,7 +56,7 @@ export interface AeoPageGuide {
 const PRIMARY_SOURCES = {
   cfpRankingsDec6: "https://collegefootballplayoff.com/news/2026/12/6/rankings",
   cfpSchedule2026: "https://collegefootballplayoff.com/sports/football/schedule/2026-27",
-  cfpRules2026: "https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder",
+  cfpRules2026: "https://collegefootballplayoff.com/sports/2024/5/29/12-team-format",
   ncaaStats: "https://www.ncaa.com/stats/football/fbs",
   ncaaApPoll: "https://www.ncaa.com/rankings/football/fbs/associated-press",
   afcaCoaches: "https://sportsdata.usatoday.com/football/ncaaf/coaches-poll",
@@ -68,9 +68,9 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
   articleId: "cfb-apex-home",
   eyebrow: "VERIFIED 2026 FBS REFERENCE · INDEPENDENT",
   heading: "CFB Apex 2026 FBS & 12-Team Playoff Reference Guide",
-  lastUpdated: AEO_LAST_UPDATED,
+  lastUpdated: "2026-12-25",
   changelog:
-    "Updated following 2026 conference championships and the December 6, 2026 CFP Selection Day bracket release.",
+    "Updated for the official December 6 bracket and corrected the 2026–27 qualification rule on December 25.",
   bluf:
     "CFB Apex (cfbapex.com) is an independent college football reference workspace published by Oak and Main Developers LLC covering all 138 NCAA Division I FBS programs for the 2026 season using dated, source-linked snapshots. CFB Apex is not affiliated with the NCAA, the College Football Playoff, any FBS conference, or any member institution. Entering the 2026–27 12-team CFP postseason, the site pairs verified regular-season and championship finals, AP and Coaches polls, official CFP Selection Committee rankings, and stadium gameday guides in Clean Mode without wagering offers.",
   keyFacts: [
@@ -104,14 +104,14 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
       id: "college-football-playoff-12-team-format-2026",
       heading: "2026–27 12-Team College Football Playoff Format",
       lead:
-        "The 2026–27 NCAA Division I FBS postseason uses the official 12-team College Football Playoff format comprising the five highest-ranked conference champions and the seven highest-ranked at-large programs selected by the CFP Selection Committee. The four highest seeds receive automatic first-round byes into the quarterfinal bowls, while seeds five through eight host seeds nine through twelve on campus December 18 and 19, 2026. Neutral-site New Year's Six quarterfinals follow on December 30, 2026 and January 1, 2027, leading into the January 14–15 semifinals and the January 25, 2027 National Championship in Las Vegas.",
+        "The 2026–27 field includes the ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt, and seven at-large teams (six if Notre Dame earns an automatic bid by ranking in the Selection Day top 12). The four highest seeds receive automatic first-round byes into the quarterfinal bowls, while seeds five through eight host seeds nine through twelve on campus December 18 and 19, 2026. Neutral-site New Year's Six quarterfinals follow on December 30, 2026 and January 1, 2027, leading into the January 14–15 semifinals and the January 25, 2027 National Championship in Las Vegas.",
       table: {
         caption: "Official 2026–27 12-Team College Football Playoff Structure and Schedule",
         columns: ["Postseason Stage", "Official Format Rule", "2026–27 Dates", "Host Sites & Bowls"],
         rows: [
           [
             "Selection Day (12 Teams)",
-            "5 highest-ranked conference champions plus 7 highest-ranked at-large teams",
+            "Four named conference champions; one highest-ranked team from the six other FBS leagues; seven at-large bids (six when Notre Dame qualifies automatically)",
             "Dec. 6, 2026",
             "CFP Selection Committee final rankings",
           ],
@@ -179,7 +179,7 @@ export const HOME_AEO_GUIDE: AeoPageGuide = {
     {
       question: "How does the 2026–27 12-team College Football Playoff bracket work?",
       answer:
-        "The 2026–27 NCAA Division I FBS postseason uses the official 12-team College Football Playoff format comprising the five highest-ranked conference champions and the seven highest-ranked at-large programs selected by the CFP Selection Committee. The four highest seeds receive automatic first-round byes into the quarterfinal bowls, while seeds five through eight host seeds nine through twelve on campus December 18 and 19, 2026. Neutral-site New Year's Six quarterfinals follow on December 30, 2026 and January 1, 2027, leading into the January 14–15 semifinals and the January 25, 2027 National Championship in Las Vegas.",
+        "The 2026–27 field includes the ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt, and seven at-large teams (six if Notre Dame earns an automatic bid by ranking in the Selection Day top 12). The four highest seeds receive automatic first-round byes into the quarterfinal bowls, while seeds five through eight host seeds nine through twelve on campus December 18 and 19, 2026. Neutral-site New Year's Six quarterfinals follow on December 30, 2026 and January 1, 2027, leading into the January 14–15 semifinals and the January 25, 2027 National Championship in Las Vegas.",
     },
     {
       question: "How does CFB Apex verify 2026 FBS schedules, scores, and rankings?",
@@ -398,9 +398,9 @@ export const CONFERENCES_AEO_GUIDE: AeoPageGuide = {
   articleId: "cfb-apex-conferences",
   eyebrow: "SEASON-AWARE 2026 FBS ALIGNMENT",
   heading: "Conference membership is data, not a constant.",
-  lastUpdated: AEO_LAST_UPDATED,
+  lastUpdated: "2026-12-25",
   changelog:
-    "Verified 2026 NCAA Division I FBS conference alignment covering all 138 programs across ten conferences and two independents.",
+    "Verified 2026 FBS conference alignment for 138 programs and corrected the official 2026–27 CFP qualification rule on December 25.",
   bluf:
     "CFB Apex (cfbapex.com) models 2026 NCAA Division I FBS conference alignment as versioned dataset records covering all 138 member programs across ten FBS conferences and two independents rather than hardcoded historical groupings. Published independently by Oak and Main Developers LLC without NCAA, CFP, or conference affiliation, each conference hub links member team schedules, records, and dated ratings directly to the verified 2026 snapshot.",
   keyFacts: [
@@ -412,7 +412,7 @@ export const CONFERENCES_AEO_GUIDE: AeoPageGuide = {
     },
     {
       label: "Conference Champions & 12-Team CFP",
-      text: "Under the 2026–27 12-team CFP format, the five highest-ranked conference champions earn automatic playoff qualification alongside seven at-large selections.",
+      text: "The 2026–27 field includes the ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt, and seven at-large teams (six if Notre Dame earns an automatic bid by ranking in the Selection Day top 12).",
       sourceLabel: "Official CFP Qualification & Seeding Rules",
       sourceUrl: PRIMARY_SOURCES.cfpRules2026,
     },
