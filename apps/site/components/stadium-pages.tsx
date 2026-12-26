@@ -258,6 +258,12 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
 
 /** Event transit service, shown until the game has a final. */
 const bowlTransit: Record<string, { copy: string; label: string; url: string; checkedOn: string }> = {
+  "holiday-bowl": {
+    copy: "Ride the MTS Green Line to Stadium station for the Holiday Bowl. Check the official game-day transit guide for current service before traveling.",
+    label: "MTS Holiday Bowl transit guide",
+    url: "https://www.sdmts.com/rider-info/events/onion-holiday-bowl",
+    checkedOn: "2026-12-25",
+  },
   "poinsettia-bowl": {
     copy: "Extra Green Line trolleys run from SDSU to Stadium station from 2:59 to 4:13 PM PT. After the game, trolleys back to SDSU run every 7.5 minutes from 7:22 to 8:07 PM PT, or until crowds clear if that is sooner.",
     label: "MTS event service",

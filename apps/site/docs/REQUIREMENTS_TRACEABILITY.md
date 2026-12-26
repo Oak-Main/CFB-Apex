@@ -385,3 +385,9 @@ The three reviewed finals in `lib/watch-postseason.ts` feed Watch and the existi
 ## 2026-12-24 · Finished bowls on stadium guides
 
 `StadiumDetail` in `components/stadium-pages.tsx` renders the final. `tests/rendered-html.test.mjs` checks a finished and an upcoming bowl on the Raymond James Stadium guide.
+
+## 2026-12-25 · Holiday Bowl game-day transit
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Link to the official Holiday Bowl transit guide before kickoff | `bowlTransit` in `components/stadium-pages.tsx` | `tests/rendered-html.test.mjs` checks the link while the bowl is pending and absent for an unrelated stadium. |

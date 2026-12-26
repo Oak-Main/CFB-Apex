@@ -472,3 +472,7 @@ Once a hosted bowl has a verified final, its line on the stadium guide shows the
 ## 2026-12-24 · Release check on the postseason homepage
 
 The production check looks for the snapshot dates and the last board week on the homepage. The postseason homepage did not show them, so run 51632090613 published correctly and then failed its public check. The homepage now states the regular-season snapshot's week and dates, and a rendered test requires them. `site-reconcile-20261224-bowl-season.json` closes that run's promotion.
+
+## 2026-12-25 · Holiday Bowl game-day transit
+
+The Snapdragon Stadium upcoming Holiday Bowl notice links the [official MTS Holiday Bowl transit guide](https://www.sdmts.com/rider-info/events/onion-holiday-bowl), identifying the Green Line to Stadium station without inferring gate times. Existing parking and entry guidance stays intact. The notice retires from the pending event card after a verified final.
