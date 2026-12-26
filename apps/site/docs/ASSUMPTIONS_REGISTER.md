@@ -1,5 +1,9 @@
 # Assumptions register
 
+## 2026-12-25 · CFP qualification correction
+
+The official CFP 12-team format page describes the 2026 Selection Day field and Notre Dame condition; checked December 25. No change to the existing bracket, historical archive, simulator assumptions or future seasons inferred.
+
 ## 2026-12-16 — Maryland bike-share map
 
 UMD Transportation Services lists docks at College Park Metro and on campus. Riders can check current bikes and return docks in the operator's map. Availability for a particular game is unverified. [UMD station locations](https://transportation.umd.edu/micromobility-rentals) · [Operator station map](https://capitalbikeshare.com/map)

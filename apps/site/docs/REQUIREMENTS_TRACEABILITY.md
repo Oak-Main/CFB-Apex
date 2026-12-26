@@ -1,5 +1,11 @@
 # Requirements traceability
 
+## 2026-12-25 · CFP qualification correction
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Current 2026–27 official CFP selection rules | `lib/aeo-content.ts`, root `aeo.config.json` | `tests/rendered-html.test.mjs` validates home and conferences route statements and official link; AEO gate checks canonical facts. |
+
 ## 2026-12-16 — Maryland bike-share map
 
 | Requirement | Implementation | Verification |

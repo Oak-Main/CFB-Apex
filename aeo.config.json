@@ -17,13 +17,13 @@
   "canonical_facts": [
     {
       "id": "cfb-12-team-cfp-format-2026",
-      "value": "five highest-ranked conference champions and the seven highest-ranked at-large programs",
+      "value": "the ACC, Big Ten, Big 12 and SEC champions, the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 or Sun Belt, and seven at-large teams (six if Notre Dame earns an automatic bid by ranking in the Selection Day top 12)",
       "jurisdiction": "US-NCAA",
       "applies_to": "2026-27 College Football Playoff 12-team postseason format",
       "effective_on": "2026-12-14",
-      "verified_on": "2026-12-14",
-      "source_title": "Official CFP Selection Day Rankings",
-      "source_url": "https://collegefootballplayoff.com/news/2026/12/6/rankings"
+      "verified_on": "2026-12-25",
+      "source_title": "Official CFP qualification and 12-team format",
+      "source_url": "https://collegefootballplayoff.com/sports/2024/5/29/12-team-format"
     },
     {
       "id": "cfb-138-fbs-programs-2026",

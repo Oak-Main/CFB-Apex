@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-25 · CFP qualification correction
+
+Use the official 2026–27 four named champion bids, one highest-ranked team from the six other FBS conferences and the Notre Dame automatic-bid qualification. Do not change the published bracket, results or historical Week 3 commentary. [Official format](https://collegefootballplayoff.com/sports/2024/5/29/12-team-format).
+
 ## 2026-12-16 — Maryland bike-share map
 
 Add the operator's station map as a standard outbound link in the Maryland transit card after the rail and shuttle guidance. The map handles station search, bikes, and open docks. [Operator station map](https://capitalbikeshare.com/map)
