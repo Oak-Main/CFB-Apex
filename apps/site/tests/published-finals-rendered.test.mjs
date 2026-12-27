@@ -80,3 +80,29 @@ test("a failed or malformed file leaves the released finals in place", { skip: !
     assert.ok(watch.includes(game.players));
   }
 });
+
+test("a published Rose Bowl final retires only the temporary event transit notice", async () => {
+  const rose = postseason.find((row) => row.id === "rose-bowl");
+  assert.ok(rose, "Rose Bowl must remain in the postseason schedule");
+  if (!rose.result) {
+    assert.equal(rose.slugs.length, 2);
+    upstream = () => new Response(JSON.stringify({
+      schema: "cfb-apex-postseason-finals/v1",
+      updatedOn: "2027-01-26",
+      finals: {
+        [rose.id]: {
+          score: { [rose.slugs[0]]: 31, [rose.slugs[1]]: 38 },
+          sources: ["https://www.espn.com/final", "https://apnews.com/final"],
+        },
+      },
+    }));
+  }
+  const html = await start()("/stadiums/ucla");
+  const content = visibleText(html);
+  assert.match(content, /Rose Bowl.*Final/);
+  assert.match(content, /A Line to Memorial Park Station/);
+  assert.match(content, /Parsons Parking Lot B/);
+  assert.match(html, /metro\.net\/destinations\/rose-bowl/);
+  assert.doesNotMatch(content, /11 AM PT and ends 90 minutes after the game|December 31 at 10 PM PT to January 1 at 2 PM PT|December 31 from 4 AM PT until January 1 at 3 AM PT/);
+  assert.doesNotMatch(html, /foothilltransit\.org\/articles\/rose-bowl-shuttle-service|tournamentofroses\.com\/event\/rose-parade|thesource\.metro\.net\/ride-metro-for-free/);
+});
