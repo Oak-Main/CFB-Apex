@@ -1,5 +1,9 @@
 # Assumptions register
 
+## 2026-12-26 · Rose Bowl transportation
+
+Metro specifies the A Line to Memorial Park and free shuttle from Parsons. Foothill Transit specifies 11 AM PT through 90 minutes after the January 1 game; use this more conservative end time. The parade closure window and Metro holiday fare cutoff apply to this event. Only transit was rechecked; no other stadium facts or game results were refreshed.
+
 ## 2026-12-26 · Shared Markdown publisher safety
 
 The site and data publishers share the mirror publisher's protected production concurrency group. GitHub concurrency prevents simultaneous job execution, not independent manual direct KV writes or finals merges, so keep those writers paused for an exact release window. A finals merge between the last freshness check and write must fail the post-write readback and requires the latest candidate, never automatic stale rollback. Prior KV entries must already exist as metadata-free, nonexpiring text for automated backup/restore; anything else needs separate review.

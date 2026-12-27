@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-27T04:16:33.458Z",
+  "edition": "2026-12-06",
+  "ballotSha256": "9d54f02577c50c6e1cb1f55494f7a29ffb4b0edea8faa8000557bd0f16fd1658",
+  "sources": [
+    {
+      "url": "https://www.ncaa.com/rankings/football/fbs/associated-press",
+      "checkedAt": "2026-12-27T04:16:33.266Z",
+      "status": 200,
+      "sha256": "ca81f86e8976e9077acab01126874c83c7bc608a927974dc951b94242ced26bc",
+      "bytes": 99237
+    },
+    {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings?seasons=2026",
+      "checkedAt": "2026-12-27T04:16:33.186Z",
+      "status": 200,
+      "sha256": "e3a03c8d85df6885eaec11b76bd566f72f1a5528c0e6298cea197e4e9f6815c7",
+      "bytes": 423715
+    },
+    {
+      "url": "https://www.cbssports.com/college-football/rankings/ap/",
+      "checkedAt": "2026-12-27T04:16:33.195Z",
+      "status": 200,
+      "sha256": "9554d4c73051d45e95a3c31f222f6d46b63c7d4ee0cfcdc2397ef9a4bee3e167",
+      "bytes": 625192
+    }
+  ]
+}

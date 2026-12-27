@@ -257,7 +257,18 @@ export function StadiumDirectory({ stadiums, teams }: StadiumDirectoryProps) {
 }
 
 /** Event transit service, shown until the game has a final. */
-const bowlTransit: Record<string, { copy: string; label: string; url: string; checkedOn: string }> = {
+const bowlTransit: Record<string, { copy: string; label: string; url: string; checkedOn: string; related?: readonly { label: string; url: string }[] }> = {
+  "rose-bowl": {
+    copy: "For the January 1, 2027 game (5 PM PT kickoff), the free shuttle from Parsons starts at approximately 11 AM PT and ends 90 minutes after the game; plan your return within that window. Rose Parade vehicle closures on Colorado Boulevard (Orange Grove to Sierra Madre) and northbound Sierra Madre to Paloma run from December 31 at 10 PM PT to January 1 at 2 PM PT. Allow extra time for staff and vendor arrivals. Metro bus and rail fares are free December 31 from 4 AM PT until January 1 at 3 AM PT; normal fares resume before the parade.",
+    label: "Foothill Transit shuttle hours",
+    url: "https://www.foothilltransit.org/articles/rose-bowl-shuttle-service",
+    related: [
+      { label: "Metro Rose Bowl route", url: "https://www.metro.net/destinations/rose-bowl/" },
+      { label: "Rose Parade road closures", url: "https://tournamentofroses.com/event/rose-parade/" },
+      { label: "Metro holiday fares", url: "https://thesource.metro.net/ride-metro-for-free-on-christmas-eve-and-new-years-eve/" },
+    ],
+    checkedOn: "2026-12-26",
+  },
   "holiday-bowl": {
     copy: "Ride the MTS Green Line to Stadium station for the Holiday Bowl. Check the official game-day transit guide for current service before traveling.",
     label: "MTS Holiday Bowl transit guide",
@@ -295,6 +306,9 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
       copy: (
         <>
           {stadium.transit}
+          {stadium.slug === "ucla" && (
+            <>{" "}<a className="underline" href="https://www.metro.net/destinations/rose-bowl/">Metro route and shuttle details</a>{" (transit checked Dec 26, 2026)."}</>
+          )}
           {stadium.slug === "maryland" && (
             <>
               {" Search for College Park on the "}
@@ -425,6 +439,9 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
                       <br />
                       {bowlTransit[game.id].copy}{" "}
                       <a href={bowlTransit[game.id].url}>{bowlTransit[game.id].label}</a>
+                      {bowlTransit[game.id].related?.map((link) => (
+                        <span key={link.url}>{" · "}<a href={link.url}>{link.label}</a></span>
+                      ))}
                       {" · Checked "}{formatVerifiedDate(bowlTransit[game.id].checkedOn)}
                     </>
                   ) : null}
