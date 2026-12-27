@@ -1,6 +1,6 @@
 {
   "schema": "cfb-apex-postseason-finals/v1",
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "finals": {
     "new-orleans-bowl": {
       "score": { "louisiana": 31, "jacksonville-state": 25 },
@@ -42,6 +42,41 @@
       "sources": [
         "https://www.espn.com/college-football/game/_/gameId/401874416",
         "https://www.ncaa.com/game/6679728"
+      ]
+    },
+    "pinstripe-bowl": {
+      "score": { "virginia": 14, "northwestern": 20 },
+      "sources": [
+        "https://media.bowlseason.com/bowls/pinstripe-bowl/?tab=results",
+        "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/"
+      ]
+    },
+    "fenway-bowl": {
+      "score": { "james-madison": 31, "pittsburgh": 17 },
+      "sources": [
+        "https://jmusports.com/game-center/21240",
+        "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/"
+      ]
+    },
+    "dukes-mayo-bowl": {
+      "score": { "illinois": 35, "north-carolina": 14 },
+      "sources": [
+        "https://fightingillini.com/news/2026/12/26/football-eisenmengers-dazzling-performance-leads-illinois-to-dukes-mayo-bowl-victory",
+        "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/"
+      ]
+    },
+    "68-ventures-bowl": {
+      "score": { "marshall": 41, "central-michigan": 24 },
+      "sources": [
+        "https://herdzone.com/news/2026/12/26/marshall-football-earns-68-ventures-bowl-win-over-central-michigan-41-24",
+        "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/"
+      ]
+    },
+    "cactus-bowl": {
+      "score": { "minnesota": 3, "ucf": 24 },
+      "sources": [
+        "https://gophersports.com/news/2026/12/26/football-gophers-fall-to-ucf-in-cactus-bowl-24-3",
+        "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/"
       ]
     }
   }
