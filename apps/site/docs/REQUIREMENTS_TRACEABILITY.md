@@ -1,5 +1,9 @@
 # Requirements traceability
 
+## 2026-12-26 · Rose Bowl transportation
+
+The UCLA row in the gameday guide dataset provides the corrected standing route; components/stadium-pages.tsx displays dated event-only advice. The generated dataset and rendered HTML test verify the route and final-aware service details. Existing publisher mirrors remain restricted to the configured allowlist.
+
 ## 2026-12-26 · Shared Markdown publisher safety
 
 | Requirement | Implementation | Verification |

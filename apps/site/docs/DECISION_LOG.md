@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-26 · Rose Bowl transportation
+
+Correct the shared UCLA venue transit record and use the existing final-aware bowl notice for temporary parade closures, shuttle hours and Metro fares. Cite [Metro venue guide](https://www.metro.net/destinations/rose-bowl/), [Foothill schedule](https://www.foothilltransit.org/articles/rose-bowl-shuttle-service), [parade organizer](https://tournamentofroses.com/event/rose-parade/) and [Metro fare notice](https://thesource.metro.net/ride-metro-for-free-on-christmas-eve-and-new-years-eve/). Do not change historical scores, AEO key allowlist or production gates.
+
 ## 2026-12-26 · Shared Markdown publisher pre-write safety
 
 Pin the exact candidate and protected controller; serialize with the site/data publisher, make writes noncancellable by a newer queued run, require the full 13-key allowlist and hash-bound build receipt. Preserve the exact current values with no unhandled metadata/TTL and verify current live identity and finals bytes after approval, immediately before write, and after. Keep the backup artifact; refuse stale or missing evidence. No Worker traffic or namespace-wide operation is added.
