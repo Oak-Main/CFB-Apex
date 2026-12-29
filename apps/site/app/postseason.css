@@ -66,7 +66,8 @@
 	font-size: clamp(20px, 3vw, 27px);
 	margin: 4px 0;
 }
-:is(.ps-lead, .ps-results, .ps-board, .ps-paths) a {
+:is(.ps-lead, .ps-results, .ps-board, .ps-paths) a,
+a.ps-ticket-link {
 	color: var(--blue);
 	text-underline-offset: 3px;
 	text-decoration: underline;
