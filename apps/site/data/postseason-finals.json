@@ -1,6 +1,6 @@
 {
   "schema": "cfb-apex-postseason-finals/v1",
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-29",
   "finals": {
     "new-orleans-bowl": {
       "score": { "louisiana": 31, "jacksonville-state": 25 },
@@ -77,6 +77,20 @@
       "sources": [
         "https://gophersports.com/news/2026/12/26/football-gophers-fall-to-ucf-in-cactus-bowl-24-3",
         "https://www.cbssports.com/college-football/news/college-football-bowl-games-2026-scores-schedule-live-updates/live/"
+      ]
+    },
+    "military-bowl": {
+      "score": { "army": 34, "virginia-tech": 18 },
+      "sources": [
+        "https://goarmywestpoint.com/news/2026/12/28/football-defeats-virginia-tech-34-18-in-military-bowl",
+        "https://hokiesports.com/news/2026/12/28/hokies-fall-in-2026-freedom-mortgage-military-bowl-34-18"
+      ]
+    },
+    "holiday-bowl": {
+      "score": { "duke": 14, "arizona": 24 },
+      "sources": [
+        "https://goduke.com/game-center/26047",
+        "https://arizonawildcats.com/game-center/32319"
       ]
     }
   }
