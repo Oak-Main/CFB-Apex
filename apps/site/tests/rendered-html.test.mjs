@@ -179,8 +179,8 @@ test("official host, availability and venue links cover this postseason",async()
   assert.match(roseText,/UCLA REGULAR-SEASON TICKETS ONLY/);
   const roseTicketUrl="https://rosebowlgame.com/sports/2026/11/20/tickets-vip-packages";
   assert.equal(rose.includes(roseTicketUrl),!hasRoseFinal,"official Rose Bowl ticket options belong to the pending playoff matchup");
-  const bracket=await (await fetchRoute("/playoff-bracket")).text();
-  assert.equal(bracket.includes(roseTicketUrl),!hasRoseFinal,"the bracket article carries the same official source for Markdown mirrors");
+  const roseBracketHtml=await (await fetchRoute("/playoff-bracket")).text();
+  assert.equal(roseBracketHtml.includes(roseTicketUrl),!hasRoseFinal,"the bracket article carries the same official source for Markdown mirrors");
   assert.equal(rose.includes("foothilltransit.org/articles/rose-bowl-shuttle-service"),!hasRoseFinal);
   if(!hasRoseFinal){
     const event=rose.match(/<aside[^>]*aria-label="Postseason games at this venue"[\s\S]*?<\/aside>/)?.[0]??"";
