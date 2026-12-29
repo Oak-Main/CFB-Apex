@@ -309,6 +309,14 @@ export function FutureFormat() {
 	);
 }
 
+export function RoseBowlTicketNotice() {
+	return (
+		<>
+			For this playoff game, see the <a href="https://rosebowlgame.com/sports/2026/11/20/tickets-vip-packages">official Rose Bowl ticket options</a>, including fan-to-fan resale and hospitality packages. Availability and terms depend on the provider. Checked <time dateTime="2026-12-29">Dec 29, 2026</time>.
+		</>
+	);
+}
+
 export function KnockoutTimes() {
 	const { schedule } = usePostseason();
 	return (
@@ -330,6 +338,7 @@ export function KnockoutTimes() {
 								<b>{g.name}</b> · {g.players}
 							</a>{" "}
 							· {eventDay(g.start)} · {eventTime(g.start)} · {g.network}
+							{g.id === "rose-bowl" && !g.result && <><br /><RoseBowlTicketNotice /></>}
 						</li>
 					))}
 			</ul>

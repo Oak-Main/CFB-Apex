@@ -410,3 +410,9 @@ The three reviewed finals in `lib/watch-postseason.ts` feed Watch and the existi
 | Requirement | Implementation | Verification |
 |---|---|---|
 | Link to the official Holiday Bowl transit guide before kickoff | `bowlTransit` in `components/stadium-pages.tsx` | `tests/rendered-html.test.mjs` checks the link while the bowl is pending and absent for an unrelated stadium. |
+
+## 2026-12-29 · Rose Bowl ticket options
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Identify the organizer's ticket options for the pending January 1 Rose Bowl and distinguish resident UCLA regular-season tickets | `RoseBowlTicketNotice` in `components/postseason.tsx`, `StadiumDetail` in `components/stadium-pages.tsx` | Rendered tests check the dated link, venue scope and retirement after a reviewed final. The bracket article carries the same source in the existing Markdown compilation. |

@@ -176,8 +176,15 @@ test("official host, availability and venue links cover this postseason",async()
   assert.match(roseText,/Parsons Parking Lot B/);
   assert.doesNotMatch(roseText,/Metro J Line/);
   const hasRoseFinal=Boolean(postseason.find((game)=>game.id==="rose-bowl")?.result);
+  assert.match(roseText,/UCLA REGULAR-SEASON TICKETS ONLY/);
+  const roseTicketUrl="https://rosebowlgame.com/sports/2026/11/20/tickets-vip-packages";
+  assert.equal(rose.includes(roseTicketUrl),!hasRoseFinal,"official Rose Bowl ticket options belong to the pending playoff matchup");
+  const bracket=await (await fetchRoute("/playoff-bracket")).text();
+  assert.equal(bracket.includes(roseTicketUrl),!hasRoseFinal,"the bracket article carries the same official source for Markdown mirrors");
   assert.equal(rose.includes("foothilltransit.org/articles/rose-bowl-shuttle-service"),!hasRoseFinal);
   if(!hasRoseFinal){
+    const event=rose.match(/<aside[^>]*aria-label="Postseason games at this venue"[\s\S]*?<\/aside>/)?.[0]??"";
+    assert.ok(event.includes(roseTicketUrl) && visibleText(event).includes("fan-to-fan resale and hospitality packages"));
     assert.match(roseText,/11 AM PT and ends 90 minutes after the game/);
     assert.match(roseText,/December 31 at 10 PM PT to January 1 at 2 PM PT/);
     assert.match(roseText,/December 31 from 4 AM PT until January 1 at 3 AM PT/);
@@ -185,6 +192,7 @@ test("official host, availability and venue links cover this postseason",async()
     assert.match(rose,/thesource\.metro\.net\/ride-metro-for-free/);
   }
   const snapdragon=await (await fetchRoute("/stadiums/san-diego-state")).text();
+  assert.ok(!snapdragon.includes(roseTicketUrl),"the Rose Bowl link does not appear at unrelated venues");
   assert.equal(snapdragon.includes("sdmts.com/rider-info/events/sdccu-poinsettia-bowl"),!postseason.find((game)=>game.id==="poinsettia-bowl").result,"trolley notice shows until the final");
   assert.equal(snapdragon.includes("sdmts.com/rider-info/events/onion-holiday-bowl"),!postseason.find((game)=>game.id==="holiday-bowl").result,"Holiday Bowl transit notice shows until the final");
   assert.doesNotMatch(await (await fetchRoute("/stadiums/miami-fl")).text(), /sdmts\.com\/rider-info\/events\/onion-holiday-bowl/);

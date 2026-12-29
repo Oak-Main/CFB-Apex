@@ -333,3 +333,7 @@ Scores come from the same reviewed finals as the Watch page, both compiled and f
 ## 2026-12-25 · Holiday Bowl game-day transit
 
 MTS's event page was checked December 25. Transit operations may change; the direct link is authoritative for game-day details. No gate-opening time is inferred.
+
+## 2026-12-29 · Rose Bowl ticket options
+
+The organizer's ticket-options page was checked December 29. It lists official fan-to-fan resale and hospitality options. Availability, price and admission terms remain subject to the listed providers. UCLA regular-season ticket links do not identify tickets for the January 1 playoff matchup.

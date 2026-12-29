@@ -19,6 +19,7 @@ import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
+import { RoseBowlTicketNotice } from "./postseason";
 import { completedVenueGuides, eventDay, eventTime, recentBowls, scheduleLink } from "@/lib/watch-postseason";
 import { usePostseason } from "./postseason-schedule";
 import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
@@ -393,8 +394,8 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
           </aside>
         ) : null}
         {team ? (
-        <aside className="lt-tickets" aria-label="Ticket partner links">
-          <span className="lt-eyebrow">TICKETS</span>
+        <aside className="lt-tickets" aria-label={stadium.slug === "ucla" ? "UCLA regular-season ticket links" : "Ticket partner links"}>
+          <span className="lt-eyebrow">{stadium.slug === "ucla" ? "UCLA REGULAR-SEASON TICKETS ONLY" : "TICKETS"}</span>
           <p>
             Some links may be affiliate links. CFB Apex may earn a commission if you buy through them. See the{" "}
             <a href="/affiliate-disclosure">affiliate disclosure</a>.
@@ -434,6 +435,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
                       {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
                     </>
                   ) : null}
+                  {game.id === "rose-bowl" && <><br /><RoseBowlTicketNotice /></>}
                   {bowlTransit[game.id] ? (
                     <>
                       <br />
