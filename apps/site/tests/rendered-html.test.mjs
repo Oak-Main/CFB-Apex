@@ -186,6 +186,8 @@ test("official host, availability and venue links cover this postseason",async()
   if(!hasRoseFinal){
     const event=rose.match(/<aside[^>]*aria-label="Postseason games at this venue"[\s\S]*?<\/aside>/)?.[0]??"";
     assert.ok(hasAnchorHref(event, roseTicketUrl) && visibleText(event).includes("fan-to-fan resale and hospitality packages"));
+    assert.match(event,/<a class="ps-ticket-link"/);
+    assert.match(roseBracketHtml,/<a class="ps-ticket-link"/);
     assert.match(visibleText(event),/Checked Dec 29, 2026/);
     assert.match(visibleText(roseBracketHtml),/fan-to-fan resale and hospitality packages\. Availability and terms depend on the provider\. Checked Dec 29, 2026/);
     assert.match(roseText,/11 AM PT and ends 90 minutes after the game/);
