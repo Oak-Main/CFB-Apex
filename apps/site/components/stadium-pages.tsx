@@ -19,6 +19,7 @@ import type { WebMcpSubmitEvent } from "@/types/webmcp";
 import { ticketLinksForTeam } from "@/lib/affiliates";
 import { travelLinksForQuery, travelAffiliatesConfigured } from "@/lib/travel-affiliates";
 import { TeamMark } from "./broadcast/primitives";
+import { RoseBowlTicketNotice } from "./postseason";
 import { completedVenueGuides, eventDay, eventTime, recentBowls, scheduleLink } from "@/lib/watch-postseason";
 import { usePostseason } from "./postseason-schedule";
 import { firstRoundEntry, firstRoundVenues } from "@/lib/playoff-venues";
@@ -295,6 +296,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const hostedGames = usePostseason().schedule.filter(
     (game) => game.guide === stadium.slug && game.id !== firstRound?.id,
   );
+  const hasPendingRoseBowl = hostedGames.some((game) => game.id === "rose-bowl" && !game.result);
   const completedHosted = recentBowls.filter(
     (game) => completedVenueGuides[game.name] === stadium.slug,
   );
@@ -392,7 +394,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
             )}
           </aside>
         ) : null}
-        {team ? (
+        {team && !hasPendingRoseBowl ? (
         <aside className="lt-tickets" aria-label="Ticket partner links">
           <span className="lt-eyebrow">TICKETS</span>
           <p>
@@ -434,6 +436,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
                       {" · "}<a href={bowlEventLinks[game.id].url}>{bowlEventLinks[game.id].label}</a>
                     </>
                   ) : null}
+                  {game.id === "rose-bowl" && <><br /><RoseBowlTicketNotice /></>}
                   {bowlTransit[game.id] ? (
                     <>
                       <br />

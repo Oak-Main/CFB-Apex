@@ -139,7 +139,7 @@ test("compiled HTML pages expose Link alternate Markdown, CITABLE landmarks, syn
     assert.match(res.headers.get("vary") ?? "", /\bAccept\b/i, route);
     const html = await res.text();
     assert.match(html, new RegExp(`<article id="${articleId}"`), route);
-    const expectedDate = route === "/playoff-bracket" ? "2026-12-19"
+    const expectedDate = route === "/playoff-bracket" ? "2026-12-29"
       : route === "/" || route === "/conferences" ? "2026-12-25" : "2026-12-14";
     assert.match(html, new RegExp("Last updated:\\s*" + expectedDate), route);
     assert.match(html, /class="aeo-bluf"/, route);

@@ -5,7 +5,7 @@ import test, { after } from "node:test";
 import { fileURLToPath } from "node:url";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { postseason } from "../lib/watch-postseason.ts";
-import { visibleText, withoutComments } from "./html-text.mjs";
+import { hasAnchorHref, visibleText, withoutComments } from "./html-text.mjs";
 
 // Run the built Worker after the season, with one published final that is not
 // compiled into the build yet. Once every bowl is compiled there is no case left.
@@ -81,7 +81,7 @@ test("a failed or malformed file leaves the released finals in place", { skip: !
   }
 });
 
-test("a published Rose Bowl final retires only the temporary event transit notice", async () => {
+test("a published Rose Bowl final retires temporary event notices and restores the resident-team ticket panel", async () => {
   const rose = postseason.find((row) => row.id === "rose-bowl");
   assert.ok(rose, "Rose Bowl must remain in the postseason schedule");
   if (!rose.result) {
@@ -102,6 +102,11 @@ test("a published Rose Bowl final retires only the temporary event transit notic
   assert.match(content, /Rose Bowl.*Final/);
   assert.match(content, /A Line to Memorial Park Station/);
   assert.match(content, /Parsons Parking Lot B/);
+  assert.match(content, /TicketNetwork/);
+  assert.match(content, /TicketSmarter/);
+  const roseTicketUrl = "https://rosebowlgame.com/sports/2026/11/20/tickets-vip-packages";
+  assert.ok(!hasAnchorHref(html, roseTicketUrl));
+  assert.ok(!hasAnchorHref(await start()("/playoff-bracket"), roseTicketUrl));
   assert.match(html, /metro\.net\/destinations\/rose-bowl/);
   assert.doesNotMatch(content, /11 AM PT and ends 90 minutes after the game|December 31 at 10 PM PT to January 1 at 2 PM PT|December 31 from 4 AM PT until January 1 at 3 AM PT/);
   assert.doesNotMatch(html, /foothilltransit\.org\/articles\/rose-bowl-shuttle-service|tournamentofroses\.com\/event\/rose-parade|thesource\.metro\.net\/ride-metro-for-free/);

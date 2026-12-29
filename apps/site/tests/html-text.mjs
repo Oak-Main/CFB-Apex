@@ -23,3 +23,10 @@ export function withoutComments(html) {
   visit(document);
   return serialize(document);
 }
+
+export function hasAnchorHref(html, expected) {
+  const matches = (node) =>
+    (node.tagName === "a" && node.attrs?.some(attr => attr.name === "href" && attr.value === expected)) ||
+    (node.childNodes ?? []).some(matches);
+  return matches(parse(html));
+}

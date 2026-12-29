@@ -8,7 +8,7 @@ import { parse } from "parse5";
 import { currentPortalCycle } from "../lib/cfb-dataset.ts";
 import { portalLastVerifiedChange } from "../lib/portal-view.ts";
 import { postseason } from "../lib/watch-postseason.ts";
-import { visibleText, withoutComments } from "./html-text.mjs";
+import { hasAnchorHref, visibleText, withoutComments } from "./html-text.mjs";
 
 // vinext 1.2 emits a native `cloudflare:workers` import that Node cannot load.
 // Run the built Worker in workerd, with the Miniflare version Wrangler pins,
@@ -176,8 +176,18 @@ test("official host, availability and venue links cover this postseason",async()
   assert.match(roseText,/Parsons Parking Lot B/);
   assert.doesNotMatch(roseText,/Metro J Line/);
   const hasRoseFinal=Boolean(postseason.find((game)=>game.id==="rose-bowl")?.result);
+  assert.equal(roseText.includes("TicketNetwork"),hasRoseFinal,"generic resident-team ticket searches are hidden during the pending Rose Bowl");
+  assert.equal(roseText.includes("TicketSmarter"),hasRoseFinal);
+  const roseTicketUrl="https://rosebowlgame.com/sports/2026/11/20/tickets-vip-packages";
+  assert.equal(hasAnchorHref(rose, roseTicketUrl),!hasRoseFinal,"official Rose Bowl ticket options belong to the pending playoff matchup");
+  const roseBracketHtml=await (await fetchRoute("/playoff-bracket")).text();
+  assert.equal(hasAnchorHref(roseBracketHtml, roseTicketUrl),!hasRoseFinal,"the bracket article carries the same official source for Markdown mirrors");
   assert.equal(rose.includes("foothilltransit.org/articles/rose-bowl-shuttle-service"),!hasRoseFinal);
   if(!hasRoseFinal){
+    const event=rose.match(/<aside[^>]*aria-label="Postseason games at this venue"[\s\S]*?<\/aside>/)?.[0]??"";
+    assert.ok(hasAnchorHref(event, roseTicketUrl) && visibleText(event).includes("fan-to-fan resale and hospitality packages"));
+    assert.match(visibleText(event),/Checked Dec 29, 2026/);
+    assert.match(visibleText(roseBracketHtml),/fan-to-fan resale and hospitality packages\. Availability and terms depend on the provider\. Checked Dec 29, 2026/);
     assert.match(roseText,/11 AM PT and ends 90 minutes after the game/);
     assert.match(roseText,/December 31 at 10 PM PT to January 1 at 2 PM PT/);
     assert.match(roseText,/December 31 from 4 AM PT until January 1 at 3 AM PT/);
@@ -185,6 +195,8 @@ test("official host, availability and venue links cover this postseason",async()
     assert.match(rose,/thesource\.metro\.net\/ride-metro-for-free/);
   }
   const snapdragon=await (await fetchRoute("/stadiums/san-diego-state")).text();
+  assert.ok(!hasAnchorHref(snapdragon, roseTicketUrl),"the Rose Bowl link does not appear at unrelated venues");
+  assert.match(visibleText(snapdragon),/TicketNetwork/);
   assert.equal(snapdragon.includes("sdmts.com/rider-info/events/sdccu-poinsettia-bowl"),!postseason.find((game)=>game.id==="poinsettia-bowl").result,"trolley notice shows until the final");
   assert.equal(snapdragon.includes("sdmts.com/rider-info/events/onion-holiday-bowl"),!postseason.find((game)=>game.id==="holiday-bowl").result,"Holiday Bowl transit notice shows until the final");
   assert.doesNotMatch(await (await fetchRoute("/stadiums/miami-fl")).text(), /sdmts\.com\/rider-info\/events\/onion-holiday-bowl/);

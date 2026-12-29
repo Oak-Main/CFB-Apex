@@ -494,3 +494,7 @@ The production check looks for the snapshot dates and the last board week on the
 ## 2026-12-25 · Holiday Bowl game-day transit
 
 The Snapdragon Stadium upcoming Holiday Bowl notice links the [official MTS Holiday Bowl transit guide](https://www.sdmts.com/rider-info/events/onion-holiday-bowl), identifying the Green Line to Stadium station without inferring gate times. Existing parking and entry guidance stays intact. The notice retires from the pending event card after a verified final.
+
+## 2026-12-29 · Rose Bowl ticket options
+
+The upcoming Rose Bowl venue and bracket matchup panels share a dated, direct organizer ticket-options notice. It retires after a reviewed final. The UCLA venue hides the generic resident-team ticket panel for the pending Rose Bowl and restores it after the final. The bracket link is included in the existing Markdown mirror, with no change to the reviewed mirror key set.
