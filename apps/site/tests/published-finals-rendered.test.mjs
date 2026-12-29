@@ -81,7 +81,7 @@ test("a failed or malformed file leaves the released finals in place", { skip: !
   }
 });
 
-test("a published Rose Bowl final retires only the temporary event transit notice", async () => {
+test("a published Rose Bowl final retires temporary event notices and restores the resident-team ticket panel", async () => {
   const rose = postseason.find((row) => row.id === "rose-bowl");
   assert.ok(rose, "Rose Bowl must remain in the postseason schedule");
   if (!rose.result) {
@@ -102,7 +102,8 @@ test("a published Rose Bowl final retires only the temporary event transit notic
   assert.match(content, /Rose Bowl.*Final/);
   assert.match(content, /A Line to Memorial Park Station/);
   assert.match(content, /Parsons Parking Lot B/);
-  assert.match(content, /UCLA REGULAR-SEASON TICKETS ONLY/);
+  assert.match(content, /TicketNetwork/);
+  assert.match(content, /TicketSmarter/);
   const roseTicketUrl = "https://rosebowlgame.com/sports/2026/11/20/tickets-vip-packages";
   assert.ok(!hasAnchorHref(html, roseTicketUrl));
   assert.ok(!hasAnchorHref(await start()("/playoff-bracket"), roseTicketUrl));

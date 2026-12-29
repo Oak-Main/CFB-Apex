@@ -296,6 +296,7 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
   const hostedGames = usePostseason().schedule.filter(
     (game) => game.guide === stadium.slug && game.id !== firstRound?.id,
   );
+  const hasPendingRoseBowl = hostedGames.some((game) => game.id === "rose-bowl" && !game.result);
   const completedHosted = recentBowls.filter(
     (game) => completedVenueGuides[game.name] === stadium.slug,
   );
@@ -393,9 +394,9 @@ export function StadiumDetail({ stadium, team }: StadiumDetailProps) {
             )}
           </aside>
         ) : null}
-        {team ? (
-        <aside className="lt-tickets" aria-label={stadium.slug === "ucla" ? "UCLA regular-season ticket links" : "Ticket partner links"}>
-          <span className="lt-eyebrow">{stadium.slug === "ucla" ? "UCLA REGULAR-SEASON TICKETS ONLY" : "TICKETS"}</span>
+        {team && !hasPendingRoseBowl ? (
+        <aside className="lt-tickets" aria-label="Ticket partner links">
+          <span className="lt-eyebrow">TICKETS</span>
           <p>
             Some links may be affiliate links. CFB Apex may earn a commission if you buy through them. See the{" "}
             <a href="/affiliate-disclosure">affiliate disclosure</a>.

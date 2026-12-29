@@ -497,4 +497,4 @@ The Snapdragon Stadium upcoming Holiday Bowl notice links the [official MTS Holi
 
 ## 2026-12-29 · Rose Bowl ticket options
 
-The upcoming Rose Bowl venue and bracket matchup panels share a dated, direct organizer ticket-options notice. It retires after a reviewed final. The UCLA partner-ticket panel explicitly applies to UCLA regular-season games. The bracket link is included in the existing Markdown mirror, with no change to the reviewed mirror key set.
+The upcoming Rose Bowl venue and bracket matchup panels share a dated, direct organizer ticket-options notice. It retires after a reviewed final. The UCLA venue hides the generic resident-team ticket panel for the pending Rose Bowl and restores it after the final. The bracket link is included in the existing Markdown mirror, with no change to the reviewed mirror key set.

@@ -336,4 +336,4 @@ MTS's event page was checked December 25. Transit operations may change; the dir
 
 ## 2026-12-29 · Rose Bowl ticket options
 
-The organizer's ticket-options page was checked December 29. It lists official fan-to-fan resale and hospitality options. Availability, price and admission terms remain subject to the listed providers. UCLA regular-season ticket links do not identify tickets for the January 1 playoff matchup.
+The organizer's ticket-options page was checked December 29. It lists official fan-to-fan resale and hospitality options. Availability, price and admission terms remain subject to the listed providers. Generic UCLA ticket searches cannot identify regular-season inventory exclusively, so the venue omits the panel while the January 1 playoff matchup is pending.
